@@ -546,6 +546,23 @@ python tools/bench/nodepreset.py trill-taper-glide-risefall --gateway E0=COMx --
 NET * PARAM LOAD                                          back to the stored trill-taper-rise, on every node
 ```
 
+The calls to choose from at the setup (owner 2026-12-07: trill-taper-rise stays the stored default). Heard = the share
+of calls heard between the E nodes on the line, 15 pitches, nights 2026-11-20 .. 11-22 (bench/sessions/2026-11-2*-line-
+map-trill-taper*, decisions/2026-11-23-trill-taper-rise-is-the-fallback.md); false calls = 20 min of loud noise, four
+nodes. Rise calls keep the shape check (3 bins, 2 rising, 20 ms stretch); trill-only calls turn it off (12 ms stretch).
+
+| Call | Sound | Heard 1 m | Heard 2 m | False calls | Detection | Note |
+|---|---|---|---|---|---|---|
+| **trill-taper-rise** (stored) | 7 tapering pulses, then a plain 4-step rise; ~345 ms | 99 / 96 % | 93 / 99 % | 0 / 0 | rise | safe fallback |
+| trill-taper-glide-risefall | as above, the pulses fall 150 Hz, soft edges, swell; the rise falls too; no grain | — | — | — | rise | not run on the line; owner's ear 11-20 "very nice" |
+| trill-taper-glide-riseclear | as above, the rise plain | 92 % | 83 % | 0 | rise | |
+| trill-taper-glide-grain15 | 10 tapering pulses with glide, grain 15 %, one end pulse; ~375 ms | 91 / 92 % | 81 / 84 % | not run | trill-only | owner's favourite sound |
+| trill-taper-glide | as above, no grain | 94 / 97 % | 86 / 83 % | not run | trill-only | |
+| trill-taper | 10 plain tapering pulses, one end pulse | 95-98 % | 90-96 % | 16 | trill-only | answers the room in noise |
+
+Two numbers = two nights. The glide costs 10-15 points at 2 m; the rise keeps loud noise out. In the room: listen to a
+call for a few minutes with the room's noise, count false calls (chains nobody started), then `NET * PARAM LOAD`.
+
 A node that reboots while another call runs comes back on trill-taper-rise; with a trill-only call (shape check off,
 12 ms rule) on the others its calls and theirs no longer match: send the preset again with `--targets <that node>`.
 

@@ -31,7 +31,8 @@ Owner 2026-12-07 (issue #102, a reduced plan after illness): the tryout is publi
 12-13, 11-17 h; the move into the room is Thu 2026-12-10. The minimum is step 30: one `esp32dev-lr2` image on every
 node, trill-taper-rise stored on every board, two other calls switched by radio in the room. Dropped for the tryout:
 the echo room and Whispernet (20, with the whisper steps 26 and 27 that feed its demo), the rest of the sound layer
-(24), the floors (29). The code is frozen from 2026-12-07: params and real faults only. The plan below is the one
+(24), the floors (29). No code freeze (owner 2026-12-07, later: "the point of the tryout is trying things"): new code
+may go onto the boards in the room, as long as a marked safe fallback is one OTA away (30.4). The plan below is the one
 of 2026-11-06, kept for the dropped steps' dates.
 
 ```text
@@ -591,7 +592,7 @@ substeps marked "on site" wait for those days.
    Gate: the rehearsal ran through in the room; the tryout on 2026-12-12 and 12-13.
 
 30. [NEXT 2026-12-07, by Thu 2026-12-10] The tryout's minimum: one image, one stored call, the switch by radio. (issue #102)
-   Owner 2026-12-07. The code freeze starts here: params and real faults only.
+   Owner 2026-12-07. No code freeze: new code is tried in the room, with a marked fallback to return to (30.4).
    30.1 One image for all nodes: the breadboard nodes rewired to the RC2 pinout, every node on `esp32dev-lr2`; the
         six RC2 boards (soldered 2026-11-25) in src/app/NodeRoster.h with their MACs and a base bin each; the roster
         comments of the rewired breadboard nodes say lochraster_v2 (the roster keeps no board type, only the comment).
@@ -600,9 +601,9 @@ substeps marked "on site" wait for those days.
         gateway only unless --allow-any-board; qualify.py flashed `esp32dev`, now `--env esp32dev-lr2` by default;
         platformio.ini's default env (a bare `pio run -t upload`, the IDE's upload button) is now esp32dev-lr2.
         Not blocked: an explicit `pio run -e esp32dev -t upload`, and the firmware, which checks no board type at
-        boot or before an OTA (#85's board guard was never built; not in the freeze). Open: the six MACs (owner
+        boot or before an OTA (#85's board guard was never built). Open: the six MACs (owner
         2026-12-07: read during the board checks), which breadboard nodes are rewired (owner to name them).
-   30.2 trill-taper-rise stored on every board by PARAM SAVE (no code change in the freeze); the check per board is
+   30.2 trill-taper-rise stored on every board by PARAM SAVE (survives every reflash); the check per board is
         `NET * PARAM LOAD` (stored=N, the same N everywhere, stale=0 invalid=0). The lines: notes_manual.md, "The
         tryout setup".
    30.3 Switching in the room, Thu / Fri: trill-taper-glide-grain15 and trill-taper-glide-risefall by
@@ -610,6 +611,13 @@ substeps marked "on site" wait for those days.
         one hearingtest.py used on the line nights (2026-11-20 .. 11-22, four nodes); not yet run on all nodes.
         The second call is the one with the trill, the taper and the rise but no grain (owner 2026-12-07; #102 named
         it trill-taper-risefall, which no preset is): trill-taper-glide-risefall, not run on the line nights.
+   30.4 The safe fallback, marked: once every node is on its checked image at the setup (nodecheck green), the
+        commit is tagged `fallback-tryout` and its esp32dev-lr2 build kept as fallback.bin on the lab PC (not
+        rebuilt; it holds the WiFi password, so outside the repo). Going back is two lines, no build: otaserve.py
+        --dir <that folder>, then `NET * OTA url=.../fallback.bin token=<t>` and `NET * PARAM LOAD`. A new image that
+        crashes or hangs in its first 60 s falls back by itself (src/app/FirmwareOta.h). New code keeps its new
+        params at 0 = unchanged, so the stored call sounds the same on it; a stored path the fallback lacks shows as
+        stale= at its boot and does no harm. A new fallback only by the owner's word: move the tag, replace the bin.
    Gate: every node in the roster on esp32dev-lr2, `PARAM load stored=` the same on every board, both switches and
    the way back heard in the room; then 18 and 25.
 
@@ -692,7 +700,7 @@ parallel.
 
 Status update 2026-12-07: the owner's reduced plan after illness (issue #102): the tryout public on 2026-12-12 and
 12-13, 11-17 h, the move into the room on 2026-12-10; step 30 the minimum (one lr2 image, trill-taper-rise stored,
-the switch by radio), code freeze from now; 20, 26, 27, 29 and the rest of 24 deferred to after it. The tool paths
+the switch by radio), later the same day no code freeze but a marked fallback (30.4); 20, 26, 27, 29 and the rest of 24 deferred to after it. The tool paths
 that could put a D-AMP image on an lr2 node are closed (30.1); the roster's six RC2 MACs open.
 
 Status update 2026-11-11, later: the stripboard's board config (BOARD_LOCHRASTER_V1, esp32dev-lr1*, a pin check at

@@ -563,6 +563,11 @@ nodes. Rise calls keep the shape check (3 bins, 2 rising, 20 ms stretch); trill-
 Two numbers = two nights. The glide costs 10-15 points at 2 m; the rise keeps loud noise out. In the room: listen to a
 call for a few minutes with the room's noise, count false calls (chains nobody started), then `NET * PARAM LOAD`.
 
+Back to the safe fallback (new code in the room, step 30.4): the tag `fallback-tryout` marks the checked image, its
+build is kept as fallback.bin on the lab PC. `python tools/bench/otaserve.py --dir <that folder>`, then
+`NET * OTA url=http://<pc>:8070/fallback.bin token=<t>` (and `OTA ...` on the gateway's USB node, if it is one), then
+`NET * PARAM LOAD`. Stop otaserve afterwards.
+
 A node that reboots while another call runs comes back on trill-taper-rise; with a trill-only call (shape check off,
 12 ms rule) on the others its calls and theirs no longer match: send the preset again with `--targets <that node>`.
 

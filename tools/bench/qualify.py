@@ -24,12 +24,15 @@ ap.add_argument("--port", required=True, help="the new board")
 ap.add_argument("--label", required=True, help="E4, E5, ...")
 ap.add_argument("--reference", required=True, help="port of a working Node board (helper for external_chirp)")
 ap.add_argument("--no-flash", action="store_true", help="board already runs the Node build")
+ap.add_argument("--env", default="esp32dev-lr2",
+                help="the Node build to flash (every node is lr2 since 2026-12-07, issue #102; esp32dev only for a "
+                     "D-AMP breadboard board)")
 ap.add_argument("--distance-cm", type=float, default=90.0)
 a = ap.parse_args()
 
 if not a.no_flash:
-    print(f"flashing esp32dev (Node, D-AMP) onto {a.port} ...")
-    r = subprocess.run([PIO, "run", "-e", "esp32dev", "-t", "upload", "--upload-port", a.port], cwd=ROOT)
+    print(f"flashing {a.env} (Node) onto {a.port} ...")
+    r = subprocess.run([PIO, "run", "-e", a.env, "-t", "upload", "--upload-port", a.port], cwd=ROOT)
     if r.returncode != 0:
         sys.exit("flash failed: if the board needs download mode, hold BOOT, tap EN, release, then retry")
 

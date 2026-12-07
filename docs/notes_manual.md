@@ -15,15 +15,21 @@ When you find a stale name here, fix the pointer, do not add another table of va
 ## Builds and boards
 
 ```text
+platformio run -e esp32dev-lr2        Node on the stripboard RC2 pinout: every node's image since 2026-12-07 (default env)
 platformio run -e esp32dev            Node (RB, the field firmware)
-platformio run -e esp32dev-analyzer   Analyzer (default env)
+platformio run -e esp32dev-analyzer   Analyzer
 platformio run -e esp32dev-emitter    Emitter (signal source only)
 platformio run -e esp32dev-echo       the echo room at 24 kHz since 2026-11-05 (48 kHz before; D-AMP only; ECHO-003, ECHO-004)
 platformio run -e esp32dev-whisper    the same shell as Whispernet at 24 kHz (D-AMP only; ECHO-002, 2026-11-01)
 ```
 
-These build the D-AMP board (MAX98357A amp and I2S mic on one full-duplex port), the node hardware
-since 2026-10-09. The discontinued piezo boards build as `esp32dev-piezo`, `esp32dev-piezo-analyzer`,
+For the tryout every node runs `esp32dev-lr2`: the RC2 stripboards and the breadboard nodes rewired to the RC2
+pinout alike (owner 2026-12-07, issue #102). `otaserve.py` serves only lr2 and gateway images unless
+`--allow-any-board`, `qualify.py` flashes `esp32dev-lr2` unless `--env`; an explicit `pio run -e esp32dev -t upload`
+and the firmware itself (no board check at boot or before an OTA) do not stop a D-AMP image.
+
+The envs without `lr` build the D-AMP breadboard board (MAX98357A amp and I2S mic on one full-duplex port), the node
+hardware from 2026-10-09 until the rewiring. The discontinued piezo boards build as `esp32dev-piezo`, `esp32dev-piezo-analyzer`,
 `esp32dev-piezo-emitter` (`-D BOARD_PIEZO`). Pins and I2S slots per board: `src/app/BoardConfig.h`.
 Never flash a piezo build onto a D-AMP board or the reverse: the pinouts collide on GPIO 25/26.
 
@@ -510,6 +516,38 @@ description.
 `nodepreset.py glide ...` restores any board after another preset. Keep it complete: when a default changes in the
 code, change `glide.preset` in the same commit, and a preset that differs from it on a detection param says so in its
 own comments.
+
+## The tryout setup (2026-12-12 / 12-13)
+
+Owner 2026-12-07 (issue #102): every node on the one `esp32dev-lr2` image, the call `trill-taper-rise` stored on
+every board (decisions/2026-11-23-trill-taper-rise-is-the-fallback.md), the other calls tried live by radio. All lines
+below go through the gateway (E0) on USB; `<all>` is every node's roster name, comma-separated (named, so a node that
+does not answer shows; a board not in `src/app/NodeRoster.h` has no name and is reached only by `*`).
+
+Storing the call, once per board, outside a session (`PARAM SAVE` costs each node a few audio buffers):
+
+```text
+NET * PARAM RESET                                         clears every store: no stray output.silent or old path
+python tools/bench/nodepreset.py trill-taper-rise --gateway E0=COMx --targets <all>
+NET <name> PARAM SET output.silent 1                      only for a board kept silent on purpose (E3 had it saved)
+NET * PARAM SAVE                                          every reply PARAM SAVE ... status=ok
+NET * PARAM LOAD                                          every reply PARAM load stored=N applied=N stale=0 invalid=0
+```
+
+The check per board is the last line: the same `stored=` count on every node, `stale=0 invalid=0`. A board that boots
+prints the same line. `PARAM RESET` afterwards brings back the code's defaults, not this call: store it again.
+
+Switching in the room (live, nothing saved; a preset sets detection params too, so every node must take it, and
+nodepreset names a node whose PARAM SET did not answer ok):
+
+```text
+python tools/bench/nodepreset.py trill-taper-glide-grain15 --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py trill-taper-glide-risefall --gateway E0=COMx --targets <all>
+NET * PARAM LOAD                                          back to the stored trill-taper-rise, on every node
+```
+
+A node that reboots while another call runs comes back on trill-taper-rise; with a trill-only call (shape check off,
+12 ms rule) on the others its calls and theirs no longer match: send the preset again with `--targets <that node>`.
 
 ## Hearing test: the Analyzer over radio (2026-11-18)
 

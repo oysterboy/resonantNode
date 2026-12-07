@@ -27,6 +27,13 @@ all of them, ten on stripboard, breadboard nodes as the fallback
 that leaves detection as it is (24; decisions/2026-11-06-sound-layer-before-the-performance.md), then the code is
 frozen: params and fixes for real faults only.
 
+Owner 2026-12-07 (issue #102, a reduced plan after illness): the tryout is public on Sat and Sun 2026-12-12 and
+12-13, 11-17 h; the move into the room is Thu 2026-12-10. The minimum is step 30: one `esp32dev-lr2` image on every
+node, trill-taper-rise stored on every board, two other calls switched by radio in the room. Dropped for the tryout:
+the echo room and Whispernet (20, with the whisper steps 26 and 27 that feed its demo), the rest of the sound layer
+(24), the floors (29). The code is frozen from 2026-12-07: params and real faults only. The plan below is the one
+of 2026-11-06, kept for the dropped steps' dates.
+
 ```text
 until 11-30     23's board parts; 20.5 with PAR-018; the echo modes on the desk; 21, every board over the bench;
                 28 the light
@@ -115,7 +122,7 @@ substeps marked "on site" wait for those days.
    (decisions/2026-10-31-bands-per-node.md); the field's split and the low edge are left for the room.
    Full text: roadmap archive/roadmap-0-steps-2.md, step 19.
 
-20. [RUNNING 2026-10-31: 20.1 board part (owner "Ja" after 16, 17, 19 closed)] Echo room and Whispernet in the tryout room: one OTA
+20. [DEFERRED 2026-12-07, after the tryout (owner, issue #102); was RUNNING from 2026-10-31] Echo room and Whispernet in the tryout room: one OTA
    each. (issue #84)
    Order (owner 2026-10-30, later the same night): 17 and 19 first, both due 2026-12-06 (built and checked on the
    desk); echo and whisper are nice to have, worked on when 17 and 19 leave room (PC time beside their bench
@@ -339,7 +346,7 @@ substeps marked "on site" wait for those days.
      (the git proxy answers 403), delete it on GitHub. The echo modes' spec chapter and the other deferred items are
      under "Review leftovers" with their triggers; M4 (AmpExperimental's contrast scale) waits for 20.5.
 
-26. [RUNNING 2026-11-13: the test recording passed, the voices open; by 2026-11-20] Whisper corpus: long recordings of several voices on the board's own mic. (issue #92) At the lab PC.
+26. [DEFERRED 2026-12-07 with 20 (issue #102); the test recording passed 2026-11-13, the voices open] Whisper corpus: long recordings of several voices on the board's own mic. (issue #92) At the lab PC.
    ECHO-005 items 1-2. The firmware is built (REC, LongRecorder, tools/bench/longrec.py; compiled and host-tested
    2026-11-06, never run on a board), so the first thing on the bench is one board on USB and one test recording:
    frames complete, no dropped buffers, the baud back after. Then the sections for each voice (the list in
@@ -357,7 +364,7 @@ substeps marked "on site" wait for those days.
    recording), --plan room for the noises once per day; WAVs and labels.csv in bench/sessions/<date>-whisper-corpus.
    Tried without a board (--dry-run). longrec.py split into functions it shares.
 
-27. [TODO, 2026-11-20 .. 11-26] Whisper evaluation: the detectors compared, a classifier tried, held out by voice. (issue #93) PC.
+27. [DEFERRED 2026-12-07 with 20 (issue #102)] Whisper evaluation: the detectors compared, a classifier tried, held out by voice. (issue #93) PC.
    ECHO-005 items 3-4. The chain with the room-following onset, WebRTC VAD and Silero on the corpus; a small tree
    or logistic regression trained on some voices and judged on the others; the level window and the timbre checks
    re-tuned only if the corpus says where (a tuning pass of its own, logged). Feeds 20.6 (by 2026-11-27): does
@@ -428,7 +435,7 @@ substeps marked "on site" wait for those days.
         -r1-light-radio-stress, -hw005-radio-vs-mic.
    Gate: OUT-007's gate; the light on every board checked in 21.4 before 2026-12-07.
 
-29. [TODO, by 2026-12-06, before the code freeze] The floors: do the nodes measure the same room alike, and one rebase for all. (issue #100) On the bench, then in the room.
+29. [DEFERRED 2026-12-07, after the tryout (owner, issue #102)] The floors: do the nodes measure the same room alike, and one rebase for all. (issue #100) On the bench, then in the room.
    roadmap-node.md NODE-020. Owner 2026-11-17: observation first.
    29.1 Observe: audio.baseline and the baseline state of every board (NET * RB STATUS), at a few moments of a
         day and after a boot; PARAM load stored= read first. Boards or moments? A lab note in docs/lab/.
@@ -450,7 +457,7 @@ substeps marked "on site" wait for those days.
    Gate: the baseline spread measured and dated (bench/sessions/... cited), the procedure written and tried on
    the boards in 21; no threshold changed.
 
-24. [TODO, 2026-12-01 .. 12-06] The sound layer: OUT-006's aesthetic layer and BEH-006's variation over time, detection unchanged. (issue #90)
+24. [DEFERRED 2026-12-07: the rest after the tryout (owner, issue #102); 24.1-24.5 built and run on the line, trill-taper-rise chosen] The sound layer: OUT-006's aesthetic layer and BEH-006's variation over time, detection unchanged. (issue #90)
    roadmap-output.md OUT-006, roadmap-behavior.md BEH-006, PAR-009 for the params they need; docs/research/polyphony.md.
    Before the field with all nodes, in the first week of December (owner 2026-11-06), as a layer that changes the
    sound and leaves the detection layer as it is (decisions/2026-11-06-sound-layer-before-the-performance.md).
@@ -566,7 +573,7 @@ substeps marked "on site" wait for those days.
    sound-layer-may-set-detection-params.md): the preset lists it, and the 24.3 matrix shows hearing no worse than
    glide in the same window, or the setting stays out of the performance.
 
-18. [TODO, 2026-12-07 .. 12-12] The field with all nodes in the room: BEH-008 and BEH-009 with up to ten, the new baseline. (issue #80) On site.
+18. [TODO, 2026-12-10 .. 12-11, after 30] The field with all nodes in the room: BEH-008 and BEH-009 with up to ten, the new baseline. (issue #80) On site.
    The hearing matrix on the new band, step 6's pass marks, the chains' shape.
    With a band per node too (behavior.band_per_node 1, base_scatter_bins 1; decisions/2026-10-31-bands-per-node.md):
    does the field split into groups that never meet (the desk: low and high, 66 % of pairs in reach), and does the
@@ -578,11 +585,31 @@ substeps marked "on site" wait for those days.
    Gate: every chain ends in the room with all nodes; the band-per-node default and the range's low edge set, which
    closes BEH-009; a bench session cited.
 
-25. [TODO, 2026-12-07 .. 12-13] The performance: the demo set up, a rehearsal, the evening of 2026-12-13. (issue #91) On site.
-   The field (18; BEH-008, BEH-009) is the performance; Whispernet and the echo room (ECHO-002, ECHO-001) are a demo,
-   20.6's choice first. A rehearsal of the whole evening with every board on its final image and its params saved
+25. [TODO, 2026-12-10 .. 12-13] The tryout: public on 2026-12-12 and 12-13, 11-17 h, in the room from Thu 2026-12-10. (issue #91) On site.
+   The field (18; BEH-008, BEH-009) is the tryout; no echo demo (20 deferred, owner 2026-12-07). A rehearsal of the whole evening with every board on its final image and its params saved
    (PARAM load stored= read at boot); the spares at hand.
-   Gate: the rehearsal ran through in the room; the performance on 2026-12-13.
+   Gate: the rehearsal ran through in the room; the tryout on 2026-12-12 and 12-13.
+
+30. [NEXT 2026-12-07, by Thu 2026-12-10] The tryout's minimum: one image, one stored call, the switch by radio. (issue #102)
+   Owner 2026-12-07. The code freeze starts here: params and real faults only.
+   30.1 One image for all nodes: the breadboard nodes rewired to the RC2 pinout, every node on `esp32dev-lr2`; the
+        six RC2 boards (soldered 2026-11-25) in src/app/NodeRoster.h with their MACs and a base bin each; the roster
+        comments of the rewired breadboard nodes say lochraster_v2 (the roster keeps no board type, only the comment).
+        2026-12-07 (PC): the paths that could still put a D-AMP image on an lr2 board: tools/bench/otaserve.py served
+        `esp32dev` as node.bin by default and printed `NET * OTA` for it (every board at once), now lr2 and the
+        gateway only unless --allow-any-board; qualify.py flashed `esp32dev`, now `--env esp32dev-lr2` by default;
+        platformio.ini's default env (a bare `pio run -t upload`, the IDE's upload button) is now esp32dev-lr2.
+        Not blocked: an explicit `pio run -e esp32dev -t upload`, and the firmware, which checks no board type at
+        boot or before an OTA (#85's board guard was never built; not in the freeze). Open: the six MACs, which
+        breadboard nodes are rewired.
+   30.2 trill-taper-rise stored on every board by PARAM SAVE (no code change in the freeze); the check per board is
+        `NET * PARAM LOAD` (stored=N, the same N everywhere, stale=0 invalid=0). The lines: notes_manual.md, "The
+        tryout setup".
+   30.3 Switching in the room, Thu / Fri: trill-taper-glide-grain15 and trill-taper-glide-risefall by
+        nodepreset.py through the gateway, back with `NET * PARAM LOAD` (the same section). The radio path is the
+        one hearingtest.py used on the line nights (2026-11-20 .. 11-22, four nodes); not yet run on all nodes.
+   Gate: every node in the roster on esp32dev-lr2, `PARAM load stored=` the same on every board, both switches and
+   the way back heard in the room; then 18 and 25.
 
 ## After the performance (2026-12-13), tentative
 
@@ -660,6 +687,11 @@ parallel.
 ```
 
 ## Status log
+
+Status update 2026-12-07: the owner's reduced plan after illness (issue #102): the tryout public on 2026-12-12 and
+12-13, 11-17 h, the move into the room on 2026-12-10; step 30 the minimum (one lr2 image, trill-taper-rise stored,
+the switch by radio), code freeze from now; 20, 26, 27, 29 and the rest of 24 deferred to after it. The tool paths
+that could put a D-AMP image on an lr2 node are closed (30.1); the roster's six RC2 MACs open.
 
 Status update 2026-11-11, later: the stripboard's board config (BOARD_LOCHRASTER_V1, esp32dev-lr1*, a pin check at
 compile time; decisions/2026-11-11-stripboard-board-variant.md) for HW-001, compiled by CI, not yet on a board.

@@ -56,8 +56,8 @@ This file holds the rules for changing the repo; people follow them too. Where e
 - **CI** (`.github/workflows/build.yml`, NODE-007) builds every env and runs the host suites on every push; check
   `gh run list` after pushing. A green run is compile plus host tests, not hardware.
 
-The standard builds: `platformio run -e esp32dev` (the Node), `-e esp32dev-analyzer` (the default env),
-`-e esp32dev-emitter`; every env is listed in the guide, "Builds and boards".
+The standard builds: `platformio run -e esp32dev-lr2` (the Node on every board since 2026-12-07, the default env),
+`-e esp32dev` (the Node, D-AMP), `-e esp32dev-analyzer`, `-e esp32dev-emitter`; every env is listed in the guide, "Builds and boards".
 
 ## Before you commit
 

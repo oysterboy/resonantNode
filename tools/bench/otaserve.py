@@ -11,7 +11,11 @@ fetch the image themselves:
   on the Emitter:    OTA url=http://<this PC>:<port>/emitter.bin token=<t>      (its USB port)
 
   python tools/bench/otaserve.py [--build-dir <PLATFORMIO_BUILD_DIR or .pio/build>] [--port 8070]
-      [--env node=esp32dev --env analyzer=esp32dev-analyzer --env emitter=esp32dev-emitter]
+      [--env node=esp32dev-lr2 --env analyzer=esp32dev-lr2-analyzer --env emitter=esp32dev-lr2-emitter]
+
+Every node runs the stripboard RC2 image (esp32dev-lr2*) since 2026-12-07 (issue #102), so only lr2 images and the
+gateway's are served: a plain D-AMP image sent by `NET * OTA` would drive GPIO 32, the lr2 mic's data line, on every
+board at once. --allow-any-board serves another env anyway (a D-AMP or lr1 board on the bench, one at a time).
 
 Windows asks once whether Python may accept connections on the private network; allow it.
 Each request is logged (which board fetched what), Ctrl+C stops the server. The images hold the WiFi password in
@@ -43,11 +47,18 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--build-dir", default=os.environ.get("PLATFORMIO_BUILD_DIR", ".pio/build"))
 ap.add_argument("--port", type=int, default=8070)
 ap.add_argument("--env", action="append", default=[],
-                help="name=pio_env (default: node=esp32dev analyzer=esp32dev-analyzer emitter=esp32dev-emitter)")
+                help="name=pio_env (default: node=esp32dev-lr2)")
+ap.add_argument("--allow-any-board", action="store_true",
+                help="serve an env that is not an lr2 or gateway image (never with NET * OTA on the lr2 nodes)")
 ap.add_argument("--dir", help="serve this folder instead (copies nothing)")
 a = ap.parse_args()
 
-envs = a.env or ["node=esp32dev", "analyzer=esp32dev-analyzer", "emitter=esp32dev-emitter"]
+envs = a.env or ["node=esp32dev-lr2"]
+for item in envs:
+    env = item.split("=")[-1]
+    if not (env.startswith("esp32dev-lr2") or env == "esp32dev-gateway") and not a.allow_any_board:
+        raise SystemExit("otaserve: %s is not an lr2 image; every node runs esp32dev-lr2* (issue #102). "
+                         "--allow-any-board if you mean it, and then never NET * OTA" % env)
 if not a.dir:
     # Earlier runs that were killed (Stop-Process) left their copies: the images hold the WiFi password and the
     # OTA token in plain text (deep review L-F). Remove them, and this run's folder on a normal exit.

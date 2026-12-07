@@ -600,14 +600,16 @@ substeps marked "on site" wait for those days.
         gateway only unless --allow-any-board; qualify.py flashed `esp32dev`, now `--env esp32dev-lr2` by default;
         platformio.ini's default env (a bare `pio run -t upload`, the IDE's upload button) is now esp32dev-lr2.
         Not blocked: an explicit `pio run -e esp32dev -t upload`, and the firmware, which checks no board type at
-        boot or before an OTA (#85's board guard was never built; not in the freeze). Open: the six MACs, which
-        breadboard nodes are rewired.
+        boot or before an OTA (#85's board guard was never built; not in the freeze). Open: the six MACs (owner
+        2026-12-07: read during the board checks), which breadboard nodes are rewired (owner to name them).
    30.2 trill-taper-rise stored on every board by PARAM SAVE (no code change in the freeze); the check per board is
         `NET * PARAM LOAD` (stored=N, the same N everywhere, stale=0 invalid=0). The lines: notes_manual.md, "The
         tryout setup".
    30.3 Switching in the room, Thu / Fri: trill-taper-glide-grain15 and trill-taper-glide-risefall by
         nodepreset.py through the gateway, back with `NET * PARAM LOAD` (the same section). The radio path is the
         one hearingtest.py used on the line nights (2026-11-20 .. 11-22, four nodes); not yet run on all nodes.
+        The second call is the one with the trill, the taper and the rise but no grain (owner 2026-12-07; #102 named
+        it trill-taper-risefall, which no preset is): trill-taper-glide-risefall, not run on the line nights.
    Gate: every node in the roster on esp32dev-lr2, `PARAM load stored=` the same on every board, both switches and
    the way back heard in the room; then 18 and 25.
 

@@ -31,6 +31,12 @@ constexpr Entry kNodes[] = {
     {0xECEF4AC3DC24ULL, "E4", 3},  // 24:dc:c3:4a:ef:ec
     {0x38FE4AC3DC24ULL, "E5", 1},  // 24:dc:c3:4a:fe:38
     {0x0CBDC0182EC8ULL, "R1", 2},  // c8:2e:18:c0:bd:0c (PCB RC2, lochraster_v1 image; base 2 shared with E3)
+    {0x3889070D5020ULL, "R2", 3},  // 20:50:0d:07:89:38 (PCB RC2, lochraster_v2 image; base 3 shared with E4)
+    {0xF0332B1AD6B8ULL, "R3", 0},  // b8:d6:1a:2b:33:f0 (PCB RC2, lochraster_v2 image; base 0 shared with E1)
+    {0x1453141AD6B8ULL, "R4", 1},  // b8:d6:1a:14:53:14 (PCB RC2, lochraster_v2 image; base 1 shared with E2 and E5)
+    {0xFC3D9C1C5210ULL, "R5", 2},  // 10:52:1c:9c:3d:fc (PCB RC2, lochraster_v2 image; base 2 shared with E3 and R1)
+    {0xD87E2B1AD6B8ULL, "R6", 3},  // b8:d6:1a:2b:7e:d8 (PCB RC2, lochraster_v2 image; base 3 shared with E4 and R2)
+    {0x747D4BC3DC24ULL, "R7", 0},  // 24:dc:c3:4b:7d:74 (PCB RC2, lochraster_v2 image; base 0 shared with E1 and R3)
     {0x809071F4E9D4ULL, "E0", 0},  // d4:e9:f4:71:90:80 (CH340 board, the radio gateway: no mic, no amp)
 };
 

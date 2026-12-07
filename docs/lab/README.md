@@ -75,5 +75,6 @@ experiments/E005_margin.md            headroom of the hop train: level
 2026-09-03-exp001-notes.md            raw notes, E001 phase 1 + stack crash
 2026-09-memory-stack-analysis.md      analyzer/reset stack frame sizes
 current-state-2026-06-24.md           checkpoint snapshot
+2026-12-07-rc2-batch-boards.md        R2-R7 first flash and audio check
 notes_lab.md                          running notebook (2026-05..)
 ```

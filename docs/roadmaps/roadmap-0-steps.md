@@ -600,9 +600,13 @@ substeps marked "on site" wait for those days.
         `esp32dev` as node.bin by default and printed `NET * OTA` for it (every board at once), now lr2 and the
         gateway only unless --allow-any-board; qualify.py flashed `esp32dev`, now `--env esp32dev-lr2` by default;
         platformio.ini's default env (a bare `pio run -t upload`, the IDE's upload button) is now esp32dev-lr2.
+        2026-12-07 (board, USB): R2 to R7, the six RC2 boards, in the roster, on esp32dev-lr2, trill-taper-rise
+        stored (stored=5). Check C (audio): none met the target (SNR 30 dB), all six accepted as they are by the owner;
+        one dead mic swapped out; R3, R5 and R7 the weakest (docs/lab/2026-12-07-rc2-batch-boards.md). The param
+        registry was full at 80, now 96. LED, power and OTA are a separate test round (owner). Open: check D (radio);
+        the roster's base bin has no effect on the default 5-step train (every board boots rotation=0).
         Not blocked: an explicit `pio run -e esp32dev -t upload`, and the firmware, which checks no board type at
-        boot or before an OTA (#85's board guard was never built). Open: the six MACs (owner
-        2026-12-07: read during the board checks), which breadboard nodes are rewired (owner to name them).
+        boot or before an OTA (#85's board guard was never built). Open: which breadboard nodes are rewired (owner to name them).
    30.2 trill-taper-rise stored on every board by PARAM SAVE (survives every reflash); the check per board is
         `NET * PARAM LOAD` (stored=N, the same N everywhere, stale=0 invalid=0). The lines: notes_manual.md, "The
         tryout setup".

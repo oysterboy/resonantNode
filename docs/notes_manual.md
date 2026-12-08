@@ -496,8 +496,9 @@ RB PROFILE name=...      reloads detection and behavior from layer 1's profile s
 
 Rules that follow:
 
-- A preset covers only the calls and the field: `detection.*`, `behavior.*`, `output.*`, never `light.*`,
-  `output.hop_rotation` or `output.silent` (per node). `glide.preset` is layer 1 written out: apply it to undo any
+- A preset covers only the calls and the field: `detection.*`, `behavior.*`, `output.*`, never `light.*` or
+  `output.hop_rotation`; a capture also leaves out `output.silent` (per node), which only the 2026-11-16 presets set
+  (`quiet` to 1). `glide.preset` is layer 1 written out: apply it to undo any
   other preset (keep it complete: "Presets" below).
 - A stored value hides a later code default: after a default changes, a board that stored the old value keeps it
   until `PARAM RESET` or a new `PARAM SAVE` at the new value. Read `PARAM load stored=` at boot.
@@ -534,8 +535,12 @@ last changed first). Edit this line when the room's choice changes.
 - In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `trill-taper-rise` (safety fallback),
   `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)
 
-The cheatsheet's Defaults tab orders each group by use: a param that more presets change, or that the tryout nodes
-store, comes first; ties keep the param reference's order.
+The cheatsheet's Defaults tab orders each group by use: the key switches below first, in this order (each turns a
+whole part of the behavior or the sound on or off, so it matters even when no preset changes it), then a param that
+more presets change, or that the tryout nodes store; ties keep the param reference's order.
+
+- Key switches: `behavior.band_per_node`, `behavior.call_enabled`, `behavior.chain_length`, `output.silent`,
+  `output.hop_enabled`, `output.idle_announce_enabled`
 
 ## The tryout setup (2026-12-12 / 12-13)
 

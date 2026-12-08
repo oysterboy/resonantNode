@@ -7,7 +7,7 @@
             what each does from the guide's "Param reference (Node)" tables; each group most-used first (the more
             presets change a param, the higher; a value the tryout nodes store counts as used; ties keep the table's order)
   Presets   the guide's "In play" line pinned on top in its order, then every other preset, last changed first (git);
-            each marked against glide
+            each marked against glide; the guide's "Key switches" line pins those params on top of their group
 
 The guide and the preset files are the source (the guide wins); rebuild and republish the page after either changes.
 Published as claude.ai/artifact/Fdrih48KvvqwU23Qcdk4Ki.
@@ -140,11 +140,18 @@ changed_by = {}
 for n in preset_files:
     if n != "glide":
         for p, v in read_preset(n)[2]:
-            if shipped.get(p) != v:
+            if shipped.get(p, {"output.silent": "0"}.get(p)) != v:
                 changed_by[p] = changed_by.get(p, 0) + 1
 layer_sec = section(guide, LAYERS)
 start = next((i for i, x in enumerate(layer_sec) if x.startswith("On the seven tryout nodes")), len(layer_sec))
 tryout_par = " ".join(next(iter([layer_sec[start:][:k] for k, x in enumerate(layer_sec[start:] + [""]) if not x.strip()])))
+at = next(i for i, x in enumerate(guide) if x.startswith("- Key switches:"))
+key_line = guide[at]
+for x in guide[at + 1:]:
+    if not x.startswith("  "):
+        break
+    key_line += " " + x.strip()
+keys = re.findall(r"`([^`]+)`", key_line)
 stored = set(re.findall(r"`((?:behavior|output|detection|light)\.[a-z_]+)[ `]", tryout_par))
 per_node = {"output.hop_rotation": "per node (roster)", "output.silent": "0"}
 groups = [("behavior", "How the node answers and calls"), ("output", "The call's sound"),
@@ -153,13 +160,15 @@ default_blocks = []
 for mod, title in groups:
     paths = [p for p, _ in glide_sets if p.startswith(mod + ".")]
     paths += [p for p in per_node if p.startswith(mod + ".")]
-    paths.sort(key=lambda p: (-(changed_by.get(p, 0) + (100 if p in stored else 0)), table_order.get(p, 999)))
+    paths.sort(key=lambda p: (keys.index(p) if p in keys else len(keys),
+                              -(changed_by.get(p, 0) + (100 if p in stored else 0)), table_order.get(p, 999)))
     rows = []
     for p in paths:
         w, unit, acts = what.get(p, ("", "", ""))
         val = shipped.get(p, per_node.get(p, ""))
-        use = ("stored on the tryout nodes" if p in stored else "") + (
-            ("; " if p in stored else "") + "%d presets" % changed_by[p] if changed_by.get(p) else "")
+        use = "; ".join(x for x in ["key switch" if p in keys else "",
+                                    "stored on the tryout nodes" if p in stored else "",
+                                    "%d presets" % changed_by[p] if changed_by.get(p) else ""] if x)
         rows.append('<tr><td class="path">%s</td><td class="val">%s</td><td class="unit">%s</td><td class="use">%s</td>'
                     '<td>%s%s</td></tr>' % (e(p.split(".", 1)[1]), e(val), inline(unit), e(use), inline(w),
             ' <span class="cond">%s</span>' % inline(acts) if acts and acts != "yes" else ""))

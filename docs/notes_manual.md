@@ -519,6 +519,51 @@ other's) and reads what the boards print. It holds the ports: stop it before nod
 `--radio E1,E4,E5` (2026-11-05) adds rows for boards without USB, from the `NET log from=` lines (node.radio_log) and
 NET replies the first `--boards` board prints; a Node there also sends `NET * RB STATUS` each round.
 
+## Where a value comes from: the settings layers (2026-12-08)
+
+Every Node value (`detection.*`, `behavior.*`, `output.*`, `light.*`, `node.*`) is set by five layers; the higher
+one wins. The cheatsheet artifact is made from this section: change it here first.
+
+| Layer | Set by | Where | Lasts |
+|---|---|---|---|
+| 1. Code default | the firmware | `shippedNodeBehavior()` in `BehaviorProfile.h`; `DetectionProfile.h`; `RuntimeDefaults.h`; `ResonantNodeSignalComposer.h` (calls, idle lead-in); `ResonantNodeLight.h` (light) | the image |
+| 2. Per node, from the code | the roster at boot | `src/app/NodeRoster.h`: name, start position (`output.hop_rotation`) | the image |
+| 3. Stored | `PARAM SAVE` | the board's flash (NVS): only values that differ from layers 1-2 | reboot and reflash, until `PARAM RESET` |
+| 4. Preset | `nodepreset.py <name>` | `tools/bench/presets/<name>.preset`, a list of `PARAM SET` lines | live: until a reboot or `PARAM LOAD` |
+| 5. Single value | `PARAM SET`, `NET <node> PARAM SET` | one node, one value | live |
+
+Layers 1 and 2 are the defaults the registry captures at boot (`PARAM DUMP` shows them as live values when nothing
+else is set). Layers 4 and 5 are the same thing: a preset is a batch of single values, sent in order.
+
+What each command does to the layers:
+
+```text
+PARAM SET <path> <v>     layer 5 for this node; live only
+nodepreset.py <name>     layer 4: the preset's lines as PARAM SET, on every --targets node; nothing saved
+PARAM SAVE               live values -> layer 3, only those that differ from the default; one at the default is dropped
+PARAM LOAD               drops layers 4-5: every value back to its default, then the stored ones on top
+PARAM RESET              drops layers 3-5: clears the store, every value back to its default
+reboot / OTA             drops layers 4-5; a stored value saved against a default that changed since prints PARAM stale
+RB PROFILE name=...      reloads detection and behavior from layer 1's profile structs; live overrides on them are gone
+```
+
+Rules that follow:
+
+- A preset covers only the calls and the field: `detection.*`, `behavior.*`, `output.*`, never `light.*`,
+  `output.hop_rotation` or `output.silent` (per node). `glide.preset` is layer 1 written out: apply it to undo any
+  other preset (keep it complete: "Presets" below).
+- A stored value hides a later code default: after a default changes, a board that stored the old value keeps it
+  until `PARAM RESET` or a new `PARAM SAVE` at the new value. Read `PARAM load stored=` at boot.
+- Per-node exceptions live in layer 3 or 5: a node's own start position, a silent board (`output.silent 1`). A
+  `NET * ...` line overwrites them on every node.
+- To make a preset the stored setup: `PARAM RESET`, the preset, the per-node values, `PARAM SAVE` (the lines in "The
+  tryout setup"). `PARAM SAVE` without the reset also keeps whatever else was live.
+
+On the seven tryout nodes since 2026-12-08 (decisions/2026-12-08-grain15-stored-rise-fallback.md), layer 3 holds
+`trill-taper-glide-grain15`, `light.hue_high 200`, `behavior.base_step_hz 50`, `behavior.drift_step_hz 50`,
+`behavior.listen_widen_bins 1` and a random `output.hop_rotation` per node (14 values each). The safety fallback
+`trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call.
+
 ## Presets: named setups as files (2026-11-16)
 
 `tools/bench/presets/<name>.preset` holds a setup as Node commands, one per line (`PARAM SET <path> <value>`; `#`
@@ -530,7 +575,8 @@ writes every detection.*, behavior.* and output.* value a board holds, without i
 new preset: capture the running setup before trying another. A preset that needs a newer image says so in its
 description.
 
-`glide` is the reference: the complete setup of the shipped field (50 params, 24 of them detection, the trill off), so
+`glide` is the reference: the complete setup of the shipped field (68 params, 24 of them detection, the trill and the
+idle lead-in off, BEH-010 at the bin grid; brought up to the code by hand 2026-12-08), so
 `nodepreset.py glide ...` restores any board after another preset. Keep it complete: when a default changes in the
 code, change `glide.preset` in the same commit, and a preset that differs from it on a detection param says so in its
 own comments.
@@ -548,12 +594,18 @@ Storing the call, once per board, outside a session (`PARAM SAVE` costs each nod
 ```text
 NET * PARAM RESET                                         clears every store: no stray output.silent or old path
 python tools/bench/nodepreset.py trill-taper-glide-grain15 --gateway E0=COMx --targets <all>
+NET * PARAM SET light.hue_high 200                        the field's settings stored with it on 2026-12-08
+NET * PARAM SET behavior.base_step_hz 50
+NET * PARAM SET behavior.drift_step_hz 50
+NET * PARAM SET behavior.listen_widen_bins 1
+NET <name> PARAM SET output.hop_rotation <0-20>           per node, a random start position
 NET <name> PARAM SET output.silent 1                      only for a board kept silent on purpose (E3 had it saved)
-NET * PARAM SAVE                                          every reply PARAM SAVE ... status=ok
+NET <name> PARAM SAVE                                     one node at a time; every reply PARAM SAVE ... status=ok
 NET * PARAM LOAD                                          every reply PARAM load stored=N applied=N stale=0 invalid=0
 ```
 
-The check per board is the last line: the same `stored=` count on every node, `stale=0 invalid=0`. A board that boots
+The check per board is the last line: `stored=` 14 on every node (13 on one whose random start is its roster
+position), `stale=0 invalid=0`. `NET *` replies can collide; a missing one is asked again by name. A board that boots
 prints the same line. `PARAM RESET` afterwards brings back the code's defaults, not this call: store it again.
 
 Switching in the room (live, nothing saved; a preset sets detection params too, so every node must take it, and
@@ -749,7 +801,9 @@ listening band                    PARAM SET detection.band_*             default
 inspector medium limits           PARAM SET detection.amp_medium | contrast_medium
 shape rule (hop train only)       PARAM SET detection.shape_*            defaults: DetectionProfile.h (module 2)
 answer timing, idle, rest         PARAM SET behavior.*                   defaults: BehaviorProfile.h (shippedNodeBehavior)
-hop train, idle announce, silent  PARAM SET output.*                     defaults: RuntimeDefaults.h, NodeRoster.h
+hop train, idle announce, silent  PARAM SET output.*                     defaults: RuntimeDefaults.h, ResonantNodeSignalComposer.h,
+                                                                         NodeRoster.h (rotation)
+light: colours, dip, floor        PARAM SET light.*                      defaults: ResonantNodeLight.h
 radio                             PARAM SET node.radio_enabled
 tone level                        I2S_TONE_AMPLITUDE (build flag / RuntimeDefaults.h)
 chirp frequency                   CHIRP_FREQUENCY_HZ (platformio.ini)

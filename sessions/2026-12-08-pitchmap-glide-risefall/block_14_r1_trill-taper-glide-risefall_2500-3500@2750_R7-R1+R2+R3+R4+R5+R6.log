@@ -1,0 +1,527 @@
+0.26 R3 RB level peak=122 onset=2000 release=1500
+0.46 R6 RB reject reason=duration_too_short duration_ms=4 strength=2928 matched_mean=2587 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+0.46 R4 RB reject reason=duration_too_short duration_ms=4 strength=2676 matched_mean=2253 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+0.46 R6 RB level peak=2928 onset=2000 release=1500
+0.46 R4 RB level peak=2676 onset=2000 release=1500
+0.54 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+0.61 R2 RB level peak=2013 onset=2000 release=1500
+0.69 R5 RB level peak=4244 onset=2000 release=1500
+0.94 R1 RB level peak=5169 onset=2000 release=1500
+0.94 R7 RB level peak=151 onset=2000 release=1500
+1.14 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5437 duration_ms=394 profile=TonalPulseScalar
+1.14 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5077 duration_ms=390 profile=TonalPulseScalar
+1.14 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5169 duration_ms=349 profile=TonalPulseScalar
+1.14 R2 RB inspect id=2122 contrast=medium/medium:32603 amp=medium/medium:1614 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+1.14 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=6735 duration_ms=404 profile=TonalPulseScalar
+1.14 R3 RB inspect id=2357 contrast=medium/medium:32377 amp=medium/medium:1508 shape=medium/medium:4.00 rising=2 bins_hz=2750-3500
+1.14 R6 RB inspect id=2693 contrast=medium/medium:32245 amp=medium/medium:1744 shape=strong/medium:4.00 rising=5 bins_hz=2750-3500
+1.14 R5 RB inspect id=2228 contrast=medium/medium:31649 amp=weak/medium:1219 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+1.14 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8544 duration_ms=422 profile=TonalPulseScalar
+1.14 R4 RB inspect id=2641 contrast=medium/medium:32508 amp=medium/medium:2538 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+1.25 R3 RB level peak=6735 onset=2000 release=1500
+1.46 R6 RB level peak=8392 onset=2000 release=1500
+1.46 R4 RB level peak=8544 onset=2000 release=1500
+1.61 R2 RB level peak=5437 onset=2000 release=1500
+1.69 R5 RB level peak=5077 onset=2000 release=1500
+1.95 R1 RB level peak=3653 onset=2000 release=1500
+1.95 R7 BEH emit start now=7128645 source=idle state=Chirping pattern=idle
+1.95 R7 RB emit accepted source=idle state=Chirping pattern=idle
+1.95 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+2.25 R3 RB level peak=128 onset=2000 release=1500
+2.51 R6 RB level peak=191 onset=2000 release=1500
+2.51 R4 RB level peak=144 onset=2000 release=1500
+2.51 R6 RB reject reason=duration_too_short duration_ms=4 strength=2953 matched_mean=2610 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+2.51 R4 RB reject reason=duration_too_short duration_ms=4 strength=2655 matched_mean=2229 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+2.69 R2 RB level peak=1069 onset=2000 release=1500
+2.69 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+2.69 R5 RB level peak=1329 onset=2000 release=1500
+2.93 R1 RB level peak=5188 onset=2000 release=1500
+3.27 R7 RB level peak=5385 onset=2000 release=1500
+3.27 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5436 duration_ms=357 profile=TonalPulseScalar
+3.27 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5077 duration_ms=390 profile=TonalPulseScalar
+3.27 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5188 duration_ms=349 profile=TonalPulseScalar
+3.27 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8317 duration_ms=406 profile=TonalPulseScalar
+3.27 R5 RB inspect id=2229 contrast=medium/medium:31643 amp=weak/medium:1269 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+3.27 R1 RB inspect id=2997 contrast=medium/medium:32184 amp=medium/medium:1872 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+3.27 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=6685 duration_ms=403 profile=TonalPulseScalar
+3.27 R6 RB inspect id=2695 contrast=medium/medium:32261 amp=medium/medium:1784 shape=strong/medium:4.00 rising=5 bins_hz=2750-3500
+3.27 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8515 duration_ms=422 profile=TonalPulseScalar
+3.27 R3 RB inspect id=2358 contrast=medium/medium:32354 amp=medium/medium:1576 shape=medium/medium:4.00 rising=2 bins_hz=2750-3500
+3.27 R4 RB inspect id=2643 contrast=medium/medium:32526 amp=medium/medium:2500 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+3.27 R3 RB level peak=6685 onset=2000 release=1500
+3.45 R6 RB level peak=8317 onset=2000 release=1500
+3.45 R4 RB level peak=8515 onset=2000 release=1500
+3.62 R2 RB level peak=5436 onset=2000 release=1500
+3.69 R5 RB level peak=5077 onset=2000 release=1500
+3.92 R1 RB level peak=4996 onset=2000 release=1500
+4.04 R7 RB level peak=5377 onset=2000 release=1500
+4.24 R3 RB level peak=101 onset=2000 release=1500
+4.48 R6 RB level peak=60 onset=2000 release=1500
+4.48 R4 RB level peak=46 onset=2000 release=1500
+4.48 R7 BEH emit start now=7131178 source=idle state=Chirping pattern=idle
+4.48 R7 RB emit accepted source=idle state=Chirping pattern=idle
+4.48 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+4.62 R2 RB level peak=159 onset=2000 release=1500
+4.69 R5 RB level peak=73 onset=2000 release=1500
+4.93 R1 RB level peak=149 onset=2000 release=1500
+5.05 R6 RB reject reason=duration_too_short duration_ms=4 strength=3123 matched_mean=2659 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+5.05 R4 RB reject reason=duration_too_short duration_ms=4 strength=2672 matched_mean=2254 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+5.16 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+5.25 R3 RB level peak=2317 onset=2000 release=1500
+5.45 R6 RB level peak=5561 onset=2000 release=1500
+5.45 R4 RB level peak=7475 onset=2000 release=1500
+5.81 R7 RB level peak=129 onset=2000 release=1500
+5.81 R2 RB level peak=5446 onset=2000 release=1500
+5.81 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5446 duration_ms=358 profile=TonalPulseScalar
+5.81 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5126 duration_ms=390 profile=TonalPulseScalar
+5.81 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5174 duration_ms=349 profile=TonalPulseScalar
+5.81 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8429 duration_ms=406 profile=TonalPulseScalar
+5.81 R2 RB inspect id=2124 contrast=medium/medium:32559 amp=medium/medium:2389 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+5.81 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=6771 duration_ms=403 profile=TonalPulseScalar
+5.81 R5 RB inspect id=2230 contrast=medium/medium:31710 amp=weak/medium:1248 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+5.81 R1 RB inspect id=2998 contrast=medium/medium:32135 amp=medium/medium:1850 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+5.81 R3 RB inspect id=2359 contrast=medium/medium:32377 amp=medium/medium:1588 shape=medium/medium:4.00 rising=2 bins_hz=2750-3500
+5.81 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8539 duration_ms=422 profile=TonalPulseScalar
+5.81 R4 RB inspect id=2645 contrast=medium/medium:32519 amp=medium/medium:2537 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+5.81 R5 RB level peak=5126 onset=2000 release=1500
+5.92 R1 RB level peak=5174 onset=2000 release=1500
+6.26 R3 RB level peak=6771 onset=2000 release=1500
+6.48 R6 RB level peak=8429 onset=2000 release=1500
+6.61 R7 RB level peak=5365 onset=2000 release=1500
+6.61 R2 RB level peak=1618 onset=2000 release=1500
+6.69 R5 RB level peak=829 onset=2000 release=1500
+6.92 R1 RB level peak=148 onset=2000 release=1500
+7.30 R3 RB level peak=99 onset=2000 release=1500
+7.30 R7 BEH emit start now=7133991 source=idle state=Chirping pattern=idle
+7.30 R7 RB emit accepted source=idle state=Chirping pattern=idle
+7.30 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+7.45 R6 RB level peak=195 onset=2000 release=1500
+7.45 R4 RB level peak=139 onset=2000 release=1500
+7.61 R2 RB level peak=160 onset=2000 release=1500
+7.69 R5 RB level peak=85 onset=2000 release=1500
+7.98 R6 RB reject reason=duration_too_short duration_ms=4 strength=3208 matched_mean=2656 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+7.98 R4 RB reject reason=duration_too_short duration_ms=4 strength=2644 matched_mean=2244 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+7.98 R1 RB level peak=1424 onset=2000 release=1500
+7.98 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+8.26 R3 RB level peak=4657 onset=2000 release=1500
+8.61 R7 RB level peak=144 onset=2000 release=1500
+8.61 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8414 duration_ms=377 profile=TonalPulseScalar
+8.61 R6 RB inspect id=2699 contrast=medium/medium:32240 amp=medium/medium:1688 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+8.61 R6 RB level peak=8414 onset=2000 release=1500
+8.61 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5426 duration_ms=395 profile=TonalPulseScalar
+8.61 R4 RB level peak=8537 onset=2000 release=1500
+8.61 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5213 duration_ms=348 profile=TonalPulseScalar
+8.61 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5071 duration_ms=390 profile=TonalPulseScalar
+8.61 R5 RB inspect id=2231 contrast=medium/medium:31742 amp=weak/medium:1219 shape=strong/medium:4.00 rising=5 bins_hz=2750-3500
+8.61 R2 RB inspect id=2125 contrast=medium/medium:32600 amp=medium/medium:1631 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+8.61 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=6730 duration_ms=403 profile=TonalPulseScalar
+8.61 R3 RB inspect id=2360 contrast=medium/medium:32307 amp=medium/medium:1555 shape=medium/medium:4.00 rising=2 bins_hz=2750-3500
+8.61 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8537 duration_ms=422 profile=TonalPulseScalar
+8.61 R4 RB inspect id=2647 contrast=medium/medium:32499 amp=medium/medium:2443 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+8.61 R2 RB level peak=5426 onset=2000 release=1500
+8.69 R5 RB level peak=5071 onset=2000 release=1500
+8.92 R1 RB level peak=5213 onset=2000 release=1500
+9.25 R3 RB level peak=6730 onset=2000 release=1500
+9.45 R7 RB level peak=5473 onset=2000 release=1500
+9.45 R6 RB level peak=1726 onset=2000 release=1500
+9.45 R4 RB level peak=1675 onset=2000 release=1500
+9.61 R2 RB level peak=131 onset=2000 release=1500
+9.68 R5 RB level peak=79 onset=2000 release=1500
+9.93 R1 RB level peak=145 onset=2000 release=1500
+10.26 R7 BEH emit start now=7136956 source=idle state=Chirping pattern=idle
+10.26 R7 RB emit accepted source=idle state=Chirping pattern=idle
+10.26 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+10.26 R3 RB level peak=108 onset=2000 release=1500
+10.46 R6 RB level peak=199 onset=2000 release=1500
+10.46 R4 RB level peak=131 onset=2000 release=1500
+10.61 R2 RB level peak=158 onset=2000 release=1500
+10.69 R5 RB level peak=77 onset=2000 release=1500
+10.83 R6 RB reject reason=duration_too_short duration_ms=4 strength=3322 matched_mean=2689 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+10.83 R4 RB reject reason=duration_too_short duration_ms=4 strength=2598 matched_mean=2232 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+10.94 R1 RB level peak=1477 onset=2000 release=1500
+10.94 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+11.25 R3 RB level peak=6739 onset=2000 release=1500
+11.61 R7 RB level peak=146 onset=2000 release=1500
+11.61 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5437 duration_ms=357 profile=TonalPulseScalar
+11.61 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5101 duration_ms=390 profile=TonalPulseScalar
+11.61 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5265 duration_ms=349 profile=TonalPulseScalar
+11.61 R2 RB inspect id=2126 contrast=medium/medium:32568 amp=medium/medium:2358 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+11.61 R5 RB inspect id=2232 contrast=medium/medium:31716 amp=weak/medium:1243 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+11.61 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8482 duration_ms=405 profile=TonalPulseScalar
+11.61 R1 RB inspect id=3000 contrast=medium/medium:32123 amp=medium/medium:1889 shape=strong/medium:4.00 rising=3 bins_hz=2750-3500
+11.61 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8516 duration_ms=422 profile=TonalPulseScalar
+11.61 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=6739 duration_ms=402 profile=TonalPulseScalar
+11.61 R4 RB inspect id=2649 contrast=medium/medium:32516 amp=medium/medium:2516 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+11.61 R3 RB inspect id=2361 contrast=medium/medium:32346 amp=medium/medium:1535 shape=strong/medium:4.00 rising=3 bins_hz=2750-3500
+11.61 R6 RB level peak=8482 onset=2000 release=1500
+11.61 R4 RB level peak=8516 onset=2000 release=1500
+11.61 R2 RB level peak=5437 onset=2000 release=1500
+11.68 R5 RB level peak=5101 onset=2000 release=1500
+11.93 R1 RB level peak=5265 onset=2000 release=1500
+12.26 R3 RB level peak=6738 onset=2000 release=1500
+12.36 R7 RB level peak=5430 onset=2000 release=1500
+12.46 R6 RB level peak=835 onset=2000 release=1500
+12.46 R4 RB level peak=652 onset=2000 release=1500
+12.61 R2 RB level peak=80 onset=2000 release=1500
+12.69 R5 RB level peak=76 onset=2000 release=1500
+12.92 R1 RB level peak=111 onset=2000 release=1500
+13.25 R3 RB level peak=86 onset=2000 release=1500
+13.36 R7 RB level peak=157 onset=2000 release=1500
+13.45 R6 RB level peak=64 onset=2000 release=1500
+13.45 R4 RB level peak=61 onset=2000 release=1500
+13.68 R2 RB level peak=89 onset=2000 release=1500
+13.68 R7 BEH emit start now=7140346 source=idle state=Chirping pattern=idle
+13.68 R7 RB emit accepted source=idle state=Chirping pattern=idle
+13.68 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+13.68 R5 RB level peak=70 onset=2000 release=1500
+13.93 R1 RB level peak=137 onset=2000 release=1500
+14.26 R6 RB reject reason=duration_too_short duration_ms=4 strength=3331 matched_mean=2689 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+14.26 R4 RB reject reason=duration_too_short duration_ms=4 strength=2539 matched_mean=2222 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+14.26 R3 RB level peak=1341 onset=2000 release=1500
+14.33 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+14.46 R6 RB level peak=3814 onset=2000 release=1500
+14.46 R4 RB level peak=4063 onset=2000 release=1500
+14.61 R2 RB level peak=5428 onset=2000 release=1500
+14.95 R5 RB level peak=5092 onset=2000 release=1500
+14.95 R7 RB level peak=149 onset=2000 release=1500
+14.95 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5460 duration_ms=394 profile=TonalPulseScalar
+14.95 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5173 duration_ms=390 profile=TonalPulseScalar
+14.95 R2 RB inspect id=2127 contrast=medium/medium:32617 amp=medium/medium:1609 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+14.95 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8478 duration_ms=405 profile=TonalPulseScalar
+14.95 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=6718 duration_ms=404 profile=TonalPulseScalar
+14.95 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5283 duration_ms=349 profile=TonalPulseScalar
+14.95 R5 RB inspect id=2233 contrast=medium/medium:31710 amp=weak/medium:1241 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+14.95 R1 RB inspect id=3001 contrast=medium/medium:32152 amp=medium/medium:1867 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+14.95 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8557 duration_ms=421 profile=TonalPulseScalar
+14.95 R4 RB inspect id=2651 contrast=medium/medium:32522 amp=medium/medium:2492 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+14.95 R1 RB level peak=5283 onset=2000 release=1500
+15.24 R3 RB level peak=6718 onset=2000 release=1500
+15.46 R6 RB level peak=8478 onset=2000 release=1500
+15.46 R4 RB level peak=8557 onset=2000 release=1500
+15.61 R2 RB level peak=5460 onset=2000 release=1500
+15.75 R5 RB level peak=5173 onset=2000 release=1500
+15.75 R7 RB level peak=5524 onset=2000 release=1500
+15.93 R1 RB level peak=177 onset=2000 release=1500
+16.02 R7 BEH emit start now=7142725 source=idle state=Chirping pattern=idle
+16.02 R7 RB emit accepted source=idle state=Chirping pattern=idle
+16.02 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+16.25 R3 RB level peak=116 onset=2000 release=1500
+16.46 R6 RB level peak=184 onset=2000 release=1500
+16.46 R4 RB level peak=130 onset=2000 release=1500
+16.61 R6 RB reject reason=duration_too_short duration_ms=4 strength=3284 matched_mean=2664 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+16.61 R4 RB reject reason=duration_too_short duration_ms=4 strength=2592 matched_mean=2208 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+16.61 R2 RB level peak=1051 onset=2000 release=1500
+16.72 R5 RB level peak=1346 onset=2000 release=1500
+16.72 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+16.92 R1 RB level peak=4929 onset=2000 release=1500
+17.12 R7 RB level peak=156 onset=2000 release=1500
+17.34 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5446 duration_ms=394 profile=TonalPulseScalar
+17.34 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5122 duration_ms=390 profile=TonalPulseScalar
+17.34 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5225 duration_ms=349 profile=TonalPulseScalar
+17.34 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8410 duration_ms=405 profile=TonalPulseScalar
+17.34 R5 RB inspect id=2234 contrast=medium/medium:31695 amp=weak/medium:1233 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+17.34 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=6745 duration_ms=403 profile=TonalPulseScalar
+17.34 R2 RB inspect id=2128 contrast=medium/medium:32613 amp=medium/medium:1642 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+17.34 R3 RB inspect id=2363 contrast=medium/medium:32367 amp=medium/medium:1508 shape=medium/medium:4.00 rising=2 bins_hz=2750-3500
+17.34 R6 RB inspect id=2705 contrast=medium/medium:32232 amp=medium/medium:1755 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+17.34 R1 RB inspect id=3002 contrast=medium/medium:32184 amp=medium/medium:1824 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+17.34 R4 RB inspect id=2653 contrast=medium/medium:32529 amp=medium/medium:2521 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+17.34 R3 RB level peak=6745 onset=2000 release=1500
+17.46 R6 RB level peak=8410 onset=2000 release=1500
+17.46 R4 RB level peak=8518 onset=2000 release=1500
+17.61 R2 RB level peak=5446 onset=2000 release=1500
+17.69 R5 RB level peak=5122 onset=2000 release=1500
+17.92 R1 RB level peak=5225 onset=2000 release=1500
+18.13 R7 RB level peak=5472 onset=2000 release=1500
+18.25 R3 RB level peak=382 onset=2000 release=1500
+18.45 R6 RB level peak=72 onset=2000 release=1500
+18.45 R4 RB level peak=55 onset=2000 release=1500
+18.60 R2 RB level peak=63 onset=2000 release=1500
+18.68 R5 RB level peak=68 onset=2000 release=1500
+18.93 R1 RB level peak=112 onset=2000 release=1500
+19.12 R7 BEH emit start now=7145814 source=idle state=Chirping pattern=idle
+19.12 R7 RB emit accepted source=idle state=Chirping pattern=idle
+19.12 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+19.26 R3 RB level peak=102 onset=2000 release=1500
+19.46 R6 RB level peak=190 onset=2000 release=1500
+19.46 R4 RB level peak=131 onset=2000 release=1500
+19.69 R2 RB level peak=161 onset=2000 release=1500
+19.69 R4 RB reject reason=duration_too_short duration_ms=4 strength=2546 matched_mean=2209 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+19.69 R6 RB reject reason=duration_too_short duration_ms=10 strength=3267 matched_mean=2448 coverage_ms=4 island_ms=4 gap_ms=5 new=1
+19.69 R5 RB level peak=1362 onset=2000 release=1500
+19.80 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+19.92 R1 RB level peak=3083 onset=2000 release=1500
+20.46 R7 RB level peak=138 onset=2000 release=1500
+20.46 R3 RB level peak=6730 onset=2000 release=1500
+20.46 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5505 duration_ms=396 profile=TonalPulseScalar
+20.46 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5246 duration_ms=390 profile=TonalPulseScalar
+20.46 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5248 duration_ms=349 profile=TonalPulseScalar
+20.46 R2 RB inspect id=2129 contrast=medium/medium:32616 amp=medium/medium:1608 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+20.46 R5 RB inspect id=2235 contrast=medium/medium:31759 amp=weak/medium:1225 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+20.46 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=shape strength=6730 duration_ms=402 profile=TonalPulseScalar
+20.46 R6 RB inspect id=2707 contrast=medium/medium:32235 amp=medium/medium:1688 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+20.46 R1 RB inspect id=3003 contrast=medium/medium:32181 amp=medium/medium:1918 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+20.46 R3 RB inspect id=2364 contrast=medium/medium:32341 amp=medium/medium:1550 shape=weak/medium:3.00 rising=1 bins_hz=2750-3500
+20.46 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8567 duration_ms=422 profile=TonalPulseScalar
+20.46 R4 RB inspect id=2655 contrast=medium/medium:32526 amp=medium/medium:2560 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+20.46 R6 RB level peak=8443 onset=2000 release=1500
+20.46 R4 RB level peak=8567 onset=2000 release=1500
+20.60 R2 RB level peak=5505 onset=2000 release=1500
+20.70 R5 RB level peak=5246 onset=2000 release=1500
+20.93 R1 RB level peak=5248 onset=2000 release=1500
+21.27 R7 RB level peak=5415 onset=2000 release=1500
+21.27 R3 RB level peak=1776 onset=2000 release=1500
+21.46 R6 RB level peak=83 onset=2000 release=1500
+21.46 R4 RB level peak=98 onset=2000 release=1500
+21.61 R2 RB level peak=56 onset=2000 release=1500
+21.69 R5 RB level peak=76 onset=2000 release=1500
+21.92 R1 RB level peak=148 onset=2000 release=1500
+22.25 R7 RB level peak=153 onset=2000 release=1500
+22.25 R3 RB level peak=73 onset=2000 release=1500
+22.45 R6 RB level peak=67 onset=2000 release=1500
+22.45 R4 RB level peak=45 onset=2000 release=1500
+22.53 R7 BEH emit start now=7149236 source=idle state=Chirping pattern=idle
+22.53 R7 RB emit accepted source=idle state=Chirping pattern=idle
+22.53 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+22.60 R2 RB level peak=91 onset=2000 release=1500
+22.68 R5 RB level peak=85 onset=2000 release=1500
+22.93 R1 RB level peak=153 onset=2000 release=1500
+23.12 R4 RB reject reason=duration_too_short duration_ms=4 strength=2412 matched_mean=2177 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+23.12 R6 RB reject reason=duration_too_short duration_ms=10 strength=3050 matched_mean=2461 coverage_ms=4 island_ms=4 gap_ms=5 new=1
+23.26 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+23.26 R3 RB level peak=1339 onset=2000 release=1500
+23.46 R6 RB level peak=5319 onset=2000 release=1500
+23.46 R4 RB level peak=7443 onset=2000 release=1500
+23.85 R2 RB level peak=5393 onset=2000 release=1500
+23.85 R7 RB level peak=148 onset=2000 release=1500
+23.85 R5 RB level peak=5119 onset=2000 release=1500
+23.85 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5492 duration_ms=396 profile=TonalPulseScalar
+23.85 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5119 duration_ms=390 profile=TonalPulseScalar
+23.85 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5226 duration_ms=349 profile=TonalPulseScalar
+23.85 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8407 duration_ms=405 profile=TonalPulseScalar
+23.85 R5 RB inspect id=2236 contrast=medium/medium:31780 amp=weak/medium:1262 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+23.85 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=shape strength=6722 duration_ms=404 profile=TonalPulseScalar
+23.85 R6 RB inspect id=2709 contrast=medium/medium:32251 amp=medium/medium:1756 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+23.85 R3 RB inspect id=2365 contrast=medium/medium:32355 amp=medium/medium:1514 shape=weak/medium:3.00 rising=1 bins_hz=2750-3500
+23.85 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8500 duration_ms=422 profile=TonalPulseScalar
+23.85 R4 RB inspect id=2657 contrast=medium/medium:32511 amp=medium/medium:2490 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+23.93 R1 RB level peak=5226 onset=2000 release=1500
+24.25 R3 RB level peak=6722 onset=2000 release=1500
+24.33 R7 BEH emit start now=7151038 source=idle state=Chirping pattern=idle
+24.33 R7 RB emit accepted source=idle state=Chirping pattern=idle
+24.33 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+24.45 R6 RB level peak=8407 onset=2000 release=1500
+24.45 R4 RB level peak=8500 onset=2000 release=1500
+24.61 R2 RB level peak=5492 onset=2000 release=1500
+24.69 R5 RB level peak=1288 onset=2000 release=1500
+24.92 R4 RB reject reason=duration_too_short duration_ms=4 strength=2435 matched_mean=2166 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+24.92 R6 RB reject reason=duration_too_short duration_ms=10 strength=3073 matched_mean=2435 coverage_ms=4 island_ms=4 gap_ms=5 new=1
+24.92 R1 RB level peak=1329 onset=2000 release=1500
+25.03 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+25.25 R3 RB level peak=4573 onset=2000 release=1500
+25.69 R7 RB level peak=5495 onset=2000 release=1500
+25.69 R6 RB level peak=8427 onset=2000 release=1500
+25.69 R4 RB level peak=8411 onset=2000 release=1500
+25.69 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5511 duration_ms=395 profile=TonalPulseScalar
+25.69 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5206 duration_ms=390 profile=TonalPulseScalar
+25.69 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5224 duration_ms=348 profile=TonalPulseScalar
+25.69 R2 RB inspect id=2131 contrast=medium/medium:32618 amp=medium/medium:1596 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+25.69 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=shape strength=6716 duration_ms=404 profile=TonalPulseScalar
+25.69 R1 RB inspect id=3005 contrast=medium/medium:32133 amp=medium/medium:1808 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+25.69 R6 RB inspect id=2711 contrast=medium/medium:32248 amp=medium/medium:1720 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+25.69 R3 RB inspect id=2366 contrast=medium/medium:32341 amp=medium/medium:1562 shape=weak/medium:3.00 rising=1 bins_hz=2750-3500
+25.69 R5 RB inspect id=2237 contrast=medium/medium:31780 amp=weak/medium:1236 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+25.69 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8411 duration_ms=422 profile=TonalPulseScalar
+25.69 R4 RB inspect id=2659 contrast=medium/medium:32523 amp=medium/medium:2455 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+25.69 R2 RB level peak=5511 onset=2000 release=1500
+25.69 R5 RB level peak=5206 onset=2000 release=1500
+25.93 R1 RB level peak=5224 onset=2000 release=1500
+26.25 R7 BEH emit start now=7152949 source=idle state=Chirping pattern=idle
+26.25 R7 RB emit accepted source=idle state=Chirping pattern=idle
+26.25 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+26.25 R3 RB level peak=6716 onset=2000 release=1500
+26.47 R6 RB level peak=2900 onset=2000 release=1500
+26.47 R4 RB level peak=2410 onset=2000 release=1500
+26.61 R2 RB level peak=226 onset=2000 release=1500
+26.70 R5 RB level peak=96 onset=2000 release=1500
+26.83 R4 RB reject reason=duration_too_short duration_ms=4 strength=2394 matched_mean=2147 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+26.83 R6 RB reject reason=duration_too_short duration_ms=10 strength=3009 matched_mean=2420 coverage_ms=4 island_ms=4 gap_ms=5 new=1
+26.93 R1 RB level peak=1316 onset=2000 release=1500
+26.93 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+27.24 R3 RB level peak=6702 onset=2000 release=1500
+27.60 R7 RB level peak=5503 onset=2000 release=1500
+27.60 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8345 duration_ms=377 profile=TonalPulseScalar
+27.60 R6 RB inspect id=2713 contrast=medium/medium:32251 amp=medium/medium:1674 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+27.60 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5513 duration_ms=394 profile=TonalPulseScalar
+27.60 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5135 duration_ms=390 profile=TonalPulseScalar
+27.60 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5237 duration_ms=348 profile=TonalPulseScalar
+27.60 R2 RB inspect id=2132 contrast=medium/medium:32601 amp=medium/medium:1536 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+27.60 R5 RB inspect id=2238 contrast=medium/medium:31768 amp=weak/medium:1209 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+27.60 R1 RB inspect id=3006 contrast=medium/medium:32139 amp=medium/medium:1816 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+27.60 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=shape strength=6702 duration_ms=405 profile=TonalPulseScalar
+27.60 R3 RB inspect id=2367 contrast=medium/medium:32355 amp=medium/medium:1537 shape=weak/medium:3.00 rising=1 bins_hz=2750-3500
+27.60 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8318 duration_ms=422 profile=TonalPulseScalar
+27.60 R4 RB inspect id=2661 contrast=medium/medium:32526 amp=medium/medium:2448 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+27.60 R6 RB level peak=8345 onset=2000 release=1500
+27.60 R4 RB level peak=8318 onset=2000 release=1500
+27.60 R2 RB level peak=5513 onset=2000 release=1500
+27.69 R5 RB level peak=5135 onset=2000 release=1500
+27.92 R1 RB level peak=5237 onset=2000 release=1500
+28.25 R3 RB level peak=6320 onset=2000 release=1500
+28.35 R7 RB level peak=5477 onset=2000 release=1500
+28.45 R6 RB level peak=829 onset=2000 release=1500
+28.45 R4 RB level peak=516 onset=2000 release=1500
+28.61 R2 RB level peak=89 onset=2000 release=1500
+28.69 R5 RB level peak=68 onset=2000 release=1500
+28.92 R1 RB level peak=113 onset=2000 release=1500
+29.04 R7 BEH emit start now=7155750 source=idle state=Chirping pattern=idle
+29.04 R7 RB emit accepted source=idle state=Chirping pattern=idle
+29.04 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+29.25 R3 RB level peak=101 onset=2000 release=1500
+29.46 R6 RB level peak=211 onset=2000 release=1500
+29.46 R4 RB level peak=130 onset=2000 release=1500
+29.74 R4 RB reject reason=duration_too_short duration_ms=4 strength=2445 matched_mean=2164 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+29.74 R6 RB reject reason=duration_too_short duration_ms=11 strength=2965 matched_mean=2267 coverage_ms=5 island_ms=4 gap_ms=5 new=1
+29.74 R2 RB level peak=1113 onset=2000 release=1500
+29.74 R5 RB level peak=1366 onset=2000 release=1500
+29.74 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+29.92 R1 RB level peak=4583 onset=2000 release=1500
+30.14 R7 RB level peak=160 onset=2000 release=1500
+30.47 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5492 duration_ms=394 profile=TonalPulseScalar
+30.47 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5231 duration_ms=390 profile=TonalPulseScalar
+30.47 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5270 duration_ms=348 profile=TonalPulseScalar
+30.47 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8371 duration_ms=405 profile=TonalPulseScalar
+30.47 R2 RB inspect id=2133 contrast=medium/medium:32594 amp=medium/medium:1648 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+30.47 R5 RB inspect id=2239 contrast=medium/medium:31795 amp=weak/medium:1228 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+30.47 R1 RB inspect id=3007 contrast=medium/medium:32131 amp=medium/medium:1948 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+30.47 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=shape strength=6722 duration_ms=403 profile=TonalPulseScalar
+30.47 R6 RB inspect id=2715 contrast=medium/medium:32242 amp=medium/medium:1738 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+30.47 R3 RB inspect id=2368 contrast=medium/medium:32375 amp=medium/medium:1528 shape=weak/medium:3.00 rising=1 bins_hz=2750-3500
+30.47 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8354 duration_ms=422 profile=TonalPulseScalar
+30.47 R4 RB inspect id=2663 contrast=medium/medium:32518 amp=medium/medium:2527 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+30.47 R3 RB level peak=6722 onset=2000 release=1500
+30.47 R6 RB level peak=8371 onset=2000 release=1500
+30.47 R4 RB level peak=8354 onset=2000 release=1500
+30.61 R2 RB level peak=5492 onset=2000 release=1500
+30.69 R5 RB level peak=5231 onset=2000 release=1500
+30.93 R1 RB level peak=5270 onset=2000 release=1500
+31.15 R7 RB level peak=5535 onset=2000 release=1500
+31.26 R3 RB level peak=532 onset=2000 release=1500
+31.46 R6 RB level peak=64 onset=2000 release=1500
+31.46 R4 RB level peak=48 onset=2000 release=1500
+31.61 R2 RB level peak=82 onset=2000 release=1500
+31.69 R5 RB level peak=84 onset=2000 release=1500
+31.92 R1 RB level peak=135 onset=2000 release=1500
+32.14 R7 RB level peak=127 onset=2000 release=1500
+32.25 R3 RB level peak=87 onset=2000 release=1500
+32.34 R7 BEH emit start now=7159037 source=idle state=Chirping pattern=idle
+32.34 R7 RB emit accepted source=idle state=Chirping pattern=idle
+32.34 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+32.47 R6 RB level peak=192 onset=2000 release=1500
+32.47 R4 RB level peak=127 onset=2000 release=1500
+32.61 R2 RB level peak=162 onset=2000 release=1500
+32.68 R5 RB level peak=90 onset=2000 release=1500
+32.92 R4 RB reject reason=duration_too_short duration_ms=4 strength=2525 matched_mean=2173 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+32.92 R6 RB reject reason=duration_too_short duration_ms=11 strength=2962 matched_mean=2405 coverage_ms=4 island_ms=4 gap_ms=6 new=1
+32.92 R1 RB level peak=1379 onset=2000 release=1500
+33.02 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+33.15 R5 RB reject reason=duration_too_short duration_ms=41 strength=2068 matched_mean=1746 coverage_ms=8 island_ms=5 gap_ms=19 new=1
+33.26 R3 RB level peak=4577 onset=2000 release=1500
+33.69 R7 RB level peak=134 onset=2000 release=1500
+33.69 R6 RB level peak=8344 onset=2000 release=1500
+33.69 R4 RB level peak=8411 onset=2000 release=1500
+33.69 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5519 duration_ms=393 profile=TonalPulseScalar
+33.69 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5231 duration_ms=328 profile=TonalPulseScalar
+33.69 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5294 duration_ms=348 profile=TonalPulseScalar
+33.69 R5 RB inspect id=2241 contrast=medium/medium:32342 amp=medium/medium:2285 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+33.69 R2 RB inspect id=2134 contrast=medium/medium:32589 amp=medium/medium:1684 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+33.69 R1 RB inspect id=3008 contrast=medium/medium:32144 amp=medium/medium:1839 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+33.69 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=6675 duration_ms=402 profile=TonalPulseScalar
+33.69 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8344 duration_ms=406 profile=TonalPulseScalar
+33.69 R3 RB inspect id=2369 contrast=medium/medium:32364 amp=weak/medium:1479 shape=weak/medium:3.00 rising=1 bins_hz=2750-3500
+33.69 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8411 duration_ms=422 profile=TonalPulseScalar
+33.69 R6 RB inspect id=2717 contrast=medium/medium:32276 amp=medium/medium:1718 shape=strong/medium:4.00 rising=5 bins_hz=2750-3500
+33.69 R4 RB inspect id=2665 contrast=medium/medium:32529 amp=medium/medium:2543 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+33.69 R2 RB level peak=5519 onset=2000 release=1500
+33.69 R5 RB level peak=5231 onset=2000 release=1500
+33.85 R7 BEH emit start now=7160557 source=idle state=Chirping pattern=idle
+33.85 R7 RB emit accepted source=idle state=Chirping pattern=idle
+33.85 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+33.93 R1 RB level peak=5294 onset=2000 release=1500
+34.26 R3 RB level peak=6675 onset=2000 release=1500
+34.46 R4 RB reject reason=duration_too_short duration_ms=4 strength=2537 matched_mean=2160 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+34.46 R6 RB reject reason=duration_too_short duration_ms=11 strength=2946 matched_mean=2377 coverage_ms=4 island_ms=4 gap_ms=6 new=1
+34.46 R6 RB level peak=3004 onset=2000 release=1500
+34.46 R4 RB level peak=2537 onset=2000 release=1500
+34.61 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+34.61 R2 RB level peak=1963 onset=2000 release=1500
+34.69 R5 RB level peak=3754 onset=2000 release=1500
+34.95 R1 RB level peak=5245 onset=2000 release=1500
+34.95 R7 RB level peak=5488 onset=2000 release=1500
+35.17 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5505 duration_ms=356 profile=TonalPulseScalar
+35.17 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5229 duration_ms=390 profile=TonalPulseScalar
+35.17 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5245 duration_ms=348 profile=TonalPulseScalar
+35.17 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8332 duration_ms=405 profile=TonalPulseScalar
+35.17 R5 RB inspect id=2242 contrast=medium/medium:31828 amp=weak/medium:1285 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+35.17 R6 RB inspect id=2719 contrast=medium/medium:32260 amp=medium/medium:1712 shape=strong/medium:4.00 rising=5 bins_hz=2750-3500
+35.17 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=shape strength=6711 duration_ms=404 profile=TonalPulseScalar
+35.17 R3 RB inspect id=2370 contrast=medium/medium:32388 amp=medium/medium:1526 shape=weak/medium:3.00 rising=1 bins_hz=2750-3500
+35.17 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8361 duration_ms=422 profile=TonalPulseScalar
+35.17 R4 RB inspect id=2667 contrast=medium/medium:32542 amp=medium/medium:2563 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+35.25 R3 RB level peak=6711 onset=2000 release=1500
+35.45 R6 RB level peak=8332 onset=2000 release=1500
+35.45 R4 RB level peak=8361 onset=2000 release=1500
+35.61 R2 RB level peak=5505 onset=2000 release=1500
+35.68 R5 RB level peak=5229 onset=2000 release=1500
+35.95 R1 RB level peak=3739 onset=2000 release=1500
+35.95 R7 RB level peak=5544 onset=2000 release=1500
+36.24 R3 RB level peak=81 onset=2000 release=1500
+36.38 R7 BEH emit start now=7163090 source=idle state=Chirping pattern=idle
+36.38 R7 RB emit accepted source=idle state=Chirping pattern=idle
+36.38 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+36.46 R6 RB level peak=157 onset=2000 release=1500
+36.46 R4 RB level peak=116 onset=2000 release=1500
+36.61 R2 RB level peak=166 onset=2000 release=1500
+36.69 R5 RB level peak=98 onset=2000 release=1500
+36.96 R1 RB level peak=152 onset=2000 release=1500
+36.96 R6 RB reject reason=duration_too_short duration_ms=4 strength=2983 matched_mean=2589 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+36.96 R4 RB reject reason=duration_too_short duration_ms=3 strength=2618 matched_mean=2279 coverage_ms=2 island_ms=3 gap_ms=0 new=1
+37.08 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+37.25 R3 RB level peak=4594 onset=2000 release=1500
+37.49 R6 RB level peak=8373 onset=2000 release=1500
+37.49 R4 RB level peak=8420 onset=2000 release=1500
+37.49 R7 RB level peak=149 onset=2000 release=1500
+37.73 R2 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5516 duration_ms=356 profile=TonalPulseScalar
+37.73 R5 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=5134 duration_ms=390 profile=TonalPulseScalar
+37.73 R1 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=5237 duration_ms=348 profile=TonalPulseScalar
+37.73 R2 RB inspect id=2136 contrast=medium/medium:32570 amp=medium/medium:2352 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+37.73 R5 RB inspect id=2243 contrast=medium/medium:31869 amp=weak/medium:1192 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+37.73 R1 RB inspect id=3010 contrast=medium/medium:32122 amp=medium/medium:1792 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+37.73 R3 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=shape strength=6698 duration_ms=404 profile=TonalPulseScalar
+37.73 R6 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8373 duration_ms=406 profile=TonalPulseScalar
+37.73 R3 RB inspect id=2371 contrast=medium/medium:32372 amp=medium/medium:1528 shape=weak/medium:3.00 rising=1 bins_hz=2750-3500
+37.73 R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=1 strength=8420 duration_ms=422 profile=TonalPulseScalar
+37.73 R6 RB inspect id=2721 contrast=medium/medium:32258 amp=medium/medium:1762 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+37.73 R4 RB inspect id=2669 contrast=medium/medium:32535 amp=medium/medium:2522 shape=strong/medium:4.00 rising=4 bins_hz=2750-3500
+37.73 R2 RB level peak=5516 onset=2000 release=1500
+37.73 R5 RB level peak=5134 onset=2000 release=1500
+37.92 R1 RB level peak=5237 onset=2000 release=1500
+38.25 R3 RB level peak=6698 onset=2000 release=1500
+38.49 R6 RB level peak=7582 onset=2000 release=1500
+38.49 R4 RB level peak=5661 onset=2000 release=1500
+38.49 R7 RB level peak=5602 onset=2000 release=1500
+38.60 R2 RB level peak=469 onset=2000 release=1500
+38.70 R5 RB level peak=202 onset=2000 release=1500
+38.93 R1 RB level peak=154 onset=2000 release=1500
+39.26 R7 BEH emit start now=7165898 source=idle state=Chirping pattern=idle
+39.26 R7 RB emit accepted source=idle state=Chirping pattern=idle
+39.26 R7 RB emit shape=idle_call announce_hz=300 announce_ms=500 gap_ms=200 then=hop
+39.26 R3 RB level peak=99 onset=2000 release=1500
+39.46 R6 RB level peak=213 onset=2000 release=1500
+39.46 R4 RB level peak=140 onset=2000 release=1500
+39.61 R2 RB level peak=151 onset=2000 release=1500
+39.69 R5 RB level peak=92 onset=2000 release=1500
+39.77 R4 RB reject reason=duration_too_short duration_ms=3 strength=2611 matched_mean=2282 coverage_ms=2 island_ms=3 gap_ms=0 new=1
+39.77 R6 RB reject reason=duration_too_short duration_ms=11 strength=3018 matched_mean=2400 coverage_ms=4 island_ms=4 gap_ms=6 new=1
+39.92 R7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2750,2750,2750,2750,2750,2750,2750,2750,3000,3250,3500
+39.92 R1 RB level peak=1449 onset=2000 release=1500

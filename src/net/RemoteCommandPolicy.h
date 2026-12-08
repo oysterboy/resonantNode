@@ -11,7 +11,8 @@ namespace net {
 
 // What travels by radio (decisions/2026-10-25-remote-params-espnow.md): every Node command, PARAM, RB and
 // SELFTEST, plus NET PING; ECHO for the echo modes' shell (ECHO-003: ECHO STATUS on a
-// board running it; a Node answers it as an unknown command). Not the other NET commands (the radio does not
+// board running it; a Node answers it as an unknown command); LIGHT, so the rings in the room are tested from the
+// gateway (issue #102; a board without a strip answers LIGHT ERR no_light). Not the other NET commands (the radio does not
 // address itself). Large replies are paced by the sender (NodeNet), so they
 // cost the gateway no audio. Operator rules for the ones that sound, block or
 // reset: docs/notes_manual.md, "Remote commands".
@@ -25,7 +26,7 @@ inline bool remoteCommandAllowed(const char* text) {
         return false;
     }
     if (startsWithWord(text, "PARAM") || startsWithWord(text, "SELFTEST") || startsWithWord(text, "OTA") ||
-        startsWithWord(text, "ECHO") || startsWithWord(text, "WHISPER")) {
+        startsWithWord(text, "ECHO") || startsWithWord(text, "WHISPER") || startsWithWord(text, "LIGHT")) {
         return true;
     }
     if (strncasecmp(text, "RB ", 3) == 0) {

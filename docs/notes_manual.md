@@ -285,6 +285,8 @@ down. Why it looks the way it does: `docs/decisions/2026-11-15-node-light-one-co
 - `LIGHT <0..100>`, `LIGHT hsb <hue 0..359> <sat 0..100> <bright 0..100>`, `LIGHT off`, and the test frames `LIGHT alt`
   / `alt4` / `rgb r g b` / `rgbw r g b w` / `w <0..100>`: the strip holds that until `LIGHT auto`, which hands it
   back to the effects (a reboot does too). Brightness is perceived: 100 is the cap, 50 looks half as bright.
+  A held frame is sent once: a strip plugged in after it stays dark until the command is sent again. By radio
+  (`NET <name|*> LIGHT ...`) since 2026-12-08; the gateway and the node both need an image from that date.
 - `light.*` params, live: `enabled`, `max_ma` (up to the build cap `LIGHT_MAX_MA`, never above; default
   `LIGHT_DEFAULT_MA`), `idle_mode` (0 rise, 1 breathe), `floor_pct`, `idle_top_pct`, `heard_lift_pct`,
   `heard_lift_ms`, `heard_top_pct`, `emit_ramp_ms`, `glow_ms` (afterglow, full to the floor), `yield_ms` (heard, no
@@ -331,7 +333,7 @@ The boards pull a new image over WiFi (decisions/2026-10-28-ota-firmware-pull-ov
 ### Remote commands (radio)
 
 Any Node on USB is the gateway: `NET <target> <command>`, target `*` (all) or a roster name
-(`E1`..`E5`). Every Node command goes (PARAM, RB, SELFTEST, OTA) plus `NET PING`; each node answers with
+(`E1`..`E5`). Every Node command goes (PARAM, RB, SELFTEST, OTA, LIGHT since 2026-12-08) plus `NET PING`; each node answers with
 what it would print on serial, shown as `NET reply from=E3 seq=N part=P <line>` and
 `NET reply from=E3 seq=N done parts=K`. Since 2026-10-30 a lost frame shows: the line it cut is printed with `gap=1`, and the done line
 adds `missing=M`. `NET STATUS` shows the gateway's own radio counters. The
@@ -358,7 +360,7 @@ Operator rules (the firmware does not check these, except where noted):
 
 The radio gateway board (2026-11-05, `esp32dev-gateway`, `docs/decisions/2026-11-05-radio-gateway-board.md`): a bare
 ESP32 with no mic and no amp on a USB data port, named by the roster (E0). Its console takes `NET <name|*> <command>`
-as on a Node (PARAM, RB, ECHO, WHISPER, SELFTEST, OTA, NET PING), `NET STATUS` and `OTA url=... token=...` for its
+as on a Node (PARAM, RB, ECHO, WHISPER, SELFTEST, OTA, LIGHT, NET PING), `NET STATUS` and `OTA url=... token=...` for its
 own update; it prints `NET reply from=...` and the boards' `NET log from=...` lines. It runs no commands of the
 others and plays nothing, so every board with a mic and an amp can play in any mode. Its first flash needs the
 BOOT button held (a CH340 board without auto-reset: `esptool ... --connect-attempts 80` with BOOT down); after that

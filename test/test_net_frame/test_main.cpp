@@ -91,6 +91,9 @@ void test_targets_and_allowlist() {
     TEST_ASSERT_TRUE(net::remoteCommandAllowed("WHISPER STATUS"));  // the WHISPER family is remote-allowed like ECHO
     TEST_ASSERT_FALSE(net::remoteCommandAllowed("WHISPERING"));
     TEST_ASSERT_TRUE(net::remoteCommandAllowed("RB CALL"));
+    TEST_ASSERT_TRUE(net::remoteCommandAllowed("LIGHT hsb 120 100 50"));  // the rings tested by radio (#102)
+    TEST_ASSERT_TRUE(net::remoteCommandAllowed("light auto"));
+    TEST_ASSERT_FALSE(net::remoteCommandAllowed("LIGHTS"));
     TEST_ASSERT_TRUE(net::remoteCommandAllowed("SELFTEST"));
     TEST_ASSERT_TRUE(net::remoteCommandAllowed("NET PING"));
     TEST_ASSERT_TRUE(net::remoteCommandAllowed("ECHO STATUS"));  // the echo shell (ECHO-003)

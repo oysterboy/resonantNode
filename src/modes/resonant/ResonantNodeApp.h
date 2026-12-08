@@ -32,6 +32,7 @@
 #include "ResonantNodeSignalComposer.h"
 #include "ResonantNodeLight.h"
 #include "ResonantNodeParams.h"
+#include "ResonantNodeEvents.h"
 
 /*
 Node
@@ -103,6 +104,8 @@ private:
     void handleSummaryCommand(const char* line);
     void handleLogCommand(const char* line);
     void printRbStatus(const char* line);
+    void printEvents(const char* line);
+    void noteEventMoves(unsigned long now);
     void handleProfileCommand(const char* line);
     bool rbShouldLogDetail() const;
     void printInspectionFacts(unsigned long occurrenceId) const;
@@ -208,6 +211,14 @@ private:
     unsigned long _suppressedSampleCount = 0;
     bool _detectionWasSuppressed = false;  // own-emit suppression on the previous sample (restart edge)
     unsigned long _rbLastRestsEntered = 0;  // logs "RB rest start" once per rest
+
+    // The field timeline's own log (RB EVENTS): what this node played, heard, rested and where its note went.
+    node_events::EventLog _events;
+    uint32_t _eventHeardHz = 0;  // the train the pending answer answers
+    uint32_t _eventBaseHz = 0;  // the note last logged (0: none yet)
+    unsigned long _eventGlides = 0;
+    unsigned long _eventWanders = 0;
+    unsigned long _eventScatters = 0;
 
     // Debug / logging support.
     NodeLed _led;

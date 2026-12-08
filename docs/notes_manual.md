@@ -515,6 +515,25 @@ On the seven tryout nodes since 2026-12-08 (decisions/2026-12-08-grain15-stored-
 2026-12-08 20:12, not stored: `behavior.chain_length 50` (rests about four times as often); the whole live state is the
 preset `tryout_chirp_rc1`.
 
+## The field timeline: every node's events on one clock (2026-12-08)
+
+Each Node keeps its own event log (256 events, `src/modes/resonant/ResonantNodeEvents.h`): every call it plays
+(answer or idle call, its note, and for an answer the note it answered), every valid train it hears with Behavior's
+decision, every rest, every move of its note (glide, wander, scatter, seed). `RB EVENTS [from] [max]` prints them from
+seq `from` (max 64): a header `RB EVENTS node= now= from= oldest= next= count=`, then `EV` lines of
+`seq,ms,kind,how,hz,ref;`. `oldest` above `from` means events were overwritten before they were read.
+
+```text
+python tools/bench/fieldtimeline.py record --gateway E0=COMx --nodes <all> --minutes 30 --out bench/sessions/<dir>
+python tools/bench/fieldtimeline.py report bench/sessions/<dir> [--gap 3]
+```
+
+`record` asks one node at a time through the gateway (a live log stream from seven nodes lost most radio frames) and
+asks again from the same seq when a reply came incomplete. It holds the gateway's port: stop it before other runs
+that need it. It writes `events.csv` on the PC's clock (each node's offset from its `now=`), `report.txt` (chains:
+calls closer than `--gap` s; answers per call; per node idle calls, answers, heard trains by decision, rests, moves)
+and `timeline.html` (a row per node, calls as dots coloured by note).
+
 ## Presets: named setups as files (2026-11-16)
 
 `tools/bench/presets/<name>.preset` holds a setup as Node commands, one per line (`PARAM SET <path> <value>`; `#`

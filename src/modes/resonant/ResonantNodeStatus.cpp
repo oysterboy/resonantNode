@@ -346,3 +346,52 @@ void Node::printRbSignalSummary() const {
     printKeyValue("smooth", _audioSignal.smoothedSignalMagnitude());
     serialOut().println();
 }
+
+// RB EVENTS [from] [max]: the event log from seq `from` (default 1), at most `max` events (default 40, at most 64),
+// for the field timeline. A header line, then the events as seq,ms,kind,how,hz,ref separated by ';', a new "EV"
+// line before one would pass a radio frame (233 bytes). `now` is the clock the events' ms are on, so the reader can
+// place them; `oldest` above `from` means events were overwritten before they were read.
+void Node::printEvents(const char* line) {
+    const char* args = line + 9;  // past "RB EVENTS"
+    char* end = nullptr;
+    unsigned long from = strtoul(args, &end, 10);
+    unsigned long max = end != args ? strtoul(end, nullptr, 10) : 0;
+    from = from == 0 ? 1 : from;
+    max = max == 0 ? 40 : (max > 64 ? 64 : max);
+    node_events::Event out[64];
+    const size_t n = _events.read(static_cast<uint32_t>(from), out, max);
+    serialOut().print("RB EVENTS node=");
+    serialOut().print(_nodeName);
+    serialOut().print(" now=");
+    serialOut().print(timebase::nowMs());
+    serialOut().print(" from=");
+    serialOut().print(from);
+    serialOut().print(" oldest=");
+    serialOut().print(_events.oldest());
+    serialOut().print(" next=");
+    serialOut().print(_events.next());
+    serialOut().print(" count=");
+    serialOut().println(static_cast<unsigned long>(n));
+    char buf[200];
+    size_t len = 0;
+    for (size_t i = 0; i < n; ++i) {
+        char item[48];
+        const int w = snprintf(item, sizeof(item), "%lu,%lu,%c,%c,%u,%u;", static_cast<unsigned long>(out[i].seq),
+                               static_cast<unsigned long>(out[i].ms), out[i].kind, out[i].how,
+                               static_cast<unsigned>(out[i].hz), static_cast<unsigned>(out[i].ref));
+        if (w <= 0) {
+            continue;
+        }
+        if (len > 0 && len + static_cast<size_t>(w) >= sizeof(buf)) {
+            serialOut().print("EV ");
+            serialOut().println(buf);
+            len = 0;
+        }
+        memcpy(buf + len, item, static_cast<size_t>(w) + 1);
+        len += static_cast<size_t>(w);
+    }
+    if (len > 0) {
+        serialOut().print("EV ");
+        serialOut().println(buf);
+    }
+}

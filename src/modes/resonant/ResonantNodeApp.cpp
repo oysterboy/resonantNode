@@ -225,6 +225,7 @@ void Node::begin() {
     serialOut().println();
 
     randomSeed(esp_random() ^ timebase::nowMs());
+    _events.begin(256);  // ~4 KB: at the busiest (~20 events a minute) half an hour back
     configureParameters();
     _audioSource.begin();
     _audioSignal.begin(false);
@@ -728,10 +729,14 @@ void Node::update() {
     applyBandParams();  // PARAM SET detection.band_* takes effect here (two compares when unchanged)
 
     _behavior.update(now);
+    noteEventMoves(now);
     if (_behavior.restsEntered() != _rbLastRestsEntered) {
         // A Behavior reset puts the count back to 0: resync without a line (review 12.0 L7).
         const bool newRest = _behavior.restsEntered() > _rbLastRestsEntered;
         _rbLastRestsEntered = _behavior.restsEntered();
+        if (newRest) {
+            _events.add(node_events::Kind::Rest, now, 0);
+        }
         if (newRest && rbShouldLogDetail()) {
             const BehaviorStatus b = _behavior.status(now);
             serialOut().print("RB rest start reason=");
@@ -855,6 +860,29 @@ uint32_t Node::nextFineIndex(bool idleCall) {
     return _fineIndex;
 }
 
+// A move of the own note goes into the event log with what moved it (Behavior's counters say which); a seed or a
+// reseed is 'e'. Only when the note changed, so the status is read rarely.
+void Node::noteEventMoves(unsigned long now) {
+    const uint32_t hz = _behavior.baseHz();
+    if (hz == _eventBaseHz) {
+        return;
+    }
+    const BehaviorStatus b = _behavior.status(now);
+    char how = 'e';
+    if (b.baseGlides != _eventGlides) {
+        how = 'g';
+    } else if (b.baseWanders != _eventWanders) {
+        how = 'w';
+    } else if (b.baseScatters != _eventScatters) {
+        how = 's';
+    }
+    _eventGlides = b.baseGlides;
+    _eventWanders = b.baseWanders;
+    _eventScatters = b.baseScatters;
+    _eventBaseHz = hz;
+    _events.add(node_events::Kind::Move, now, hz, 0, how);
+}
+
 void Node::applyLightParams() {
     const uint32_t maxMa = _lightFx.values().maxMa;
     _light.setCapMa(static_cast<uint16_t>(maxMa > 0xFFFFU ? 0xFFFFU : maxMa));
@@ -883,6 +911,11 @@ void Node::startEmission(unsigned long now) {
         serialOut().println(chirpPatternName(chirpPattern));
     }
     _led.flash(now, 2);
+    if (chirpPattern == ChirpPattern::Idle) {
+        _events.add(node_events::Kind::Idle, now, _behavior.baseHz());
+    } else {
+        _events.add(node_events::Kind::Answer, now, _behavior.baseHz(), _eventHeardHz);
+    }
     // The request from Behavior's ask, the band grid and output.* (NodeSignalComposer): a heard
     // pattern is answered with the hop train, the idle call is announcement, gap, then the call. SoundOutput plays
     // it; own-emit suppression covers its span.
@@ -1001,6 +1034,11 @@ void Node::processDetectionFrame(const AudioSamplePacket& audioSamplePacket, uns
         const auto behaviorDecision = _behavior.handleOccurrenceVerdict(verdict, _detection.fieldState(), now);
         if (behaviorDecision == ResonantBehavior::BehaviorDecision::ConsumedPattern) {
             sawPatternThisLoop = true;
+            _eventHeardHz = verdict.primaryLowestBinHz;
+        }
+        if (verdict.valid) {
+            _events.add(node_events::Kind::Heard, now, verdict.primaryLowestBinHz, 0,
+                        node_events::decisionLetter(behaviorDecision));
         }
 
         _counters.noteVerdict(verdict);

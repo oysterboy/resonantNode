@@ -32,6 +32,7 @@ const Node::Command Node::kCommands[] = {
     {"LIGHT", Command::Match::Word, &Node::handleLightCommand},
     {"RB PROFILE", Command::Match::Word, &Node::handleProfileCommand},
     {"RB STATUS", Command::Match::Word, &Node::printRbStatus},
+    {"RB EVENTS", Command::Match::Word, &Node::printEvents},
     {"RB PARAM", Command::Match::Word, &Node::refuseRbParam},
     {"RB BEHAV", Command::Match::Word, &Node::refuseRbBehav},
     {"PARAM", Command::Match::Word, &Node::handleParamCommand},

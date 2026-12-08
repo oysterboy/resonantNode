@@ -2,6 +2,7 @@
 
 #include "app/BoardConfig.h"
 #include "app/FirmwareOta.h"
+#include "app/LoopWatchdog.h"
 #include "app/SerialOut.h"
 
 // Select exactly one runtime mode at compile time:
@@ -50,9 +51,18 @@ void setup() {
     // A just-updated image that has not confirmed by the deadline reboots into the previous one (FirmwareOta.h).
     ota::armRebootDeadline(serialOut());
     app.begin();
+#if !defined(ANALYZER_MODE) && !defined(EMITTER_MODE) && !defined(ECHO_MODE) && !defined(GATEWAY_MODE)
+    // The Node only: the mode in the room, where a stalled board must not hold a tone (LoopWatchdog.h). After begin(),
+    // whose boot work is not inside the loop's budget.
+    serialOut().print("WDT loop ");
+    serialOut().print(loop_watchdog::begin() ? "armed" : "unavailable");
+    serialOut().print(" timeout_s=");
+    serialOut().println(static_cast<unsigned long>(loop_watchdog::kTimeoutS));
+#endif
 }
 
 void loop() {
+    loop_watchdog::feed();
     app.update();
     serialOutFlush();  // a partial line (no newline yet) still goes out every pass (SerialOut.h)
     // Keep the loop responsive enough that burst edges are not quantized too coarsely.

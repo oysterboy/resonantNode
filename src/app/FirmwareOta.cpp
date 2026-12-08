@@ -10,6 +10,7 @@
 #include <esp_timer.h>
 #include <string.h>
 
+#include "LoopWatchdog.h"
 #include "TimingUtils.h"
 
 #if __has_include(<wifi_secrets.h>)
@@ -156,6 +157,7 @@ Result runCommand(const char* line, Print& out) {
             out.println("OTA result=wifi_timeout");
             break;
         }
+        loop_watchdog::feed();  // the join may take longer than the loop's watchdog allows (LoopWatchdog.h)
         delay(100);
     }
     if (WiFi.status() == WL_CONNECTED) {
@@ -166,6 +168,7 @@ Result runCommand(const char* line, Print& out) {
 
         int lastTenth = -1;
         httpUpdate.onProgress([&out, &lastTenth](int done, int total) {
+            loop_watchdog::feed();  // the download blocks the loop for seconds
             const int tenth = total > 0 ? (done * 10) / total : 0;
             if (tenth != lastTenth) {
                 lastTenth = tenth;

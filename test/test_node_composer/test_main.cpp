@@ -83,10 +83,10 @@ void test_idle_call_with_hop() {
     NodeSignalComposer c;
     const OutputRequest r = c.compose(shippedGrid(), ChirpPattern::Idle, false, 1);
     TEST_ASSERT_EQUAL(static_cast<int>(OutputRequest::Kind::IdleCall), static_cast<int>(r.kind));
-    TEST_ASSERT_EQUAL_UINT32(300, r.announceHz);
-    TEST_ASSERT_EQUAL_UINT32(500, r.announceMs);
+    TEST_ASSERT_EQUAL_UINT32(1100, r.announceHz);  // shipped: the falling sweep (decisions/2026-12-08-...)
+    TEST_ASSERT_EQUAL_UINT32(60, r.announceMs);
     TEST_ASSERT_EQUAL_UINT32(NodeSignalComposer::kIdleAnnounceGapMs, r.announceGapMs);
-    TEST_ASSERT_EQUAL_UINT32(0, r.announceEndHz);  // shipped: a steady tone
+    TEST_ASSERT_EQUAL_UINT32(500, r.announceEndHz);
     TEST_ASSERT_EQUAL_UINT32(5, r.hopSteps);
     TEST_ASSERT_EQUAL_UINT32(3200, r.hopHz[0]);
     TEST_ASSERT_EQUAL_UINT32(15, r.pulseMs);
@@ -98,9 +98,10 @@ void test_idle_call_without_hop() {
     OutputRequest r = c.compose(shippedGrid(), ChirpPattern::Idle, false, 0);
     TEST_ASSERT_EQUAL(static_cast<int>(OutputRequest::Kind::IdleCall), static_cast<int>(r.kind));
     TEST_ASSERT_EQUAL_UINT32(0, r.hopSteps);  // the call is the plain chirp
-    TEST_ASSERT_EQUAL_UINT32(300, r.announceHz);
+    TEST_ASSERT_EQUAL_UINT32(1100, r.announceHz);
     // Below what the output plays (OutputLimits.minHz): raised to it, not rejected (review 12.0 M8).
     c.values().idleAnnounceHz = 50;
+    c.values().idleAnnounceEndHz = 0;
     r = c.compose(shippedGrid(), ChirpPattern::Idle, false, 0);
     TEST_ASSERT_EQUAL_UINT32(OutputLimits().minHz, r.announceHz);
     TEST_ASSERT_EQUAL(static_cast<int>(OutputReject::None), static_cast<int>(SoundOutput::validate(r, OutputLimits())));

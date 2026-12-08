@@ -125,6 +125,7 @@ what replaced it.
 | 2026-11-20 | [The trill tapers (25 to 15 ms), trill-only listens with a 12 ms longest stretch; the call parts get names](2026-11-20-trill-taper-and-the-12-ms-island.md) |
 | 2026-11-23 | [trill-taper-rise is the safe fallback; trill-taper, -glide and -glide-grain15 go to the room](2026-11-23-trill-taper-rise-is-the-fallback.md) |
 | 2026-12-08 | [The nodes run on 12 V, not 24 V](2026-12-08-nodes-on-12-v.md) |
+| 2026-12-08 | [The idle call's lead-in is a falling sweep, not the 300 Hz beep](2026-12-08-idle-lead-in-falling-sweep.md) |
 
 ## Open
 

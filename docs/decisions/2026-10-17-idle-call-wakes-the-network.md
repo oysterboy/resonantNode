@@ -1,6 +1,7 @@
 # The idle call wakes the network: an out-of-band announcement, then the node's own call
 
-Status: decided (owner), implemented a4a368c, bench pending. Amended 2026-10-22 by 2026-10-22-network-pacing.md.
+Status: decided (owner), implemented a4a368c, bench pending. Amended 2026-10-22 by 2026-10-22-network-pacing.md, and
+2026-12-08 by 2026-12-08-idle-lead-in-falling-sweep.md (the lead-in is a 60 ms falling sweep, not 300 Hz / 500 ms).
 Date: 2026-10-17.
 
 ## Decision

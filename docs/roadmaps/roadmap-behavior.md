@@ -148,6 +148,38 @@ Gate for 1: the decision's gate (Analyzer hop10 per base bin, chirp rejected, no
 battery, T2h re-recorded). Gate for 2: on the bench the spread of heard base bins falls within a chain and
 jumps at the rest (nodegroup.py reads the base from the emit line's frequencies).
 
+### BEH-010 - positions on a 50 Hz grid, the listening window on the node's own base note
+
+Status: TODO, planned 2026-12-08 (owner, in the room with seven nodes on grain15). As an option: off keeps BEH-009 as
+it is.
+
+Why: with a band per node the windows sit on the 2500 + k x 250 Hz grid, so a one-pitch call (grain15) has five
+positions and the nodes split into groups that never hear each other (2026-12-08, two groups at 2750 and 3500 within
+16 minutes). The owner wants base notes 50 Hz apart that drift by 50 Hz. The 250 Hz is the detector's resolution
+(64 samples at 16 kHz), not a grid: the Goertzel bank can start at any frequency (FreqBandStream::setBand), so a
+node can listen on its own base note.
+
+```text
+1. Position: Behavior's base on a 50 Hz grid over behavior.band_range_* (21 positions for a one-pitch call on
+   2500-3500, 6 for a 4-step rise); seed (roster / output.hop_rotation) and the scatter at rest pick from all.
+2. Sound: the call's base note on the position, the rise in 250 Hz steps from it (the composer unchanged in kind).
+3. Listening: the Node places the window at the base note itself, not at 2500 + k x 250; detection unchanged.
+4. Option A, a wider window: one bin (250 Hz) more on each side, so neighbours always hear each other somewhere.
+   Cost: more room noise in the window, above all with a trill-only call (shape check off): a noise check.
+5. Option B, drift toward heard: on each answer the position moves one 50 Hz step toward the heard call's lowest
+   bin as this node measured it (its own grid; the side is known, not the exact pitch). Today's glide moves a bin.
+```
+
+Settings (Behavior owns the position, so behavior.*; none of it belongs in a call preset):
+`behavior.base_step_hz` (250 = today, 50 = the fine grid), `behavior.listen_widen_bins` (0 = today, 1 = option A),
+`behavior.drift_step_hz` (0 = no drift; the step toward the heard call, option B). The sound-only stopgap
+`output.fine_step_hz` / `output.fine_steps` (259f87d6) goes when this lands.
+
+Known cost: two nodes' grids differ by up to 125 Hz, where a call arrives ~4 dB weaker (the 64-sample window's loss
+at half a bin). Gate: host tests (positions, window placement, drift step); on the bench a hearing run with seven
+nodes against the 2026-12-08 maps, and 20 min of loud noise with option A on and grain15 (false calls). Then a
+decision file (amends 2026-10-31-bands-per-node.md).
+
 ## Current focus
 
 ```text

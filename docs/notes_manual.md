@@ -285,6 +285,9 @@ down. Why it looks the way it does: `docs/decisions/2026-11-15-node-light-one-co
 - `LIGHT <0..100>`, `LIGHT hsb <hue 0..359> <sat 0..100> <bright 0..100>`, `LIGHT off`, and the test frames `LIGHT alt`
   / `alt4` / `rgb r g b` / `rgbw r g b w` / `w <0..100>`: the strip holds that until `LIGHT auto`, which hands it
   back to the effects (a reboot does too). Brightness is perceived: 100 is the cap, 50 looks half as bright.
+  On USB power alone a stripboard node cannot drive its light and amp (2026-12-08: R6 reset at LIGHT 100 and hung
+  at LIGHT alt, R7's amp check failed unstable): light, SELFTEST and nodecheck need the 12 V on; USB alone is for
+  flashing.
   A held frame is sent once: a strip plugged in after it stays dark until the command is sent again. By radio
   (`NET <name|*> LIGHT ...`) since 2026-12-08; the gateway and the node both need an image from that date.
 - `light.*` params, live: `enabled`, `max_ma` (up to the build cap `LIGHT_MAX_MA`, never above; default

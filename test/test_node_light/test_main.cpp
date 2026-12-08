@@ -54,6 +54,8 @@ NodeLight::Hsb toEmitEnd(NodeLight& light, NodeLight::Input& in) {
 
 void test_idle_rises_from_the_floor_to_its_top_at_the_call() {
     NodeLight light;
+    light.values().idleDipMs = 0;  // the rise alone, no dip before the call
+    light.values().idleDipHoldMs = 0;
     NodeLight::Hsb c = light.update(idleAt(1000));
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.35f, c.bright);  // starts at the floor, never dark
     c = run(light, idleAt(0), 1020, 16000);
@@ -111,6 +113,8 @@ void test_emitting_ramps_to_full_fast_and_holds() {
 
 void test_the_announcement_holds_and_the_call_jumps() {
     NodeLight light;
+    light.values().idleDipMs = 0;  // the rise alone, no dip before the call
+    light.values().idleDipHoldMs = 0;
     NodeLight::Input in = idleAt(0, 0, 1000);
     run(light, in, 0, 1000);  // at the idle top when the call is due
     in.phase = Phase::Announce;
@@ -127,6 +131,7 @@ void test_the_dip_before_the_idle_call_goes_below_the_floor() {
     NodeLight light;
     light.values().idleDipMs = 1000;
     light.values().idleDipPct = 10;
+    light.values().idleDipHoldMs = 0;
     NodeLight::Input in = idleAt(0, 0, 11000);
     NodeLight::Hsb c = run(light, in, 0, 10000);
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.40f, c.bright);  // the top, a dip length before the call
@@ -147,8 +152,10 @@ void test_the_dip_before_the_idle_call_goes_below_the_floor() {
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.10f, c.bright);  // down after 500 ms, 600 ms before the call
     c = run(held, idleAt(0, 0, 11000), 10420, 11000);
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.10f, c.bright);
-    // Without a dip (the shipped default) the same wait never goes below the floor.
+    // Without a dip the same wait never goes below the floor.
     NodeLight plain;
+    plain.values().idleDipMs = 0;
+    plain.values().idleDipHoldMs = 0;
     c = run(plain, idleAt(0, 0, 11000), 0, 11500);
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.40f, c.bright);
 }

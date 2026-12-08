@@ -1,6 +1,7 @@
 # The idle call's lead-in is a falling sweep, not the 300 Hz beep
 
-Status: decided (owner, 2026-12-08), shipped as the default. Amends 2026-10-17-idle-call-wakes-the-network.md.
+Status: decided (owner, 2026-12-08). Amends 2026-10-17-idle-call-wakes-the-network.md. The same afternoon the lead-in
+went off by default (2026-12-08-idle-call-announced-by-light.md): this sweep is what plays when it is switched on.
 Date: 2026-12-08.
 
 ## Decision

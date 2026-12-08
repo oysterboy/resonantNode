@@ -149,10 +149,10 @@ Today `output.idle_announce_hz 0` does not mean that: it falls back to the old t
 Then a decision file amending both decisions. The sweep work below stays in the firmware unused, or is removed with
 it.
 
-Built 2026-12-08 as an option, shipped values unchanged: `output.idle_announce_enabled 0` (the call alone, the train
-an answer plays) and `light.idle_dip_ms` / `light.idle_dip_pct` (the rise tops out a dip length early, then fades
-below the floor to the dip level by the call; host tests in test_node_composer and test_node_light). Open: the
-owner's look in the room (dip length and level), then either the default with the decision file above, or out.
+Built 2026-12-08 and the default the same day (decisions/2026-12-08-idle-call-announced-by-light.md):
+`output.idle_announce_enabled 0` (the call alone, the train an answer plays) and `light.idle_dip_ms` / `_pct` /
+`_hold_ms` 500 / 10 / 500 (host tests in test_node_composer and test_node_light). Open: the dip's level and hold seen
+on all seven in the room, then this item moves to the archive.
 
 History, same day (owner: "change idle announce sound, use rise backwards? (should not confuse detection)";
 a later change, not for the 2 m pitch map). Built 2026-11-20: `output.idle_announce_end_hz` (the sweep; 0 = the

@@ -224,7 +224,7 @@ the sites are listed above. Paths renamed on 2026-11-06 are mapped in
 
 | `output.idle_announce_hz`, `output.idle_announce_ms` | the call's lead-in tone and its length (0 Hz = none) | Hz, ms | yes |
 | `output.idle_announce_end_hz` | 0: the lead-in is one steady tone; else it glides from `idle_announce_hz` to this over its length (OUT-008: a falling sweep below every listening window) | Hz | yes |
-| `output.idle_announce_enabled` | 1: the lead-in tone and its gap before the idle call; 0: the call alone, the same train an answer plays (OUT-008 as an option, with `light.idle_dip_ms` announcing it) | 0/1 | yes |
+| `output.idle_announce_enabled` | 0 (default since 2026-12-08): the idle call is the call alone, the same train an answer plays, announced by the light's dip (`light.idle_dip_ms`); 1: the lead-in sweep and its gap first | 0/1 | yes |
 
 | `output.silent` | outputs off, detection keeps running | bool | yes |
 
@@ -296,10 +296,10 @@ down. Why it looks the way it does: `docs/decisions/2026-11-15-node-light-one-co
   `heard_lift_ms`, `heard_top_pct`, `emit_ramp_ms`, `glow_ms` (afterglow, full to the floor), `yield_ms` (heard, no
   answer, back down), `breathe_ms`, `hue_low` / `hue_high` (degrees at the lowest / highest base), `sat_pct`,
   `idle_dip_ms` / `idle_dip_pct` / `idle_dip_hold_ms` (0 ms = none: the fade down before the idle call, its level, the
-  one place below the floor, and how long it stays there before the call; OUT-008 as an option).
-- The idle call without its tone, announced by the light (OUT-008 as an option, 2026-12-08), live on every node:
-  `NET * PARAM SET output.idle_announce_enabled 0`, `NET * PARAM SET light.idle_dip_ms 1500`,
-  `NET * PARAM SET light.idle_dip_pct 10` (the length and level are first guesses, set by eye in the room).
+  one place below the floor, and how long it stays there before the call; on by default since 2026-12-08, OUT-008).
+- The idle call is announced by the light, not a sound (default since 2026-12-08): the light fades down, waits, then
+  the call jumps it to full. The sound lead-in back: `NET * PARAM SET output.idle_announce_enabled 1`; no dip:
+  `NET * PARAM SET light.idle_dip_ms 0` and `light.idle_dip_hold_ms 0`.
 - Echo shell (`esp32dev-lr*-echo` / `-whisper`): one colour per mode, `light.enabled`, `light.max_ma`, `light.hue`,
   `light.sat_pct`, `light.glow_pct`; Whispernet also `light.release_ms` (its brightness follows what it plays). No
   `LIGHT` command there.

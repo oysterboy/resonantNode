@@ -78,16 +78,16 @@ public:
         // off. The call's length changes with them: a preset keeps it inside the detector's maximum.
         uint32_t trillPulseEndMs = 0;
         uint32_t trillPulseJitterMs = 0;
-        // The lead-in: a 60 ms sweep falling 1,100 -> 500 Hz, the rise played backwards and below every listening
-        // window so no node detects it (docs/decisions/2026-12-08-idle-lead-in-falling-sweep.md).
+        // The lead-in, when idleAnnounceEnabled: a 60 ms sweep falling 1,100 -> 500 Hz, the rise played backwards and
+        // below every listening window so no node detects it (docs/decisions/2026-12-08-idle-lead-in-falling-sweep.md).
         uint32_t idleAnnounceHz = 1100;
         uint32_t idleAnnounceMs = 60;
         // 0: the announcement is one steady tone; else it glides from idleAnnounceHz to this over idleAnnounceMs.
         uint32_t idleAnnounceEndHz = 500;
-        // false: the idle call is the call alone, no lead-in tone and no gap (OUT-008 as an option; the light's dip,
-        // light.idle_dip_ms, announces it instead). true keeps the lead-in of decisions/2026-10-17-idle-call-wakes-
-        // the-network.md.
-        bool idleAnnounceEnabled = true;
+        // false: the idle call is the call alone, no lead-in tone and no gap; the light's dip (light.idle_dip_ms)
+        // announces it instead (docs/decisions/2026-12-08-idle-call-announced-by-light.md). true plays the lead-in
+        // above first.
+        bool idleAnnounceEnabled = false;
     };
 
     static constexpr unsigned long kIdleAnnounceGapMs = 200;

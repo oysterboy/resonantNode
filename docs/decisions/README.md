@@ -126,6 +126,7 @@ what replaced it.
 | 2026-11-23 | [trill-taper-rise is the safe fallback; trill-taper, -glide and -glide-grain15 go to the room](2026-11-23-trill-taper-rise-is-the-fallback.md) |
 | 2026-12-08 | [The nodes run on 12 V, not 24 V](2026-12-08-nodes-on-12-v.md) |
 | 2026-12-08 | [The idle call's lead-in is a falling sweep, not the 300 Hz beep](2026-12-08-idle-lead-in-falling-sweep.md) |
+| 2026-12-08 | [The idle call is announced by a light dip, not a sound](2026-12-08-idle-call-announced-by-light.md) |
 
 ## Open
 

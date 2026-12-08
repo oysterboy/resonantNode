@@ -81,6 +81,7 @@ void test_plain_pattern_when_no_train() {
 
 void test_idle_call_with_hop() {
     NodeSignalComposer c;
+    c.values().idleAnnounceEnabled = true;  // the lead-in, off by default
     const OutputRequest r = c.compose(shippedGrid(), ChirpPattern::Idle, false, 1);
     TEST_ASSERT_EQUAL(static_cast<int>(OutputRequest::Kind::IdleCall), static_cast<int>(r.kind));
     TEST_ASSERT_EQUAL_UINT32(1100, r.announceHz);  // shipped: the falling sweep (decisions/2026-12-08-...)
@@ -94,6 +95,7 @@ void test_idle_call_with_hop() {
 
 void test_idle_call_without_hop() {
     NodeSignalComposer c;
+    c.values().idleAnnounceEnabled = true;  // the lead-in, off by default
     c.values().hopEnabled = false;
     OutputRequest r = c.compose(shippedGrid(), ChirpPattern::Idle, false, 0);
     TEST_ASSERT_EQUAL(static_cast<int>(OutputRequest::Kind::IdleCall), static_cast<int>(r.kind));
@@ -121,11 +123,10 @@ void test_idle_call_without_hop() {
     TEST_ASSERT_EQUAL(static_cast<int>(ChirpPattern::Idle), static_cast<int>(r.pattern));
 }
 
-// OUT-008 as an option: the idle call without its lead-in is the call an answer plays; the shipped default keeps it.
+// OUT-008: the idle call without its lead-in (the shipped default) is the call an answer plays.
 void test_idle_call_without_its_lead_in() {
     NodeSignalComposer c;
-    TEST_ASSERT_TRUE(c.values().idleAnnounceEnabled);
-    c.values().idleAnnounceEnabled = false;
+    TEST_ASSERT_FALSE(c.values().idleAnnounceEnabled);  // the shipped default since 2026-12-08
     OutputRequest r = c.compose(shippedGrid(), ChirpPattern::Idle, false, 1);
     const OutputRequest answer = c.compose(shippedGrid(), ChirpPattern::Single, true, 1);
     TEST_ASSERT_EQUAL(static_cast<int>(OutputRequest::Kind::HopTrain), static_cast<int>(r.kind));
@@ -185,6 +186,7 @@ void test_longest_train_and_call_fit_the_span_limit() {
     wide.spacingHz = 250;
     wide.bins = 8;
     NodeSignalComposer c;
+    c.values().idleAnnounceEnabled = true;  // the lead-in, off by default
     c.values().hopSteps = 8;
     c.values().hopPulseMs = 250;
     c.values().hopGapMs = 250;
@@ -203,6 +205,7 @@ void test_longest_train_and_call_fit_the_span_limit() {
 void test_trill_before_the_climb() {
     // The cricket-like call: 4 pulses on the base bin, then the 5-step climb, 20 ms pulses, 15 ms gaps (300 ms).
     NodeSignalComposer c;
+    c.values().idleAnnounceEnabled = true;  // the lead-in, off by default
     TEST_ASSERT_EQUAL_UINT32(0, c.values().hopTrillPulses);  // shipped: no trill, the plain train
     c.values().hopTrillPulses = 4;
     c.values().hopPulseMs = 20;
@@ -314,6 +317,7 @@ void test_trill_is_trimmed_to_the_span_limit() {
     wide.spacingHz = 250;
     wide.bins = 8;
     NodeSignalComposer c;
+    c.values().idleAnnounceEnabled = true;  // the lead-in, off by default
     c.values().hopSteps = 8;
     c.values().hopPulseMs = 250;
     c.values().hopGapMs = 250;

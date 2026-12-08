@@ -36,3 +36,28 @@ The bin grid stays split into two groups and moves by its random wanders. Next, 
 At 18:25 the owner had every node `PARAM SAVE` the live state (14 written, 0 failed, R6 on the second try): grain15,
 hue_high 200, the three BEH-010 params and each node's seed. trill-taper-rise is no longer what a reboot brings
 back. To restore it: `PARAM RESET`, `nodepreset.py trill-taper-rise`, `PARAM SAVE`.
+
+## Reseed rounds, 18:39-20:11 (stored state, chain length 200)
+
+`rounds.py <csv> <log> [rounds]`: every node a new random `output.hop_rotation` (0-20, never its last one), then
+`RB STATUS` every 60 s until all seven notes stand still for 4 polls (or 20 min), then the next round. `rounds.log` has
+one line per round; a group = notes no more than 250 Hz from a neighbour. Round 10 was stopped at 20:11.
+
+| round | settled after | final notes (Hz) |
+|---|---|---|
+| 1 | 4 min | 3150-3300, all 7 |
+| 2 | 8 min | 2700-2850, all 7 |
+| 3 | 3 min | 3100-3250, all 7 |
+| 4 | 1 min | 2950-3100, all 7 |
+| 5 | 13 min | 2650-2750 (5) and 3250-3300 (R2, R3) |
+| 6 | 14 min | 2650-2800, all 7 |
+| 7 | 4 min | 2700-2850, all 7 |
+| 8 | 10 min | 2700-2850, all 7 |
+| 9 | 3 min | 2650-2800, all 7 |
+
+The shape repeats (one cluster no wider than 150 Hz, once two groups), the place does not: three rounds high
+(2950-3300), six low (2650-2850), none between. A group whose members all hear each other counts the same calls toward
+the rest, so it should rest and scatter together; not yet checked against the node log.
+
+At 20:12 `behavior.chain_length 50` live on all seven, the room's state captured from R1 as the preset
+`tryout_chirp_rc1` (tools/bench/presets/), and the rounds started again with it (rounds50.*, next).

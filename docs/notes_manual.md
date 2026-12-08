@@ -158,7 +158,7 @@ table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-par
 | `after_own_no_answer_ms` | after the own sound, heard trains count but are not answered | ms | yes |
 | `call_enabled` | the node calls on its own after a silence | bool | yes |
 | `call_after_silence_ms` | the silence before the own call | ms | yes |
-| `call_after_silence_spread_ms` | plus or minus a random amount on that | ms | yes |
+| `call_after_silence_spread_ms` | plus or minus a random amount on that, drawn anew for every silence (at boot, after each own call and each scheduled answer) and by each node itself, so the nodes do not call in step | ms | yes |
 | `call_blocked_after_heard_ms` | no own call this soon after hearing a train | ms | yes |
 | `call_blocked_after_own_ms` | no own call this soon after the own sound | ms | yes |
 | `chain_length` | events (heard trains plus own sounds) until the rest; 0 switches the level automaton off | count | yes |

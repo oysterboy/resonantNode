@@ -190,6 +190,9 @@ widen 1 and drift 50 the field pulls into one cluster within 150 Hz in 1-14 min,
 stands still; with widen 0 several small groups form only where random jumps land close, no drift. Both are characters
 of the field, not a right and a wrong: the widening stays an option, chosen for the room. Next: the noise gate (20 min
 loud, widen 1 against widen 0, grain15; bench/sessions/2026-12-08-noise-widen), since the tryout nodes store widen 1.
+Noise gate run 2026-12-08 21:00: 0 false calls on all seven in 20 min with widen 1 and in 20 min with widen 0; the
+wider window lets in 1.3-4 times the noise rejects and 12 invalid verdicts (contrast), the checks hold. Open: the
+hearing run, then the decision.
 
 ### BEH-011 - count the field wide, answer only near the own note
 

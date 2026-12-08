@@ -178,7 +178,7 @@ for mod, title in groups:
                                     "stored on the tryout nodes" if p in stored else "",
                                     "in play: " + ", ".join(changed_by[p]) if changed_by.get(p) else ""] if x)
         rows.append('<tr><td class="path">%s</td><td class="val">%s</td><td class="unit">%s</td><td class="use">%s</td>'
-                    '<td>%s%s</td></tr>' % (e(p.split(".", 1)[1]), e(val), inline(unit), e(use), inline(w),
+                    '<td>%s%s</td></tr>' % (e(p.split(".", 1)[1]) + (' <span class="pin">pinned</span>' if p in keys else ""), e(val), inline(unit), e(use), inline(w),
             ' <span class="cond">%s</span>' % inline(acts) if acts and acts != "yes" else ""))
     default_blocks.append('<section class="mod"><h3><code>%s.*</code> %s</h3><div class="tw"><table class="defaults">'
                           '<tr><th>param</th><th>shipped</th><th>unit</th><th>used by</th><th>what it does</th></tr>%s</table></div>'
@@ -226,7 +226,7 @@ def card(n):
                 e(pwhat), "".join('<p class="note">%s</p>' % e(x) for x in notes), detnote, e(n), "".join(rows)))
 
 
-cards = ['<h3>In play</h3>'] + [card(n) for n in pinned] + ['<h3>All others, last changed first</h3>'] + [card(n) for n in rest]
+cards = ['<h3>In play <span class="pin">pinned</span></h3>'] + [card(n) for n in pinned] + ['<h3>All others, last changed first</h3>'] + [card(n) for n in rest]
 
 commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 
@@ -294,6 +294,8 @@ pre.code { margin: 0; background: var(--surface); border: 1px solid var(--line);
 .foot { font-size: .8rem; color: var(--muted); }
 .when { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 td.use { color: var(--muted); font-size: .8rem; }
+.pin { font: 600 .66rem var(--sans); letter-spacing: .05em; text-transform: uppercase; padding: 1px 6px; border-radius: 99px;
+  background: var(--accent); color: var(--surface); vertical-align: middle; }
 #presets h3 { margin-top: 8px; }
 </style>
 

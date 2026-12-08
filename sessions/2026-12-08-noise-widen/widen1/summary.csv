@@ -1,0 +1,8 @@
+preset,condition,node,minutes,valid,valid_per_10min,invalid,reject,peak,seconds_over_onset,details
+tryout_chirp_rc1,noise,R1,20,0,0.0,1,14,5682,14,reject duration_too_short x14; invalid contrast x1
+tryout_chirp_rc1,noise,R2,20,0,0.0,2,25,5351,25,reject duration_too_short x24; invalid contrast x2; reject coverage_too_low x1
+tryout_chirp_rc1,noise,R3,20,0,0.0,2,44,17224,40,reject duration_too_short x42; invalid contrast x2; reject coverage_too_low x1; reject strength_too_low x1
+tryout_chirp_rc1,noise,R4,20,0,0.0,3,91,11145,82,reject duration_too_short x73; reject strength_too_low x14; reject coverage_too_low x4; invalid contrast x3
+tryout_chirp_rc1,noise,R5,20,0,0.0,2,27,9024,25,reject duration_too_short x24; reject coverage_too_low x3; invalid contrast x2
+tryout_chirp_rc1,noise,R6,20,0,0.0,1,11,4467,11,reject duration_too_short x7; reject coverage_too_low x2; reject strength_too_low x2; invalid contrast x1
+tryout_chirp_rc1,noise,R7,20,0,0.0,1,34,4514,27,reject duration_too_short x28; reject strength_too_low x3; reject coverage_too_low x2; invalid contrast x1; reject longest_island_too_short x1

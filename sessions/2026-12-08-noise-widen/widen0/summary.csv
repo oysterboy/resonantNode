@@ -1,0 +1,8 @@
+preset,condition,node,minutes,valid,valid_per_10min,invalid,reject,peak,seconds_over_onset,details
+trill-taper-glide-grain15,noise,R1,20,0,0.0,0,11,2197,11,reject duration_too_short x11
+trill-taper-glide-grain15,noise,R2,20,0,0.0,0,6,4009,6,reject duration_too_short x6
+trill-taper-glide-grain15,noise,R3,20,0,0.0,0,29,4050,27,reject duration_too_short x29
+trill-taper-glide-grain15,noise,R4,20,0,0.0,0,60,3195,53,reject duration_too_short x54; reject strength_too_low x4; reject coverage_too_low x2
+trill-taper-glide-grain15,noise,R5,20,0,0.0,0,20,3346,17,reject duration_too_short x20
+trill-taper-glide-grain15,noise,R6,20,0,0.0,0,6,3592,3,reject duration_too_short x6
+trill-taper-glide-grain15,noise,R7,20,0,0.0,0,8,2699,8,reject duration_too_short x6; reject strength_too_low x2

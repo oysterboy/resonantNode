@@ -788,8 +788,10 @@ void ResonantBehavior::setBaseGrid(uint32_t lowHz, uint32_t spacingHz, uint32_t 
     }
 }
 
+// A seed wraps around the positions the range has, so any seed is a valid start and a random one is spread over the
+// whole range whatever its width (clamped, every seed past the top piled onto the highest position).
 void ResonantBehavior::seedBaseBin(uint32_t bin) {
-    _base.bin = _base.count == 0 ? 0 : (bin < _base.count ? bin : _base.count - 1);
+    _base.bin = _base.count == 0 ? 0 : bin % _base.count;
 }
 
 // The heard train's lowest bin as a base index on this node's grid. A train that started above the highest base

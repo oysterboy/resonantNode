@@ -89,10 +89,10 @@ void setUp() {
 }
 void tearDown() {}
 
-// The seed lands on the grid: above the highest base it is the highest; a smaller grid pulls the base down with it.
-void test_seed_is_clamped_to_the_grid() {
-    ResonantBehavior b = make(answerEvery(), 9);
-    TEST_ASSERT_EQUAL_UINT32(3, b.baseBin());
+// The seed lands on the grid: past the highest base it wraps around; a smaller grid pulls the base down with it.
+void test_seed_lands_on_the_grid() {
+    ResonantBehavior b = make(answerEvery(), 10);  // 10 % 4
+    TEST_ASSERT_EQUAL_UINT32(2, b.baseBin());
     b.setBaseGrid(kLowHz, kSpacingHz, 2);
     TEST_ASSERT_EQUAL_UINT32(1, b.baseBin());
     b.setBaseGrid(0, 0, 0);  // single-target mode: no base
@@ -257,6 +257,16 @@ ResonantBehavior makeFine(uint32_t driftHz, uint32_t widen, uint32_t seed) {
 }
 }  // namespace
 
+void test_seed_wraps_around_the_positions() {
+    ResonantBehavior b = makeFine(50, 1, 0);  // 21 positions, 2500-3500
+    b.seedBaseBin(20);
+    TEST_ASSERT_EQUAL_UINT32(3500, b.baseHz());
+    b.seedBaseBin(21);
+    TEST_ASSERT_EQUAL_UINT32(2500, b.baseHz());
+    b.seedBaseBin(21 * 7 + 4);
+    TEST_ASSERT_EQUAL_UINT32(2700, b.baseHz());
+}
+
 void test_fine_positions_drift_a_step_toward_the_heard_call() {
     ResonantBehavior b = makeFine(50, 1, 5);  // 2750, window 2500-3000
     TEST_ASSERT_EQUAL_UINT32(2750, b.baseHz());
@@ -291,10 +301,11 @@ int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_band_per_node_reads_the_sender_from_lowest_and_highest);
     RUN_TEST(test_band_per_node_wanders_only_when_alone);
+    RUN_TEST(test_seed_wraps_around_the_positions);
     RUN_TEST(test_fine_positions_drift_a_step_toward_the_heard_call);
     RUN_TEST(test_fine_drift_size_and_off);
     RUN_TEST(test_fine_defaults_are_the_bin_grid);
-    RUN_TEST(test_seed_is_clamped_to_the_grid);
+    RUN_TEST(test_seed_lands_on_the_grid);
     RUN_TEST(test_glide_one_bin_per_answer);
     RUN_TEST(test_heard_base_clamped_and_no_shape_ignored);
     RUN_TEST(test_no_glide_when_off);

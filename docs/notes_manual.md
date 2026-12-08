@@ -178,7 +178,7 @@ table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-par
 | path | what it does | unit | acts |
 |---|---|---|---|
 | `output.hop_enabled` | the signal is the climbing train (else the plain pattern) | bool | yes |
-| `output.hop_rotation` | the start base from the roster | index | yes |
+| `output.hop_rotation` | the start position, from the roster at boot; any value 0-1023, wrapped around the positions the range has (61 on 500-3500 Hz at 50 Hz steps), so a random one lands anywhere on it | index | yes |
 | `output.hop_pulse_ms` | one step's length | ms | yes |
 | `output.hop_gap_ms` | silence between steps (0 = one glide) | ms | yes |
 | `output.hop_steps` | steps per signal | count | yes |
@@ -563,7 +563,7 @@ NET * PARAM SET light.hue_high 200                        the field's settings s
 NET * PARAM SET behavior.base_step_hz 50
 NET * PARAM SET behavior.drift_step_hz 50
 NET * PARAM SET behavior.listen_widen_bins 1
-NET <name> PARAM SET output.hop_rotation <0-20>           per node, a random start position
+NET <name> PARAM SET output.hop_rotation <0-1023>         per node, a random start position (it wraps)
 NET <name> PARAM SET output.silent 1                      only for a board kept silent on purpose (E3 had it saved)
 NET <name> PARAM SAVE                                     one node at a time; every reply PARAM SAVE ... status=ok
 NET * PARAM LOAD                                          every reply PARAM load stored=N applied=N stale=0 invalid=0

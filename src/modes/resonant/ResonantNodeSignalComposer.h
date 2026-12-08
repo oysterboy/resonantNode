@@ -149,7 +149,10 @@ namespace param {
 inline void describeParams(ParamRegistry& registry, NodeSignalComposer::Values& hop) {
     registry.addBool(ParamId::Output_HopEnabled, ModuleId::Output, "output.hop_enabled", &hop.hopEnabled);
     // Up to 31: with BEH-010's 50 Hz positions a one-pitch call has 21 on 2500-3500 (a seed above the last is clamped).
-    registry.addUInt32(ParamId::Output_HopRotation, ModuleId::Output, "output.hop_rotation", &hop.hopRotation, 0U, 31U);
+    // Any seed: it wraps around the positions the range has (ResonantBehavior::seedBaseBin), so the bound only has to
+    // stay above the widest grid (250-7900 Hz at 25 Hz steps: 307 positions).
+    registry.addUInt32(ParamId::Output_HopRotation, ModuleId::Output, "output.hop_rotation", &hop.hopRotation, 0U,
+                       1023U);
     registry.addUInt32(ParamId::Output_HopPulseMs, ModuleId::Output, "output.hop_pulse_ms", &hop.hopPulseMs, 1U, 250U);
     registry.addUInt32(ParamId::Output_HopGapMs, ModuleId::Output, "output.hop_gap_ms", &hop.hopGapMs, 0U, 250U);
     registry.addUInt32(ParamId::Output_HopSteps, ModuleId::Output, "output.hop_steps", &hop.hopSteps, 1U, 8U);

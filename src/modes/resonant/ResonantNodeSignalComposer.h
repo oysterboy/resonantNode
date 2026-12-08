@@ -83,6 +83,10 @@ public:
         // 0: the announcement is one steady tone; else it glides from idleAnnounceHz to this over idleAnnounceMs
         // (OUT-008: the rise played backwards, below every listening window so no node detects it).
         uint32_t idleAnnounceEndHz = 0;
+        // false: the idle call is the call alone, no lead-in tone and no gap (OUT-008 as an option; the light's dip,
+        // light.idle_dip_ms, announces it instead). true keeps the lead-in of decisions/2026-10-17-idle-call-wakes-
+        // the-network.md.
+        bool idleAnnounceEnabled = true;
     };
 
     static constexpr unsigned long kIdleAnnounceGapMs = 200;
@@ -115,8 +119,9 @@ public:
         return shape;
     }
     // The request for what Behavior asked: a heard pattern is answered with the hop train (networkSignal), the
-    // idle call is the announcement tone, a gap, then the hop train (or the plain chirp when the hop is off);
-    // everything else is the plain pattern.
+    // idle call is the announcement tone, a gap, then the hop train (or the plain chirp when the hop is off), or with
+    // idleAnnounceEnabled false the hop train alone (the plain chirp when the hop is off); everything else is the
+    // plain pattern.
     OutputRequest compose(const BandGrid& grid, ChirpPattern pattern, bool networkSignal, uint32_t baseBin) const;
 
 private:
@@ -166,6 +171,8 @@ inline void describeParams(ParamRegistry& registry, NodeSignalComposer::Values& 
                        20U, 2000U);
     registry.addUInt32(ParamId::Output_IdleAnnounceEndHz, ModuleId::Output, "output.idle_announce_end_hz",
                        &hop.idleAnnounceEndHz, 0U, runtime::kMaxToneHz);
+    registry.addBool(ParamId::Output_IdleAnnounceEnabled, ModuleId::Output, "output.idle_announce_enabled",
+                     &hop.idleAnnounceEnabled);
 }
 
 }  // namespace param

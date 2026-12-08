@@ -224,6 +224,7 @@ the sites are listed above. Paths renamed on 2026-11-06 are mapped in
 
 | `output.idle_announce_hz`, `output.idle_announce_ms` | the call's lead-in tone and its length (0 Hz = none) | Hz, ms | yes |
 | `output.idle_announce_end_hz` | 0: the lead-in is one steady tone; else it glides from `idle_announce_hz` to this over its length (OUT-008: a falling sweep below every listening window) | Hz | yes |
+| `output.idle_announce_enabled` | 1: the lead-in tone and its gap before the idle call; 0: the call alone, the same train an answer plays (OUT-008 as an option, with `light.idle_dip_ms` announcing it) | 0/1 | yes |
 
 | `output.silent` | outputs off, detection keeps running | bool | yes |
 
@@ -293,7 +294,12 @@ down. Why it looks the way it does: `docs/decisions/2026-11-15-node-light-one-co
 - `light.*` params, live: `enabled`, `max_ma` (up to the build cap `LIGHT_MAX_MA`, never above; default
   `LIGHT_DEFAULT_MA`), `idle_mode` (0 rise, 1 breathe), `floor_pct`, `idle_top_pct`, `heard_lift_pct`,
   `heard_lift_ms`, `heard_top_pct`, `emit_ramp_ms`, `glow_ms` (afterglow, full to the floor), `yield_ms` (heard, no
-  answer, back down), `breathe_ms`, `hue_low` / `hue_high` (degrees at the lowest / highest base), `sat_pct`.
+  answer, back down), `breathe_ms`, `hue_low` / `hue_high` (degrees at the lowest / highest base), `sat_pct`,
+  `idle_dip_ms` / `idle_dip_pct` (0 ms = none: the fade down before the idle call and its level, the one place below
+  the floor; OUT-008 as an option).
+- The idle call without its tone, announced by the light (OUT-008 as an option, 2026-12-08), live on every node:
+  `NET * PARAM SET output.idle_announce_enabled 0`, `NET * PARAM SET light.idle_dip_ms 1500`,
+  `NET * PARAM SET light.idle_dip_pct 10` (the length and level are first guesses, set by eye in the room).
 - Echo shell (`esp32dev-lr*-echo` / `-whisper`): one colour per mode, `light.enabled`, `light.max_ma`, `light.hue`,
   `light.sat_pct`, `light.glow_pct`; Whispernet also `light.release_ms` (its brightness follows what it plays). No
   `LIGHT` command there.

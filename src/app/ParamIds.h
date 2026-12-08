@@ -245,6 +245,11 @@ enum class ParamId : uint16_t {
     Output_TrillShapeScope,
     // The idle announcement's end tone: a falling (or rising) sweep from output.idle_announce_hz. Appended.
     Output_IdleAnnounceEndHz,
+    // OUT-008 as an option: the idle call without its lead-in tone, and the light's dip before it (length, level).
+    // Appended: stored params are keyed by position.
+    Output_IdleAnnounceEnabled,
+    Light_IdleDipMs,
+    Light_IdleDipPct,
 };
 
 }  // namespace param

@@ -121,6 +121,28 @@ void test_the_announcement_holds_and_the_call_jumps() {
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 1.0f, c.bright);
 }
 
+// OUT-008 as an option: the rise tops out idle_dip_ms early, the light fades below the floor to the dip level by the
+// call, holds there if the call is late, and the call jumps from it to full.
+void test_the_dip_before_the_idle_call_goes_below_the_floor() {
+    NodeLight light;
+    light.values().idleDipMs = 1000;
+    light.values().idleDipPct = 10;
+    NodeLight::Input in = idleAt(0, 0, 11000);
+    NodeLight::Hsb c = run(light, in, 0, 10000);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.40f, c.bright);  // the top, a dip length before the call
+    c = run(light, in, 10020, 10500);
+    TEST_ASSERT_FLOAT_WITHIN(0.005f, 0.25f, c.bright);  // half way down
+    c = run(light, in, 10520, 11500);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.10f, c.bright);  // at the dip, held past the call's time
+    in.phase = Phase::Emitting;
+    c = run(light, in, 11520, 11600);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 1.0f, c.bright);
+    // Without a dip (the shipped default) the same wait never goes below the floor.
+    NodeLight plain;
+    c = run(plain, idleAt(0, 0, 11000), 0, 11500);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.40f, c.bright);
+}
+
 void test_the_afterglow_falls_fast_then_a_long_tail_to_the_floor() {
     NodeLight light;
     NodeLight::Input in = idleAt(0, 0, 100000);
@@ -284,6 +306,7 @@ int main(int, char**) {
     RUN_TEST(test_heard_lifts_quickly_then_builds_to_its_top_by_the_answer);
     RUN_TEST(test_emitting_ramps_to_full_fast_and_holds);
     RUN_TEST(test_the_announcement_holds_and_the_call_jumps);
+    RUN_TEST(test_the_dip_before_the_idle_call_goes_below_the_floor);
     RUN_TEST(test_the_afterglow_falls_fast_then_a_long_tail_to_the_floor);
     RUN_TEST(test_emit_straight_to_idle_glows_too);
     RUN_TEST(test_a_yield_falls_back_over_yield_ms);

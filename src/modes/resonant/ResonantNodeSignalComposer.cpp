@@ -95,6 +95,17 @@ OutputRequest NodeSignalComposer::compose(const BandGrid& grid, ChirpPattern pat
     const unsigned long maxSpanMs = OutputLimits().maxSpanMs;
     if (_values.hopEnabled && networkSignal && composeHopTrain(grid, baseBin, request, maxSpanMs)) {
         request.kind = OutputRequest::Kind::HopTrain;
+    } else if (pattern == ChirpPattern::Idle && !_values.idleAnnounceEnabled) {
+        // The call alone (OUT-008 as an option): what an answer plays, so the idle call is heard like one. The
+        // pattern, also the Node's fallback when the train does not start, is the single chirp: ChirpPattern::Idle
+        // is the old two-tone call.
+        request.pattern = ChirpPattern::Single;
+        if (_values.hopEnabled && composeHopTrain(grid, baseBin, request, maxSpanMs)) {
+            request.kind = OutputRequest::Kind::HopTrain;
+        } else {
+            request.kind = OutputRequest::Kind::Pattern;
+            request.hopSteps = 0;
+        }
     } else if (_values.idleAnnounceHz > 0 && pattern == ChirpPattern::Idle) {
         request.kind = OutputRequest::Kind::IdleCall;
         // 1..99 Hz is below what the output plays (OutputLimits.minHz): raised to it, so the idle call is not

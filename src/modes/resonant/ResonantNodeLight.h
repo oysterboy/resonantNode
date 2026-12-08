@@ -16,7 +16,10 @@ goes below the floor. Out comes hue, saturation and a perceived brightness 0..1;
 turns that into bytes under the cap.
 
   idle       floor -> idle_top, reaching it when the idle call is due (idle_mode 0); a slow breath between the two
-             instead when idle_mode is 1 or no call can come (call off, outputs off, resting)
+             instead when idle_mode is 1 or no call can come (call off, outputs off, resting); with idle_dip_ms
+             the rise tops out idle_dip_ms early and the light fades down to idle_dip_pct, below the floor, by the
+             time the call is due (OUT-008 as an option, with output.idle_announce_enabled 0: the dip announces the
+             call instead of the lead-in tone)
   heard      a quick lift to heard_lift (heard_lift_ms), then building to heard_top by the moment the answer starts
   announce   (the idle call's announcement tone and its gap) the level held: the gesture belongs to the call
   emitting   ramp to 1.0 in emit_ramp_ms, held while it sounds
@@ -74,6 +77,11 @@ public:
         uint32_t hueLow = 20;
         uint32_t hueHigh = 220;
         uint32_t satPct = 80;
+        // The dip before the idle call (OUT-008 as an option; 0 ms = none): its length, and the level it reaches,
+        // the one place the light goes below the floor. Owner 2026-11-20: "fade led to quite low, then usual call
+        // light". 10 % is a first guess for the room.
+        uint32_t idleDipMs = 0;
+        uint32_t idleDipPct = 10;
     };
 
     Values& values() { return _values; }
@@ -89,7 +97,8 @@ public:
     static float mixHue(float a, float b, float t);
 
 private:
-    float idleBright(const Input& in, unsigned long sinceMs, float floor) const;
+    // Sets dipping when the level is the dip before the idle call (the one level allowed below the floor).
+    float idleBright(const Input& in, unsigned long sinceMs, float floor, bool& dipping) const;
     float heardBright(const Input& in, unsigned long sinceMs) const;
     // The falling envelope (afterglow, yield): from its start level down to the floor over its time, (1 - t)^2.
     float fall(unsigned long nowMs, float floor) const;
@@ -125,6 +134,8 @@ inline void describeParams(ParamRegistry& registry, NodeLight::Values& v) {
     registry.addUInt32(ParamId::Light_HueLow, ModuleId::Light, "light.hue_low", &v.hueLow, 0U, 359U);
     registry.addUInt32(ParamId::Light_HueHigh, ModuleId::Light, "light.hue_high", &v.hueHigh, 0U, 359U);
     registry.addUInt32(ParamId::Light_SatPct, ModuleId::Light, "light.sat_pct", &v.satPct, 0U, 100U);
+    registry.addUInt32(ParamId::Light_IdleDipMs, ModuleId::Light, "light.idle_dip_ms", &v.idleDipMs, 0U, 10000U);
+    registry.addUInt32(ParamId::Light_IdleDipPct, ModuleId::Light, "light.idle_dip_pct", &v.idleDipPct, 0U, 100U);
 }
 
 }  // namespace param

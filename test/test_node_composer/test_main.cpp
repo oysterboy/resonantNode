@@ -120,6 +120,26 @@ void test_idle_call_without_hop() {
     TEST_ASSERT_EQUAL(static_cast<int>(ChirpPattern::Idle), static_cast<int>(r.pattern));
 }
 
+// OUT-008 as an option: the idle call without its lead-in is the call an answer plays; the shipped default keeps it.
+void test_idle_call_without_its_lead_in() {
+    NodeSignalComposer c;
+    TEST_ASSERT_TRUE(c.values().idleAnnounceEnabled);
+    c.values().idleAnnounceEnabled = false;
+    OutputRequest r = c.compose(shippedGrid(), ChirpPattern::Idle, false, 1);
+    const OutputRequest answer = c.compose(shippedGrid(), ChirpPattern::Single, true, 1);
+    TEST_ASSERT_EQUAL(static_cast<int>(OutputRequest::Kind::HopTrain), static_cast<int>(r.kind));
+    TEST_ASSERT_EQUAL_UINT32(answer.hopSteps, r.hopSteps);
+    TEST_ASSERT_EQUAL_UINT32(answer.hopHz[0], r.hopHz[0]);
+    TEST_ASSERT_EQUAL_UINT32(0, r.announceMs);
+    TEST_ASSERT_EQUAL(static_cast<int>(ChirpPattern::Single), static_cast<int>(r.pattern));  // the fallback
+    TEST_ASSERT_EQUAL(static_cast<int>(OutputReject::None), static_cast<int>(SoundOutput::validate(r, OutputLimits())));
+    // The hop off: the single chirp, not the old two-tone idle pattern.
+    c.values().hopEnabled = false;
+    r = c.compose(shippedGrid(), ChirpPattern::Idle, false, 1);
+    TEST_ASSERT_EQUAL(static_cast<int>(OutputRequest::Kind::Pattern), static_cast<int>(r.kind));
+    TEST_ASSERT_EQUAL(static_cast<int>(ChirpPattern::Single), static_cast<int>(r.pattern));
+}
+
 void test_bins_from_a_moved_band() {
     FreqBandStream band;
     band.setSampleRateHz(runtime::kDefaultAudioI2SSampleRateHz);
@@ -318,6 +338,7 @@ int main(int, char**) {
     RUN_TEST(test_plain_pattern_when_no_train);
     RUN_TEST(test_idle_call_with_hop);
     RUN_TEST(test_idle_call_without_hop);
+    RUN_TEST(test_idle_call_without_its_lead_in);
     RUN_TEST(test_bins_from_a_moved_band);
     RUN_TEST(test_longest_train_and_call_fit_the_span_limit);
     RUN_TEST(test_trill_before_the_climb);

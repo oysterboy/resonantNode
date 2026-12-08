@@ -42,12 +42,22 @@ float NodeLight::mixHue(float a, float b, float t) {
     return h;
 }
 
-float NodeLight::idleBright(const Input& in, unsigned long sinceMs, float floor) const {
+float NodeLight::idleBright(const Input& in, unsigned long sinceMs, float floor, bool& dipping) const {
+    dipping = false;
     const float top = maxOf(pct(_values.idleTopPct), floor);
     if (_values.idleMode == 0 && in.idleCallCanCome && in.idleAtMs != 0) {
-        // The rise starts when idle starts, or later when the idle wait was scheduled after that.
+        // The rise starts when idle starts, or later when the idle wait was scheduled after that. With a dip it
+        // tops out idle_dip_ms before the call; from there the light fades to the dip level and stays there until
+        // the call comes (a call held past its time is still announced).
         const unsigned long start = static_cast<long>(in.idleFromMs - _enteredMs) > 0 ? in.idleFromMs : _enteredMs;
-        const long span = static_cast<long>(in.idleAtMs - start);
+        const unsigned long topAt = in.idleAtMs - _values.idleDipMs;
+        if (_values.idleDipMs > 0 && static_cast<long>(in.nowMs - topAt) >= 0) {
+            dipping = true;
+            const float t = clamp01(static_cast<float>(since(in.nowMs, topAt)) / static_cast<float>(_values.idleDipMs));
+            const float dip = pct(_values.idleDipPct);
+            return top + (dip - top) * t;
+        }
+        const long span = static_cast<long>(topAt - start);
         if (span <= 0) {
             return top;
         }
@@ -117,10 +127,14 @@ NodeLight::Hsb NodeLight::update(const Input& in) {
     const unsigned long inPhase = since(in.nowMs, _enteredMs);
     const float falling = fall(in.nowMs, floor);
     float bright = floor;
+    bool dipping = false;
     switch (_phase) {
-        case Phase::Idle:
-            bright = maxOf(falling, idleBright(in, inPhase, floor));  // the fall from before meets the rise
+        case Phase::Idle: {
+            const float idle = idleBright(in, inPhase, floor, dipping);
+            // The fall from before meets the rise; the dip before the call goes under both.
+            bright = dipping ? idle : maxOf(falling, idle);
             break;
+        }
         case Phase::Heard:
             bright = maxOf(falling, heardBright(in, inPhase));
             break;
@@ -145,6 +159,6 @@ NodeLight::Hsb NodeLight::update(const Input& in) {
     }
     _last.hueDeg = mixHue(static_cast<float>(_values.hueLow), static_cast<float>(_values.hueHigh), t);
     _last.sat = pct(_values.satPct);
-    _last.bright = _values.enabled ? clamp01(maxOf(bright, floor)) : 0.0f;
+    _last.bright = _values.enabled ? clamp01(dipping ? bright : maxOf(bright, floor)) : 0.0f;
     return _last;
 }

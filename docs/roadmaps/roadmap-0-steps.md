@@ -617,6 +617,12 @@ substeps marked "on site" wait for those days.
         12 V), the light sequence by radio ok on each, trill-taper-rise kept (stored=5). bench/sessions/2026-12-08-
         nodecheck-one-r2 .. -r7. SELFTEST external skipped throughout (one board on at a time). Lesson: the amp check
         needs the 12 V on, not USB alone.
+        2026-12-08, seven in a layout on one 12 V string (R1 at the end, R2/R3, R4/R5, R6/R7 left and right, 1.5 m
+        or less; supply limit 3 A): the loop watchdog (4adbcf13, src/app/LoopWatchdog.h) checked on R7 by OTA with
+        the OTA_TEST_HANG image: back on its previous image 17 s into a boot at about 20 s after the hang image's
+        start (the watchdog; the OTA deadline would have been 60 s). Then NET * OTA: all seven on 4adbcf13, confirmed.
+        R1 (on dd22ab0a, stored=1 stale=1) reset, trill-taper-rise applied and saved: every node PARAM load stored=5
+        applied=5 stale=0 invalid=0.
    30.2 trill-taper-rise stored on every board by PARAM SAVE (survives every reflash); the check per board is
         `NET * PARAM LOAD` (stored=N, the same N everywhere, stale=0 invalid=0). The lines: notes_manual.md, "The
         tryout setup".

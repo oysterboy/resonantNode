@@ -5,7 +5,7 @@
   Layers    docs/notes_manual.md, section "Where a value comes from: the settings layers", rendered as it stands
   Defaults  every shipped detection.* / behavior.* / output.* value from tools/bench/presets/glide.preset, joined with
             what each does from the guide's "Param reference (Node)" tables; each group most-used first (the more
-            presets change a param, the higher; a value the tryout nodes store counts as used; ties keep the table's order)
+            In play presets change a param, the higher; a value the tryout nodes store first; ties keep the table's order)
   Presets   the guide's "In play" line pinned on top in its order, then every other preset, last changed first (git);
             each marked against glide; the guide's "Key switches" line pins those params on top of their group
 
@@ -135,13 +135,21 @@ for line in section(guide, "### Param reference (Node)"):
 glide_sets = read_preset("glide")[2]
 shipped = dict(glide_sets)
 table_order = {p: i for i, p in enumerate(what)}
+at = next(i for i, x in enumerate(guide) if x.startswith("- In play:"))
+inplay_line = guide[at]
+for x in guide[at + 1:]:
+    if not x.startswith("  "):
+        break
+    inplay_line += " " + x.strip()
+inplay = re.findall(r"`([^`]+)` \(([^)]+)\)", inplay_line)
+roles = dict(inplay)
 preset_files = sorted(f[:-7] for f in os.listdir(DIR) if f.endswith(".preset"))
-changed_by = {}
-for n in preset_files:
-    if n != "glide":
+changed_by = {}  # param -> the In play presets that set it away from the shipped value
+for n, _ in inplay:
+    if n != "glide" and os.path.exists(os.path.join(DIR, n + ".preset")):
         for p, v in read_preset(n)[2]:
             if shipped.get(p, {"output.silent": "0"}.get(p)) != v:
-                changed_by[p] = changed_by.get(p, 0) + 1
+                changed_by.setdefault(p, []).append(n)
 layer_sec = section(guide, LAYERS)
 start = next((i for i, x in enumerate(layer_sec) if x.startswith("On the seven tryout nodes")), len(layer_sec))
 tryout_par = " ".join(next(iter([layer_sec[start:][:k] for k, x in enumerate(layer_sec[start:] + [""]) if not x.strip()])))
@@ -161,14 +169,14 @@ for mod, title in groups:
     paths = [p for p, _ in glide_sets if p.startswith(mod + ".")]
     paths += [p for p in per_node if p.startswith(mod + ".")]
     paths.sort(key=lambda p: (keys.index(p) if p in keys else len(keys),
-                              -(changed_by.get(p, 0) + (100 if p in stored else 0)), table_order.get(p, 999)))
+                              -(len(changed_by.get(p, [])) + (100 if p in stored else 0)), table_order.get(p, 999)))
     rows = []
     for p in paths:
         w, unit, acts = what.get(p, ("", "", ""))
         val = shipped.get(p, per_node.get(p, ""))
         use = "; ".join(x for x in ["key switch" if p in keys else "",
                                     "stored on the tryout nodes" if p in stored else "",
-                                    "%d presets" % changed_by[p] if changed_by.get(p) else ""] if x)
+                                    "in play: " + ", ".join(changed_by[p]) if changed_by.get(p) else ""] if x)
         rows.append('<tr><td class="path">%s</td><td class="val">%s</td><td class="unit">%s</td><td class="use">%s</td>'
                     '<td>%s%s</td></tr>' % (e(p.split(".", 1)[1]), e(val), inline(unit), e(use), inline(w),
             ' <span class="cond">%s</span>' % inline(acts) if acts and acts != "yes" else ""))
@@ -177,14 +185,6 @@ for mod, title in groups:
                           '</section>' % (mod, e(title), "".join(rows)))
 
 # Presets: every file, marked against glide.
-at = next(i for i, x in enumerate(guide) if x.startswith("- In play:"))
-inplay_line = guide[at]
-for x in guide[at + 1:]:
-    if not x.startswith("  "):
-        break
-    inplay_line += " " + x.strip()
-inplay = re.findall(r"`([^`]+)` \(([^)]+)\)", inplay_line)
-roles = dict(inplay)
 
 
 def last_change(n):

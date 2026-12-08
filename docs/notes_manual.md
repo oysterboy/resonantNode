@@ -537,7 +537,8 @@ last changed first). Edit this line when the room's choice changes.
 
 The cheatsheet's Defaults tab orders each group by use: the key switches below first, in this order (each turns a
 whole part of the behavior or the sound on or off, so it matters even when no preset changes it), then a param that
-more presets change, or that the tryout nodes store; ties keep the param reference's order.
+the tryout nodes store, then one that more of the In play presets change (the other presets do not count); ties
+keep the param reference's order.
 
 - Key switches: `behavior.band_per_node`, `behavior.call_enabled`, `behavior.chain_length`, `output.silent`,
   `output.hop_enabled`, `output.idle_announce_enabled`

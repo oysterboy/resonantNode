@@ -522,7 +522,8 @@ NET replies the first `--boards` board prints; a Node there also sends `NET * RB
 ## Where a value comes from: the settings layers (2026-12-08)
 
 Every Node value (`detection.*`, `behavior.*`, `output.*`, `light.*`, `node.*`) is set by five layers; the higher
-one wins. The cheatsheet artifact is made from this section: change it here first.
+one wins. The cheatsheet (claude.ai/artifact/Fdrih48KvvqwU23Qcdk4Ki) is made from this section: change it here
+first, then republish the page.
 
 | Layer | Set by | Where | Lasts |
 |---|---|---|---|

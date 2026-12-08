@@ -612,6 +612,11 @@ substeps marked "on site" wait for those days.
         include/wifi_secrets.h, so R3-R7, flashed the same day, likely need one USB flash too before OTA reaches them.
         2026-12-08: the twelve LED strips checked one by one on R2 (LIGHT alt by radio); R2 on 12 V: 68 mA dark, 156 mA
         alt, 256 mA full white. The nodes run on 12 V (decisions/2026-12-08-nodes-on-12-v.md).
+        2026-12-08, in their cases: R3-R7 USB-flashed (e241894d, the code of e7728e58, OTA credentials in), R2 already
+        on it; nodecheck_one 23 / 23 on each (R7's first SELFTEST failed amp unstable on USB power alone, steady on
+        12 V), the light sequence by radio ok on each, trill-taper-rise kept (stored=5). bench/sessions/2026-12-08-
+        nodecheck-one-r2 .. -r7. SELFTEST external skipped throughout (one board on at a time). Lesson: the amp check
+        needs the 12 V on, not USB alone.
    30.2 trill-taper-rise stored on every board by PARAM SAVE (survives every reflash); the check per board is
         `NET * PARAM LOAD` (stored=N, the same N everywhere, stale=0 invalid=0). The lines: notes_manual.md, "The
         tryout setup".

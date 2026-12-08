@@ -526,7 +526,7 @@ writes every detection.*, behavior.* and output.* value a board holds, without i
 new preset: capture the running setup before trying another. A preset that needs a newer image says so in its
 description.
 
-`glide` is the reference: the complete setup of the shipped field (68 params, 24 of them detection, the trill and the
+`glide` is the reference: the complete setup of the shipped field (69 params, 24 of them detection, the trill and the
 idle lead-in off, BEH-010 at the bin grid; brought up to the code by hand 2026-12-08), so
 `nodepreset.py glide ...` restores any board after another preset. Keep it complete: when a default changes in the
 code, change `glide.preset` in the same commit, and a preset that differs from it on a detection param says so in its

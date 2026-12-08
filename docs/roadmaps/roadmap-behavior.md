@@ -166,13 +166,16 @@ node can listen on its own base note.
 3. Listening: the Node places the window at the base note itself, not at 2500 + k x 250; detection unchanged.
 4. Option A, a wider window: one bin (250 Hz) more on each side, so neighbours always hear each other somewhere.
    Cost: more room noise in the window, above all with a trill-only call (shape check off): a noise check.
-5. Option B, drift toward heard: on each answer the position moves one 50 Hz step toward the heard call's lowest
-   bin as this node measured it (its own grid; the side is known, not the exact pitch). Today's glide moves a bin.
+5. Option B, a finer drift toward heard: today each answer moves the base one bin (250 Hz) toward the heard call
+   (BEH-009's glide); with B it moves one 50 Hz step toward the heard call's lowest bin as this node measured it
+   (its own grid; the side is known, not the exact pitch).
 ```
 
 Settings (Behavior owns the position, so behavior.*; none of it belongs in a call preset):
 `behavior.base_step_hz` (250 = today, 50 = the fine grid), `behavior.listen_widen_bins` (0 = today, 1 = option A),
-`behavior.drift_step_hz` (0 = no drift; the step toward the heard call, option B). The sound-only stopgap
+`behavior.drift_step_hz` (the step toward the heard call per answer: 250 = today's glide of one bin, 50 = option B,
+0 = none). Today's other moves stay: the jump at an idle call when nothing was heard since the last (wander) and
+the scatter at rest. The sound-only stopgap
 `output.fine_step_hz` / `output.fine_steps` (259f87d6) goes when this lands.
 
 Known cost: two nodes' grids differ by up to 125 Hz, where a call arrives ~4 dB weaker (the 64-sample window's loss

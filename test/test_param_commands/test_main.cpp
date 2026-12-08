@@ -73,9 +73,9 @@ void tearDown() {}
 void test_bindings_register_every_field_once() {
     param::ParamRegistry r = makeRegistry();
     TEST_ASSERT_EQUAL_UINT32(
-        12 + 23,
-        r.count());  // detection 12 + behavior 23 (the old rest triggers and scalar_min_strength retired 2026-11-06;
-                     // base_step_hz, listen_widen_bins, drift_step_hz added 2026-12-08, BEH-010)
+        12 + 24,
+        r.count());  // detection 12 + behavior 24 (the old rest triggers and scalar_min_strength retired 2026-11-06;
+        // base_step_hz, listen_widen_bins, drift_step_hz added 2026-12-08, BEH-010; answer_reach_hz BEH-011)
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_onset_threshold"));
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_max_gap_ms"));
     TEST_ASSERT_NOT_NULL(r.find("behavior.rest_ms"));

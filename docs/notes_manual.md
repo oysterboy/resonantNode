@@ -170,8 +170,9 @@ table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-par
 | `band_range_low_hz`, `band_range_high_hz` | the range the windows sit on | Hz | cond.: `band_per_node` 1 |
 | `base_scatter_bins` | how far the base moves at a rest (0 = anywhere) | bins | cond.: `band_per_node` 1 |
 | `base_step_hz` | the positions' grid (BEH-010): 250 = a bin, as before; 50 = base notes 50 Hz apart, the window and the call placed on the node's own note | Hz | cond.: `band_per_node` 1 |
-| `listen_widen_bins` | the window one or two bins (250 Hz each) wider on each side than the node's own call (BEH-010; 0 = as before) | bins | cond.: `band_per_node` 1 |
+| `listen_widen_bins` | the window one to three bins (250 Hz each) wider on each side than the node's own call, held to what the bank's 8 bins leave (BEH-010; 0 = as before) | bins | cond.: `band_per_node` 1 |
 | `drift_step_hz` | the step toward the heard call per answer (250 = a bin, as before; 50 = BEH-010's creep; 0 = none) | Hz | cond.: `band_per_node` 1 |
+| `answer_reach_hz` | answer only a train that starts within this many Hz of the own note; one further out in the window still counts toward the level (BEH-011: the window counts the field, the reach decides the answer; 125 = the own 250 Hz slot only; 0 = no limit, the default). `RB STATUS` counts them as `behavior.out_of_reach` | Hz | cond.: `band_per_node` 1 |
 
 `output.*` and `node.*`: the sound and the node's own switches.
 

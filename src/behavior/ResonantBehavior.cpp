@@ -228,6 +228,10 @@ ResonantBehavior::BehaviorDecision ResonantBehavior::handleOccurrenceVerdict(con
         // Hard pause: a busy network is not answered (rest decision, 2026-10-17).
         setDecision(BehaviorDecision::Resting);
         _counts.blockedResting++;
+    } else if (!withinReach(result)) {
+        // BEH-011: counted above, not answered; it neither starts an answer nor makes a waiting one yield.
+        setDecision(BehaviorDecision::OutOfReach);
+        _counts.outOfReach++;
     } else if (_state == State::Chirping) {
         setDecision(BehaviorDecision::OutputBusy);
         _counts.blockedOutputBusy++;
@@ -725,6 +729,8 @@ const char* ResonantBehavior::behaviorDecisionName(BehaviorDecision decision) {
             return "yielded";
         case BehaviorDecision::RestLevel:
             return "rest_level";
+        case BehaviorDecision::OutOfReach:
+            return "out_of_reach";
     }
 
     return "unknown";
@@ -790,6 +796,15 @@ void ResonantBehavior::setBaseGrid(uint32_t lowHz, uint32_t spacingHz, uint32_t 
 
 // A seed wraps around the positions the range has, so any seed is a valid start and a random one is spread over the
 // whole range whatever its width (clamped, every seed past the top piled onto the highest position).
+bool ResonantBehavior::withinReach(const detection::OccurrenceVerdict& verdict) const {
+    if (_config.answerReachHz == 0 || _base.count == 0 || verdict.primaryLowestBinHz == 0) {
+        return true;
+    }
+    const uint32_t own = baseHz();
+    const uint32_t heard = verdict.primaryLowestBinHz;
+    return (heard > own ? heard - own : own - heard) <= _config.answerReachHz;
+}
+
 void ResonantBehavior::seedBaseBin(uint32_t bin) {
     _base.bin = _base.count == 0 ? 0 : bin % _base.count;
 }
@@ -891,6 +906,7 @@ BehaviorStatus ResonantBehavior::status(unsigned long now) const {
     st.level = level(now);
     st.declinedByLevel = _counts.declinedByLevel;
     st.yielded = _counts.yielded;
+    st.outOfReach = _counts.outOfReach;
     st.lastRestReasonName = behaviorDecisionName(_rest.lastReason);
     st.blockedResting = _counts.blockedResting;
     st.patternsReceived = _counts.patternsReceived;

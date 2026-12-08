@@ -185,6 +185,35 @@ at half a bin). Gate: host tests (positions, window placement, drift step); on t
 nodes against the 2026-12-08 maps, and 20 min of loud noise with option A on and grain15 (false calls). Then a
 decision file (amends 2026-10-31-bands-per-node.md).
 
+2026-12-08 evening, seven nodes, grain15, chain length 200 then 50 (bench/sessions/2026-12-08-field-observe): with
+widen 1 and drift 50 the field pulls into one cluster within 150 Hz in 1-14 min, at a different place each reseed, then
+stands still; with widen 0 several small groups form only where random jumps land close, no drift. Both are characters
+of the field, not a right and a wrong: the widening stays an option, chosen for the room. Next: the noise gate (20 min
+loud, widen 1 against widen 0, grain15; bench/sessions/2026-12-08-noise-widen), since the tryout nodes store widen 1.
+
+### BEH-011 - count the field wide, answer only near the own note
+
+Status: PARTIAL. Planned and built 2026-12-08 as an option (owner: "do noise run, then build split"); `behavior.answer_reach_hz`, 0 = off; host tests in test_behavior_base. Open: the field simulation, the room.
+
+Why: one window does three jobs today: every valid call in it raises the level, may be answered, and pulls the base.
+A node in a group counts the same calls as its neighbours, so their levels run together and the group rests and
+scatters as one (2026-12-08, the reseed rounds). Splitting the jobs lets the level count the wider field while the
+answer stays local: rests line up across groups, separate groups keep separate notes.
+
+```text
+1. Count: as today, every valid train heard in the listening window raises the level (the window is
+   behavior.listen_widen_bins wide around the own note; the bank holds 8 bins, so at most +-875 Hz for a
+   one-pitch call).
+2. Answer: only a train whose lowest bin lies within behavior.answer_reach_hz of the node's own base note;
+   one further out is counted, noted as heard, and not answered (decision out_of_reach). 0 = no limit (today).
+3. Drift: unchanged, it follows the answers (the glide happens on an own answer toward the base last heard).
+```
+
+Detection unchanged: the verdict already carries where the train was heard (primaryLowestBinHz); whether it counts or
+is answered is Behavior's decision (myspec.md: Detection produces facts, Behavior decides). Gate: host tests (reach
+in and out, level counted either way, 0 = today); the field simulation with a wide window and a narrow reach; then
+the room, chain length 50, against the 2026-12-08 rounds (do rests line up across groups?).
+
 ## Current focus
 
 ```text

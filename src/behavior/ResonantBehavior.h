@@ -41,6 +41,8 @@ public:
         DeclinedByLevel,
         Yielded,
         RestLevel,
+        // BEH-011: a train heard (and counted toward the level) too far from the own note to be answered.
+        OutOfReach,
     };
     // A uniform draw in [0, bound); the Arduino random() on the board, a scripted source in the host tests.
     using RandomFn = uint32_t (*)(uint32_t bound);
@@ -71,6 +73,9 @@ public:
     // The base's position in Hz (lowHz + bin x spacing); 0 without a grid.
     uint32_t baseHz() const { return _base.lowHz + _base.bin * _base.spacingHz; }
     void seedBaseBin(uint32_t bin);
+    // BEH-011: whether a heard train starts within answerReachHz of the own base note (true with the reach 0 or
+    // without a grid, as before the split).
+    bool withinReach(const detection::OccurrenceVerdict& verdict) const;
     uint32_t baseBin() const { return _base.bin; }
     // Read-only, for the light: how many bases, the base last heard (-1 none), and the idle wait running (from, due;
     // nextAt 0 when none is scheduled). The idle call may still be held past the due time by the blocks in canIdle().
@@ -302,6 +307,7 @@ private:
         unsigned long emitted = 0;
         unsigned long declinedByLevel = 0;
         unsigned long yielded = 0;
+        unsigned long outOfReach = 0;
     };
     Counters _counts = {};
 

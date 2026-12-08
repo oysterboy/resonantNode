@@ -170,6 +170,7 @@ void Node::printRbStatus(const char* line) {
     printKeyValue("behavior.level", b.level);
     printKeyValue("behavior.declined", b.declinedByLevel);
     printKeyValue("behavior.yielded", b.yielded);
+    printKeyValue("behavior.out_of_reach", b.outOfReach);
     printKeyValue("behavior.base_bin", b.baseBin);
     printKeyValue("behavior.base_heard", b.baseHeard);
     printKeyValue("behavior.base_glides", b.baseGlides);

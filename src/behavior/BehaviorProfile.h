@@ -81,6 +81,9 @@ struct BehaviorGateConfig {
     uint32_t baseStepHz = 250;
     uint32_t listenWidenBins = 0;
     uint32_t driftStepHz = 250;
+    // BEH-011: answer only a train whose lowest bin lies within this many Hz of the own base note; one further out
+    // still raises the level (the window counts the field, the reach decides the answer). 0 = no limit, as before.
+    uint32_t answerReachHz = 0;
 };
 
 // What the Node ships with: the field's settings of the 2026-11-05 overnight run, confirmed by the owner as the

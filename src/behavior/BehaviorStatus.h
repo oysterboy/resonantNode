@@ -52,6 +52,8 @@ struct BehaviorStatus {
     unsigned long level = 0;
     unsigned long declinedByLevel = 0;
     unsigned long yielded = 0;
+    // BEH-011: trains counted but not answered, too far from the own note.
+    unsigned long outOfReach = 0;
     // BEH-009: the base bin played, the base last heard (-1 none), glides and scatters so far.
     unsigned long baseBin = 0;
     long baseHeard = -1;

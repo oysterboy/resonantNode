@@ -267,6 +267,45 @@ void test_seed_wraps_around_the_positions() {
     TEST_ASSERT_EQUAL_UINT32(2700, b.baseHz());
 }
 
+// BEH-011: the window counts the field, the reach decides the answer. A node on 3000 with a 125 Hz reach counts a
+// train at 3250 toward its level but does not answer it; one on its own note it answers; reach 0 answers both.
+namespace {
+ResonantBehavior makeReach(uint32_t reachHz) {
+    BehaviorGateConfig cfg = answerEvery();
+    cfg.bandPerNode = true;
+    cfg.baseStepHz = 50;
+    cfg.driftStepHz = 50;
+    cfg.listenWidenBins = 1;
+    cfg.answerReachHz = reachHz;
+    cfg.levelMax = 10;
+    cfg.startChancePct = 100;
+    cfg.answerJitterMs = 0;
+    ResonantBehavior b = make(cfg, 0);
+    b.setBaseGrid(2500, 50, 21, 1, 250, 1);
+    b.seedBaseBin(10);  // 3000, window 2750-3250
+    return b;
+}
+}  // namespace
+
+void test_out_of_reach_is_counted_not_answered() {
+    ResonantBehavior b = makeReach(125);
+    TEST_ASSERT_EQUAL(Decision::OutOfReach, b.handleOccurrenceVerdict(train(1000, 3250), 1000));
+    TEST_ASSERT_EQUAL_UINT32(1, b.level(1000));
+    TEST_ASSERT_EQUAL_UINT32(1, b.status(1000).outOfReach);
+    b.update(1100);
+    TEST_ASSERT_FALSE(b.shouldStartChirp());
+    TEST_ASSERT_EQUAL(Decision::ConsumedPattern, b.handleOccurrenceVerdict(train(2000, 3000), 2000));
+    TEST_ASSERT_EQUAL_UINT32(2, b.level(2000));
+    b.update(2100);
+    TEST_ASSERT_TRUE(b.shouldStartChirp());
+}
+
+void test_reach_zero_answers_the_whole_window() {
+    ResonantBehavior b = makeReach(0);
+    TEST_ASSERT_EQUAL(Decision::ConsumedPattern, b.handleOccurrenceVerdict(train(1000, 3250), 1000));
+    TEST_ASSERT_EQUAL_UINT32(0, b.status(1000).outOfReach);
+}
+
 void test_fine_positions_drift_a_step_toward_the_heard_call() {
     ResonantBehavior b = makeFine(50, 1, 5);  // 2750, window 2500-3000
     TEST_ASSERT_EQUAL_UINT32(2750, b.baseHz());
@@ -302,6 +341,8 @@ int main(int, char**) {
     RUN_TEST(test_band_per_node_reads_the_sender_from_lowest_and_highest);
     RUN_TEST(test_band_per_node_wanders_only_when_alone);
     RUN_TEST(test_seed_wraps_around_the_positions);
+    RUN_TEST(test_out_of_reach_is_counted_not_answered);
+    RUN_TEST(test_reach_zero_answers_the_whole_window);
     RUN_TEST(test_fine_positions_drift_a_step_toward_the_heard_call);
     RUN_TEST(test_fine_drift_size_and_off);
     RUN_TEST(test_fine_defaults_are_the_bin_grid);

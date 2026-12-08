@@ -306,6 +306,36 @@ void test_reach_zero_answers_the_whole_window() {
     TEST_ASSERT_EQUAL_UINT32(0, b.status(1000).outOfReach);
 }
 
+// BEH-012: with the hold-off at 100 a waiting answer is dropped when another node's answer arrives first; one out of
+// reach does not count as an answer to this call; at 0 the answer stays (the level's yield alone).
+void test_hold_off_drops_a_waiting_answer() {
+    BehaviorGateConfig cfg = answerEvery();
+    cfg.bandPerNode = true;
+    cfg.baseStepHz = 50;
+    cfg.listenWidenBins = 1;
+    cfg.answerReachHz = 125;
+    cfg.holdOffPct = 100;
+    cfg.waitAfterHeardMs = 1500;
+    ResonantBehavior b = make(cfg, 0);
+    b.setBaseGrid(2500, 50, 21, 1, 250, 1);
+    b.seedBaseBin(10);  // 3000
+    TEST_ASSERT_EQUAL(Decision::ConsumedPattern, b.handleOccurrenceVerdict(train(1000, 3000), 1000));
+    TEST_ASSERT_EQUAL(Decision::OutOfReach, b.handleOccurrenceVerdict(train(1500, 3250), 1500));
+    TEST_ASSERT_EQUAL(Decision::Yielded, b.handleOccurrenceVerdict(train(2000, 3000), 2000));
+    TEST_ASSERT_EQUAL_UINT32(1, b.status(2000).heldOff);
+    b.update(2600);
+    TEST_ASSERT_FALSE(b.shouldStartChirp());
+
+    cfg.holdOffPct = 0;
+    ResonantBehavior c = make(cfg, 0);
+    c.setBaseGrid(2500, 50, 21, 1, 250, 1);
+    c.seedBaseBin(10);
+    c.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    TEST_ASSERT_EQUAL(Decision::AlreadyScheduled, c.handleOccurrenceVerdict(train(2000, 3000), 2000));
+    c.update(2600);
+    TEST_ASSERT_TRUE(c.shouldStartChirp());
+}
+
 void test_fine_positions_drift_a_step_toward_the_heard_call() {
     ResonantBehavior b = makeFine(50, 1, 5);  // 2750, window 2500-3000
     TEST_ASSERT_EQUAL_UINT32(2750, b.baseHz());
@@ -343,6 +373,7 @@ int main(int, char**) {
     RUN_TEST(test_seed_wraps_around_the_positions);
     RUN_TEST(test_out_of_reach_is_counted_not_answered);
     RUN_TEST(test_reach_zero_answers_the_whole_window);
+    RUN_TEST(test_hold_off_drops_a_waiting_answer);
     RUN_TEST(test_fine_positions_drift_a_step_toward_the_heard_call);
     RUN_TEST(test_fine_drift_size_and_off);
     RUN_TEST(test_fine_defaults_are_the_bin_grid);

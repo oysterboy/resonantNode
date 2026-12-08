@@ -73,6 +73,9 @@ inline void describeParams(ParamRegistry& registry, BehaviorGateConfig& b) {
     // BEH-011: how far from the own note a heard train may start and still be answered (0 = no limit).
     registry.addUInt32(ParamId::Behavior_AnswerReachHz, ModuleId::Behavior, "behavior.answer_reach_hz",
                        &b.answerReachHz, 0U, 2000U);
+    // BEH-012: the chance a waiting answer is dropped when another node answers first (0 = off).
+    registry.addUInt32(ParamId::Behavior_HoldOffPct, ModuleId::Behavior, "behavior.hold_off_pct", &b.holdOffPct, 0U,
+                       100U);
 }
 
 }  // namespace param

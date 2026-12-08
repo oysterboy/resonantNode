@@ -308,6 +308,7 @@ private:
         unsigned long declinedByLevel = 0;
         unsigned long yielded = 0;
         unsigned long outOfReach = 0;
+        unsigned long heldOff = 0;
     };
     Counters _counts = {};
 

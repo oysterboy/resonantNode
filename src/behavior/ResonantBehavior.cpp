@@ -238,6 +238,14 @@ ResonantBehavior::BehaviorDecision ResonantBehavior::handleOccurrenceVerdict(con
     } else if (_state == State::Refractory) {
         setDecision(BehaviorDecision::RefractoryAfterEmit);
         _counts.blockedRefractory++;
+    } else if (_state == State::HeardPattern && _config.holdOffPct > 0 && _random(100U) < _config.holdOffPct) {
+        // BEH-012, the hold-off: another node answered first (a train within reach while this answer waits), so this
+        // one drops its own: call and response instead of several answering one call at once.
+        _state = State::Idle;
+        _heard = {};
+        setDecision(BehaviorDecision::Yielded);
+        _counts.yielded++;
+        _counts.heldOff++;
     } else if (_state == State::HeardPattern && drawsChance && !drawUnderP()) {
         // The yield: another train came while this node's answer waits; it keeps the answer with p.
         _state = State::Idle;
@@ -907,6 +915,7 @@ BehaviorStatus ResonantBehavior::status(unsigned long now) const {
     st.declinedByLevel = _counts.declinedByLevel;
     st.yielded = _counts.yielded;
     st.outOfReach = _counts.outOfReach;
+    st.heldOff = _counts.heldOff;
     st.lastRestReasonName = behaviorDecisionName(_rest.lastReason);
     st.blockedResting = _counts.blockedResting;
     st.patternsReceived = _counts.patternsReceived;

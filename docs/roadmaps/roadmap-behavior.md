@@ -216,8 +216,9 @@ the room, chain length 50, against the 2026-12-08 rounds (do rests line up acros
 
 ### BEH-012 - hold off when another node answers first: call and response instead of talking over
 
-Status: PLANNED (owner 2026-12-08: "curious what happens if nodes hold off playing if they detect another matching
-chirp; could be more call and response instead of ins Wort fallen").
+Status: PARTIAL. Built 2026-12-08 as an option, `behavior.hold_off_pct` (0 = off); host test in test_behavior_base.
+Open: the room with the field timeline. (Owner 2026-12-08: "curious what happens if nodes hold off playing if they detect another matching
+chirp; could be more call and response instead of ins Wort fallen".)
 
 Why: every node that hears a call draws its own answer delay (0..behavior.answer_spread_ms, 1 s shipped) and plays
 unless it yields. The yield exists (BEH-008): a train heard while an answer waits keeps the answer with the level's

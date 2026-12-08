@@ -84,6 +84,9 @@ struct BehaviorGateConfig {
     // BEH-011: answer only a train whose lowest bin lies within this many Hz of the own base note; one further out
     // still raises the level (the window counts the field, the reach decides the answer). 0 = no limit, as before.
     uint32_t answerReachHz = 0;
+    // BEH-012: the chance in % that a waiting answer is dropped when another train within reach is heard (another
+    // node answered first). 0 = only the level's yield, as before; 100 = always.
+    uint32_t holdOffPct = 0;
 };
 
 // What the Node ships with: the field's settings of the 2026-11-05 overnight run, confirmed by the owner as the

@@ -173,6 +173,7 @@ table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-par
 | `listen_widen_bins` | the window one to three bins (250 Hz each) wider on each side than the node's own call, held to what the bank's 8 bins leave (BEH-010; 0 = as before) | bins | cond.: `band_per_node` 1 |
 | `drift_step_hz` | the step toward the heard call per answer (250 = a bin, as before; 50 = BEH-010's creep; 0 = none) | Hz | cond.: `band_per_node` 1 |
 | `answer_reach_hz` | answer only a train that starts within this many Hz of the own note; one further out in the window still counts toward the level (BEH-011: the window counts the field, the reach decides the answer; 125 = the own 250 Hz slot only; 0 = no limit, the default). `RB STATUS` counts them as `behavior.out_of_reach` | Hz | cond.: `band_per_node` 1 |
+| `hold_off_pct` | the chance a waiting answer is dropped when another train within reach is heard meanwhile: another node answered first, so this one keeps quiet (BEH-012: call and response instead of several answering at once; 0 = off, the default, only the level's yield). Works best with a wider `answer_spread_ms` (2-3 s), since a train is heard only after it ends. `RB STATUS` counts them as `behavior.held_off` | % | yes, while an answer waits (`wait_after_heard_ms` plus the spread) |
 
 `output.*` and `node.*`: the sound and the node's own switches.
 
@@ -545,7 +546,7 @@ writes every detection.*, behavior.* and output.* value a board holds, without i
 new preset: capture the running setup before trying another. A preset that needs a newer image says so in its
 description.
 
-`glide` is the reference: the complete setup of the shipped field (69 params, 24 of them detection, the trill and the
+`glide` is the reference: the complete setup of the shipped field (70 params, 24 of them detection, the trill and the
 idle lead-in off, BEH-010 at the bin grid; brought up to the code by hand 2026-12-08), so
 `nodepreset.py glide ...` restores any board after another preset. Keep it complete: when a default changes in the
 code, change `glide.preset` in the same commit, and a preset that differs from it on a detection param says so in its

@@ -260,6 +260,7 @@ enum class ParamId : uint16_t {
     Behavior_ListenWidenBins,
     Behavior_DriftStepHz,
     Behavior_AnswerReachHz,
+    Behavior_HoldOffPct,
 };
 
 }  // namespace param

@@ -161,6 +161,9 @@ def main():
                     "has steps); band: every node listens on the whole window (band_per_node 0, detection.band_*)")
     ap.add_argument("--pitches", action="store_true",
                     help="with --listen band: one block per pitch of the window, the player pinned to it")
+    ap.add_argument("--listen-windows", default="",
+                    help="with --listen band --pitches: the listeners' windows, low-high comma-separated, each run "
+                    "against every pitch of --window (the player keeps --window as its band); rows <window>@<Hz>~L<lw>")
     ap.add_argument("--rescore", action="store_true", help="re-classify the block logs in --out, no boards touched")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -245,6 +248,12 @@ def main():
 
     if a.pitches and a.listen != "band":
         sys.exit("--pitches needs --listen band: with a band per node the player's base wanders while unheard")
+    # The listening window as its own axis (2026-12-08, owner: node x node x emit pitch x listening window). In band mode
+    # the player's pitch comes from its own detection.band_* and rotation, so it keeps --window while the listeners get
+    # a window of their own.
+    lwins = [w for w in a.listen_windows.split(",") if w] or [None]
+    if lwins != [None] and not (a.pitches and a.listen == "band"):
+        sys.exit("--listen-windows needs --listen band --pitches")
     block = 0
     rounds = [(w, r) for w in windows for r in range(a.rounds)]
     for window, r in rounds:
@@ -254,15 +263,19 @@ def main():
             _, cmds = nodepreset.read_preset(call)
             steps = int(next((c.split()[-1] for c in cmds if c.startswith("PARAM SET output.hop_steps ")), "1"))
             bases = (int(hi) - int(lo)) // BIN_HZ + 1 - (steps - 1) if a.pitches else 1
-            for b in range(bases):
+            for b, lw in [(b, lw) for b in range(bases) for lw in lwins]:
                 at = "%s@%d" % (window, int(lo) + b * BIN_HZ) if a.pitches else window
+                at += "~L%s" % lw if lw else ""
+                llo, lhi = lw.split("-") if lw else (lo, hi)
                 for player in [n for n in nodes if n not in a.listen_only.split(",")]:
                     listeners = [n for n in nodes if n != player]
                     block += 1
                     say("block %d round %d: %s, %s plays to %s, window %s-%s Hz%s" % (
                         block, r + 1, call, player, ",".join(listeners), lo, hi, ", pitch %s Hz" % at.split("@")[1] if a.pitches
                         else ""))
-                    send(cmds + listen_cmds(a.listen, lo, hi) + ["PARAM SET node.radio_log 20", "RB log full"], nodes)
+                    send(cmds + listen_cmds(a.listen, lo, hi) + ["PARAM SET node.radio_log 20", "RB log full"], [player])
+                    send(cmds + listen_cmds(a.listen, llo, lhi) + ["PARAM SET node.radio_log 20", "RB log full"],
+                         listeners)
                     send(["PARAM SET output.silent 1"], listeners)
                     # The base is re-seeded only when the rotation changes: a detour, so a base that glided toward
                     # what the node heard as listener is reset even when the rotation stays the same.
@@ -285,7 +298,8 @@ def write_summary(out, tally, reasons):
         w = csv.writer(f)
         w.writerow(["window", "call", "direction", "calls", "heard", "heard_pct", "range95", "detected", "invalid", "dismissed",
                     "missed", "stray", "reasons"])
-        for (window, call, d), c in sorted(tally.items(), key=lambda kv: (int(kv[0][0].split("-")[0]), int((kv[0][0] + "@0").split("@")[1]), kv[0][1:])):
+        for (window, call, d), c in sorted(tally.items(), key=lambda kv: (int(kv[0][0].split("-")[0]), int(re.match(r"\d+", (kv[0][0] + "@0").split("@")[1]).group(0)),
+                                                       kv[0][0], kv[0][1:])):
             n = c["heard"] + c["detected"] + c["invalid"] + c["dismissed"] + c["missed"]
             lo, hi = wilson(c["heard"], n)
             top = "; ".join("%s x%d" % (k, v) for k, v in reasons[(window, call, d)].most_common(4))

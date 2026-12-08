@@ -4,8 +4,10 @@
 
   Layers    docs/notes_manual.md, section "Where a value comes from: the settings layers", rendered as it stands
   Defaults  every shipped detection.* / behavior.* / output.* value from tools/bench/presets/glide.preset, joined with
-            what each does from the guide's "Param reference (Node)" tables
-  Presets   every tools/bench/presets/*.preset, each marked against glide
+            what each does from the guide's "Param reference (Node)" tables; each group most-used first (the more
+            presets change a param, the higher; a value the tryout nodes store counts as used; ties keep the table's order)
+  Presets   the guide's "In play" line pinned on top in its order, then every other preset, last changed first (git);
+            each marked against glide
 
 The guide and the preset files are the source (the guide wins); rebuild and republish the page after either changes.
 Published as claude.ai/artifact/Fdrih48KvvqwU23Qcdk4Ki.
@@ -20,8 +22,6 @@ GUIDE = "docs/notes_manual.md"
 DIR = "tools/bench/presets"
 LAYERS = "## Where a value comes from: the settings layers"
 OUT = sys.argv[1]
-ORDER = ["trill-taper-glide-grain15", "trill-taper-rise", "glide", "trill-taper-glide-risefall",
-         "trill-taper-glide-riseclear", "trill-taper-glide", "trill-taper"]
 e = html.escape
 
 
@@ -134,6 +134,18 @@ for line in section(guide, "### Param reference (Node)"):
                 m.group(2).strip(), m.group(3).strip(), m.group(4).strip())
 glide_sets = read_preset("glide")[2]
 shipped = dict(glide_sets)
+table_order = {p: i for i, p in enumerate(what)}
+preset_files = sorted(f[:-7] for f in os.listdir(DIR) if f.endswith(".preset"))
+changed_by = {}
+for n in preset_files:
+    if n != "glide":
+        for p, v in read_preset(n)[2]:
+            if shipped.get(p) != v:
+                changed_by[p] = changed_by.get(p, 0) + 1
+layer_sec = section(guide, LAYERS)
+start = next((i for i, x in enumerate(layer_sec) if x.startswith("On the seven tryout nodes")), len(layer_sec))
+tryout_par = " ".join(next(iter([layer_sec[start:][:k] for k, x in enumerate(layer_sec[start:] + [""]) if not x.strip()])))
+stored = set(re.findall(r"`((?:behavior|output|detection|light)\.[a-z_]+)[ `]", tryout_par))
 per_node = {"output.hop_rotation": "per node (roster)", "output.silent": "0"}
 groups = [("behavior", "How the node answers and calls"), ("output", "The call's sound"),
           ("detection", "What counts as a call (tuning, a pass of its own)")]
@@ -141,22 +153,44 @@ default_blocks = []
 for mod, title in groups:
     paths = [p for p, _ in glide_sets if p.startswith(mod + ".")]
     paths += [p for p in per_node if p.startswith(mod + ".")]
+    paths.sort(key=lambda p: (-(changed_by.get(p, 0) + (100 if p in stored else 0)), table_order.get(p, 999)))
     rows = []
     for p in paths:
         w, unit, acts = what.get(p, ("", "", ""))
         val = shipped.get(p, per_node.get(p, ""))
-        rows.append('<tr><td class="path">%s</td><td class="val">%s</td><td class="unit">%s</td><td>%s%s</td></tr>' % (
-            e(p.split(".", 1)[1]), e(val), inline(unit), inline(w),
+        use = ("stored on the tryout nodes" if p in stored else "") + (
+            ("; " if p in stored else "") + "%d presets" % changed_by[p] if changed_by.get(p) else "")
+        rows.append('<tr><td class="path">%s</td><td class="val">%s</td><td class="unit">%s</td><td class="use">%s</td>'
+                    '<td>%s%s</td></tr>' % (e(p.split(".", 1)[1]), e(val), inline(unit), e(use), inline(w),
             ' <span class="cond">%s</span>' % inline(acts) if acts and acts != "yes" else ""))
     default_blocks.append('<section class="mod"><h3><code>%s.*</code> %s</h3><div class="tw"><table class="defaults">'
-                          '<tr><th>param</th><th>shipped</th><th>unit</th><th>what it does</th></tr>%s</table></div>'
+                          '<tr><th>param</th><th>shipped</th><th>unit</th><th>used by</th><th>what it does</th></tr>%s</table></div>'
                           '</section>' % (mod, e(title), "".join(rows)))
 
 # Presets: every file, marked against glide.
-names = [n for n in ORDER if os.path.exists(os.path.join(DIR, n + ".preset"))]
-names += sorted(f[:-7] for f in os.listdir(DIR) if f.endswith(".preset") and f[:-7] not in names)
-cards = []
-for n in names:
+at = next(i for i, x in enumerate(guide) if x.startswith("- In play:"))
+inplay_line = guide[at]
+for x in guide[at + 1:]:
+    if not x.startswith("  "):
+        break
+    inplay_line += " " + x.strip()
+inplay = re.findall(r"`([^`]+)` \(([^)]+)\)", inplay_line)
+roles = dict(inplay)
+
+
+def last_change(n):
+    out = subprocess.run(["git", "log", "-1", "--format=%cI", "--", os.path.join(DIR, n + ".preset")],
+                         capture_output=True, text=True).stdout.strip()
+    return out or "9999 not committed"
+
+
+changed = {n: last_change(n) for n in preset_files}
+pinned = [n for n, _ in inplay if n in changed]
+rest = sorted((n for n in preset_files if n not in roles), key=lambda n: (changed[n], n), reverse=True)
+names = pinned + rest
+
+
+def card(n):
     pwhat, notes, sets, other = read_preset(n)
     full = n == "glide"
     rows = []
@@ -176,11 +210,14 @@ for n in names:
     detnote = ("" if full else '<p class="det">Detection changes: %s</p>' % ", ".join(
         "<code>%s</code> %s" % (e(p.split(".", 1)[1]), e(v)) for p, v in det) if det
         else '<p class="det none">No detection changes.</p>')
-    cards.append('<details class="preset" id="p-%s"><summary><span class="pname">%s</span>%s<span class="pwhat">%s</span>'
-                 '</summary><div class="pbody">%s%s<pre class="code">python tools/bench/nodepreset.py %s --gateway E0=COMx '
-                 '--targets &lt;all&gt;</pre><div class="tw"><table>%s</table></div></div></details>' % (
-                     e(n), e(n), '<span class="chip">shipped, written out</span>' if full else "", e(pwhat),
-                     "".join('<p class="note">%s</p>' % e(x) for x in notes), detnote, e(n), "".join(rows)))
+    return ('<details class="preset" id="p-%s"><summary><span class="pname">%s</span>%s<span class="when">changed %s</span>'
+            '<span class="pwhat">%s</span></summary><div class="pbody">%s%s<pre class="code">python tools/bench/nodepreset.py'
+            ' %s --gateway E0=COMx --targets &lt;all&gt;</pre><div class="tw"><table>%s</table></div></div></details>' % (
+                e(n), e(n), '<span class="chip">%s</span>' % e(roles[n]) if n in roles else "", e(changed[n][:10]),
+                e(pwhat), "".join('<p class="note">%s</p>' % e(x) for x in notes), detnote, e(n), "".join(rows)))
+
+
+cards = ['<h3>In play</h3>'] + [card(n) for n in pinned] + ['<h3>All others, last changed first</h3>'] + [card(n) for n in rest]
 
 commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 
@@ -246,6 +283,9 @@ pre.code { margin: 0; background: var(--surface); border: 1px solid var(--line);
 .tag.diff { color: var(--diff); background: var(--diff-soft); }
 .tag.new { color: var(--new); background: var(--new-soft); }
 .foot { font-size: .8rem; color: var(--muted); }
+.when { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+td.use { color: var(--muted); font-size: .8rem; }
+#presets h3 { margin-top: 8px; }
 </style>
 
 <main>

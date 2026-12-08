@@ -528,6 +528,15 @@ idle lead-in off, BEH-010 at the bin grid; brought up to the code by hand 2026-1
 code, change `glide.preset` in the same commit, and a preset that differs from it on a detection param says so in its
 own comments.
 
+In play: the presets that matter now, pinned at the top of the cheatsheet's Presets tab in this order (the rest follow,
+last changed first). Edit this line when the room's choice changes.
+
+- In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `trill-taper-rise` (safety fallback),
+  `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)
+
+The cheatsheet's Defaults tab orders each group by use: a param that more presets change, or that the tryout nodes
+store, comes first; ties keep the param reference's order.
+
 ## The tryout setup (2026-12-12 / 12-13)
 
 Owner 2026-12-07 (issue #102): every node on the one `esp32dev-lr2` image, one call stored on every board, the

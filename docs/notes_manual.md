@@ -138,124 +138,69 @@ through `tools/logging/`; do not change these headers as a side effect of other 
 
 ### Param reference (Node)
 
-
-
 What each param does, its unit and when it acts. Values are not copied here: `PARAM DUMP` on the board shows them,
-
-the sites are listed above. Paths renamed on 2026-11-06 are mapped in
-
-`docs/decisions/2026-11-06-param-review-owner-answers.md`; a `PARAM SET` with an old path answers `unknown_param`.
+the sites are listed above, and `tools/bench/presets/glide.preset` writes out every shipped `detection.*`,
+`behavior.*` and `output.*` value (the cheatsheet's Defaults tab, "Where a value comes from" below, joins it with this
+table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-param-review-owner-answers.md`; a
+`PARAM SET` with an old path answers `unknown_param`.
 
 **cond.** means the param acts only in the setting named.
 
-
-
 `behavior.*`: how the node answers and calls.
 
-
-
 | path | what it does | unit | acts |
-
 |---|---|---|---|
-
 | `wait_after_heard_ms` | fixed wait before an answer | ms | yes |
-
 | `answer_spread_ms` | a random 0..x added to that wait, shrinking with the level (`spread_shrinks`) | ms | cond.: `chain_length` > 0 |
-
 | `spread_shrinks` | the spread shrinks as the level rises; 0 keeps the full window | bool | cond.: `chain_length` > 0 |
-
 | `after_own_deaf_ms` | detection deaf while the own sound plays, plus this | ms | yes |
-
 | `after_own_tail_ms` | detection deaf for the room's tail after the own sound | ms | yes |
-
 | `after_own_no_answer_ms` | after the own sound, heard trains count but are not answered | ms | yes |
-
 | `call_enabled` | the node calls on its own after a silence | bool | yes |
-
 | `call_after_silence_ms` | the silence before the own call | ms | yes |
-
 | `call_after_silence_spread_ms` | plus or minus a random amount on that | ms | yes |
-
 | `call_blocked_after_heard_ms` | no own call this soon after hearing a train | ms | yes |
-
 | `call_blocked_after_own_ms` | no own call this soon after the own sound | ms | yes |
-
 | `chain_length` | events (heard trains plus own sounds) until the rest; 0 switches the level automaton off | count | yes |
-
 | `level_fall_ms` | the level drops by 1 per this much silence | ms | cond.: `chain_length` > 0 |
-
 | `start_chance_pct` | chance of answering the first train in a quiet field; it rises evenly to 100 % | % | yes (0 = 1 in `chain_length`) |
-
 | `plateau_pct` | the chance reaches 100 % after this share of the ramp, certain beyond | % | cond.: `start_chance_pct` > 0 |
-
 | `rest_ms` | the pause at the top of the level | ms | cond.: `chain_length` > 0 |
-
 | `band_per_node` | each node its own window on the range, so the windows differ per node | bool | yes |
-
 | `band_range_low_hz`, `band_range_high_hz` | the range the windows sit on | Hz | cond.: `band_per_node` 1 |
-
 | `base_scatter_bins` | how far the base moves at a rest (0 = anywhere) | bins | cond.: `band_per_node` 1 |
-
 | `base_step_hz` | the positions' grid (BEH-010): 250 = a bin, as before; 50 = base notes 50 Hz apart, the window and the call placed on the node's own note | Hz | cond.: `band_per_node` 1 |
-
 | `listen_widen_bins` | the window one or two bins (250 Hz each) wider on each side than the node's own call (BEH-010; 0 = as before) | bins | cond.: `band_per_node` 1 |
-
 | `drift_step_hz` | the step toward the heard call per answer (250 = a bin, as before; 50 = BEH-010's creep; 0 = none) | Hz | cond.: `band_per_node` 1 |
-
-
 
 `output.*` and `node.*`: the sound and the node's own switches.
 
-
-
 | path | what it does | unit | acts |
-
 |---|---|---|---|
-
 | `output.hop_enabled` | the signal is the climbing train (else the plain pattern) | bool | yes |
-
 | `output.hop_rotation` | the start base from the roster | index | yes |
-
 | `output.hop_pulse_ms` | one step's length | ms | yes |
-
 | `output.hop_gap_ms` | silence between steps (0 = one glide) | ms | yes |
-
 | `output.hop_steps` | steps per signal | count | yes |
-
 | `output.hop_trill_pulses`, `output.hop_trill_gap_ms` | pulses on the base pitch before the climb (up to 12), each as long as a step and followed by the trill gap; the climb keeps `hop_gap_ms` (a cricket-like trill before the glide; 0 pulses = the plain train; shortened if a call would pass 6 s) | count, ms | yes |
-
 | `output.broadband_level`, `output.broadband_scope`, `output.broadband_low_hz` | a click of high-passed noise at the start of the pulses so people can place the call (docs/research/broadband-localizable-call.md): level in percent of the tone's peak (0 = off, the output is then unchanged; the tone gives up 20 log10(1 + level) dB of headroom, 3.5 dB at 50), scope 0 = every pulse and 1 = the trill's only, the click above low_hz (default 6500, above the detection window; a window that reaches it needs a higher corner) | %, 0/1, Hz | yes, from the next call |
-| `output.trill_fade_ms`, `output.trill_droop_hz`, `output.trill_swell_pulses` | the trill's pulses shaped like a field cricket's (src/output/TrillShape.h; preset fieldcricket): a raised-cosine fade in and out at each end of a trill pulse (held to half the pulse), a pitch fall across each pulse centred on its bin (held to 400 Hz), the first pulses growing from half level to full; each 0 = off, all 0 = the plain trill. `output.trill_shape_scope` decides where the shape reaches: 0 the trill's pulses only (the climb plain), 1 the climb's steps too, 2 the climb's steps the pitch fall only, no fades (they stay gapless) | ms, Hz, pulses, 0-2 | yes, from the next call |
+| `output.trill_fade_ms`, `output.trill_droop_hz`, `output.trill_swell_pulses`, `output.trill_shape_scope` | the trill's pulses shaped like a field cricket's (src/output/TrillShape.h; preset fieldcricket): a raised-cosine fade in and out at each end of a trill pulse (held to half the pulse), a pitch fall across each pulse centred on its bin (held to 400 Hz), the first pulses growing from half level to full; each 0 = off, all 0 = the plain trill. `output.trill_shape_scope` decides where the shape reaches: 0 the trill's pulses only (the climb plain), 1 the climb's steps too, 2 the climb's steps the pitch fall only, no fades (they stay gapless) | ms, Hz, pulses, 0-2 | yes, from the next call |
 | `output.trill_pulse_end_ms`, `output.trill_pulse_jitter_ms` | the trill's pulse lengths (src/output/TrillShape.h; presets trillramp-up, trillramp-down, trillrand): the last trill pulse's length, the ones between stepping from `hop_pulse_ms` to it; each trill pulse varied at random by up to the jitter; held to 5-60 ms, each 0 = off. The call's length changes with them, so a preset keeps it inside the detector's 450 ms. The climb keeps `hop_pulse_ms` | ms, ms | yes, from the next call |
-
 | `output.idle_announce_hz`, `output.idle_announce_ms` | the call's lead-in tone and its length (0 Hz = none) | Hz, ms | yes |
 | `output.idle_announce_end_hz` | 0: the lead-in is one steady tone; else it glides from `idle_announce_hz` to this over its length (OUT-008: a falling sweep below every listening window) | Hz | yes |
 | `output.fine_step_hz`, `output.fine_steps` | the call's fine pitch, sound only: `fine_steps` positions `fine_step_hz` apart, centred on the bin (50 / 3: -50, 0, +50 Hz); the base note drifts one step up or down at each idle call; the listeners keep their 250 Hz bins, so an offset is heard a little weaker (0 / 1 = off, the default; 2026-12-08) | Hz, count | yes |
 | `output.idle_announce_enabled` | 0 (default since 2026-12-08): the idle call is the call alone, the same train an answer plays, announced by the light's dip (`light.idle_dip_ms`); 1: the lead-in sweep and its gap first | 0/1 | yes |
-
 | `output.silent` | outputs off, detection keeps running | bool | yes |
-
 | `node.radio_enabled` | the radio at boot | bool | yes, read at boot |
-
 | `node.radio_log` | console lines per second mirrored to the radio, 0 off | lines/s | yes |
 
-
-
 `detection.*` is tuning, a pass of its own: `scalar_onset_threshold` and `scalar_release_threshold` (a sound starts
-
 above, ends below), `scalar_cooldown_ms`, `scalar_min_duration_ms` / `scalar_max_duration_ms` (allowed length, 0 =
-
 no limit), `scalar_release_debounce_ms`, `scalar_max_gap_ms`, `scalar_min_release_coverage_ms` and
-
 `scalar_min_longest_island_ms` (time above release, summed and longest), `scalar_min_peak_strength`, the two
-
 switches `scalar_require_min_strength` and `scalar_require_carrier_quality` (each turns its limits on), `band_low_hz`
-
 / `band_high_hz` (the shared band; the window rules while `behavior.band_per_node` is 1), `amp_medium` and
-
 `contrast_medium` (the inspectors' limits), and `shape_*` (the climb the hop train must show).
-
-
 
 ### Apply points, in boot order
 
@@ -522,7 +467,8 @@ NET replies the first `--boards` board prints; a Node there also sends `NET * RB
 ## Where a value comes from: the settings layers (2026-12-08)
 
 Every Node value (`detection.*`, `behavior.*`, `output.*`, `light.*`, `node.*`) is set by five layers; the higher
-one wins. The cheatsheet (claude.ai/artifact/Fdrih48KvvqwU23Qcdk4Ki) is made from this section: change it here
+one wins. The cheatsheet (claude.ai/artifact/Fdrih48KvvqwU23Qcdk4Ki; tabs Layers, Defaults, Presets) is built from this
+section, the param reference and the preset files by `python tools/bench/cheatsheet.py <out.html>`: change it here
 first, then republish the page.
 
 | Layer | Set by | Where | Lasts |

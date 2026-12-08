@@ -492,7 +492,7 @@ substeps marked "on site" wait for those days.
         performance).
    24.2 Presets as files: tools/bench/presets/*.preset (calm, cricket, deep, glide, low, lowwindow), applied by USB
         or radio with tools/bench/nodepreset.py (--capture writes a board's setup as a preset; glide is R1's field of
-        2026-11-16), tools/bench/presetpage.py builds the page; the glide preset turns the trill off. A preset is
+        2026-11-16), tools/bench/presetpage.py builds the page (since 2026-12-08 the cheatsheet's Presets tab, tools/bench/cheatsheet.py); the glide preset turns the trill off. A preset is
         params only: what it changes goes through PARAM SET, no new code path. glide.preset is the reference
         setup, complete (50 params, 24 detection) and kept in the tree: applying it puts any board back, and a
         change to a default is made in the code and in glide.preset in the same commit.

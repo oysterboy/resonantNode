@@ -17,3 +17,8 @@ Later the same day, R6 on USB power alone (owner): the light sequence by radio s
 the idle sound stuck; COM3 streamed the reply's last line ("cap_ma=550 scale_pct=100") at ~1 MB in 2 s, more than
 the 115200 baud link carries, so the board and its USB bridge were browned out, not running firmware. An earlier
 run on USB alone reset R6 at LIGHT 100 (uptime 13 s after). Not a board fault: the light and the amp need the 12 V.
+
+After a full power-off, R6 on the 12 V lab supply plus USB: the light sequence by radio answered ok at every step,
+uptime rising throughout (81 s after alt, 89 s after LIGHT 100, 102 s after auto and RB CALL): no reset. The owner
+saw the light ok. Before the power-off, adding the 12 V to the stuck board did not free it; it drew over 330 mA at
+12 V (R2 at full white: 256 mA), the amp most likely still playing.

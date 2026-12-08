@@ -510,7 +510,9 @@ Rules that follow:
 On the seven tryout nodes since 2026-12-08 (decisions/2026-12-08-grain15-stored-rise-fallback.md), layer 3 holds
 `trill-taper-glide-grain15`, `light.hue_high 200`, `behavior.base_step_hz 50`, `behavior.drift_step_hz 50`,
 `behavior.listen_widen_bins 1` and a random `output.hop_rotation` per node (14 values each). The safety fallback
-`trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call.
+`trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call. Live on top of that since
+2026-12-08 20:12, not stored: `behavior.chain_length 50` (rests about four times as often); the whole live state is the
+preset `tryout_chirp_rc1`.
 
 ## Presets: named setups as files (2026-11-16)
 
@@ -532,7 +534,8 @@ own comments.
 In play: the presets that matter now, pinned at the top of the cheatsheet's Presets tab in this order (the rest follow,
 last changed first). Edit this line when the room's choice changes.
 
-- In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `trill-taper-rise` (safety fallback),
+- In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `tryout_chirp_rc1` (the room's live state
+  2026-12-08 evening: grain15, 50 Hz positions, chain length 50), `trill-taper-rise` (safety fallback),
   `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)
 
 The cheatsheet's Defaults tab orders each group by use: the key switches below first, in this order (each turns a

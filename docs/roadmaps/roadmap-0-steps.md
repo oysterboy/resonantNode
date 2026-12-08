@@ -630,7 +630,10 @@ substeps marked "on site" wait for those days.
         saved with hue_high 200 and BEH-010's 50 Hz positions (bench/sessions/2026-12-08-field-observe).
    30.3 Switching in the room, Thu / Fri: trill-taper-glide-grain15 and trill-taper-glide-risefall by
         nodepreset.py through the gateway, back with `NET * PARAM LOAD` (the same section); since grain15 is
-        stored, the fallback is the trill-taper-rise preset sent live. The radio path is the
+        stored, the fallback is the trill-taper-rise preset sent live. 2026-12-08 evening: ten reseeds with the stored
+        state, one cluster within 150 Hz in 8 of 9 finished rounds, at a different place each time (2650-3300 Hz), 1-14 min
+        to settle (bench/sessions/2026-12-08-field-observe); then chain length 50 live and the room's state captured as the
+        preset tryout_chirp_rc1. The radio path is the
         one hearingtest.py used on the line nights (2026-11-20 .. 11-22, four nodes); not yet run on all nodes.
         The second call is the one with the trill, the taper and the rise but no grain (owner 2026-12-07; #102 named
         it trill-taper-risefall, which no preset is): trill-taper-glide-risefall, not run on the line nights.

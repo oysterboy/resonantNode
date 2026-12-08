@@ -214,6 +214,32 @@ is answered is Behavior's decision (myspec.md: Detection produces facts, Behavio
 in and out, level counted either way, 0 = today); the field simulation with a wide window and a narrow reach; then
 the room, chain length 50, against the 2026-12-08 rounds (do rests line up across groups?).
 
+### BEH-012 - hold off when another node answers first: call and response instead of talking over
+
+Status: PLANNED (owner 2026-12-08: "curious what happens if nodes hold off playing if they detect another matching
+chirp; could be more call and response instead of ins Wort fallen").
+
+Why: every node that hears a call draws its own answer delay (0..behavior.answer_spread_ms, 1 s shipped) and plays
+unless it yields. The yield exists (BEH-008): a train heard while an answer waits keeps the answer with the level's
+chance p, so it drops it with 1 - p. With a start chance of 85-100 % p is close to 1 and almost nobody yields: several
+neighbours answer one call at once. A hold-off makes the first answer win: the others hear it and drop theirs, so one
+voice answers, the next answers that one, and a chain becomes a passed-on call.
+
+```text
+1. Hold-off: a node with an answer waiting that hears a matching train drops its answer with
+   behavior.hold_off_pct (0 = today's yield by p only, 100 = always). Matching: within behavior.answer_reach_hz of
+   its own note (BEH-011), or any train in the window with the reach 0.
+2. Timing: a train is heard only when it has ended (the verdict comes when the inspection window is complete,
+   a grain15 call ~375 ms plus the room tail), so an answer that starts within that time of another cannot hear
+   it. The spread decides how many collide: a wider behavior.answer_spread_ms (2-3 s) gives the first answer
+   room to be heard. Spread and hold-off are tried together.
+3. The level still counts every train, so the rest and the chain length keep working.
+```
+
+Gate: host tests (a waiting answer dropped on a matching train, kept on one out of reach, 0 = today); the field
+simulation (answers per call, chain length); in the room with the field timeline: answers per call falling toward 1,
+chains passing between nodes instead of bursts.
+
 ## Current focus
 
 ```text

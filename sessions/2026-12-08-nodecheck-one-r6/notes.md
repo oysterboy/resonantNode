@@ -12,3 +12,8 @@ since the repeat a minute later had none. Boot baseline active after 5.7 s.
 
 Light by radio after the check, every step answered ok: off; red, green, blue at 60 %; alt; LIGHT 100; auto;
 RB CALL (queued, played).
+
+Later the same day, R6 on USB power alone (owner): the light sequence by radio stopped answering after LIGHT alt;
+the idle sound stuck; COM3 streamed the reply's last line ("cap_ma=550 scale_pct=100") at ~1 MB in 2 s, more than
+the 115200 baud link carries, so the board and its USB bridge were browned out, not running firmware. An earlier
+run on USB alone reset R6 at LIGHT 100 (uptime 13 s after). Not a board fault: the light and the amp need the 12 V.

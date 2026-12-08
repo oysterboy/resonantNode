@@ -137,6 +137,8 @@ private:
     void syncBaseBin();                  // Behavior's base grid and, when output.hop_rotation changed, its seed
     NodeSignalComposer::BandGrid bandGrid() const;  // FreqBandStream's applied grid (call after applyBandParams())
     NodeSignalComposer::BandGrid trainGrid() const;  // the base's grid: bandGrid(), or the range with a band per node
+    NodeSignalComposer::BandGrid callGrid() const;  // trainGrid() starting on the base's note (the call is base 0)
+    uint32_t listenWidenBins(uint32_t callBins) const;  // behavior.listen_widen_bins, held to the bank
     void printHopShape(const OutputRequest& request);
     void printSignalConfig();
     void printHopGapCheck();  // RB hop_check: output.hop_* against detection.scalar_*

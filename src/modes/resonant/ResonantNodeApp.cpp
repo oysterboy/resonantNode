@@ -532,9 +532,13 @@ void Node::applyBandParams() {
         const uint32_t steps =
             _composer.values().hopSteps < grid.bins ? _composer.values().hopSteps : static_cast<uint32_t>(grid.bins);
         if (steps > 0) {
+            // On the node's own base note, which BEH-010 may put between two bins of the range, widened by
+            // listenWidenBins() bins on each side.
+            const uint32_t widen = listenWidenBins(steps);
+            const uint32_t base = _behavior.baseHz();
             NetworkBand window;
-            window.lowHz = grid.lowHz + _behavior.baseBin() * grid.spacingHz;
-            window.highHz = window.lowHz + (steps - 1) * grid.spacingHz;
+            window.lowHz = base > widen * grid.spacingHz ? base - widen * grid.spacingHz : grid.spacingHz;
+            window.highHz = base + (steps - 1 + widen) * grid.spacingHz;
             window.applyTo(_freqBandStream);
             return;
         }
@@ -550,13 +554,18 @@ void Node::applyBandParams() {
 // Runs with applyBandParams(), every loop pass: a few compares.
 void Node::syncBaseBin() {
     const NodeSignalComposer::BandGrid grid = trainGrid();
-    const uint32_t bases = grid.bins > 0 ? static_cast<uint32_t>(_composer.maxBaseBin(grid) + 1) : 0U;
+    const uint32_t bins = grid.bins > 0 ? static_cast<uint32_t>(_composer.maxBaseBin(grid) + 1) : 0U;
     uint32_t windowBins = 0;
+    uint32_t step = grid.spacingHz;
     if (_activeBehaviorProfile.bandPerNode) {
         windowBins =
             _composer.values().hopSteps < grid.bins ? _composer.values().hopSteps : static_cast<uint32_t>(grid.bins);
+        // BEH-010: positions behavior.base_step_hz apart over the same span (a bin = BEH-009's grid).
+        const uint32_t s = _activeBehaviorProfile.baseStepHz;
+        step = s > 0 && s < grid.spacingHz ? s : grid.spacingHz;
     }
-    _behavior.setBaseGrid(grid.lowHz, grid.spacingHz, bases, windowBins);
+    const uint32_t bases = bins > 0 ? (bins - 1) * grid.spacingHz / step + 1 : 0U;
+    _behavior.setBaseGrid(grid.lowHz, step, bases, windowBins, grid.spacingHz, listenWidenBins(windowBins));
     // One train as a verdict reads it: the train plus the room tail the hop-gap contract allows (the 165 ms train
     // read up to 214 ms at 100 cm; the 75 ms glide ~82 ms on the desk, decisions/2026-11-05-short-glide-signal.md).
     // Behavior counts a merged chord in this unit (review 2026-11-05 M1).
@@ -569,6 +578,29 @@ void Node::syncBaseBin() {
         _baseCount = bases;
         _baseSeeded = true;
     }
+}
+
+// The window's widening (behavior.listen_widen_bins, BEH-010) with a band per node, held to what the bank holds next
+// to the call's own bins.
+uint32_t Node::listenWidenBins(uint32_t callBins) const {
+    if (!_activeBehaviorProfile.bandPerNode || callBins == 0) {
+        return 0;
+    }
+    const uint32_t room = callBins < FreqBandStream::kMaxBandBins
+        ? static_cast<uint32_t>((FreqBandStream::kMaxBandBins - callBins) / 2)
+        : 0U;
+    const uint32_t widen = _activeBehaviorProfile.listenWidenBins;
+    return widen < room ? widen : room;
+}
+
+// The grid the call is composed on: the train's grid moved to start on the base's note, so the call is base 0 of it
+// (BEH-010 positions sit between the range's bins; on a bin grid this is the same train as base n of trainGrid()).
+NodeSignalComposer::BandGrid Node::callGrid() const {
+    NodeSignalComposer::BandGrid grid = trainGrid();
+    if (_behavior.baseCount() > 0) {
+        grid.lowHz = _behavior.baseHz();
+    }
+    return grid;
 }
 
 // The hop train's grid is the detector's (NodeSignalComposer::gridOf reads FreqBandStream as applied).
@@ -854,9 +886,8 @@ void Node::startEmission(unsigned long now) {
     // The request from Behavior's ask, the band grid and output.* (NodeSignalComposer): a heard
     // pattern is answered with the hop train, the idle call is announcement, gap, then the call. SoundOutput plays
     // it; own-emit suppression covers its span.
-    OutputRequest request =
-        _composer.compose(trainGrid(), chirpPattern,
-                          _behavior.signalShape() == ResonantBehavior::SignalShape::NetworkSignal, _behavior.baseBin());
+    OutputRequest request = _composer.compose(
+        callGrid(), chirpPattern, _behavior.signalShape() == ResonantBehavior::SignalShape::NetworkSignal, 0);
     // The fine pitch (output.fine_*): the base note drifts one fine step up or down at each idle call, turning back
     // at the ends (owner 2026-12-08: "base notes 50 apart, and drift by 50 each"); answers keep it. The bins, the
     // rise and the listening window stay on the 250 Hz grid.

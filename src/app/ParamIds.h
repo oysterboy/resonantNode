@@ -255,6 +255,10 @@ enum class ParamId : uint16_t {
     // The call's fine pitch offset (sound only): step in Hz and the number of fine positions. Appended.
     Output_FineStepHz,
     Output_FineSteps,
+    // BEH-010: the positions' grid, the listening window's widening, the drift step toward the heard call. Appended.
+    Behavior_BaseStepHz,
+    Behavior_ListenWidenBins,
+    Behavior_DriftStepHz,
 };
 
 }  // namespace param

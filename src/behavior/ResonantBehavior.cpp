@@ -488,8 +488,10 @@ void ResonantBehavior::enterRest(unsigned long untilMs, BehaviorDecision reason)
         if (_config.baseScatterBins == 0) {
             _base.bin = _random(_base.count);
         } else {
-            // 1..k bins up or down, folded back inside the grid.
-            const long step = 1 + static_cast<long>(_random(_config.baseScatterBins));
+            // 1..k bins up or down, folded back inside the grid (in positions: a bin is binHz / spacingHz of them).
+            const uint32_t perBin =
+                _base.spacingHz > 0 && _base.binHz > _base.spacingHz ? _base.binHz / _base.spacingHz : 1U;
+            const long step = 1 + static_cast<long>(_random(_config.baseScatterBins * perBin));
             long bin = static_cast<long>(_base.bin) + (_random(2) == 0 ? step : -step);
             const long top = static_cast<long>(_base.count) - 1;
             bin = bin < 0 ? -bin : (bin > top ? 2 * top - bin : bin);
@@ -770,11 +772,14 @@ void ResonantBehavior::notePatternHeardWhileOutputsOff(const detection::Occurren
     }
 }
 
-void ResonantBehavior::setBaseGrid(uint32_t lowHz, uint32_t spacingHz, uint32_t count, uint32_t windowBins) {
+void ResonantBehavior::setBaseGrid(uint32_t lowHz, uint32_t spacingHz, uint32_t count, uint32_t windowBins,
+                                   uint32_t binHz, uint32_t widenBins) {
     _base.lowHz = lowHz;
     _base.spacingHz = spacingHz;
     _base.count = count;
     _base.windowBins = windowBins;
+    _base.binHz = binHz != 0 ? binHz : spacingHz;
+    _base.widenBins = widenBins;
     if (count == 0) {
         _base.bin = 0;
         _base.heard = -1;
@@ -788,24 +793,34 @@ void ResonantBehavior::seedBaseBin(uint32_t bin) {
 }
 
 // The heard train's lowest bin as a base index on this node's grid. A train that started above the highest base
-// (a sender with more bases, or a cut start) counts as the highest; below the band it is ignored.
+// (a sender with more bases, or a cut start) counts as the highest; below the band it is ignored (shared band) or
+// counts as the lowest (a band per node, whose window may reach below the range).
 void ResonantBehavior::noteHeardBase(const detection::OccurrenceVerdict& verdict) {
-    if (_base.count == 0 || _base.spacingHz == 0 || verdict.primaryLowestBinHz < _base.lowHz) {
+    if (_base.count == 0 || _base.spacingHz == 0) {
+        return;
+    }
+    // No band bins (a plain chirp) say nothing about a position; on the shared band nor does a start below it.
+    if (verdict.primaryLowestBinHz == 0 || (_base.windowBins == 0 && verdict.primaryLowestBinHz < _base.lowHz)) {
         return;
     }
     _base.heardSinceIdle = true;
-    const auto indexOf = [this](uint32_t hz) {
-        return static_cast<long>((hz - _base.lowHz + _base.spacingHz / 2) / _base.spacingHz);
-    };
-    long index = indexOf(verdict.primaryLowestBinHz);
-    if (_base.windowBins > 0 && verdict.primaryHighestBinHz >= _base.lowHz) {
-        // A band per node: a train above this window starts inside it (its lowest bin above the window's bottom);
-        // one below ends inside it, its highest bin under the window's top by as many bins as it sits lower.
-        const long bottom = static_cast<long>(_base.bin);
-        const long top = bottom + static_cast<long>(_base.windowBins) - 1;
-        const long highest = indexOf(verdict.primaryHighestBinHz);
-        index = index > bottom ? index : (highest < top ? bottom - (top - highest) : bottom);
+    // In Hz, the window on this node's own base note: the bins are binHz apart from it, the positions spacingHz.
+    long heardHz = static_cast<long>(verdict.primaryLowestBinHz);
+    if (_base.windowBins > 0 && verdict.primaryHighestBinHz > 0) {
+        // A band per node: a train above the window's bottom starts inside it (its lowest bin is its start); one
+        // reaching below ends inside it, its highest bin as far under the own call's top as it sits lower; one that
+        // fills the window from bottom to top is read as this node's own position.
+        const long bin = static_cast<long>(_base.binHz);
+        const long own = static_cast<long>(baseHz());
+        const long bottom = own - static_cast<long>(_base.widenBins) * bin;
+        const long top = own + static_cast<long>(_base.windowBins + _base.widenBins - 1) * bin;
+        const long callSpan = static_cast<long>(_base.windowBins - 1) * bin;
+        const long highest = static_cast<long>(verdict.primaryHighestBinHz);
+        heardHz = heardHz > bottom ? heardHz : (highest < top ? highest - callSpan : own);
     }
+    const long step = static_cast<long>(_base.spacingHz);
+    const long offset = heardHz - static_cast<long>(_base.lowHz);
+    long index = offset >= 0 ? (offset + step / 2) / step : -((-offset + step / 2) / step);
     const long last = static_cast<long>(_base.count) - 1;
     _base.heard = index < 0 ? 0 : (index > last ? last : index);
 }
@@ -819,11 +834,26 @@ void ResonantBehavior::wanderBase() {
     _base.heardSinceIdle = false;
 }
 
+// One answer's drift toward the base heard: driftStepHz in positions (at least one while it is on), never past it.
+// With a band per node and its own grid; a shared band moves one bin, as BEH-009 does.
 void ResonantBehavior::glideBase() {
     if (!_config.baseGlide || _base.heard < 0 || static_cast<uint32_t>(_base.heard) == _base.bin) {
         return;
     }
-    _base.bin = static_cast<uint32_t>(_base.heard) > _base.bin ? _base.bin + 1 : _base.bin - 1;
+    uint32_t steps = 1;
+    if (_config.bandPerNode && _base.spacingHz > 0) {
+        if (_config.driftStepHz == 0) {
+            return;
+        }
+        steps = (_config.driftStepHz + _base.spacingHz / 2) / _base.spacingHz;
+        steps = steps == 0 ? 1 : steps;
+    }
+    const uint32_t heard = static_cast<uint32_t>(_base.heard);
+    if (heard > _base.bin) {
+        _base.bin = heard - _base.bin > steps ? _base.bin + steps : heard;
+    } else {
+        _base.bin = _base.bin - heard > steps ? _base.bin - steps : heard;
+    }
     _base.glides++;
 }
 

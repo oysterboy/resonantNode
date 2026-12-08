@@ -62,6 +62,14 @@ inline void describeParams(ParamRegistry& registry, BehaviorGateConfig& b) {
                        &b.bandRangeLowHz, 250U, runtime::kMaxToneHz);
     registry.addUInt32(ParamId::Behavior_BandRangeHighHz, ModuleId::Behavior, "behavior.band_range_high_hz",
                        &b.bandRangeHighHz, 250U, runtime::kMaxToneHz);
+    // BEH-010, with a band per node: the positions' grid in Hz (250 = a bin, BEH-009), the window's widening in bins on
+    // each side (the bank holds 8: a 4-step call widened by 2 fills it), the step toward the heard call per answer.
+    registry.addUInt32(ParamId::Behavior_BaseStepHz, ModuleId::Behavior, "behavior.base_step_hz", &b.baseStepHz, 25U,
+                       250U);
+    registry.addUInt32(ParamId::Behavior_ListenWidenBins, ModuleId::Behavior, "behavior.listen_widen_bins",
+                       &b.listenWidenBins, 0U, 2U);
+    registry.addUInt32(ParamId::Behavior_DriftStepHz, ModuleId::Behavior, "behavior.drift_step_hz", &b.driftStepHz, 0U,
+                       1000U);
 }
 
 }  // namespace param

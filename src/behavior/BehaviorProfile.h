@@ -74,6 +74,13 @@ struct BehaviorGateConfig {
     // The range picked by ear (decisions/2026-11-05-short-glide-signal.md).
     uint32_t bandRangeLowHz = 2000;
     uint32_t bandRangeHighHz = 6500;
+    // BEH-010, with a band per node: the positions' grid (baseStepHz apart over the range; a bin, 250, is the grid of
+    // BEH-009), the listening window widened by listenWidenBins bins on each side of the node's own call, and the
+    // step toward the heard call per answer (driftStepHz; 0 = none, a bin = BEH-009's glide). The defaults are
+    // BEH-009's behavior.
+    uint32_t baseStepHz = 250;
+    uint32_t listenWidenBins = 0;
+    uint32_t driftStepHz = 250;
 };
 
 // What the Node ships with: the field's settings of the 2026-11-05 overnight run, confirmed by the owner as the

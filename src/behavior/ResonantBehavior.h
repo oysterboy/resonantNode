@@ -63,8 +63,13 @@ public:
     // scatter at rest) and the Node composes the train from baseBin(). count 0: no base (single-target mode).
     // windowBins: 0 for the shared band (the heard base is the train's lowest bin); n for a band per node, where the
     // listener's window is n bins from its base and a sender below shows only as a highest bin under the window's
-    // top (the bank's peak never lands on a guard bin).
-    void setBaseGrid(uint32_t lowHz, uint32_t spacingHz, uint32_t count, uint32_t windowBins = 0);
+    // top (the bank's peak never lands on a guard bin). spacingHz is the positions' grid; binHz the detector's bin
+    // (0 = spacingHz) and widenBins the window's widening on each side (BEH-010: positions finer than a bin, the
+    // window placed on the node's own base note).
+    void setBaseGrid(uint32_t lowHz, uint32_t spacingHz, uint32_t count, uint32_t windowBins = 0, uint32_t binHz = 0,
+                     uint32_t widenBins = 0);
+    // The base's position in Hz (lowHz + bin x spacing); 0 without a grid.
+    uint32_t baseHz() const { return _base.lowHz + _base.bin * _base.spacingHz; }
     void seedBaseBin(uint32_t bin);
     uint32_t baseBin() const { return _base.bin; }
     // Read-only, for the light: how many bases, the base last heard (-1 none), and the idle wait running (from, due;
@@ -314,6 +319,8 @@ private:
         uint32_t count = 0;
         uint32_t bin = 0;
         uint32_t windowBins = 0;
+        uint32_t binHz = 0;  // the detector's bin (setBaseGrid; the spacing when the grid is a bin)
+        uint32_t widenBins = 0;
         long heard = -1;  // the base last heard, as an index; -1 none since boot or the last scatter
         bool heardSinceIdle = false;
         unsigned long glides = 0;

@@ -150,8 +150,8 @@ jumps at the rest (nodegroup.py reads the base from the emit line's frequencies)
 
 ### BEH-010 - positions on a 50 Hz grid, the listening window on the node's own base note
 
-Status: TODO, planned 2026-12-08 (owner, in the room with seven nodes on grain15). As an option: off keeps BEH-009 as
-it is.
+Status: PARTIAL. Planned and built 2026-12-08 as an option (the defaults are BEH-009's behavior; host tests in
+test_behavior_base). Open: the bench gate below, then a decision on the defaults.
 
 Why: with a band per node the windows sit on the 2500 + k x 250 Hz grid, so a one-pitch call (grain15) has five
 positions and the nodes split into groups that never hear each other (2026-12-08, two groups at 2750 and 3500 within
@@ -170,6 +170,8 @@ node can listen on its own base note.
    (BEH-009's glide); with B it moves one 50 Hz step toward the heard call's lowest bin as this node measured it
    (its own grid; the side is known, not the exact pitch).
 ```
+
+Try it (live, every node): `behavior.base_step_hz 50`, `behavior.drift_step_hz 50`, `behavior.listen_widen_bins 1`.
 
 Settings (Behavior owns the position, so behavior.*; none of it belongs in a call preset):
 `behavior.base_step_hz` (250 = today, 50 = the fine grid), `behavior.listen_widen_bins` (0 = today, 1 = option A),

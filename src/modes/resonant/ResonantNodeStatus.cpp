@@ -17,7 +17,7 @@ void Node::printSignalConfig() {
     const NodeSignalComposer::Values& hop = _composer.values();
     const NodeSignalComposer::BandGrid grid = trainGrid();
     uint32_t hz[8];
-    const size_t n = _composer.hopFrequencies(grid, _behavior.baseBin(), hz, sizeof(hz) / sizeof(hz[0]));
+    const size_t n = _composer.hopFrequencies(callGrid(), 0, hz, sizeof(hz) / sizeof(hz[0]));
     serialOut().print("RB signal band=");
     serialOut().print(_band.lowHz);
     serialOut().print('-');
@@ -191,8 +191,8 @@ void Node::printHopGapCheck() {
         return;
     }
     uint32_t hz[8];
-    const detection::HopTrainShape shape = _composer.trainShape(static_cast<unsigned long>(
-        _composer.hopFrequencies(trainGrid(), _behavior.baseBin(), hz, sizeof(hz) / sizeof(hz[0]))));
+    const detection::HopTrainShape shape = _composer.trainShape(
+        static_cast<unsigned long>(_composer.hopFrequencies(callGrid(), 0, hz, sizeof(hz) / sizeof(hz[0]))));
     const detection::ScalarTransientConfig& sc = _activeDetectionProfile.scalarTransient;
     const detection::HopGapCheck c = detection::checkHopGap(shape, sc);
     serialOut().print("RB hop_check status=");

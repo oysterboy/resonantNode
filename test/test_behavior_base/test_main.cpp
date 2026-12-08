@@ -230,10 +230,70 @@ void test_band_per_node_wanders_only_when_alone() {
     TEST_ASSERT_EQUAL_UINT32(1, b.status(30000).baseWanders);
 }
 
+// BEH-010: positions 50 Hz apart on 2500-3500 (21 for a one-pitch call), the window on the node's own note. The
+// drift toward the heard call is driftStepHz per answer (50: one position), never past it; 0 stops it.
+namespace {
+uint32_t answerToWindow(ResonantBehavior& b, unsigned long now, uint16_t lowestHz, uint16_t highestHz) {
+    detection::OccurrenceVerdict v = train(now, lowestHz);
+    v.primaryHighestBinHz = highestHz;
+    b.handleOccurrenceVerdict(v, now);
+    b.update(now + 100);
+    TEST_ASSERT_TRUE(b.shouldStartChirp());
+    b.notifyChirpStarted(now + 100, 165);
+    b.notifyChirpFinished(now + 265);
+    b.update(now + 265 + 1000);
+    return b.baseBin();
+}
+ResonantBehavior makeFine(uint32_t driftHz, uint32_t widen, uint32_t seed) {
+    BehaviorGateConfig cfg = answerEvery();
+    cfg.bandPerNode = true;
+    cfg.baseStepHz = 50;
+    cfg.driftStepHz = driftHz;
+    cfg.listenWidenBins = widen;
+    ResonantBehavior b = make(cfg, 0);
+    b.setBaseGrid(2500, 50, 21, 1, 250, widen);
+    b.seedBaseBin(seed);
+    return b;
+}
+}  // namespace
+
+void test_fine_positions_drift_a_step_toward_the_heard_call() {
+    ResonantBehavior b = makeFine(50, 1, 5);  // 2750, window 2500-3000
+    TEST_ASSERT_EQUAL_UINT32(2750, b.baseHz());
+    // A caller at 3000 starts inside the window: heard position 10, one 50 Hz step per answer.
+    TEST_ASSERT_EQUAL_UINT32(6, answerToWindow(b, 1000, 3000, 3000));
+    TEST_ASSERT_EQUAL(10, b.status(1000).baseHeard);
+    TEST_ASSERT_EQUAL_UINT32(2800, b.baseHz());
+    TEST_ASSERT_EQUAL_UINT32(7, answerToWindow(b, 4000, 3050, 3050));  // its grid moved with it: 3050 is 2800 + 250
+    // Seen on the window's bottom bin (2550 = 2800 - 250, the widening): the caller sits there, drift down.
+    TEST_ASSERT_EQUAL_UINT32(6, answerToWindow(b, 7000, 2550, 2550));
+    TEST_ASSERT_EQUAL(1, b.status(7000).baseHeard);
+}
+
+void test_fine_drift_size_and_off() {
+    ResonantBehavior big = makeFine(250, 1, 5);  // a bin per answer on the fine grid: 5 positions, not past the heard
+    TEST_ASSERT_EQUAL_UINT32(10, answerToWindow(big, 1000, 3000, 3000));
+    TEST_ASSERT_EQUAL_UINT32(12, answerToWindow(big, 4000, 3100, 3100));  // heard 12, two positions away: stops there
+    ResonantBehavior none = makeFine(0, 1, 5);
+    TEST_ASSERT_EQUAL_UINT32(5, answerToWindow(none, 1000, 3000, 3000));
+    TEST_ASSERT_EQUAL_UINT32(0, none.status(1000).baseGlides);
+}
+
+// The defaults are BEH-009: a bin grid, the window unwidened, a drift of one bin.
+void test_fine_defaults_are_the_bin_grid() {
+    BehaviorGateConfig cfg;
+    TEST_ASSERT_EQUAL_UINT32(250, cfg.baseStepHz);
+    TEST_ASSERT_EQUAL_UINT32(0, cfg.listenWidenBins);
+    TEST_ASSERT_EQUAL_UINT32(250, cfg.driftStepHz);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_band_per_node_reads_the_sender_from_lowest_and_highest);
     RUN_TEST(test_band_per_node_wanders_only_when_alone);
+    RUN_TEST(test_fine_positions_drift_a_step_toward_the_heard_call);
+    RUN_TEST(test_fine_drift_size_and_off);
+    RUN_TEST(test_fine_defaults_are_the_bin_grid);
     RUN_TEST(test_seed_is_clamped_to_the_grid);
     RUN_TEST(test_glide_one_bin_per_answer);
     RUN_TEST(test_heard_base_clamped_and_no_shape_ignored);

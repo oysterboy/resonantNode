@@ -610,6 +610,8 @@ substeps marked "on site" wait for those days.
         2026-12-08 (board): E0 by OTA and R2 by USB on e7728e58 (LIGHT by radio); NET R2 LIGHT alt answered ok,
         14 pixels, 182 mA estimated. R2's image of 2026-12-07 answered OTA with no_credentials: built without
         include/wifi_secrets.h, so R3-R7, flashed the same day, likely need one USB flash too before OTA reaches them.
+        2026-12-08: the twelve LED strips checked one by one on R2 (LIGHT alt by radio); R2 on 12 V: 68 mA dark, 156 mA
+        alt, 256 mA full white. The nodes run on 12 V (decisions/2026-12-08-nodes-on-12-v.md).
    30.2 trill-taper-rise stored on every board by PARAM SAVE (survives every reflash); the check per board is
         `NET * PARAM LOAD` (stored=N, the same N everywhere, stale=0 invalid=0). The lines: notes_manual.md, "The
         tryout setup".

@@ -529,6 +529,11 @@ python tools/bench/fieldtimeline.py record --gateway E0=COMx --nodes <all> --min
 python tools/bench/fieldtimeline.py report bench/sessions/<dir> [--gap 3]
 ```
 
+`compare <dir> <dir> ... [--layout "R1=x,y;..."]` puts the experiments side by side: calls and chains per minute, calls
+and nodes per chain, seconds to the 5th call (how fast a train builds), answers per call and overlaps (talking over),
+rests and moves per node and hour, groups (notes within 250 Hz) and their changes per hour, and with a layout in metres
+the mean distance between consecutive callers and how far a chain reaches from its first caller.
+
 `record` asks one node at a time through the gateway (a live log stream from seven nodes lost most radio frames) and
 asks again from the same seq when a reply came incomplete. It holds the gateway's port: stop it before other runs
 that need it. It writes `events.csv` on the PC's clock (each node's offset from its `now=`), `report.txt` (chains:

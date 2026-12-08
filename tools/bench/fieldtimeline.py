@@ -3,6 +3,7 @@ node at a time through the gateway, on one time axis, with chains and a page.
 
   python tools/bench/fieldtimeline.py record --gateway E0=COM12 --nodes R1,R2,R3,R4,R5,R6,R7 --minutes 30 --out <dir>
   python tools/bench/fieldtimeline.py report <dir>        (again from events.csv, e.g. with another --gap)
+  python tools/bench/fieldtimeline.py compare <dir> <dir> ... [--layout "R1=0.75,0;R2=0,1.2;..."] [--out cmp.txt]
 
 record asks each node in turn `RB EVENTS <next> 64` (NET <node> ...); a reply whose event count does not match is asked
 again from the same seq, so nothing is lost while a node's log (256 events) holds it. Why not a live stream: seven
@@ -182,6 +183,110 @@ def report(d, gap=3.0):
     page(d, rows, nodes, ch)
 
 
+def metrics(rows, gap, layout):
+    """One experiment's numbers: trains (chains, build speed, fullness), talking over, groups, travel."""
+    m = {}
+    if not rows:
+        return m
+    t0, t1 = rows[0]["t"], rows[-1]["t"]
+    mins = max((t1 - t0) / 60.0, 1e-6)
+    nodes = sorted({r["node"] for r in rows})
+    calls = [r for r in rows if r["kind"] in "AI"]
+    m["minutes"] = mins
+    m["calls/min"] = len(calls) / mins
+    m["idle/min"] = sum(1 for c in calls if c["kind"] == "I") / mins
+    ch = chains(calls, gap)
+    med = lambda v: sorted(v)[len(v) // 2] if v else 0
+    p90 = lambda v: sorted(v)[int(len(v) * 0.9)] if v else 0
+    m["chains/min"] = len(ch) / mins
+    m["calls/chain med"] = med([len(c) for c in ch])
+    m["calls/chain p90"] = p90([len(c) for c in ch])
+    m["nodes/chain med"] = med([len({x["node"] for x in c}) for c in ch])
+    m["chain s med"] = med([c[-1]["t"] - c[0]["t"] for c in ch])
+    long5 = [c[4]["t"] - c[0]["t"] for c in ch if len(c) >= 5]
+    m["s to 5th call"] = med(long5)
+    per = []
+    over = 0
+    for i, c in enumerate(calls):
+        per.append(sum(1 for x in calls[i + 1:i + 12] if x["kind"] == "A" and 0 < x["t"] - c["t"] <= 2.0
+                       and x["node"] != c["node"]))
+        if i > 0 and c["t"] - calls[i - 1]["t"] < 0.4 and calls[i - 1]["node"] != c["node"]:
+            over += 1
+    m["answers/call"] = sum(per) / len(per) if per else 0
+    m["calls 2+ answers %"] = 100.0 * sum(1 for x in per if x >= 2) / len(per) if per else 0
+    m["overlap %"] = 100.0 * over / len(calls) if calls else 0
+    m["rests/node/h"] = sum(1 for r in rows if r["kind"] == "R") / len(nodes) / (mins / 60)
+    for how, name in (("g", "glides"), ("w", "wanders"), ("s", "scatters")):
+        m[name + "/node/h"] = sum(1 for r in rows if r["kind"] == "M" and r["how"] == how) / len(nodes) / (mins / 60)
+    # Groups: each node's note from its moves and calls, sampled every 10 s; notes within 250 Hz chain into a group.
+    note, counts, changes, prev = {}, [], 0, None
+    i = 0
+    t = t0
+    while t <= t1:
+        while i < len(rows) and rows[i]["t"] <= t:
+            r = rows[i]
+            if r["kind"] in "AIM" and r["hz"]:
+                note[r["node"]] = r["hz"]
+            i += 1
+        xs = sorted(note.values())
+        g = 0
+        for k, x in enumerate(xs):
+            if k == 0 or x - xs[k - 1] > 250:
+                g += 1
+        if len(note) == len(nodes):
+            counts.append(g)
+            if prev is not None and g != prev:
+                changes += 1
+            prev = g
+        t += 10
+    m["groups mean"] = sum(counts) / len(counts) if counts else 0
+    m["group changes/h"] = changes / (mins / 60)
+    if layout:
+        hops, reach = [], []
+        for c in ch:
+            first = c[0]["node"]
+            far = 0.0
+            for a, b in zip(c, c[1:]):
+                if a["node"] != b["node"] and a["node"] in layout and b["node"] in layout:
+                    hops.append(dist(layout[a["node"]], layout[b["node"]]))
+                if b["node"] in layout and first in layout:
+                    far = max(far, dist(layout[first], layout[b["node"]]))
+            if len(c) > 1:
+                reach.append(far)
+        m["hop m mean"] = sum(hops) / len(hops) if hops else 0
+        m["chain reach m med"] = med(reach)
+    return m
+
+
+def dist(a, b):
+    return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+
+
+def compare(dirs, gap, layout_text, out):
+    layout = {}
+    for part in filter(None, (layout_text or "").split(";")):
+        n, xy = part.split("=")
+        x, y = xy.split(",")
+        layout[n.strip()] = (float(x), float(y))
+    cols = []
+    for d in dirs:
+        cols.append((os.path.basename(os.path.normpath(d)).replace("2026-12-08-timeline-", ""), metrics(load(d), gap,
+                                                                                                     layout)))
+    keys = []
+    for _, m in cols:
+        for k in m:
+            if k not in keys:
+                keys.append(k)
+    w = max(len(k) for k in keys) + 2
+    lines = ["".ljust(w) + "".join(name[:12].rjust(13) for name, _ in cols)]
+    for k in keys:
+        lines.append(k.ljust(w) + "".join(("%.2f" % m.get(k, 0)).rjust(13) for _, m in cols))
+    text = "\n".join(lines)
+    print(text)
+    if out:
+        open(out, "w", encoding="utf-8").write(text + "\n")
+
+
 def colour(hz, lo, hi):
     x = 0 if hi <= lo else (hz - lo) / (hi - lo)
     r, g, b = colorsys.hls_to_rgb(0.62 - 0.62 * x, 0.5, 0.75)
@@ -263,12 +368,19 @@ def main():
     r.add_argument("--quiet-every", type=float, default=0, help="seconds to pause after each round of nodes")
     r.add_argument("--backlog", action="store_true", help="also take what each node logged before the start")
     r.add_argument("--gap", type=float, default=3.0)
+    c = sub.add_parser("compare")
+    c.add_argument("dirs", nargs="+")
+    c.add_argument("--gap", type=float, default=3.0)
+    c.add_argument("--layout", default="", help="node=x,y in metres, ';'-separated")
+    c.add_argument("--out", default="")
     p = sub.add_parser("report")
     p.add_argument("dir")
     p.add_argument("--gap", type=float, default=3.0, help="seconds between calls that end a chain")
     a = ap.parse_args()
     if a.cmd == "record":
         record(a)
+    elif a.cmd == "compare":
+        compare(a.dirs, a.gap, a.layout, a.out)
     else:
         report(a.dir, a.gap)
 

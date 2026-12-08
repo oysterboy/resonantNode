@@ -61,7 +61,8 @@ def on_line(name, line):
         # Another board's line, by radio: only through the gateway (every board on USB prints the same frames).
         who = m.group(1) or m.group(2)
         if name == gateway and who in boards and boards[who]["s"] is None:
-            on_line(who, m.group(3))
+            text = m.group(3)
+            on_line(who, text[6:] if text.startswith("gap=1 ") else text)  # a line cut by a lost frame
         return
     b = boards[name]
     b["seen"] = time.time()
@@ -180,10 +181,16 @@ try:
             except serial.SerialException:
                 pass
         if a.radio and (a.poll or boards[gateway]["mode"] == "node"):
-            try:
-                boards[gateway]["s"].write(("NET * %s\n" % (a.poll or "RB STATUS")).encode())
-            except serial.SerialException:
-                pass
+            # One node at a time: with `NET *` seven nodes answered at once and lost 6-8 of their 9 reply frames
+            # (2026-12-08), the RB STATUS line among them. A reply of 9 frames, one per 150 ms, takes ~1.4 s.
+            for who in [n for n, x in boards.items() if x["s"] is None]:
+                try:
+                    boards[gateway]["s"].write(("NET %s %s\n" % (who, a.poll or "RB STATUS")).encode())
+                except serial.SerialException:
+                    pass
+                time.sleep(1.6)
+                with lock:
+                    render()
         time.sleep(1.0)
         with lock:
             render()

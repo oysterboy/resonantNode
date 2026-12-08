@@ -137,6 +137,16 @@ void test_the_dip_before_the_idle_call_goes_below_the_floor() {
     in.phase = Phase::Emitting;
     c = run(light, in, 11520, 11600);
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 1.0f, c.bright);
+    // With a hold: the fade ends idle_dip_hold_ms before the call and the light waits at the dip level.
+    NodeLight held;
+    held.values().idleDipMs = 500;
+    held.values().idleDipHoldMs = 600;
+    c = run(held, idleAt(0, 0, 11000), 0, 9900);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.40f, c.bright);  // the top, fade + hold before the call
+    c = run(held, idleAt(0, 0, 11000), 9920, 10400);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.10f, c.bright);  // down after 500 ms, 600 ms before the call
+    c = run(held, idleAt(0, 0, 11000), 10420, 11000);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.10f, c.bright);
     // Without a dip (the shipped default) the same wait never goes below the floor.
     NodeLight plain;
     c = run(plain, idleAt(0, 0, 11000), 0, 11500);

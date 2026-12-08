@@ -250,6 +250,8 @@ enum class ParamId : uint16_t {
     Output_IdleAnnounceEnabled,
     Light_IdleDipMs,
     Light_IdleDipPct,
+    // How long the dip holds at its level before the idle call. Appended: stored params are keyed by position.
+    Light_IdleDipHoldMs,
 };
 
 }  // namespace param

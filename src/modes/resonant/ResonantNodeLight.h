@@ -17,8 +17,8 @@ turns that into bytes under the cap.
 
   idle       floor -> idle_top, reaching it when the idle call is due (idle_mode 0); a slow breath between the two
              instead when idle_mode is 1 or no call can come (call off, outputs off, resting); with idle_dip_ms
-             the rise tops out idle_dip_ms early and the light fades down to idle_dip_pct, below the floor, by the
-             time the call is due (OUT-008 as an option, with output.idle_announce_enabled 0: the dip announces the
+             the rise tops out idle_dip_ms + idle_dip_hold_ms early, the light fades down to idle_dip_pct, below the
+             floor, over idle_dip_ms and holds there idle_dip_hold_ms until the call is due (OUT-008 as an option, with output.idle_announce_enabled 0: the dip announces the
              call instead of the lead-in tone)
   heard      a quick lift to heard_lift (heard_lift_ms), then building to heard_top by the moment the answer starts
   announce   (the idle call's announcement tone and its gap) the level held: the gesture belongs to the call
@@ -82,6 +82,8 @@ public:
         // light". 10 % is a first guess for the room.
         uint32_t idleDipMs = 0;
         uint32_t idleDipPct = 10;
+        // How long the light stays at the dip level before the call (owner 2026-12-08: "at valley longer").
+        uint32_t idleDipHoldMs = 0;
     };
 
     Values& values() { return _values; }
@@ -136,6 +138,8 @@ inline void describeParams(ParamRegistry& registry, NodeLight::Values& v) {
     registry.addUInt32(ParamId::Light_SatPct, ModuleId::Light, "light.sat_pct", &v.satPct, 0U, 100U);
     registry.addUInt32(ParamId::Light_IdleDipMs, ModuleId::Light, "light.idle_dip_ms", &v.idleDipMs, 0U, 10000U);
     registry.addUInt32(ParamId::Light_IdleDipPct, ModuleId::Light, "light.idle_dip_pct", &v.idleDipPct, 0U, 100U);
+    registry.addUInt32(ParamId::Light_IdleDipHoldMs, ModuleId::Light, "light.idle_dip_hold_ms", &v.idleDipHoldMs, 0U,
+                       10000U);
 }
 
 }  // namespace param

@@ -47,13 +47,16 @@ float NodeLight::idleBright(const Input& in, unsigned long sinceMs, float floor,
     const float top = maxOf(pct(_values.idleTopPct), floor);
     if (_values.idleMode == 0 && in.idleCallCanCome && in.idleAtMs != 0) {
         // The rise starts when idle starts, or later when the idle wait was scheduled after that. With a dip it
-        // tops out idle_dip_ms before the call; from there the light fades to the dip level and stays there until
-        // the call comes (a call held past its time is still announced).
+        // tops out idle_dip_ms + idle_dip_hold_ms before the call; from there the light fades to the dip level and
+        // stays there until the call comes (a call held past its time is still announced).
         const unsigned long start = static_cast<long>(in.idleFromMs - _enteredMs) > 0 ? in.idleFromMs : _enteredMs;
-        const unsigned long topAt = in.idleAtMs - _values.idleDipMs;
-        if (_values.idleDipMs > 0 && static_cast<long>(in.nowMs - topAt) >= 0) {
+        const unsigned long lead = _values.idleDipMs + _values.idleDipHoldMs;
+        const unsigned long topAt = in.idleAtMs - lead;
+        if (lead > 0 && static_cast<long>(in.nowMs - topAt) >= 0) {
             dipping = true;
-            const float t = clamp01(static_cast<float>(since(in.nowMs, topAt)) / static_cast<float>(_values.idleDipMs));
+            const float t = _values.idleDipMs == 0
+                ? 1.0f
+                : clamp01(static_cast<float>(since(in.nowMs, topAt)) / static_cast<float>(_values.idleDipMs));
             const float dip = pct(_values.idleDipPct);
             return top + (dip - top) * t;
         }

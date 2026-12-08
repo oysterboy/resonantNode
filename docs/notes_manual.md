@@ -295,8 +295,8 @@ down. Why it looks the way it does: `docs/decisions/2026-11-15-node-light-one-co
   `LIGHT_DEFAULT_MA`), `idle_mode` (0 rise, 1 breathe), `floor_pct`, `idle_top_pct`, `heard_lift_pct`,
   `heard_lift_ms`, `heard_top_pct`, `emit_ramp_ms`, `glow_ms` (afterglow, full to the floor), `yield_ms` (heard, no
   answer, back down), `breathe_ms`, `hue_low` / `hue_high` (degrees at the lowest / highest base), `sat_pct`,
-  `idle_dip_ms` / `idle_dip_pct` (0 ms = none: the fade down before the idle call and its level, the one place below
-  the floor; OUT-008 as an option).
+  `idle_dip_ms` / `idle_dip_pct` / `idle_dip_hold_ms` (0 ms = none: the fade down before the idle call, its level, the
+  one place below the floor, and how long it stays there before the call; OUT-008 as an option).
 - The idle call without its tone, announced by the light (OUT-008 as an option, 2026-12-08), live on every node:
   `NET * PARAM SET output.idle_announce_enabled 0`, `NET * PARAM SET light.idle_dip_ms 1500`,
   `NET * PARAM SET light.idle_dip_pct 10` (the length and level are first guesses, set by eye in the room).

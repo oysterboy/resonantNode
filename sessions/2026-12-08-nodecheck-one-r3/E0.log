@@ -1,0 +1,51 @@
+NET sent seq=578 target=R3 text=NET PING
+NET reply from=R3 seq=578 part=0 NET node=R3 started=1 build=e241894d silent=0 uptime_s=12 rx=1 rejected=0 queue_full=0 tx=0 tx_failed=0 outbox_full=0 commands=0 log=0 log_sent=0 log_dropped=0
+NET reply from=R3 seq=578 done parts=1
+NET sent seq=579 target=R3 text=PARAM SET behavior.wait_after_heard_ms 0
+NET reply from=R3 seq=579 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=0 status=ok
+NET reply from=R3 seq=579 done parts=1
+NET sent seq=580 target=* text=NET PING
+NET reply from=R3 seq=580 part=0 NET node=R3 started=1 build=e241894d silent=0 uptime_s=15 rx=7 rejected=4 queue_full=0 tx=2 tx_failed=0 outbox_full=0 commands=2 log=0 log_sent=0 log_dropped=0
+NET reply from=R3 seq=580 done parts=1
+NET sent seq=581 target=R3 text=SELFTEST
+NET reply from=R3 seq=581 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+NET reply from=R3 seq=581 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+NET reply from=R3 seq=581 part=1 SELFTEST check=board result=PASS mac=b8:d6:1a:2b:33:f0 board=lochraster_v2 role=node version=0.4.0 git=e241894d built=Dec__8_2026 built_time=10:30:37 uptime_ms=41499
+NET reply from=R3 seq=581 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=344277 floor_mean=3225 floor_peak=34617 bit8_pct=49.3 framing=ok slot=0
+NET reply from=R3 seq=581 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=4492 smooth_at_rebase=8.0 quiet_rebases=1 forced_rebases=0 baseline=17.5
+NET reply from=R3 seq=581 part=2 SELFTEST_AMP n=1 floor=4205 tone=513931 snr_db=41.7 samples=6400 valid=1
+NET reply from=R3 seq=581 part=3 SELFTEST_AMP n=2 floor=3925 tone=519575 snr_db=42.4 samples=6400 valid=1
+NET reply from=R3 seq=581 part=3 SELFTEST_AMP n=3 floor=9844 tone=518704 snr_db=34.4 samples=6400 valid=1
+NET reply from=R3 seq=581 part=3 SELFTEST_AMP n=4 floor=3629 tone=516746 snr_db=43.1 samples=6400 valid=1
+NET reply from=R3 seq=581 part=4 SELFTEST_AMP n=5 floor=2876 tone=515898 snr_db=45.1 samples=6400 valid=1
+NET reply from=R3 seq=581 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=516746 floor=3925 snr_db=42.4 snr_min_db=34.4 snr_max_db=45.1 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+NET reply from=R3 seq=581 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+NET reply from=R3 seq=581 part=5 RB level peak=26 onset=2000 release=1500
+NET reply from=R3 seq=581 part=5 RB baseline active
+NET reply from=R3 seq=581 part=5 BEH emit start now=48960 source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=5 RB emit accepted source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=6 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2500,2500,2500,2500,2500,2500,2500,2500,2750,3000,3250
+NET reply from=R3 seq=581 part=6 RB level peak=1331 onset=2000 release=1500
+NET reply from=R3 seq=581 part=6 RB level peak=340 onset=2000 release=1500
+NET reply from=R3 seq=581 part=7 BEH emit start now=50807 source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=7 RB emit accepted source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=7 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2500,2500,2500,2500,2500,2500,2500,2500,2750,3000,3250
+NET reply from=R3 seq=581 part=7 RB level peak=1395 onset=2000 release=1500
+NET reply from=R3 seq=581 part=8 RB level peak=68 onset=2000 release=1500
+NET reply from=R3 seq=581 part=8 BEH emit start now=52655 source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=8 RB emit accepted source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=9 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2500,2500,2500,2500,2500,2500,2500,2500,2750,3000,3250
+NET reply from=R3 seq=581 part=9 RB level peak=1383 onset=2000 release=1500
+NET reply from=R3 seq=581 part=9 RB level peak=26 onset=2000 release=1500
+NET reply from=R3 seq=581 part=9 BEH emit start now=54503 source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=10 RB emit accepted source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=10 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2500,2500,2500,2500,2500,2500,2500,2500,2750,3000,3250
+NET reply from=R3 seq=581 part=10 RB level peak=1389 onset=2000 release=1500
+NET reply from=R3 seq=581 part=11 BEH emit start now=56351 source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=11 RB emit accepted source=selftest state=Chirping pattern=single
+NET reply from=R3 seq=581 part=11 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2500,2500,2500,2500,2500,2500,2500,2500,2750,3000,3250
+NET reply from=R3 seq=581 part=12 RB level peak=45 onset=2000 release=1500
+NET reply from=R3 seq=581 part=12 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+NET reply from=R3 seq=581 part=12 SELFTEST check=external_chirp result=SKIP reason=not_requested
+NET reply from=R3 seq=581 part=13 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+NET reply from=R3 seq=581 done parts=14

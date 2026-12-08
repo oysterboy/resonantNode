@@ -4,6 +4,7 @@ Status: decided (owner 2026-11-22: the question for the night "which will be our
 run in the room before narrowing further"; 2026-11-23 morning, on the result: "Yes")
 Date: 2026-11-23
 Amends: decisions/2026-11-19-trill-only-judged-at-the-tryout.md (point 3: the backup was `trillrise`)
+Amended by: decisions/2026-12-08-grain15-stored-rise-fallback.md (grain15 is stored; this stays the fallback)
 
 ## Decision
 

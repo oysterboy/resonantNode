@@ -537,8 +537,9 @@ own comments.
 
 ## The tryout setup (2026-12-12 / 12-13)
 
-Owner 2026-12-07 (issue #102): every node on the one `esp32dev-lr2` image, the call `trill-taper-rise` stored on
-every board (decisions/2026-11-23-trill-taper-rise-is-the-fallback.md), the other calls tried live by radio. All lines
+Owner 2026-12-07 (issue #102): every node on the one `esp32dev-lr2` image, one call stored on every board, the
+other calls tried live by radio. Since 2026-12-08 the stored call is `trill-taper-glide-grain15` and
+`trill-taper-rise` the safety fallback (decisions/2026-12-08-grain15-stored-rise-fallback.md). All lines
 below go through the gateway (E0) on USB; `<all>` is every node's roster name, comma-separated (named, so a node that
 does not answer shows; a board not in `src/app/NodeRoster.h` has no name and is reached only by `*`).
 
@@ -546,7 +547,7 @@ Storing the call, once per board, outside a session (`PARAM SAVE` costs each nod
 
 ```text
 NET * PARAM RESET                                         clears every store: no stray output.silent or old path
-python tools/bench/nodepreset.py trill-taper-rise --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py trill-taper-glide-grain15 --gateway E0=COMx --targets <all>
 NET <name> PARAM SET output.silent 1                      only for a board kept silent on purpose (E3 had it saved)
 NET * PARAM SAVE                                          every reply PARAM SAVE ... status=ok
 NET * PARAM LOAD                                          every reply PARAM load stored=N applied=N stale=0 invalid=0
@@ -559,22 +560,22 @@ Switching in the room (live, nothing saved; a preset sets detection params too, 
 nodepreset names a node whose PARAM SET did not answer ok):
 
 ```text
-python tools/bench/nodepreset.py trill-taper-glide-grain15 --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py trill-taper-rise --gateway E0=COMx --targets <all>     the safety fallback
 python tools/bench/nodepreset.py trill-taper-glide-risefall --gateway E0=COMx --targets <all>
-NET * PARAM LOAD                                          back to the stored trill-taper-rise, on every node
+NET * PARAM LOAD                                          back to the stored grain15, on every node
 ```
 
-The calls to choose from at the setup (owner 2026-12-07: trill-taper-rise stays the stored default). Heard = the share
+The calls to choose from at the setup. Heard = the share
 of calls heard between the E nodes on the line, 15 pitches, nights 2026-11-20 .. 11-22 (bench/sessions/2026-11-2*-line-
 map-trill-taper*, decisions/2026-11-23-trill-taper-rise-is-the-fallback.md); false calls = 20 min of loud noise, four
 nodes. Rise calls keep the shape check (3 bins, 2 rising, 20 ms stretch); trill-only calls turn it off (12 ms stretch).
 
 | Call | Sound | Heard 1 m | Heard 2 m | False calls | Detection | Note |
 |---|---|---|---|---|---|---|
-| **trill-taper-rise** (stored) | 7 tapering pulses, then a plain 4-step rise; ~345 ms | 99 / 96 % | 93 / 99 % | 0 / 0 | rise | safe fallback |
+| **trill-taper-rise** | 7 tapering pulses, then a plain 4-step rise; ~345 ms | 99 / 96 % | 93 / 99 % | 0 / 0 | rise | safe fallback |
 | trill-taper-glide-risefall | as above, the pulses fall 150 Hz, soft edges, swell; the rise falls too; no grain | — | — | — | rise | not run on the line; owner's ear 11-20 "very nice" |
 | trill-taper-glide-riseclear | as above, the rise plain | 92 % | 83 % | 0 | rise | |
-| trill-taper-glide-grain15 | 10 tapering pulses with glide, grain 15 %, one end pulse; ~375 ms | 91 / 92 % | 81 / 84 % | not run | trill-only | owner's favourite sound |
+| **trill-taper-glide-grain15** (stored) | 10 tapering pulses with glide, grain 15 %, one end pulse; ~375 ms | 91 / 92 % | 81 / 84 % | not run | trill-only | owner's favourite sound; stored since 2026-12-08 |
 | trill-taper-glide | as above, no grain | 94 / 97 % | 86 / 83 % | not run | trill-only | |
 | trill-taper | 10 plain tapering pulses, one end pulse | 95-98 % | 90-96 % | 16 | trill-only | answers the room in noise |
 

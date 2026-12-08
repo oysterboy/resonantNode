@@ -625,9 +625,12 @@ substeps marked "on site" wait for those days.
         applied=5 stale=0 invalid=0.
    30.2 trill-taper-rise stored on every board by PARAM SAVE (survives every reflash); the check per board is
         `NET * PARAM LOAD` (stored=N, the same N everywhere, stale=0 invalid=0). The lines: notes_manual.md, "The
-        tryout setup".
+        tryout setup". 2026-12-08 evening, owner: the rise-less trill-taper-glide-grain15 is the stored call,
+        trill-taper-rise the safety fallback (decisions/2026-12-08-grain15-stored-rise-fallback.md); all seven
+        saved with hue_high 200 and BEH-010's 50 Hz positions (bench/sessions/2026-12-08-field-observe).
    30.3 Switching in the room, Thu / Fri: trill-taper-glide-grain15 and trill-taper-glide-risefall by
-        nodepreset.py through the gateway, back with `NET * PARAM LOAD` (the same section). The radio path is the
+        nodepreset.py through the gateway, back with `NET * PARAM LOAD` (the same section); since grain15 is
+        stored, the fallback is the trill-taper-rise preset sent live. The radio path is the
         one hearingtest.py used on the line nights (2026-11-20 .. 11-22, four nodes); not yet run on all nodes.
         The second call is the one with the trill, the taper and the rise but no grain (owner 2026-12-07; #102 named
         it trill-taper-risefall, which no preset is): trill-taper-glide-risefall, not run on the line nights.

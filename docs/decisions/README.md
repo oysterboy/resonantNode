@@ -127,6 +127,7 @@ what replaced it.
 | 2026-12-08 | [The nodes run on 12 V, not 24 V](2026-12-08-nodes-on-12-v.md) |
 | 2026-12-08 | [The idle call's lead-in is a falling sweep, not the 300 Hz beep](2026-12-08-idle-lead-in-falling-sweep.md) |
 | 2026-12-08 | [The idle call is announced by a light dip, not a sound](2026-12-08-idle-call-announced-by-light.md) |
+| 2026-12-08 | [The tryout's stored call is trill-taper-glide-grain15; trill-taper-rise is the safety fallback](2026-12-08-grain15-stored-rise-fallback.md) |
 
 ## Open
 

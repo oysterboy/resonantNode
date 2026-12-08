@@ -144,6 +144,8 @@ private:
     // Behavior's chirp request into a SoundOutput request; a request that does not start ends the emission at once.
     void startEmission(unsigned long now);
     void updateLight(unsigned long now);  // the light's tick (every kLightTickMs), from Behavior's state
+    // The fine position for this emission; an idle call moves it one step (output.fine_*).
+    uint32_t nextFineIndex(bool idleCall);
     void applyLightParams();  // light.max_ma to the driver; light.enabled 0 darkens the strip
     void updateEmissions(unsigned long now);  // the output tick; the emission's end goes to Behavior and SELFTEST
     void applyLiveDetectionParams();  // PARAM SET detection.*: in place, no reset
@@ -170,6 +172,9 @@ private:
     uint32_t _baseSeed = 0;
     uint32_t _baseCount = 0;
     bool _baseSeeded = false;
+    // The node's fine pitch position (output.fine_*), one step up or down at each idle call.
+    uint32_t _fineIndex = 0;
+    bool _fineSeeded = false;
 
     // Occurrence / detection / behavior pipeline.
     AudioSignal _audioSignal;

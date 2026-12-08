@@ -252,6 +252,9 @@ enum class ParamId : uint16_t {
     Light_IdleDipPct,
     // How long the dip holds at its level before the idle call. Appended: stored params are keyed by position.
     Light_IdleDipHoldMs,
+    // The call's fine pitch offset (sound only): step in Hz and the number of fine positions. Appended.
+    Output_FineStepHz,
+    Output_FineSteps,
 };
 
 }  // namespace param

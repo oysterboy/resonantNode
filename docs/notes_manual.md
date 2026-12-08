@@ -224,6 +224,7 @@ the sites are listed above. Paths renamed on 2026-11-06 are mapped in
 
 | `output.idle_announce_hz`, `output.idle_announce_ms` | the call's lead-in tone and its length (0 Hz = none) | Hz, ms | yes |
 | `output.idle_announce_end_hz` | 0: the lead-in is one steady tone; else it glides from `idle_announce_hz` to this over its length (OUT-008: a falling sweep below every listening window) | Hz | yes |
+| `output.fine_step_hz`, `output.fine_steps` | the call's fine pitch, sound only: `fine_steps` positions `fine_step_hz` apart, centred on the bin (50 / 3: -50, 0, +50 Hz); the base note drifts one step up or down at each idle call; the listeners keep their 250 Hz bins, so an offset is heard a little weaker (0 / 1 = off, the default; 2026-12-08) | Hz, count | yes |
 | `output.idle_announce_enabled` | 0 (default since 2026-12-08): the idle call is the call alone, the same train an answer plays, announced by the light's dip (`light.idle_dip_ms`); 1: the lead-in sweep and its gap first | 0/1 | yes |
 
 | `output.silent` | outputs off, detection keeps running | bool | yes |

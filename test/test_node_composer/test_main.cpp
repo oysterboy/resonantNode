@@ -142,6 +142,34 @@ void test_idle_call_without_its_lead_in() {
     TEST_ASSERT_EQUAL(static_cast<int>(ChirpPattern::Single), static_cast<int>(r.pattern));
 }
 
+// The fine pitch: positions centred on the bin, every pulse of the train shifted, the plain pattern untouched, off
+// by default.
+void test_fine_pitch_shifts_the_train() {
+    NodeSignalComposer c;
+    TEST_ASSERT_EQUAL_INT32(0, c.fineOffsetHz(2));  // off: 0 Hz step, 1 position
+    c.values().fineStepHz = 50;
+    c.values().fineSteps = 3;
+    TEST_ASSERT_EQUAL_INT32(-50, c.fineOffsetHz(0));
+    TEST_ASSERT_EQUAL_INT32(0, c.fineOffsetHz(1));
+    TEST_ASSERT_EQUAL_INT32(50, c.fineOffsetHz(2));
+    TEST_ASSERT_EQUAL_INT32(50, c.fineOffsetHz(9));  // clamped to the last position
+    c.values().fineSteps = 4;
+    TEST_ASSERT_EQUAL_INT32(-75, c.fineOffsetHz(0));
+    TEST_ASSERT_EQUAL_INT32(75, c.fineOffsetHz(3));
+    c.values().fineSteps = 3;
+    OutputRequest r = c.compose(shippedGrid(), ChirpPattern::Single, true, 1);
+    const OutputRequest plain = r;
+    c.applyFineOffset(r, 2);
+    for (size_t k = 0; k < r.hopSteps; ++k) {
+        TEST_ASSERT_EQUAL_UINT32(plain.hopHz[k] + 50, r.hopHz[k]);
+    }
+    TEST_ASSERT_EQUAL(static_cast<int>(OutputReject::None), static_cast<int>(SoundOutput::validate(r, OutputLimits())));
+    r = c.compose(shippedGrid(), ChirpPattern::Single, false, 1);  // the plain pattern
+    const OutputRequest before = r;
+    c.applyFineOffset(r, 0);
+    TEST_ASSERT_EQUAL_UINT32(before.hopHz[0], r.hopHz[0]);
+}
+
 void test_bins_from_a_moved_band() {
     FreqBandStream band;
     band.setSampleRateHz(runtime::kDefaultAudioI2SSampleRateHz);
@@ -344,6 +372,7 @@ int main(int, char**) {
     RUN_TEST(test_idle_call_with_hop);
     RUN_TEST(test_idle_call_without_hop);
     RUN_TEST(test_idle_call_without_its_lead_in);
+    RUN_TEST(test_fine_pitch_shifts_the_train);
     RUN_TEST(test_bins_from_a_moved_band);
     RUN_TEST(test_longest_train_and_call_fit_the_span_limit);
     RUN_TEST(test_trill_before_the_climb);

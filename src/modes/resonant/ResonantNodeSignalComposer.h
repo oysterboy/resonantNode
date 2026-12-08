@@ -88,6 +88,12 @@ public:
         // announces it instead (docs/decisions/2026-12-08-idle-call-announced-by-light.md). true plays the lead-in
         // above first.
         bool idleAnnounceEnabled = false;
+        // Fine pitch, in the sound only (owner 2026-12-08: steps of 50 Hz, not only the bins' 250): fineSteps
+        // positions fineStepHz apart, centred on the bin (3 x 50: -50, 0, +50 Hz). The detector keeps its 250 Hz
+        // bins: an offset is heard on the bin it sits next to, a little weaker the further it is off, so keep the
+        // largest offset well under half a bin (125 Hz). 0 or 1 = off.
+        uint32_t fineStepHz = 0;
+        uint32_t fineSteps = 1;
     };
 
     static constexpr unsigned long kIdleAnnounceGapMs = 200;
@@ -124,6 +130,11 @@ public:
     // idleAnnounceEnabled false the hop train alone (the plain chirp when the hop is off); everything else is the
     // plain pattern.
     OutputRequest compose(const BandGrid& grid, ChirpPattern pattern, bool networkSignal, uint32_t baseBin) const;
+    // The offset of fine position `index` (clamped to fineSteps - 1) in Hz, 0 when the fine pitch is off.
+    int32_t fineOffsetHz(uint32_t index) const;
+    // Shifts every pulse of a train (a HopTrain, or an IdleCall's call) by fineOffsetHz(index); the plain pattern and
+    // the lead-in stay as they are.
+    void applyFineOffset(OutputRequest& request, uint32_t index) const;
 
 private:
     Values _values;
@@ -174,6 +185,8 @@ inline void describeParams(ParamRegistry& registry, NodeSignalComposer::Values& 
                        &hop.idleAnnounceEndHz, 0U, runtime::kMaxToneHz);
     registry.addBool(ParamId::Output_IdleAnnounceEnabled, ModuleId::Output, "output.idle_announce_enabled",
                      &hop.idleAnnounceEnabled);
+    registry.addUInt32(ParamId::Output_FineStepHz, ModuleId::Output, "output.fine_step_hz", &hop.fineStepHz, 0U, 100U);
+    registry.addUInt32(ParamId::Output_FineSteps, ModuleId::Output, "output.fine_steps", &hop.fineSteps, 1U, 5U);
 }
 
 }  // namespace param

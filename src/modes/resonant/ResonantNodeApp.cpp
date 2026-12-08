@@ -800,6 +800,29 @@ void Node::updateLight(unsigned long now) {
     _light.showHsb(c.hueDeg, c.sat, c.bright);
 }
 
+uint32_t Node::nextFineIndex(bool idleCall) {
+    const uint32_t steps = _composer.values().fineSteps;
+    if (steps <= 1) {
+        _fineIndex = 0;
+        return 0;
+    }
+    if (!_fineSeeded || _fineIndex >= steps) {
+        _fineIndex = (steps - 1) / 2;  // start on the middle position, the bin itself for an odd count
+        _fineSeeded = true;
+    }
+    if (idleCall) {
+        const bool up = random(2) == 1;
+        if (_fineIndex == 0) {
+            _fineIndex = 1;
+        } else if (_fineIndex == steps - 1) {
+            _fineIndex = steps - 2;
+        } else {
+            _fineIndex = up ? _fineIndex + 1 : _fineIndex - 1;
+        }
+    }
+    return _fineIndex;
+}
+
 void Node::applyLightParams() {
     const uint32_t maxMa = _lightFx.values().maxMa;
     _light.setCapMa(static_cast<uint16_t>(maxMa > 0xFFFFU ? 0xFFFFU : maxMa));
@@ -834,6 +857,10 @@ void Node::startEmission(unsigned long now) {
     OutputRequest request =
         _composer.compose(trainGrid(), chirpPattern,
                           _behavior.signalShape() == ResonantBehavior::SignalShape::NetworkSignal, _behavior.baseBin());
+    // The fine pitch (output.fine_*): the base note drifts one fine step up or down at each idle call, turning back
+    // at the ends (owner 2026-12-08: "base notes 50 apart, and drift by 50 each"); answers keep it. The bins, the
+    // rise and the listening window stay on the 250 Hz grid.
+    _composer.applyFineOffset(request, nextFineIndex(chirpPattern == ChirpPattern::Idle));
     bool started = _soundOutput.start(request);
     if (!started && request.kind != OutputRequest::Kind::Pattern) {
         // A train or call that does not start falls back to the pattern.

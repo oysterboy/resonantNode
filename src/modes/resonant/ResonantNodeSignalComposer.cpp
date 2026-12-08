@@ -127,3 +127,24 @@ OutputRequest NodeSignalComposer::compose(const BandGrid& grid, ChirpPattern pat
     }
     return request;
 }
+
+int32_t NodeSignalComposer::fineOffsetHz(uint32_t index) const {
+    if (_values.fineStepHz == 0 || _values.fineSteps <= 1) {
+        return 0;
+    }
+    const uint32_t i = index < _values.fineSteps ? index : _values.fineSteps - 1;
+    // Centred: 2i - (n - 1) half steps, so 3 positions are -1, 0, +1 steps and 4 are -1.5 .. +1.5.
+    return (static_cast<int32_t>(2 * i) - static_cast<int32_t>(_values.fineSteps - 1)) *
+        static_cast<int32_t>(_values.fineStepHz) / 2;
+}
+
+void NodeSignalComposer::applyFineOffset(OutputRequest& request, uint32_t index) const {
+    const int32_t offset = fineOffsetHz(index);
+    if (offset == 0 || request.kind == OutputRequest::Kind::Pattern) {
+        return;
+    }
+    for (size_t k = 0; k < request.hopSteps; ++k) {
+        const int32_t hz = static_cast<int32_t>(request.hopHz[k]) + offset;
+        request.hopHz[k] = hz > 0 ? static_cast<uint32_t>(hz) : 0U;
+    }
+}

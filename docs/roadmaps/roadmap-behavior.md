@@ -217,6 +217,11 @@ is answered is Behavior's decision (myspec.md: Detection produces facts, Behavio
 in and out, level counted either way, 0 = today); the field simulation with a wide window and a narrow reach; then
 the room, chain length 50, against the 2026-12-08 rounds (do rests line up across groups?).
 
+Room 2026-12-09 00:00 (bench/sessions/2026-12-09-behavior-series, countwide: widen 3, reach 125, against the
+baseline widen 1): sparse and local, 25 calls/min (52), 2 calls per chain (13), 1.1 answers per call, nodes barely
+drift since glides follow answers; the rests did not line up (0.3 per node and hour): too quiet for a level to reach
+50. Next: reach 250 (own slot and neighbours), and with the hold-off.
+
 ### BEH-012 - hold off when another node answers first: call and response instead of talking over
 
 Status: PARTIAL. Built 2026-12-08 as an option, `behavior.hold_off_pct` (0 = off); host test in test_behavior_base.
@@ -243,6 +248,12 @@ voice answers, the next answers that one, and a chain becomes a passed-on call.
 Gate: host tests (a waiting answer dropped on a matching train, kept on one out of reach, 0 = today); the field
 simulation (answers per call, chain length); in the room with the field timeline: answers per call falling toward 1,
 chains passing between nodes instead of bursts.
+
+Room 2026-12-08/09 (bench/sessions/2026-12-09-behavior-series): with the spread shrinking with the level (shipped),
+hold-off 100 takes answers per call from 2.97 to 2.08 and overlapping calls 43 -> 30 %; with the spread flat
+(`spread_shrinks 0`, 3000 ms) from 2.22 to 1.67, half the calls with one answer or none. Not one voice per call yet: a
+train is heard only after it ends (~0.4 s), so closer waits collide. Next: a wider flat spread (4-5 s), and with
+BEH-011's reach.
 
 ## Current focus
 

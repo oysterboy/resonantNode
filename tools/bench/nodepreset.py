@@ -3,6 +3,7 @@
   python tools/bench/nodepreset.py --list
   python tools/bench/nodepreset.py <name> --boards E1=COM8,E2=COM3            # by USB
   python tools/bench/nodepreset.py <name> --gateway E0=COM12 --targets R1,E2  # by radio (NET <target> ...)
+  python tools/bench/nodepreset.py <name> --only call ...                     # one part of it: see below
   python tools/bench/nodepreset.py --capture <name> --gateway E0=COM12 --from R1 --what "one line"
   python tools/bench/nodepreset.py --capture <name> --boards R1=COM3 --what "one line"
 
@@ -11,8 +12,14 @@ line is a Node command, usually `PARAM SET <path> <value>`. Applying sends them 
 reply (status=ok) per board. Nothing is saved: the boards keep the values until a reboot or PARAM LOAD, so a preset
 never replaces the stored setup (send PARAM SAVE yourself if a preset should survive a reboot).
 
-A capture asks one board for PARAM DUMP and writes every detection.*, behavior.* and output.* value it holds, except
-the per-node ones (output.hop_rotation, output.silent), so the file restores the whole setup, not only a difference.
+A setup is saved whole and may be applied in part: --only takes a comma-separated list of segments (SEGMENTS, segment()
+below): call (the sound, with the detection params that recognise it), range (the notes there are and the window on
+them), behavior (what a node does: timing, drift, reach, scatter), light, detection (the rest of detection.*). A preset
+without a value in a segment asked for is refused before anything is sent. Per-node values go only with a whole preset.
+
+A capture asks one board for PARAM DUMP and writes every detection.*, behavior.*, output.* and light.* value it holds,
+except the per-node ones (output.hop_rotation, output.silent) and the light's current limit (light.max_ma, which
+belongs to the board's supply), so the file restores the whole setup, not only a difference.
 
 Ports open without resetting the boards (DTR / RTS low) and close again. Through a gateway, the gateway's port is the
 only one opened; a Node used as the gateway runs `NET *` commands itself too.
@@ -26,8 +33,50 @@ import serial
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRESET_DIR = os.path.join(HERE, "presets")
-CAPTURED_MODULES = ("detection.", "behavior.", "output.")
+CAPTURED_MODULES = ("detection.", "behavior.", "output.", "light.")
 PER_NODE = {"output.hop_rotation", "output.silent"}
+NOT_CAPTURED = PER_NODE | {"light.max_ma"}
+
+SEGMENTS = ("call", "range", "behavior", "light", "detection")
+# The detection params a call preset sets to match its sound: apart from the call, nodes stop hearing each other
+# (docs/decisions/2026-11-17-sound-layer-may-set-detection-params.md).
+CALL_DETECTION = {
+    "detection.scalar_release_debounce_ms",
+    "detection.scalar_min_longest_island_ms",
+    "detection.shape_medium_min_bins",
+    "detection.shape_medium_min_rising_steps",
+}
+# The fixed frame the notes sit on. What a node does on it (drift, reach, scatter) is behavior.
+RANGE = {
+    "behavior.band_per_node",
+    "behavior.band_range_low_hz",
+    "behavior.band_range_high_hz",
+    "behavior.base_step_hz",
+    "behavior.listen_widen_bins",
+}
+
+
+def segment(path):
+    """The segment a param belongs to; None for a per-node one. A param in no list follows its module."""
+    if path in PER_NODE:
+        return None
+    if path in CALL_DETECTION:
+        return "call"
+    if path in RANGE:
+        return "range"
+    return {"output": "call", "behavior": "behavior", "light": "light", "detection": "detection"}.get(path.split(".")[0])
+
+
+def only(cmds, segments):
+    """The PARAM SET lines of these segments; exits when the preset has none for one of them."""
+    unknown = [g for g in segments if g not in SEGMENTS]
+    if unknown or not segments:
+        raise SystemExit("--only takes %s, not %s" % (", ".join(SEGMENTS), ", ".join(unknown) or "nothing"))
+    picked = [c for c in cmds if path_of(c) and segment(path_of(c)) in segments]
+    empty = [g for g in segments if not any(segment(path_of(c)) == g for c in picked)]
+    if empty:
+        raise SystemExit("the preset has no %s values; nothing sent" % " or ".join(empty))
+    return picked
 
 
 def preset_path(name):
@@ -155,7 +204,7 @@ def capture(args):
         if not m:
             continue
         path, typ, value = m.groups()
-        if not path.startswith(CAPTURED_MODULES) or path in PER_NODE:
+        if not path.startswith(CAPTURED_MODULES) or path in NOT_CAPTURED:
             continue
         if typ == "float":
             value = ("%f" % float(value)).rstrip("0").rstrip(".")
@@ -168,7 +217,7 @@ def capture(args):
         raise SystemExit("%s exists; --force to overwrite" % dest)
     with open(dest, "w", encoding="utf-8", newline="\n") as f:
         f.write("# %s\n" % (args.what or args.capture))
-        f.write("# captured %s from %s, %d params (detection, behavior, output; not rotation or silent)\n"
+        f.write("# captured %s from %s, %d params (detection, behavior, output, light; not rotation, silent or max_ma)\n"
                 % (time.strftime("%Y-%m-%d %H:%M"), source, len(values)))
         for path, value in values:
             f.write("PARAM SET %s %s\n" % (path, value))
@@ -181,6 +230,7 @@ def main():
     ap.add_argument("--boards", default="", help="NAME=PORT,... by USB")
     ap.add_argument("--gateway", default="", help="NAME=PORT of the radio gateway")
     ap.add_argument("--targets", default="", help="Nodes to reach through the gateway, e.g. R1,E2 (named, so a silent one shows)")
+    ap.add_argument("--only", help="apply only these segments, comma-separated: " + ", ".join(SEGMENTS))
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--capture", default="", help="write this preset from one board's PARAM DUMP")
     ap.add_argument("--from", dest="from_", default="", help="the board to capture from, through --gateway")
@@ -197,6 +247,9 @@ def main():
                 print("%-10s %3d lines  %s" % (f[:-7], len(cmds), what))
         return
     what, cmds = read_preset(a.preset)
+    if a.only is not None:
+        cmds = only(cmds, [g.strip() for g in a.only.split(",") if g.strip()])
+        what = "only %s (%d params) of: %s" % (a.only, len(cmds), what)
     if a.gateway:
         if not a.targets:
             raise SystemExit("--targets R1,E2,... is needed with --gateway")

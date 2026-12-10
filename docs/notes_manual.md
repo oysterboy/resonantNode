@@ -495,6 +495,7 @@ What each command does to the layers:
 ```text
 PARAM SET <path> <v>     layer 5 for this node; live only
 nodepreset.py <name>     layer 4: the preset's lines as PARAM SET, on every --targets node; nothing saved
+  ... --only call        layer 4: only that part of the preset ("Presets" below)
 PARAM SAVE               live values -> layer 3, only those that differ from the default; one at the default is dropped
 PARAM LOAD               drops layers 4-5: every value back to its default, then the stored ones on top
 PARAM RESET              drops layers 3-5: clears the store, every value back to its default
@@ -504,10 +505,11 @@ RB PROFILE name=...      reloads detection and behavior from layer 1's profile s
 
 Rules that follow:
 
-- A preset covers only the calls and the field: `detection.*`, `behavior.*`, `output.*`, never `light.*` or
-  `output.hop_rotation`; a capture also leaves out `output.silent` (per node), which only the 2026-11-16 presets set
-  (`quiet` to 1). `glide.preset` is layer 1 written out: apply it to undo any
-  other preset (keep it complete: "Presets" below).
+- A preset holds `detection.*`, `behavior.*`, `output.*` and, when captured since 2026-12-10, `light.*`; never
+  `output.hop_rotation`. A capture also leaves out `output.silent` (per node), which only the 2026-11-16 presets set
+  (`quiet` to 1), and `light.max_ma` (the limit for the board's supply). `glide.preset` is layer 1 written out, without
+  the light: apply it to undo any other preset (keep it complete: "Presets" below); the light goes back with
+  `PARAM LOAD`.
 - A stored value hides a later code default: after a default changes, a board that stored the old value keeps it
   until `PARAM RESET` or a new `PARAM SAVE` at the new value. Read `PARAM load stored=` at boot.
 - Per-node exceptions live in layer 3 or 5: a node's own start position, a silent board (`output.silent 1`). A
@@ -553,9 +555,28 @@ lines are comments, the first is the one-line description). `python tools/bench/
 `nodepreset.py <name> --boards R1=COM3,...` applies one by USB, `--gateway E0=COM12 --targets R1,E2,E3` by radio,
 and reports per board which PARAM SET did not answer ok. Nothing is saved: a reboot or `PARAM LOAD` brings back the
 stored setup. `nodepreset.py --capture <name> --gateway E0=COM12 --from R1 --what "..."` (or `--boards R1=COM3`)
-writes every detection.*, behavior.* and output.* value a board holds, without its rotation and silent switch, as a
-new preset: capture the running setup before trying another. A preset that needs a newer image says so in its
-description.
+writes every detection.*, behavior.*, output.* and light.* value a board holds, without its rotation, silent switch and
+`light.max_ma`, as a new preset: capture the running setup before trying another. A preset that needs a newer image says
+so in its description.
+
+Save whole, apply whole or in part: `--only <segments>` (comma-separated) sends only those parts of a preset, so one
+setup's sound can run with another's behavior. Tweak single values from there, then capture the result as a new whole.
+
+| Segment | What it holds |
+|---|---|
+| `call` | the sound: `output.*`, and the four detection params that recognise it (release debounce, longest stretch, the shape check's medium limits). Send it to every node, or they stop hearing each other |
+| `range` | which notes there are and the window on them: `band_per_node`, `band_range_low_hz`, `band_range_high_hz`, `base_step_hz`, `listen_widen_bins`. Every node too: the window decides who is heard |
+| `behavior` | what a node does: the rest of `behavior.*`, with the drift, the reach and the scatter. The drift is rounded to the range's step, at least one step unless 0 |
+| `light` | `light.*` |
+| `detection` | the rest of `detection.*`, the same in every setup so far |
+
+```text
+python tools/bench/nodepreset.py tryout_chirp_rc1 --only behavior --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py tryout_chirp_rc1 --only call,range --gateway E0=COMx --targets <all>
+```
+
+A preset without a value in a segment asked for is refused and nothing is sent (the call presets hold only `call`, the
+ones from before 2026-12-10 no `light`). Per-node values (`output.silent`) go only with a whole preset.
 
 `glide` is the reference: the complete setup of the shipped field (70 params, 24 of them detection, the trill and the
 idle lead-in off, BEH-010 at the bin grid; brought up to the code by hand 2026-12-08), so

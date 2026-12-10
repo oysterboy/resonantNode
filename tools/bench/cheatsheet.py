@@ -206,6 +206,8 @@ def card(n):
     for path, value in sets:
         if full:
             mark = ""
+        elif path.startswith("light."):  # glide holds no light values to compare with
+            mark = ""
         elif path not in shipped:
             mark = '<span class="tag new">new param</span>'
         elif shipped[path] == value:

@@ -588,7 +588,7 @@ In play: the presets that matter now, pinned at the top of the cheatsheet's Pres
 last changed first). Edit this line when the room's choice changes.
 
 - In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `tryout_chirp_rc1` (the room's live state
-  2026-12-08 evening: grain15, 50 Hz positions, chain length 50), `trill-taper-rise` (safety fallback),
+  2026-12-08 evening: grain15, 50 Hz positions, chain length 100 since 2026-12-10, 50 before), `trill-taper-rise` (safety fallback),
   `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)
 
 The cheatsheet's Defaults tab orders each group by use: the key switches below first, in this order (each turns a

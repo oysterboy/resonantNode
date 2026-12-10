@@ -1,6 +1,6 @@
-# Tryout state 2026-12-08 evening as R1 ran it: trill-taper-glide-grain15, 50 Hz positions (base_step_hz 50, drift_step_hz 50, listen_widen_bins 1), chain_length 50
+# Tryout state 2026-12-08 evening as R1 ran it: trill-taper-glide-grain15, 50 Hz positions (base_step_hz 50, drift_step_hz 50, listen_widen_bins 1), chain_length 100 (50 in the capture; chosen 2026-12-10)
 # captured 2026-12-08 20:17 from R1 by radio through E0, 68 params (detection, behavior, output; not rotation or silent)
-# Not in it (no preset holds them): light.hue_high 200 and each node's output.hop_rotation; the tryout nodes store both. Values differing from trill-taper-glide-grain15: behavior.chain_length 50 and the three BEH-010 params; everything else is that preset over the shipped values.
+# Not in it (no preset holds them): light.hue_high 200 and each node's output.hop_rotation; the tryout nodes store both. Values differing from trill-taper-glide-grain15: behavior.chain_length 100 and the three BEH-010 params; everything else is that preset over the shipped values.
 PARAM SET detection.scalar_onset_threshold 2000
 PARAM SET detection.scalar_release_threshold 1500
 PARAM SET detection.scalar_cooldown_ms 50
@@ -46,7 +46,7 @@ PARAM SET behavior.call_after_silence_spread_ms 10000
 PARAM SET behavior.call_blocked_after_heard_ms 1000
 PARAM SET behavior.call_blocked_after_own_ms 500
 PARAM SET behavior.rest_ms 8000
-PARAM SET behavior.chain_length 50
+PARAM SET behavior.chain_length 100
 PARAM SET behavior.level_fall_ms 2000
 PARAM SET behavior.answer_spread_ms 1000
 PARAM SET behavior.start_chance_pct 85

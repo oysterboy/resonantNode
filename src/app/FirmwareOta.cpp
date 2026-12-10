@@ -26,7 +26,9 @@ extern "C" bool verifyRollbackLater() {
 namespace ota {
 
 namespace {
-constexpr unsigned long kWifiTimeoutMs = 20000UL;
+constexpr unsigned long kWifiTimeoutMs = 20000UL;  // per network
+constexpr unsigned long kWifiRetryMs = 5000UL;
+constexpr unsigned long kWifiLeaveTimeoutMs = 1000UL;
 constexpr size_t kUrlCapacity = 160;
 constexpr size_t kTokenCapacity = 65;
 bool gConfirmChecked = false;
@@ -93,6 +95,84 @@ bool tokenMatches(const char* given) {
 }
 #endif
 
+#if defined(WIFI_SSID) && defined(WIFI_PASSWORD) && defined(OTA_TOKEN)
+struct Network {
+    const char* ssid;
+    const char* password;
+};
+
+// Tried in this order. The output names a network by its position, never by its name.
+constexpr Network kNetworks[] = {
+    {WIFI_SSID, WIFI_PASSWORD},
+#if defined(WIFI_MORE_NETWORKS)
+    WIFI_MORE_NETWORKS
+#endif
+};
+constexpr size_t kNetworkCount = sizeof(kNetworks) / sizeof(kNetworks[0]);
+
+// Leaves the current network and waits until the status says so: the disconnect event arrives later, and a stale
+// WL_CONNECTED would pass for the next network's join.
+void leaveNetwork() {
+    WiFi.disconnect();
+    const unsigned long startMs = uptimeMs();
+    while (WiFi.status() == WL_CONNECTED && !timing::elapsedSince(uptimeMs(), startMs, kWifiLeaveTimeoutMs)) {
+        delay(10);
+    }
+}
+
+bool joinNetwork(const Network& network) {
+    leaveNetwork();
+    WiFi.begin(network.ssid, network.password);
+    const unsigned long startMs = uptimeMs();
+    unsigned long lastBeginMs = startMs;
+    while (WiFi.status() != WL_CONNECTED) {
+        const unsigned long nowMs = uptimeMs();
+        if (timing::elapsedSince(nowMs, startMs, kWifiTimeoutMs)) {
+            return false;
+        }
+        // The WiFi library retries a failed join once per boot, not once per network: a scan that missed the second
+        // network would otherwise wait out the whole timeout.
+        const wl_status_t status = WiFi.status();
+        if ((status == WL_NO_SSID_AVAIL || status == WL_CONNECT_FAILED) &&
+            timing::elapsedSince(nowMs, lastBeginMs, kWifiRetryMs)) {
+            WiFi.begin(network.ssid, network.password);
+            lastBeginMs = nowMs;
+        }
+        loop_watchdog::feed();  // the join may take longer than the loop's watchdog allows (LoopWatchdog.h)
+        delay(100);
+    }
+    return true;
+}
+
+// Downloads the image into the other app slot over the joined network. Prints progress and, on a failure, why.
+Result pullImage(const char* url, Print& out) {
+    int lastTenth = -1;
+    httpUpdate.onProgress([&out, &lastTenth](int done, int total) {
+        loop_watchdog::feed();  // the download blocks the loop for seconds
+        const int tenth = total > 0 ? (done * 10) / total : 0;
+        if (tenth != lastTenth) {
+            lastTenth = tenth;
+            out.print("OTA progress pct=");
+            out.println(tenth * 10);
+        }
+    });
+    httpUpdate.rebootOnUpdate(false);
+    WiFiClient client;
+    loop_watchdog::feed();  // an unreachable server blocks until the connect timeout
+    const t_httpUpdate_return result = httpUpdate.update(client, url);
+    loop_watchdog::feed();
+    httpUpdate.onProgress(nullptr);  // the callback holds references to this call's locals
+    if (result == HTTP_UPDATE_OK) {
+        return Result::Ok;
+    }
+    out.print("OTA download error=");
+    out.print(httpUpdate.getLastError());
+    out.print(" detail=");
+    out.println(httpUpdate.getLastErrorString());
+    return result == HTTP_UPDATE_NO_UPDATES ? Result::NoUpdate : Result::DownloadFailed;
+}
+#endif
+
 void deadlineExpired(void*) {
     // Still unconfirmed at the deadline: restart; the bootloader rolls back to the previous image.
     esp_restart();
@@ -149,52 +229,36 @@ Result runCommand(const char* line, Print& out) {
     WiFi.persistent(false);
     WiFi.setAutoReconnect(false);
     WiFi.mode(WIFI_STA);
-    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-    const unsigned long startMs = uptimeMs();
     Result failure = Result::WifiTimeout;
-    while (WiFi.status() != WL_CONNECTED) {
-        if (timing::elapsedSince(uptimeMs(), startMs, kWifiTimeoutMs)) {
-            out.println("OTA result=wifi_timeout");
-            break;
+    for (size_t i = 0; i < kNetworkCount; ++i) {
+        out.print("OTA wifi network=");
+        out.print(static_cast<unsigned>(i + 1));
+        out.print("/");
+        out.println(static_cast<unsigned>(kNetworkCount));
+        if (!joinNetwork(kNetworks[i])) {
+            out.println("OTA wifi not_joined");
+            continue;
         }
-        loop_watchdog::feed();  // the join may take longer than the loop's watchdog allows (LoopWatchdog.h)
-        delay(100);
-    }
-    if (WiFi.status() == WL_CONNECTED) {
         out.print("OTA wifi ip=");
         out.print(WiFi.localIP());
         out.print(" rssi=");
         out.println(WiFi.RSSI());
-
-        int lastTenth = -1;
-        httpUpdate.onProgress([&out, &lastTenth](int done, int total) {
-            loop_watchdog::feed();  // the download blocks the loop for seconds
-            const int tenth = total > 0 ? (done * 10) / total : 0;
-            if (tenth != lastTenth) {
-                lastTenth = tenth;
-                out.print("OTA progress pct=");
-                out.println(tenth * 10);
-            }
-        });
-        httpUpdate.rebootOnUpdate(false);
-        WiFiClient client;
-        const t_httpUpdate_return result = httpUpdate.update(client, url);
-        if (result == HTTP_UPDATE_OK) {
+        // A joined network is not yet the right one: with two known networks in range, the PC is on one of them. A
+        // failed download therefore moves on to the next network.
+        failure = pullImage(url, out);
+        if (failure == Result::Ok) {
             out.println("OTA result=ok rebooting (the new image confirms itself after 20 s)");
             out.flush();
             delay(300);
             ESP.restart();
             return Result::Ok;
         }
-        const bool none = result == HTTP_UPDATE_NO_UPDATES;
-        out.print("OTA result=");
-        out.print(none ? "no_update" : "download_failed");
-        out.print(" error=");
-        out.print(httpUpdate.getLastError());
-        out.print(" detail=");
-        out.println(httpUpdate.getLastErrorString());
-        failure = none ? Result::NoUpdate : Result::DownloadFailed;
+        if (failure == Result::NoUpdate) {
+            break;  // the server was reached and had nothing
+        }
     }
+    out.print("OTA result=");
+    out.println(resultName(failure));
     WiFi.disconnect();
     // The mode as before the join: the Node keeps STA for ESP-NOW (then restores its channel), the Analyzer and the
     // Emitter go back to WiFi off.

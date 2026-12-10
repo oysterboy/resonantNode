@@ -276,6 +276,12 @@ The boards pull a new image over WiFi (decisions/2026-10-28-ota-firmware-pull-ov
    build without the file or without `OTA_TOKEN` answers every OTA with `OTA result=no_credentials`; a command with a
    missing or wrong `token=` answers `OTA result=bad_token` and changes nothing. A url longer than 159 characters is
    refused (`bad_command`), not cut.
+   More networks (a travelling router, a studio) go in the optional `WIFI_MORE_NETWORKS` (2026-12-10; syntax in the
+   example file). The board tries `WIFI_SSID` first, then those in order, up to 20 s each, and moves on when the
+   network is absent or the PC is not reachable over it. A board only knows the networks in the image it runs, so a
+   new network reaches it by one OTA over an old one (or USB), and a kept `fallback.bin` knows only those it was
+   built with. Routers: 2.4 GHz, WPA2, no client isolation; no internet needed; a fixed WiFi channel away from the
+   nodes' radio (channel 1), e.g. 6 or 11.
 2. Build, then serve the images from the lab PC: `python tools/bench/otaserve.py` (prints the full command lines,
    token included, and binds to the LAN address it prints). The PC's firewall must allow inbound TCP 8070 on the
    private network (rule "resonantNode OTA (8070)"). The images hold the WiFi password in plain text: stop the
@@ -283,8 +289,8 @@ The boards pull a new image over WiFi (decisions/2026-10-28-ota-firmware-pull-ov
 3. On a USB Node: `NET * OTA url=http://<pc>:8070/node.bin token=<t>` (all other Nodes by radio), then
    `OTA url=http://<pc>:8070/node.bin token=<t>` (itself). On the Analyzer `.../analyzer.bin token=<t>`, on the
    Emitter's USB `.../emitter.bin token=<t>`. The Node closes a sounding emission first, the Emitter stops its tone.
-4. Each board prints `OTA start`, `OTA wifi ip=`, `OTA progress pct=`, `OTA result=ok rebooting`, boots the new
-   image (`OTA pending_verify confirm_after_ms=20000 reboot_deadline_ms=60000` at boot), and after 20 s of uptime,
+4. Each board prints `OTA start`, `OTA wifi network=<n>/<count>`, `OTA wifi ip=`, `OTA progress pct=`,
+   `OTA result=ok rebooting`, boots the new image (`OTA pending_verify confirm_after_ms=20000 reboot_deadline_ms=60000` at boot), and after 20 s of uptime,
    from its mode's loop, `OTA confirmed partition=app0|app1`. A new image that crashes, resets, or has not confirmed
    by 60 s of uptime (a hang: the deadline restarts it) falls back to its previous image (`src/app/FirmwareOta.h`).
    `OTA result=download_failed|wifi_timeout` leaves the old image running and the radio on its channel (WiFi joins

@@ -12,6 +12,11 @@ the LAN address; stop it after the update). New the same day: a reboot deadline,
 confirmed by 60 s of uptime restarts and is rolled back (a hang without a crash); the 20 s confirm counts uptime
 (esp_timer) and runs from the mode's loop.
 
+2026-12-10 (owner: an LTE router for the tryouts, studio networks later): the secrets header may name more networks
+(`WIFI_MORE_NETWORKS`), tried in order until the image downloads over one. A failed download moves on to the next
+network too, because two known networks can be in range while the PC is on only one of them. Credentials stay in the
+secrets header, not in params.
+
 ## Decision
 
 - `OTA url=http://<host>:<port>/<file>.bin` on a board joins the WiFi named in `include/wifi_secrets.h` (local,

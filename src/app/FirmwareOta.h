@@ -5,8 +5,9 @@
 /*
 FirmwareOta (FWOTA; decisions/2026-10-28-ota-firmware-pull-over-http.md)
 
-A board pulls a new firmware image over WiFi: `OTA url=http://<host>:<port>/<file>.bin token=<t>` joins the
-network named in include/wifi_secrets.h (local, git-ignored; WIFI_SSID / WIFI_PASSWORD), streams the image into the
+A board pulls a new firmware image over WiFi: `OTA url=http://<host>:<port>/<file>.bin token=<t>` tries the
+networks named in include/wifi_secrets.h (local, git-ignored; WIFI_SSID / WIFI_PASSWORD, then WIFI_MORE_NETWORKS) in
+that order until one is joined and the download from the url works over it, streams the image into the
 other app slot (the default partition table has two, app0 / app1), and reboots into it. The running image is
 untouched until the new one is written and checked, so a failed or interrupted download leaves the board on its old
 firmware. WiFi is joined without auto-reconnect and without writing the credentials to NVS (review 12.0 M1,
@@ -36,7 +37,7 @@ enum class Result {
     BadCommand,     // no url=, not http://, or a url too long to keep
     NoCredentials,  // built without WIFI_SSID / WIFI_PASSWORD / OTA_TOKEN (include/wifi_secrets.h)
     BadToken,       // token= missing or not OTA_TOKEN (nothing changed)
-    WifiTimeout,    // the network did not answer in time
+    WifiTimeout,    // no known network could be joined
     DownloadFailed, // HTTP or write error (the old image stays)
     NoUpdate,       // the server had nothing to send
 };

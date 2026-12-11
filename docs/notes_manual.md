@@ -522,7 +522,8 @@ decisions/2026-12-08-grain15-stored-rise-fallback.md), layer 3 holds
 `trill-taper-glide-grain15`, `light.hue_high 200`, `behavior.base_step_hz 50`, `behavior.drift_step_hz 50`,
 `behavior.listen_widen_bins 1` and a random `output.hop_rotation` per node (14 values each). The safety fallback
 `trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call. Stored as well
-since 2026-12-10: `behavior.chain_length 100`; the whole stored state is the preset `tryout_chirp_rc1`.
+since 2026-12-10: `behavior.chain_length 100`; since 2026-12-11 the range 1850-3150 Hz (chosen by ear in the room); the
+whole stored state is the preset `tryout_chirp_rc2`.
 
 ## The field timeline: every node's events on one clock (2026-12-08)
 
@@ -571,8 +572,8 @@ setup's sound can run with another's behavior. Tweak single values from there, t
 | `detection` | the rest of `detection.*`, the same in every setup so far |
 
 ```text
-python tools/bench/nodepreset.py tryout_chirp_rc1 --only behavior --gateway E0=COMx --targets <all>
-python tools/bench/nodepreset.py tryout_chirp_rc1 --only call,range --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py tryout_chirp_rc2 --only behavior --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py tryout_chirp_rc2 --only call,range --gateway E0=COMx --targets <all>
 ```
 
 A preset without a value in a segment asked for is refused and nothing is sent (the call presets hold only `call`, the
@@ -587,8 +588,9 @@ own comments.
 In play: the presets that matter now, pinned at the top of the cheatsheet's Presets tab in this order (the rest follow,
 last changed first). Edit this line when the room's choice changes.
 
-- In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `tryout_chirp_rc1` (the room's live state
-  2026-12-08 evening: grain15, 50 Hz positions, chain length 100 since 2026-12-10, 50 before), `trill-taper-rise` (safety fallback),
+- In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `tryout_chirp_rc2` (the room's stored state
+  2026-12-11: `tryout_chirp_rc1` with the range 1850-3150 Hz), `tryout_chirp_rc1` (grain15, 50 Hz positions, range
+  2500-3500, chain length 100 since 2026-12-10, 50 before), `trill-taper-rise` (safety fallback),
   `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)
 
 The cheatsheet's Defaults tab orders each group by use: the key switches below first, in this order (each turns a

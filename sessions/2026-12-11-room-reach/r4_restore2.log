@@ -1,0 +1,61 @@
+>> NET R4 PARAM LOAD
+NET sent seq=5005 target=R4 text=PARAM LOAD
+NET reply from=R4 seq=5005 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R4 seq=5005 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R4 seq=5005 part=0 PARAM load path=output.hop_rotation value=10 default=0
+NET reply from=R4 seq=5005 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R4 seq=5005 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R4 seq=5005 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R4 seq=5005 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R4 seq=5005 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R4 seq=5005 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R4 seq=5005 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R4 seq=5005 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R4 seq=5005 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R4 seq=5005 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R4 seq=5005 part=3 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R4 seq=5005 part=3 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R4 seq=5005 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R4 seq=5005 part=4 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R4 seq=5005 part=4 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R4 seq=5005 part=4 PARAM load stored=18 applied=18 stale=0 invalid=0
+NET reply from=R4 seq=5005 part=5 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R4 seq=5005 part=6 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R4 seq=5005 done parts=7
+NET log from=R4 RB level peak=160 onset=2000 release=1500
+NET log from=R4 RB level peak=121 onset=2000 release=1500
+NET log from=R4 RB level peak=66 onset=2000 release=1500
+
+>> NET R4 PARAM GET behavior.band_range_low_hz
+NET sent seq=5006 target=R4 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R4 seq=5006 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+NET reply from=R4 seq=5006 done parts=1
+NET log from=R4 RB level peak=76 onset=2000 release=1500
+NET log from=R4 RB level peak=64 onset=2000 release=1500
+
+>> NET R4 PARAM GET behavior.band_range_high_hz
+NET sent seq=5007 target=R4 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R4 seq=5007 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3500
+NET reply from=R4 seq=5007 done parts=1
+NET log from=R4 RB level peak=80 onset=2000 release=1500
+
+>> NET R4 PARAM GET output.silent
+NET sent seq=5008 target=R4 text=PARAM GET output.silent
+NET reply from=R4 seq=5008 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R4 seq=5008 done parts=1
+NET log from=R4 RB level peak=78 onset=2000 release=1500
+NET log from=R4 RB level peak=73 onset=2000 release=1500
+
+>> NET R4 PARAM GET behavior.call_enabled
+NET sent seq=5009 target=R4 text=PARAM GET behavior.call_enabled
+NET reply from=R4 seq=5009 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R4 seq=5009 done parts=1
+NET log from=R4 RB level peak=96 onset=2000 release=1500
+
+>> NET R4 PARAM GET behavior.chain_length
+NET sent seq=5010 target=R4 text=PARAM GET behavior.chain_length
+NET reply from=R4 seq=5010 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R4 seq=5010 done parts=1
+NET log from=R4 RB level peak=78 onset=2000 release=1500
+NET log from=R4 RB level peak=78 onset=2000 release=1500
+

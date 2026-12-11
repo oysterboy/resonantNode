@@ -72,3 +72,11 @@ Preset check (`preset_diff.log`, `scripts/presetdiff.py`): `PARAM DUMP` by radio
 `tools/bench/presets/tryout_chirp_rc1.preset`: all 12 match all 68 params. Not in the preset: `light.hue_high` 200 on
 all, `output.hop_rotation` R1 13, R2 12, R3 11, R4 10, R5 6, R6 6, R7 17, R8 8, R9 1, R10 5, R11 2, R12 9 (R5 and R6
 share 6).
+
+## Pitch sweep by ear and the new range
+
+All 12 muted; R4 alone played two calls per step with its range pinned to the step (`pitch_steps.log`,
+`scripts/pitchstep.py`): 3000 to 3500 Hz, then 2000 down to 1550 Hz, every step played as set (R4's emit line).
+The owner chose the range 1850-3150 Hz. `save_range.log`: set on all 12, unmuted, `PARAM SAVE` per node
+(`written=2`, the two range ends, nothing else), read back 1850-3150, silent 0. Preset `tryout_chirp_rc2` on main
+(a8bbdba1).

@@ -1,0 +1,946 @@
+>> NET R4 RB log full
+NET sent seq=4905 target=R4 text=RB log full
+NET reply from=R4 seq=4905 part=0 RB log mode=full
+NET reply from=R4 seq=4905 done parts=1
+
+>> NET R4 PARAM SET node.radio_log 20
+NET sent seq=4906 target=R4 text=PARAM SET node.radio_log 20
+NET reply from=R4 seq=4906 part=0 PARAM SET path=node.radio_log module=node old=0 new=20 status=ok
+NET reply from=R4 seq=4906 done parts=1
+NET log from=R4 RB level peak=60 onset=2000 release=1500
+NET log from=R4 RB level peak=43 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.call_enabled 0
+NET sent seq=4907 target=R4 text=PARAM SET behavior.call_enabled 0
+NET reply from=R4 seq=4907 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+NET reply from=R4 seq=4907 done parts=1
+NET log from=R4 RB level peak=66 onset=2000 release=1500
+
+>> NET R4 PARAM SET output.silent 0
+NET sent seq=4908 target=R4 text=PARAM SET output.silent 0
+NET reply from=R4 seq=4908 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R4 seq=4908 part=0 RB silent=0
+NET reply from=R4 seq=4908 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R4 seq=4908 done parts=1
+NET log from=R4 RB level peak=86 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=4909 target=R4 text=PARAM SET behavior.band_range_high_hz 3000
+NET log from=R4 RB level peak=115 onset=2000 release=1500
+NET reply from=R4 seq=4909 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3000 status=ok
+NET reply from=R4 seq=4909 done parts=1
+NET log from=R4 RB level peak=134 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3000
+NET sent seq=4910 target=R4 text=PARAM SET behavior.band_range_low_hz 3000
+NET reply from=R4 seq=4910 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=3000 status=ok
+NET reply from=R4 seq=4910 done parts=1
+NET log from=R4 RB level peak=83 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4911 target=R4 text=RB CALL
+NET reply from=R4 seq=4911 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4911 done parts=1
+NET log from=R4 BEH emit start now=6084759 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3000,3000,3000,3000,3000,3000,3000,3000,3000,3000,3000
+NET log from=R4 RB level peak=87 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=32 strength=3206 matched_mean=2437 coverage_ms=16 island_ms=13 gap_ms=15 new=1
+NET log from=R4 RB level peak=3206 onset=2000 release=1500
+NET log from=R4 RB level peak=54 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4912 target=R4 text=RB CALL
+NET reply from=R4 seq=4912 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4912 done parts=1
+NET log from=R4 BEH emit start now=6087769 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3000,3000,3000,3000,3000,3000,3000,3000,3000,3000,3000
+NET log from=R4 RB level peak=52 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=30 strength=3259 matched_mean=2401 coverage_ms=14 island_ms=11 gap_ms=15 new=1
+NET log from=R4 RB level peak=3259 onset=2000 release=1500
+NET log from=R4 RB level peak=57 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3050
+NET sent seq=4913 target=R4 text=PARAM SET behavior.band_range_high_hz 3050
+NET reply from=R4 seq=4913 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3000 new=3050 status=ok
+NET reply from=R4 seq=4913 done parts=1
+NET log from=R4 RB level peak=75 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3050
+NET sent seq=4914 target=R4 text=PARAM SET behavior.band_range_low_hz 3050
+NET reply from=R4 seq=4914 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3000 new=3050 status=ok
+NET reply from=R4 seq=4914 done parts=1
+NET log from=R4 RB level peak=72 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET log from=R4 RB level peak=54 onset=2000 release=1500
+NET sent seq=4915 target=R4 text=RB CALL
+NET reply from=R4 seq=4915 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4915 done parts=1
+NET log from=R4 BEH emit start now=6096223 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3050,3050,3050,3050,3050,3050,3050,3050,3050,3050,3050
+NET log from=R4 RB reject reason=duration_too_short duration_ms=14 strength=3194 matched_mean=2384 coverage_ms=13 island_ms=14 gap_ms=0 new=1
+NET log from=R4 RB level peak=3194 onset=2000 release=1500
+NET log from=R4 RB level peak=77 onset=2000 release=1500
+NET log from=R4 RB level peak=49 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4916 target=R4 text=RB CALL
+NET reply from=R4 seq=4916 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4916 done parts=1
+NET log from=R4 BEH emit start now=6099274 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3050,3050,3050,3050,3050,3050,3050,3050,3050,3050,3050
+NET log from=R4 RB reject reason=duration_too_short duration_ms=14 strength=3225 matched_mean=2387 coverage_ms=13 island_ms=14 gap_ms=0 new=1
+NET log from=R4 RB level peak=3225 onset=2000 release=1500
+NET log from=R4 RB level peak=113 onset=2000 release=1500
+NET log from=R4 RB level peak=45 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3100
+NET sent seq=4917 target=R4 text=PARAM SET behavior.band_range_high_hz 3100
+NET reply from=R4 seq=4917 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3050 new=3100 status=ok
+NET reply from=R4 seq=4917 done parts=1
+NET log from=R4 RB level peak=74 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3100
+NET sent seq=4918 target=R4 text=PARAM SET behavior.band_range_low_hz 3100
+NET reply from=R4 seq=4918 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3050 new=3100 status=ok
+NET reply from=R4 seq=4918 done parts=1
+NET log from=R4 RB level peak=74 onset=2000 release=1500
+NET log from=R4 RB level peak=68 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4919 target=R4 text=RB CALL
+NET reply from=R4 seq=4919 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4919 done parts=1
+NET log from=R4 BEH emit start now=6107535 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3100,3100,3100,3100,3100,3100,3100,3100,3100,3100,3100
+NET log from=R4 RB reject reason=duration_too_short duration_ms=37 strength=3037 matched_mean=2399 coverage_ms=36 island_ms=37 gap_ms=0 new=1
+NET log from=R4 RB level peak=4720 onset=2000 release=1500
+NET log from=R4 RB level peak=739 onset=2000 release=1500
+NET log from=R4 RB level peak=97 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4920 target=R4 text=RB CALL
+NET reply from=R4 seq=4920 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4920 done parts=1
+NET log from=R4 BEH emit start now=6110592 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3100,3100,3100,3100,3100,3100,3100,3100,3100,3100,3100
+NET log from=R4 RB reject reason=duration_too_short duration_ms=38 strength=2919 matched_mean=2356 coverage_ms=35 island_ms=19 gap_ms=2 new=1
+NET log from=R4 RB level peak=4606 onset=2000 release=1500
+NET log from=R4 RB level peak=694 onset=2000 release=1500
+NET log from=R4 RB level peak=65 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=4921 target=R4 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R4 seq=4921 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3100 new=3150 status=ok
+NET reply from=R4 seq=4921 done parts=1
+NET log from=R4 RB level peak=65 onset=2000 release=1500
+NET log from=R4 RB level peak=58 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3150
+NET sent seq=4922 target=R4 text=PARAM SET behavior.band_range_low_hz 3150
+NET reply from=R4 seq=4922 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3100 new=3150 status=ok
+NET reply from=R4 seq=4922 done parts=1
+NET log from=R4 RB level peak=77 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4923 target=R4 text=RB CALL
+NET reply from=R4 seq=4923 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4923 done parts=1
+NET log from=R4 BEH emit start now=6118903 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3150,3150,3150,3150,3150,3150,3150,3150,3150,3150,3150
+NET log from=R4 RB level peak=61 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=24 strength=3602 matched_mean=2530 coverage_ms=14 island_ms=9 gap_ms=9 new=1
+NET log from=R4 RB level peak=3602 onset=2000 release=1500
+NET log from=R4 RB level peak=69 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4924 target=R4 text=RB CALL
+NET reply from=R4 seq=4924 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4924 done parts=1
+NET log from=R4 BEH emit start now=6121908 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3150,3150,3150,3150,3150,3150,3150,3150,3150,3150,3150
+NET log from=R4 RB level peak=45 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=24 strength=3447 matched_mean=2412 coverage_ms=14 island_ms=9 gap_ms=9 new=1
+NET log from=R4 RB level peak=3447 onset=2000 release=1500
+NET log from=R4 RB level peak=53 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3200
+NET sent seq=4925 target=R4 text=PARAM SET behavior.band_range_high_hz 3200
+NET reply from=R4 seq=4925 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=3200 status=ok
+NET reply from=R4 seq=4925 done parts=1
+NET log from=R4 RB level peak=73 onset=2000 release=1500
+NET log from=R4 RB level peak=58 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3200
+NET sent seq=4926 target=R4 text=PARAM SET behavior.band_range_low_hz 3200
+NET reply from=R4 seq=4926 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3150 new=3200 status=ok
+NET reply from=R4 seq=4926 done parts=1
+NET log from=R4 RB level peak=79 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4927 target=R4 text=RB CALL
+NET reply from=R4 seq=4927 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4927 done parts=1
+NET log from=R4 BEH emit start now=6130168 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3200,3200,3200,3200,3200,3200,3200,3200,3200,3200,3200
+NET log from=R4 RB level peak=60 onset=2000 release=1500
+NET log from=R4 RB level peak=4135 onset=2000 release=1500
+NET log from=R4 RB level peak=48 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4928 target=R4 text=RB CALL
+NET reply from=R4 seq=4928 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4928 done parts=1
+NET log from=R4 BEH emit start now=6133177 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3200,3200,3200,3200,3200,3200,3200,3200,3200,3200,3200
+NET log from=R4 RB level peak=75 onset=2000 release=1500
+NET log from=R4 RB level peak=4177 onset=2000 release=1500
+NET log from=R4 RB level peak=47 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3250
+NET sent seq=4929 target=R4 text=PARAM SET behavior.band_range_high_hz 3250
+NET reply from=R4 seq=4929 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3200 new=3250 status=ok
+NET reply from=R4 seq=4929 done parts=1
+NET log from=R4 RB level peak=85 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3250
+NET sent seq=4930 target=R4 text=PARAM SET behavior.band_range_low_hz 3250
+NET reply from=R4 seq=4930 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3200 new=3250 status=ok
+NET reply from=R4 seq=4930 done parts=1
+NET log from=R4 RB level peak=78 onset=2000 release=1500
+NET log from=R4 RB level peak=61 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4931 target=R4 text=RB CALL
+NET reply from=R4 seq=4931 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4931 done parts=1
+NET log from=R4 BEH emit start now=6141682 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3250,3250,3250,3250,3250,3250,3250,3250,3250,3250,3250
+NET log from=R4 RB reject reason=duration_too_short duration_ms=12 strength=3091 matched_mean=2398 coverage_ms=11 island_ms=12 gap_ms=0 new=1
+NET log from=R4 RB level peak=3313 onset=2000 release=1500
+NET log from=R4 RB level peak=89 onset=2000 release=1500
+NET log from=R4 RB level peak=58 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4932 target=R4 text=RB CALL
+NET reply from=R4 seq=4932 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4932 done parts=1
+NET log from=R4 BEH emit start now=6144695 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3250,3250,3250,3250,3250,3250,3250,3250,3250,3250,3250
+NET log from=R4 RB reject reason=duration_too_short duration_ms=11 strength=3143 matched_mean=2495 coverage_ms=10 island_ms=11 gap_ms=0 new=1
+NET log from=R4 RB level peak=3312 onset=2000 release=1500
+NET log from=R4 RB level peak=109 onset=2000 release=1500
+NET log from=R4 RB level peak=61 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3300
+NET sent seq=4933 target=R4 text=PARAM SET behavior.band_range_high_hz 3300
+NET reply from=R4 seq=4933 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3250 new=3300 status=ok
+NET reply from=R4 seq=4933 done parts=1
+NET log from=R4 RB level peak=61 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3300
+NET log from=R4 RB level peak=57 onset=2000 release=1500
+NET sent seq=4934 target=R4 text=PARAM SET behavior.band_range_low_hz 3300
+NET reply from=R4 seq=4934 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3250 new=3300 status=ok
+NET reply from=R4 seq=4934 done parts=1
+NET log from=R4 RB level peak=81 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4935 target=R4 text=RB CALL
+NET reply from=R4 seq=4935 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4935 done parts=1
+NET log from=R4 BEH emit start now=6153071 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3300,3300,3300,3300,3300,3300,3300,3300,3300,3300,3300
+NET log from=R4 RB reject reason=duration_too_short duration_ms=37 strength=2798 matched_mean=1927 coverage_ms=22 island_ms=10 gap_ms=8 new=1
+NET log from=R4 RB level peak=3876 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=26 strength=2240 matched_mean=1999 coverage_ms=9 island_ms=9 gap_ms=16 new=1
+NET log from=R4 RB level peak=2240 onset=2000 release=1500
+NET log from=R4 RB level peak=46 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4936 target=R4 text=RB CALL
+NET reply from=R4 seq=4936 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4936 done parts=1
+NET log from=R4 BEH emit start now=6156124 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3300,3300,3300,3300,3300,3300,3300,3300,3300,3300,3300
+NET log from=R4 RB level peak=3859 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=37 strength=2631 matched_mean=1937 coverage_ms=19 island_ms=8 gap_ms=9 new=1
+NET log from=R4 RB reject reason=duration_too_short duration_ms=27 strength=2275 matched_mean=1917 coverage_ms=12 island_ms=9 gap_ms=14 new=1
+NET log from=R4 RB level peak=2275 onset=2000 release=1500
+NET log from=R4 RB level peak=54 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3350
+NET sent seq=4937 target=R4 text=PARAM SET behavior.band_range_high_hz 3350
+NET reply from=R4 seq=4937 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3300 new=3350 status=ok
+NET reply from=R4 seq=4937 done parts=1
+NET log from=R4 RB level peak=73 onset=2000 release=1500
+NET log from=R4 RB level peak=50 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3350
+NET sent seq=4938 target=R4 text=PARAM SET behavior.band_range_low_hz 3350
+NET reply from=R4 seq=4938 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3300 new=3350 status=ok
+NET reply from=R4 seq=4938 done parts=1
+NET log from=R4 RB level peak=68 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4939 target=R4 text=RB CALL
+NET reply from=R4 seq=4939 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4939 done parts=1
+NET log from=R4 BEH emit start now=6164367 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3350,3350,3350,3350,3350,3350,3350,3350,3350,3350,3350
+NET log from=R4 RB level peak=53 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=21 strength=2653 matched_mean=2320 coverage_ms=20 island_ms=21 gap_ms=0 new=1
+NET log from=R4 RB reject reason=duration_too_short duration_ms=8 strength=2708 matched_mean=2303 coverage_ms=7 island_ms=8 gap_ms=0 new=1
+NET log from=R4 RB level peak=3710 onset=2000 release=1500
+NET log from=R4 RB level peak=52 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4940 target=R4 text=RB CALL
+NET reply from=R4 seq=4940 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4940 done parts=1
+NET log from=R4 BEH emit start now=6167388 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3350,3350,3350,3350,3350,3350,3350,3350,3350,3350,3350
+NET log from=R4 RB level peak=44 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=21 strength=2670 matched_mean=2364 coverage_ms=20 island_ms=21 gap_ms=0 new=1
+NET log from=R4 RB reject reason=duration_too_short duration_ms=8 strength=2498 matched_mean=2129 coverage_ms=7 island_ms=8 gap_ms=0 new=1
+NET log from=R4 RB level peak=3515 onset=2000 release=1500
+NET log from=R4 RB level peak=39 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3400
+NET sent seq=4941 target=R4 text=PARAM SET behavior.band_range_high_hz 3400
+NET reply from=R4 seq=4941 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3350 new=3400 status=ok
+NET reply from=R4 seq=4941 done parts=1
+NET log from=R4 RB level peak=70 onset=2000 release=1500
+NET log from=R4 RB level peak=46 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3400
+NET sent seq=4942 target=R4 text=PARAM SET behavior.band_range_low_hz 3400
+NET reply from=R4 seq=4942 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3350 new=3400 status=ok
+NET reply from=R4 seq=4942 done parts=1
+NET log from=R4 RB level peak=84 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4943 target=R4 text=RB CALL
+NET reply from=R4 seq=4943 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4943 done parts=1
+NET log from=R4 BEH emit start now=6175530 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3400,3400,3400,3400,3400,3400,3400,3400,3400,3400,3400
+NET log from=R4 RB reject reason=strength_too_low duration_ms=110 strength=2877 matched_mean=1899 coverage_ms=33 island_ms=9 gap_ms=20 new=1
+NET log from=R4 RB level peak=2877 onset=2000 release=1500
+NET log from=R4 RB level peak=38 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4944 target=R4 text=RB CALL
+NET reply from=R4 seq=4944 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4944 done parts=1
+NET log from=R4 BEH emit start now=6178545 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3400,3400,3400,3400,3400,3400,3400,3400,3400,3400,3400
+NET log from=R4 RB level peak=61 onset=2000 release=1500
+NET log from=R4 RB reject reason=strength_too_low duration_ms=110 strength=2906 matched_mean=1947 coverage_ms=29 island_ms=10 gap_ms=18 new=1
+NET log from=R4 RB level peak=2906 onset=2000 release=1500
+NET log from=R4 RB level peak=44 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3450
+NET sent seq=4945 target=R4 text=PARAM SET behavior.band_range_high_hz 3450
+NET reply from=R4 seq=4945 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3400 new=3450 status=ok
+NET reply from=R4 seq=4945 done parts=1
+NET log from=R4 RB level peak=78 onset=2000 release=1500
+NET log from=R4 RB level peak=42 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3450
+NET sent seq=4946 target=R4 text=PARAM SET behavior.band_range_low_hz 3450
+NET reply from=R4 seq=4946 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3400 new=3450 status=ok
+NET reply from=R4 seq=4946 done parts=1
+NET log from=R4 RB level peak=72 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4947 target=R4 text=RB CALL
+NET reply from=R4 seq=4947 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4947 done parts=1
+NET log from=R4 BEH emit start now=6186735 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3450,3450,3450,3450,3450,3450,3450,3450,3450,3450,3450
+NET log from=R4 RB level peak=63 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=68 strength=2164 matched_mean=1832 coverage_ms=34 island_ms=17 gap_ms=16 new=1
+NET log from=R4 RB level peak=2461 onset=2000 release=1500
+NET log from=R4 RB level peak=45 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4948 target=R4 text=RB CALL
+NET reply from=R4 seq=4948 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4948 done parts=1
+NET log from=R4 BEH emit start now=6189772 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3450,3450,3450,3450,3450,3450,3450,3450,3450,3450,3450
+NET log from=R4 RB level peak=54 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=16 strength=2218 matched_mean=1883 coverage_ms=15 island_ms=16 gap_ms=0 new=1
+NET log from=R4 RB level peak=2559 onset=2000 release=1500
+NET log from=R4 RB level peak=45 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3500
+NET sent seq=4949 target=R4 text=PARAM SET behavior.band_range_high_hz 3500
+NET log from=R4 RB level peak=45 onset=2000 release=1500
+NET reply from=R4 seq=4949 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3450 new=3500 status=ok
+NET reply from=R4 seq=4949 done parts=1
+NET log from=R4 RB level peak=66 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 3500
+NET sent seq=4950 target=R4 text=PARAM SET behavior.band_range_low_hz 3500
+NET reply from=R4 seq=4950 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=3450 new=3500 status=ok
+NET reply from=R4 seq=4950 done parts=1
+NET log from=R4 RB level peak=72 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4951 target=R4 text=RB CALL
+NET reply from=R4 seq=4951 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4951 done parts=1
+NET log from=R4 BEH emit start now=6198095 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500
+NET log from=R4 RB level peak=62 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=64 strength=2720 matched_mean=1936 coverage_ms=45 island_ms=19 gap_ms=13 new=1
+NET log from=R4 RB level peak=2869 onset=2000 release=1500
+NET log from=R4 RB level peak=54 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4952 target=R4 text=RB CALL
+NET reply from=R4 seq=4952 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4952 done parts=1
+NET log from=R4 BEH emit start now=6201111 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3500,3500,3500,3500,3500,3500,3500,3500,3500,3500,3500
+NET log from=R4 RB level peak=49 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=66 strength=2715 matched_mean=1982 coverage_ms=45 island_ms=19 gap_ms=13 new=1
+NET log from=R4 RB level peak=2914 onset=2000 release=1500
+NET log from=R4 RB level peak=85 onset=2000 release=1500
+
+>> NET R4 RB log full
+NET sent seq=4961 target=R4 text=RB log full
+NET reply from=R4 seq=4961 part=0 RB log mode=full
+NET reply from=R4 seq=4961 done parts=1
+NET log from=R4 RB level peak=56 onset=2000 release=1500
+
+>> NET R4 PARAM SET node.radio_log 20
+NET sent seq=4962 target=R4 text=PARAM SET node.radio_log 20
+NET reply from=R4 seq=4962 part=0 PARAM SET path=node.radio_log module=node old=0 new=20 status=ok
+NET reply from=R4 seq=4962 done parts=1
+NET log from=R4 RB level peak=77 onset=2000 release=1500
+NET log from=R4 RB level peak=54 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.call_enabled 0
+NET sent seq=4963 target=R4 text=PARAM SET behavior.call_enabled 0
+NET reply from=R4 seq=4963 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+NET reply from=R4 seq=4963 done parts=1
+NET log from=R4 RB level peak=71 onset=2000 release=1500
+
+>> NET R4 PARAM SET output.silent 0
+NET sent seq=4964 target=R4 text=PARAM SET output.silent 0
+NET reply from=R4 seq=4964 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R4 seq=4964 part=0 RB silent=0
+NET reply from=R4 seq=4964 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R4 seq=4964 done parts=1
+NET log from=R4 RB level peak=102 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 2000
+NET log from=R4 RB level peak=61 onset=2000 release=1500
+NET sent seq=4965 target=R4 text=PARAM SET behavior.band_range_high_hz 2000
+NET reply from=R4 seq=4965 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=2000 status=ok
+NET reply from=R4 seq=4965 done parts=1
+NET log from=R4 RB level peak=87 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 2000
+NET sent seq=4966 target=R4 text=PARAM SET behavior.band_range_low_hz 2000
+NET reply from=R4 seq=4966 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2000 status=ok
+NET reply from=R4 seq=4966 done parts=1
+NET log from=R4 RB level peak=114 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4967 target=R4 text=RB CALL
+NET reply from=R4 seq=4967 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4967 done parts=1
+NET log from=R4 BEH emit start now=6241547 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2000,2000,2000,2000,2000,2000,2000,2000,2000,2000,2000
+NET log from=R4 RB level peak=93 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=51 strength=5021 matched_mean=2823 coverage_ms=35 island_ms=21 gap_ms=9 new=1
+NET log from=R4 RB level peak=5021 onset=2000 release=1500
+NET log from=R4 RB level peak=82 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4968 target=R4 text=RB CALL
+NET reply from=R4 seq=4968 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4968 done parts=1
+NET log from=R4 BEH emit start now=6244559 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=2000,2000,2000,2000,2000,2000,2000,2000,2000,2000,2000
+NET log from=R4 RB level peak=82 onset=2000 release=1500
+NET log from=R4 RB reject reason=duration_too_short duration_ms=50 strength=4943 matched_mean=2812 coverage_ms=34 island_ms=20 gap_ms=9 new=1
+NET log from=R4 RB level peak=4943 onset=2000 release=1500
+NET log from=R4 RB level peak=96 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 1950
+NET sent seq=4969 target=R4 text=PARAM SET behavior.band_range_high_hz 1950
+NET reply from=R4 seq=4969 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2000 new=1950 status=ok
+NET reply from=R4 seq=4969 done parts=1
+NET log from=R4 RB level peak=167 onset=2000 release=1500
+NET log from=R4 RB level peak=77 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1950
+NET sent seq=4970 target=R4 text=PARAM SET behavior.band_range_low_hz 1950
+NET reply from=R4 seq=4970 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2000 new=1950 status=ok
+NET reply from=R4 seq=4970 done parts=1
+NET log from=R4 RB level peak=162 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4971 target=R4 text=RB CALL
+NET reply from=R4 seq=4971 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4971 done parts=1
+NET log from=R4 BEH emit start now=6252751 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1950,1950,1950,1950,1950,1950,1950,1950,1950,1950,1950
+NET log from=R4 RB level peak=117 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=3219 duration_ms=114 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=918 contrast=medium/medium:32489 amp=medium/medium:1579 shape=medium/medium:1.00 rising=0 bins_hz=1950-1950
+NET log from=R4 BEH verdict=single_pulse heard=6253302 now=6253993 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6253993 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1950,1950,1950,1950,1950,1950,1950,1950,1950,1950,1950
+NET log from=R4 RB level peak=3219 onset=2000 release=1500
+NET log from=R4 RB reject reason=coverage_too_low duration_ms=77 strength=3639 matched_mean=2283 coverage_ms=46 island_ms=15 gap_ms=11 new=1
+NET log from=R4 RB level peak=3639 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4972 target=R4 text=RB CALL
+NET reply from=R4 seq=4972 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4972 done parts=1
+NET log from=R4 BEH emit start now=6255815 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1950,1950,1950,1950,1950,1950,1950,1950,1950,1950,1950
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=3277 duration_ms=114 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=920 contrast=medium/medium:32488 amp=medium/medium:1581 shape=medium/medium:1.00 rising=0 bins_hz=1950-1950
+NET log from=R4 RB level peak=3277 onset=2000 release=1500
+NET log from=R4 BEH verdict=single_pulse heard=6256366 now=6256912 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6256912 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1950,1950,1950,1950,1950,1950,1950,1950,1950,1950,1950
+NET log from=R4 RB level peak=3237 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=3237 duration_ms=114 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=921 contrast=medium/medium:32506 amp=medium/medium:1522 shape=medium/medium:1.00 rising=0 bins_hz=1950-1950
+NET log from=R4 BEH verdict=single_pulse heard=6257462 now=6258279 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6258279 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1950,1950,1950,1950,1950,1950,1950,1950,1950,1950,1950
+NET log from=R4 RB level peak=2267 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 1900
+NET sent seq=4973 target=R4 text=PARAM SET behavior.band_range_high_hz 1900
+NET reply from=R4 seq=4973 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=1950 new=1900 status=ok
+NET reply from=R4 seq=4973 done parts=1
+NET log from=R4 RB level peak=89 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1900
+NET sent seq=4974 target=R4 text=PARAM SET behavior.band_range_low_hz 1900
+NET reply from=R4 seq=4974 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1950 new=1900 status=ok
+NET reply from=R4 seq=4974 done parts=1
+NET log from=R4 RB level peak=131 onset=2000 release=1500
+NET log from=R4 RB level peak=128 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4975 target=R4 text=RB CALL
+NET reply from=R4 seq=4975 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4975 done parts=1
+NET log from=R4 BEH emit start now=6263914 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1900,1900,1900,1900,1900,1900,1900,1900,1900,1900,1900
+NET log from=R4 RB reject reason=duration_too_short duration_ms=34 strength=4334 matched_mean=3621 coverage_ms=33 island_ms=34 gap_ms=0 new=1
+NET log from=R4 RB reject reason=duration_too_short duration_ms=25 strength=2163 matched_mean=1729 coverage_ms=15 island_ms=10 gap_ms=9 new=1
+NET log from=R4 RB level peak=6909 onset=2000 release=1500
+NET log from=R4 RB level peak=756 onset=2000 release=1500
+NET log from=R4 RB level peak=84 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4976 target=R4 text=RB CALL
+NET reply from=R4 seq=4976 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4976 done parts=1
+NET log from=R4 BEH emit start now=6266927 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1900,1900,1900,1900,1900,1900,1900,1900,1900,1900,1900
+NET log from=R4 RB reject reason=duration_too_short duration_ms=34 strength=4364 matched_mean=3642 coverage_ms=33 island_ms=34 gap_ms=0 new=1
+NET log from=R4 RB reject reason=duration_too_short duration_ms=25 strength=2068 matched_mean=1712 coverage_ms=11 island_ms=10 gap_ms=13 new=1
+NET log from=R4 RB level peak=6913 onset=2000 release=1500
+NET log from=R4 RB level peak=700 onset=2000 release=1500
+NET log from=R4 RB level peak=89 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 1850
+NET sent seq=4977 target=R4 text=PARAM SET behavior.band_range_high_hz 1850
+NET reply from=R4 seq=4977 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=1900 new=1850 status=ok
+NET reply from=R4 seq=4977 done parts=1
+NET log from=R4 RB level peak=104 onset=2000 release=1500
+NET log from=R4 RB level peak=54 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=4978 target=R4 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R4 seq=4978 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1900 new=1850 status=ok
+NET reply from=R4 seq=4978 done parts=1
+NET log from=R4 RB level peak=142 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4979 target=R4 text=RB CALL
+NET reply from=R4 seq=4979 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4979 done parts=1
+NET log from=R4 BEH emit start now=6275216 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1850,1850,1850,1850,1850,1850,1850,1850,1850,1850,1850
+NET log from=R4 RB level peak=4061 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=ignored_invalid_pattern valid=0 reject=support_too_low failed=amp strength=3729 duration_ms=122 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=927 contrast=medium/medium:32444 amp=weak/medium:1483 shape=medium/medium:1.00 rising=0 bins_hz=1850-1850
+NET log from=R4 RB level peak=3729 onset=2000 release=1500
+NET log from=R4 RB level peak=77 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4980 target=R4 text=RB CALL
+NET reply from=R4 seq=4980 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4980 done parts=1
+NET log from=R4 BEH emit start now=6278231 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1850,1850,1850,1850,1850,1850,1850,1850,1850,1850,1850
+NET log from=R4 RB level peak=4438 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=ignored_invalid_pattern valid=0 reject=support_too_low failed=amp strength=3770 duration_ms=123 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=928 contrast=medium/medium:32445 amp=weak/medium:1431 shape=medium/medium:1.00 rising=0 bins_hz=1850-1850
+NET log from=R4 RB reject reason=duration_too_short duration_ms=4 strength=2031 matched_mean=1800 coverage_ms=3 island_ms=4 gap_ms=0 new=1
+NET log from=R4 RB level peak=3770 onset=2000 release=1500
+NET log from=R4 RB level peak=93 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 1800
+NET sent seq=4981 target=R4 text=PARAM SET behavior.band_range_high_hz 1800
+NET reply from=R4 seq=4981 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=1850 new=1800 status=ok
+NET reply from=R4 seq=4981 done parts=1
+NET log from=R4 RB level peak=81 onset=2000 release=1500
+NET log from=R4 RB level peak=58 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1800
+NET sent seq=4982 target=R4 text=PARAM SET behavior.band_range_low_hz 1800
+NET reply from=R4 seq=4982 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=1800 status=ok
+NET reply from=R4 seq=4982 done parts=1
+NET log from=R4 RB level peak=125 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4983 target=R4 text=RB CALL
+NET reply from=R4 seq=4983 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4983 done parts=1
+NET log from=R4 BEH emit start now=6286471 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1800,1800,1800,1800,1800,1800,1800,1800,1800,1800,1800
+NET log from=R4 RB level peak=119 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=refractory_after_emit valid=1 strength=3808 duration_ms=97 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=930 contrast=medium/medium:32441 amp=medium/medium:1917 shape=medium/medium:1.00 rising=0 bins_hz=1800-1800
+NET log from=R4 RB reject reason=duration_too_short duration_ms=8 strength=2586 matched_mean=2230 coverage_ms=7 island_ms=8 gap_ms=0 new=1
+NET log from=R4 RB level peak=3808 onset=2000 release=1500
+NET log from=R4 RB level peak=83 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4984 target=R4 text=RB CALL
+NET reply from=R4 seq=4984 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4984 done parts=1
+NET log from=R4 BEH emit start now=6289479 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1800,1800,1800,1800,1800,1800,1800,1800,1800,1800,1800
+NET log from=R4 RB level peak=96 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=refractory_after_emit valid=1 strength=3790 duration_ms=97 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=932 contrast=medium/medium:32444 amp=medium/medium:1903 shape=medium/medium:1.00 rising=0 bins_hz=1800-1800
+NET log from=R4 RB reject reason=duration_too_short duration_ms=8 strength=2483 matched_mean=2237 coverage_ms=7 island_ms=8 gap_ms=0 new=1
+NET log from=R4 RB level peak=3790 onset=2000 release=1500
+NET log from=R4 RB level peak=91 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 1750
+NET sent seq=4985 target=R4 text=PARAM SET behavior.band_range_high_hz 1750
+NET reply from=R4 seq=4985 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=1800 new=1750 status=ok
+NET reply from=R4 seq=4985 done parts=1
+NET log from=R4 RB level peak=138 onset=2000 release=1500
+NET log from=R4 RB level peak=57 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1750
+NET sent seq=4986 target=R4 text=PARAM SET behavior.band_range_low_hz 1750
+NET reply from=R4 seq=4986 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1800 new=1750 status=ok
+NET reply from=R4 seq=4986 done parts=1
+NET log from=R4 RB level peak=168 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4987 target=R4 text=RB CALL
+NET reply from=R4 seq=4987 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4987 done parts=1
+NET log from=R4 BEH emit start now=6297740 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1750,1750,1750,1750,1750,1750,1750,1750,1750,1750,1750
+NET log from=R4 RB level peak=114 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=refractory_after_emit valid=1 strength=5061 duration_ms=76 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=934 contrast=medium/medium:32411 amp=medium/medium:1587 shape=medium/medium:1.00 rising=0 bins_hz=1750-1750
+NET log from=R4 RB reject reason=duration_too_short duration_ms=22 strength=2226 matched_mean=1961 coverage_ms=13 island_ms=8 gap_ms=8 new=1
+NET log from=R4 RB level peak=5061 onset=2000 release=1500
+NET log from=R4 RB level peak=98 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4988 target=R4 text=RB CALL
+NET reply from=R4 seq=4988 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4988 done parts=1
+NET log from=R4 BEH emit start now=6300747 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1750,1750,1750,1750,1750,1750,1750,1750,1750,1750,1750
+NET log from=R4 RB level peak=94 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=5280 duration_ms=127 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=936 contrast=medium/medium:32456 amp=medium/medium:1620 shape=medium/medium:1.00 rising=0 bins_hz=1750-1750
+NET log from=R4 BEH verdict=single_pulse heard=6301321 now=6301898 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6301898 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1750,1750,1750,1750,1750,1750,1750,1750,1750,1750,1750
+NET log from=R4 RB level peak=5280 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=ignored_invalid_pattern valid=0 reject=support_too_low failed=amp strength=4909 duration_ms=75 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=937 contrast=medium/medium:32422 amp=weak/medium:1497 shape=medium/medium:1.00 rising=0 bins_hz=1750-1750
+NET log from=R4 RB reject reason=duration_too_short duration_ms=24 strength=2441 matched_mean=2098 coverage_ms=15 island_ms=10 gap_ms=8 new=1
+NET log from=R4 RB level peak=4909 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 1700
+NET sent seq=4989 target=R4 text=PARAM SET behavior.band_range_high_hz 1700
+NET reply from=R4 seq=4989 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=1750 new=1700 status=ok
+NET reply from=R4 seq=4989 done parts=1
+NET log from=R4 RB level peak=89 onset=2000 release=1500
+NET log from=R4 RB level peak=62 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1700
+NET sent seq=4990 target=R4 text=PARAM SET behavior.band_range_low_hz 1700
+NET reply from=R4 seq=4990 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1750 new=1700 status=ok
+NET reply from=R4 seq=4990 done parts=1
+NET log from=R4 RB level peak=158 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4991 target=R4 text=RB CALL
+NET reply from=R4 seq=4991 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4991 done parts=1
+NET log from=R4 BEH emit start now=6308979 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1700,1700,1700,1700,1700,1700,1700,1700,1700,1700,1700
+NET log from=R4 RB level peak=136 onset=2000 release=1500
+NET log from=R4 RB reject reason=strength_too_low duration_ms=161 strength=2886 matched_mean=2063 coverage_ms=58 island_ms=14 gap_ms=20 new=1
+NET log from=R4 RB level peak=3891 onset=2000 release=1500
+NET log from=R4 RB level peak=171 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4992 target=R4 text=RB CALL
+NET reply from=R4 seq=4992 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4992 done parts=1
+NET log from=R4 BEH emit start now=6311991 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1700,1700,1700,1700,1700,1700,1700,1700,1700,1700,1700
+NET log from=R4 RB level peak=96 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=ignored_invalid_pattern valid=0 reject=support_too_low failed=amp strength=3246 duration_ms=196 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=940 contrast=medium/medium:32350 amp=weak/medium:1395 shape=medium/medium:1.00 rising=0 bins_hz=1700-1700
+NET log from=R4 RB level peak=3440 onset=2000 release=1500
+NET log from=R4 RB level peak=123 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 1650
+NET sent seq=4993 target=R4 text=PARAM SET behavior.band_range_high_hz 1650
+NET reply from=R4 seq=4993 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=1700 new=1650 status=ok
+NET reply from=R4 seq=4993 done parts=1
+NET log from=R4 RB level peak=232 onset=2000 release=1500
+NET log from=R4 RB level peak=74 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1650
+NET sent seq=4994 target=R4 text=PARAM SET behavior.band_range_low_hz 1650
+NET reply from=R4 seq=4994 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1700 new=1650 status=ok
+NET reply from=R4 seq=4994 done parts=1
+NET log from=R4 RB level peak=124 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4995 target=R4 text=RB CALL
+NET reply from=R4 seq=4995 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4995 done parts=1
+NET log from=R4 BEH emit start now=6320184 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1650,1650,1650,1650,1650,1650,1650,1650,1650,1650,1650
+NET log from=R4 RB level peak=178 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=4400 duration_ms=113 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=941 contrast=medium/medium:32508 amp=medium/medium:1870 shape=medium/medium:1.00 rising=0 bins_hz=1650-1650
+NET log from=R4 BEH verdict=single_pulse heard=6320746 now=6321066 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6321066 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1650,1650,1650,1650,1650,1650,1650,1650,1650,1650,1650
+NET log from=R4 RB level peak=6650 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=4307 duration_ms=113 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=942 contrast=medium/medium:32535 amp=medium/medium:1845 shape=medium/medium:1.00 rising=0 bins_hz=1650-1650
+NET log from=R4 BEH verdict=single_pulse heard=6321634 now=6322415 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6322415 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1650,1650,1650,1650,1650,1650,1650,1650,1650,1650,1650
+NET log from=R4 RB level peak=3191 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=4332 duration_ms=113 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=943 contrast=medium/medium:32503 amp=medium/medium:1780 shape=medium/medium:1.00 rising=0 bins_hz=1650-1650
+
+>> NET R4 RB CALL
+NET sent seq=4996 target=R4 text=RB CALL
+NET reply from=R4 seq=4996 part=0 RB CALL queued resting=0 state=HeardPattern
+NET reply from=R4 seq=4996 done parts=1
+NET log from=R4 BEH verdict=single_pulse heard=6322978 now=6323815 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6323815 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1650,1650,1650,1650,1650,1650,1650,1650,1650,1650,1650
+NET log from=R4 RB level peak=6529 onset=2000 release=1500
+NET log from=R4 BEH emit start now=6324388 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1650,1650,1650,1650,1650,1650,1650,1650,1650,1650,1650
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=4302 duration_ms=113 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=945 contrast=medium/medium:32486 amp=medium/medium:1759 shape=medium/medium:1.00 rising=0 bins_hz=1650-1650
+NET log from=R4 RB level peak=6629 onset=2000 release=1500
+NET log from=R4 BEH verdict=single_pulse heard=6324954 now=6325338 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6325338 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1650,1650,1650,1650,1650,1650,1650,1650,1650,1650,1650
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=declined_by_level valid=1 strength=4239 duration_ms=113 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=946 contrast=medium/medium:32497 amp=medium/medium:1786 shape=medium/medium:1.00 rising=0 bins_hz=1650-1650
+NET log from=R4 RB level peak=6516 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 1600
+NET sent seq=4997 target=R4 text=PARAM SET behavior.band_range_high_hz 1600
+NET reply from=R4 seq=4997 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=1650 new=1600 status=ok
+NET reply from=R4 seq=4997 done parts=1
+NET log from=R4 RB level peak=87 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1600
+NET sent seq=4998 target=R4 text=PARAM SET behavior.band_range_low_hz 1600
+NET reply from=R4 seq=4998 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1650 new=1600 status=ok
+NET reply from=R4 seq=4998 done parts=1
+NET log from=R4 RB level peak=166 onset=2000 release=1500
+NET log from=R4 RB level peak=150 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=4999 target=R4 text=RB CALL
+NET reply from=R4 seq=4999 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=4999 done parts=1
+NET log from=R4 BEH emit start now=6331631 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1600,1600,1600,1600,1600,1600,1600,1600,1600,1600,1600
+NET log from=R4 RB level peak=3090 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=3090 duration_ms=153 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=947 contrast=medium/medium:32451 amp=medium/medium:1656 shape=medium/medium:1.00 rising=0 bins_hz=1600-1600
+NET log from=R4 BEH verdict=single_pulse heard=6332246 now=6332591 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6332591 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1600,1600,1600,1600,1600,1600,1600,1600,1600,1600,1600
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=3135 duration_ms=153 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=948 contrast=medium/medium:32466 amp=medium/medium:1656 shape=medium/medium:1.00 rising=0 bins_hz=1600-1600
+NET log from=R4 RB level peak=3135 onset=2000 release=1500
+NET log from=R4 BEH verdict=single_pulse heard=6333206 now=6333379 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6333379 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1600,1600,1600,1600,1600,1600,1600,1600,1600,1600,1600
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=3201 duration_ms=153 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=949 contrast=medium/medium:32462 amp=medium/medium:1663 shape=medium/medium:1.00 rising=0 bins_hz=1600-1600
+NET log from=R4 RB level peak=3201 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=5000 target=R4 text=RB CALL
+NET reply from=R4 seq=5000 part=0 RB CALL queued resting=0 state=HeardPattern
+NET reply from=R4 seq=5000 done parts=1
+NET log from=R4 BEH verdict=single_pulse heard=6333998 now=6334743 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6334743 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1600,1600,1600,1600,1600,1600,1600,1600,1600,1600,1600
+NET log from=R4 RB level peak=3144 onset=2000 release=1500
+NET log from=R4 BEH emit start now=6335316 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1600,1600,1600,1600,1600,1600,1600,1600,1600,1600,1600
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=3133 duration_ms=152 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=951 contrast=medium/medium:32466 amp=medium/medium:1686 shape=medium/medium:1.00 rising=0 bins_hz=1600-1600
+NET log from=R4 RB level peak=3133 onset=2000 release=1500
+NET log from=R4 BEH verdict=single_pulse heard=6335933 now=6336489 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6336489 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1600,1600,1600,1600,1600,1600,1600,1600,1600,1600,1600
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=3140 duration_ms=153 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=952 contrast=medium/medium:32450 amp=medium/medium:1655 shape=medium/medium:1.00 rising=0 bins_hz=1600-1600
+NET log from=R4 RB level peak=3140 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 1550
+NET sent seq=5001 target=R4 text=PARAM SET behavior.band_range_high_hz 1550
+NET reply from=R4 seq=5001 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=1600 new=1550 status=ok
+NET reply from=R4 seq=5001 done parts=1
+NET log from=R4 RB level peak=3160 onset=2000 release=1500
+NET log from=R4 RB level peak=200 onset=2000 release=1500
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1550
+NET sent seq=5002 target=R4 text=PARAM SET behavior.band_range_low_hz 1550
+NET reply from=R4 seq=5002 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1600 new=1550 status=ok
+NET reply from=R4 seq=5002 done parts=1
+NET log from=R4 RB level peak=201 onset=2000 release=1500
+
+>> NET R4 RB CALL
+NET sent seq=5003 target=R4 text=RB CALL
+NET reply from=R4 seq=5003 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R4 seq=5003 done parts=1
+NET log from=R4 BEH emit start now=6343200 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550
+NET log from=R4 RB level peak=167 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=4016 duration_ms=164 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=955 contrast=medium/medium:32365 amp=medium/medium:1504 shape=medium/medium:1.00 rising=0 bins_hz=1550-1550
+NET log from=R4 BEH verdict=single_pulse heard=6343808 now=6344551 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6344551 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550
+NET log from=R4 RB level peak=4016 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=4059 duration_ms=164 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=956 contrast=medium/medium:32394 amp=medium/medium:1556 shape=medium/medium:1.00 rising=0 bins_hz=1550-1550
+NET log from=R4 BEH verdict=single_pulse heard=6345160 now=6345239 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6345239 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=4004 duration_ms=164 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=957 contrast=medium/medium:32374 amp=medium/medium:1571 shape=medium/medium:1.00 rising=0 bins_hz=1550-1550
+NET log from=R4 RB level peak=4059 onset=2000 release=1500
+NET log from=R4 BEH verdict=single_pulse heard=6345848 now=6346200 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6346200 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550
+
+>> NET R4 RB CALL
+NET sent seq=5004 target=R4 text=RB CALL
+NET reply from=R4 seq=5004 part=0 RB CALL queued resting=0 state=Chirping
+NET reply from=R4 seq=5004 done parts=1
+NET log from=R4 BEH emit start now=6346772 source=call state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=call state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550
+NET log from=R4 RB level peak=4081 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=4110 duration_ms=164 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=959 contrast=medium/medium:32372 amp=medium/medium:1557 shape=medium/medium:1.00 rising=0 bins_hz=1550-1550
+NET log from=R4 BEH verdict=single_pulse heard=6347384 now=6347747 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6347747 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550
+NET log from=R4 RB level peak=4110 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=4139 duration_ms=164 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=960 contrast=medium/medium:32383 amp=medium/medium:1596 shape=medium/medium:1.00 rising=0 bins_hz=1550-1550
+NET log from=R4 BEH verdict=single_pulse heard=6348360 now=6348636 decision=would_emit block=none waitMs=0 refractoryMs=0 behaviorSuppressMs=0 outputBusy=1 wouldEmit=1
+NET log from=R4 BEH emit start now=6348636 source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit accepted source=heard_pattern state=Chirping pattern=single
+NET log from=R4 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550
+NET log from=R4 RB level peak=4139 onset=2000 release=1500
+NET log from=R4 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=1 decision=consumed_pattern valid=1 strength=3880 duration_ms=163 profile=TonalPulseScalar
+NET log from=R4 RB inspect id=961 contrast=medium/medium:32339 amp=medium/medium:1584 shape=medium/medium:1.00 rising=0 bins_hz=1550-1550
+

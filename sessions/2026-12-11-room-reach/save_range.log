@@ -1,0 +1,504 @@
+>> NET R1 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5013 target=R1 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R1 seq=5013 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R1 seq=5013 done parts=1
+
+>> NET R1 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5014 target=R1 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R1 seq=5014 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R1 seq=5014 done parts=1
+
+>> NET R1 PARAM SET output.silent 0
+NET sent seq=5015 target=R1 text=PARAM SET output.silent 0
+NET reply from=R1 seq=5015 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R1 seq=5015 part=0 RB silent=0
+NET reply from=R1 seq=5015 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R1 seq=5015 done parts=1
+
+>> NET R1 PARAM SET behavior.call_enabled 1
+NET sent seq=5016 target=R1 text=PARAM SET behavior.call_enabled 1
+NET reply from=R1 seq=5016 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R1 seq=5016 done parts=1
+
+>> NET R1 PARAM SAVE
+NET sent seq=5017 target=R1 text=PARAM SAVE
+NET reply from=R1 seq=5017 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R1 seq=5017 done parts=1
+
+>> NET R1 PARAM GET behavior.band_range_low_hz
+NET sent seq=5018 target=R1 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R1 seq=5018 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R1 seq=5018 done parts=1
+
+>> NET R1 PARAM GET behavior.band_range_high_hz
+NET sent seq=5019 target=R1 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R1 seq=5019 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R1 seq=5019 done parts=1
+
+>> NET R1 PARAM GET output.silent
+NET sent seq=5020 target=R1 text=PARAM GET output.silent
+NET reply from=R1 seq=5020 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R1 seq=5020 done parts=1
+
+>> NET R2 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5021 target=R2 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R2 seq=5021 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R2 seq=5021 done parts=1
+
+>> NET R2 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5022 target=R2 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R2 seq=5022 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R2 seq=5022 done parts=1
+
+>> NET R2 PARAM SET output.silent 0
+NET sent seq=5023 target=R2 text=PARAM SET output.silent 0
+NET reply from=R2 seq=5023 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R2 seq=5023 part=0 RB silent=0
+NET reply from=R2 seq=5023 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R2 seq=5023 done parts=1
+
+>> NET R2 PARAM SET behavior.call_enabled 1
+NET sent seq=5024 target=R2 text=PARAM SET behavior.call_enabled 1
+NET reply from=R2 seq=5024 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R2 seq=5024 done parts=1
+
+>> NET R2 PARAM SAVE
+NET sent seq=5025 target=R2 text=PARAM SAVE
+NET reply from=R2 seq=5025 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R2 seq=5025 done parts=1
+
+>> NET R2 PARAM GET behavior.band_range_low_hz
+NET sent seq=5026 target=R2 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R2 seq=5026 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R2 seq=5026 done parts=1
+
+>> NET R2 PARAM GET behavior.band_range_high_hz
+NET sent seq=5027 target=R2 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R2 seq=5027 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R2 seq=5027 done parts=1
+
+>> NET R2 PARAM GET output.silent
+NET sent seq=5028 target=R2 text=PARAM GET output.silent
+NET reply from=R2 seq=5028 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R2 seq=5028 done parts=1
+
+>> NET R3 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5029 target=R3 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R3 seq=5029 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R3 seq=5029 done parts=1
+
+>> NET R3 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5030 target=R3 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R3 seq=5030 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R3 seq=5030 done parts=1
+
+>> NET R3 PARAM SET output.silent 0
+NET sent seq=5031 target=R3 text=PARAM SET output.silent 0
+NET reply from=R3 seq=5031 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R3 seq=5031 part=0 RB silent=0
+NET reply from=R3 seq=5031 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R3 seq=5031 done parts=1
+
+>> NET R3 PARAM SET behavior.call_enabled 1
+NET sent seq=5032 target=R3 text=PARAM SET behavior.call_enabled 1
+NET reply from=R3 seq=5032 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R3 seq=5032 done parts=1
+
+>> NET R3 PARAM SAVE
+NET sent seq=5033 target=R3 text=PARAM SAVE
+NET reply from=R3 seq=5033 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R3 seq=5033 done parts=1
+
+>> NET R3 PARAM GET behavior.band_range_low_hz
+NET sent seq=5034 target=R3 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R3 seq=5034 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R3 seq=5034 done parts=1
+
+>> NET R3 PARAM GET behavior.band_range_high_hz
+NET sent seq=5035 target=R3 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R3 seq=5035 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R3 seq=5035 done parts=1
+
+>> NET R3 PARAM GET output.silent
+NET sent seq=5036 target=R3 text=PARAM GET output.silent
+NET reply from=R3 seq=5036 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R3 seq=5036 done parts=1
+
+>> NET R4 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5037 target=R4 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R4 seq=5037 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R4 seq=5037 done parts=1
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5038 target=R4 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R4 seq=5038 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R4 seq=5038 done parts=1
+
+>> NET R4 PARAM SET output.silent 0
+NET sent seq=5039 target=R4 text=PARAM SET output.silent 0
+NET reply from=R4 seq=5039 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R4 seq=5039 part=0 RB silent=0
+NET reply from=R4 seq=5039 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R4 seq=5039 done parts=1
+
+>> NET R4 PARAM SET behavior.call_enabled 1
+NET sent seq=5040 target=R4 text=PARAM SET behavior.call_enabled 1
+NET reply from=R4 seq=5040 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R4 seq=5040 done parts=1
+
+>> NET R4 PARAM SAVE
+NET sent seq=5041 target=R4 text=PARAM SAVE
+NET reply from=R4 seq=5041 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R4 seq=5041 done parts=1
+
+>> NET R4 PARAM GET behavior.band_range_low_hz
+NET sent seq=5042 target=R4 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R4 seq=5042 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R4 seq=5042 done parts=1
+
+>> NET R4 PARAM GET behavior.band_range_high_hz
+NET sent seq=5043 target=R4 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R4 seq=5043 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R4 seq=5043 done parts=1
+
+>> NET R4 PARAM GET output.silent
+NET sent seq=5044 target=R4 text=PARAM GET output.silent
+NET reply from=R4 seq=5044 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R4 seq=5044 done parts=1
+
+>> NET R5 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5045 target=R5 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R5 seq=5045 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R5 seq=5045 done parts=1
+
+>> NET R5 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5046 target=R5 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R5 seq=5046 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R5 seq=5046 done parts=1
+
+>> NET R5 PARAM SET output.silent 0
+NET sent seq=5047 target=R5 text=PARAM SET output.silent 0
+NET reply from=R5 seq=5047 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R5 seq=5047 part=0 RB silent=0
+NET reply from=R5 seq=5047 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R5 seq=5047 done parts=1
+
+>> NET R5 PARAM SET behavior.call_enabled 1
+NET sent seq=5048 target=R5 text=PARAM SET behavior.call_enabled 1
+NET reply from=R5 seq=5048 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R5 seq=5048 done parts=1
+
+>> NET R5 PARAM SAVE
+NET sent seq=5049 target=R5 text=PARAM SAVE
+NET reply from=R5 seq=5049 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R5 seq=5049 done parts=1
+
+>> NET R5 PARAM GET behavior.band_range_low_hz
+NET sent seq=5050 target=R5 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R5 seq=5050 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R5 seq=5050 done parts=1
+
+>> NET R5 PARAM GET behavior.band_range_high_hz
+NET sent seq=5051 target=R5 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R5 seq=5051 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R5 seq=5051 done parts=1
+
+>> NET R5 PARAM GET output.silent
+NET sent seq=5052 target=R5 text=PARAM GET output.silent
+NET reply from=R5 seq=5052 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R5 seq=5052 done parts=1
+
+>> NET R6 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5053 target=R6 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R6 seq=5053 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R6 seq=5053 done parts=1
+
+>> NET R6 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5054 target=R6 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R6 seq=5054 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R6 seq=5054 done parts=1
+
+>> NET R6 PARAM SET output.silent 0
+NET sent seq=5055 target=R6 text=PARAM SET output.silent 0
+NET reply from=R6 seq=5055 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R6 seq=5055 part=0 RB silent=0
+NET reply from=R6 seq=5055 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R6 seq=5055 done parts=1
+
+>> NET R6 PARAM SET behavior.call_enabled 1
+NET sent seq=5056 target=R6 text=PARAM SET behavior.call_enabled 1
+NET reply from=R6 seq=5056 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R6 seq=5056 done parts=1
+
+>> NET R6 PARAM SAVE
+NET sent seq=5057 target=R6 text=PARAM SAVE
+NET reply from=R6 seq=5057 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R6 seq=5057 done parts=1
+
+>> NET R6 PARAM GET behavior.band_range_low_hz
+NET sent seq=5058 target=R6 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R6 seq=5058 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R6 seq=5058 done parts=1
+
+>> NET R6 PARAM GET behavior.band_range_high_hz
+NET sent seq=5059 target=R6 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R6 seq=5059 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R6 seq=5059 done parts=1
+
+>> NET R6 PARAM GET output.silent
+NET sent seq=5060 target=R6 text=PARAM GET output.silent
+NET reply from=R6 seq=5060 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R6 seq=5060 done parts=1
+
+>> NET R7 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5061 target=R7 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R7 seq=5061 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R7 seq=5061 done parts=1
+
+>> NET R7 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5062 target=R7 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R7 seq=5062 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R7 seq=5062 done parts=1
+
+>> NET R7 PARAM SET output.silent 0
+NET sent seq=5063 target=R7 text=PARAM SET output.silent 0
+NET reply from=R7 seq=5063 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R7 seq=5063 part=0 RB silent=0
+NET reply from=R7 seq=5063 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R7 seq=5063 done parts=1
+
+>> NET R7 PARAM SET behavior.call_enabled 1
+NET sent seq=5064 target=R7 text=PARAM SET behavior.call_enabled 1
+NET reply from=R7 seq=5064 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R7 seq=5064 done parts=1
+
+>> NET R7 PARAM SAVE
+NET sent seq=5065 target=R7 text=PARAM SAVE
+NET reply from=R7 seq=5065 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R7 seq=5065 done parts=1
+
+>> NET R7 PARAM GET behavior.band_range_low_hz
+NET sent seq=5066 target=R7 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R7 seq=5066 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R7 seq=5066 done parts=1
+
+>> NET R7 PARAM GET behavior.band_range_high_hz
+NET sent seq=5067 target=R7 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R7 seq=5067 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R7 seq=5067 done parts=1
+
+>> NET R7 PARAM GET output.silent
+NET sent seq=5068 target=R7 text=PARAM GET output.silent
+NET reply from=R7 seq=5068 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R7 seq=5068 done parts=1
+
+>> NET R8 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5069 target=R8 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R8 seq=5069 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R8 seq=5069 done parts=1
+
+>> NET R8 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5070 target=R8 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R8 seq=5070 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R8 seq=5070 done parts=1
+
+>> NET R8 PARAM SET output.silent 0
+NET sent seq=5071 target=R8 text=PARAM SET output.silent 0
+NET reply from=R8 seq=5071 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R8 seq=5071 part=0 RB silent=0
+NET reply from=R8 seq=5071 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R8 seq=5071 done parts=1
+
+>> NET R8 PARAM SET behavior.call_enabled 1
+NET sent seq=5072 target=R8 text=PARAM SET behavior.call_enabled 1
+NET reply from=R8 seq=5072 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R8 seq=5072 done parts=1
+
+>> NET R8 PARAM SAVE
+NET sent seq=5073 target=R8 text=PARAM SAVE
+NET reply from=R8 seq=5073 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R8 seq=5073 done parts=1
+
+>> NET R8 PARAM GET behavior.band_range_low_hz
+NET sent seq=5074 target=R8 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R8 seq=5074 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R8 seq=5074 done parts=1
+
+>> NET R8 PARAM GET behavior.band_range_high_hz
+NET sent seq=5075 target=R8 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R8 seq=5075 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R8 seq=5075 done parts=1
+
+>> NET R8 PARAM GET output.silent
+NET sent seq=5076 target=R8 text=PARAM GET output.silent
+NET reply from=R8 seq=5076 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R8 seq=5076 done parts=1
+
+>> NET R9 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5077 target=R9 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R9 seq=5077 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R9 seq=5077 done parts=1
+
+>> NET R9 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5078 target=R9 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R9 seq=5078 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R9 seq=5078 done parts=1
+
+>> NET R9 PARAM SET output.silent 0
+NET sent seq=5079 target=R9 text=PARAM SET output.silent 0
+NET reply from=R9 seq=5079 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R9 seq=5079 part=0 RB silent=0
+NET reply from=R9 seq=5079 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=5079 done parts=1
+
+>> NET R9 PARAM SET behavior.call_enabled 1
+NET sent seq=5080 target=R9 text=PARAM SET behavior.call_enabled 1
+NET reply from=R9 seq=5080 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R9 seq=5080 done parts=1
+
+>> NET R9 PARAM SAVE
+NET sent seq=5081 target=R9 text=PARAM SAVE
+NET reply from=R9 seq=5081 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R9 seq=5081 done parts=1
+
+>> NET R9 PARAM GET behavior.band_range_low_hz
+NET sent seq=5082 target=R9 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R9 seq=5082 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R9 seq=5082 done parts=1
+
+>> NET R9 PARAM GET behavior.band_range_high_hz
+NET sent seq=5083 target=R9 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R9 seq=5083 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R9 seq=5083 done parts=1
+
+>> NET R9 PARAM GET output.silent
+NET sent seq=5084 target=R9 text=PARAM GET output.silent
+NET reply from=R9 seq=5084 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R9 seq=5084 done parts=1
+
+>> NET R10 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5085 target=R10 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R10 seq=5085 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R10 seq=5085 done parts=1
+
+>> NET R10 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5086 target=R10 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R10 seq=5086 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R10 seq=5086 done parts=1
+
+>> NET R10 PARAM SET output.silent 0
+NET sent seq=5087 target=R10 text=PARAM SET output.silent 0
+NET reply from=R10 seq=5087 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R10 seq=5087 part=0 RB silent=0
+NET reply from=R10 seq=5087 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=5087 done parts=1
+
+>> NET R10 PARAM SET behavior.call_enabled 1
+NET sent seq=5088 target=R10 text=PARAM SET behavior.call_enabled 1
+NET reply from=R10 seq=5088 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R10 seq=5088 done parts=1
+
+>> NET R10 PARAM SAVE
+NET sent seq=5089 target=R10 text=PARAM SAVE
+NET reply from=R10 seq=5089 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R10 seq=5089 done parts=1
+
+>> NET R10 PARAM GET behavior.band_range_low_hz
+NET sent seq=5090 target=R10 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R10 seq=5090 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R10 seq=5090 done parts=1
+
+>> NET R10 PARAM GET behavior.band_range_high_hz
+NET sent seq=5091 target=R10 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R10 seq=5091 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R10 seq=5091 done parts=1
+
+>> NET R10 PARAM GET output.silent
+NET sent seq=5092 target=R10 text=PARAM GET output.silent
+NET reply from=R10 seq=5092 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R10 seq=5092 done parts=1
+
+>> NET R11 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5093 target=R11 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R11 seq=5093 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R11 seq=5093 done parts=1
+
+>> NET R11 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5094 target=R11 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R11 seq=5094 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R11 seq=5094 done parts=1
+
+>> NET R11 PARAM SET output.silent 0
+NET sent seq=5095 target=R11 text=PARAM SET output.silent 0
+NET reply from=R11 seq=5095 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R11 seq=5095 part=0 RB silent=0
+NET reply from=R11 seq=5095 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R11 seq=5095 done parts=1
+
+>> NET R11 PARAM SET behavior.call_enabled 1
+NET sent seq=5096 target=R11 text=PARAM SET behavior.call_enabled 1
+NET reply from=R11 seq=5096 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R11 seq=5096 done parts=1
+
+>> NET R11 PARAM SAVE
+NET sent seq=5097 target=R11 text=PARAM SAVE
+NET reply from=R11 seq=5097 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R11 seq=5097 done parts=1
+
+>> NET R11 PARAM GET behavior.band_range_low_hz
+NET sent seq=5098 target=R11 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R11 seq=5098 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R11 seq=5098 done parts=1
+
+>> NET R11 PARAM GET behavior.band_range_high_hz
+NET sent seq=5099 target=R11 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R11 seq=5099 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R11 seq=5099 done parts=1
+
+>> NET R11 PARAM GET output.silent
+NET sent seq=5100 target=R11 text=PARAM GET output.silent
+NET reply from=R11 seq=5100 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R11 seq=5100 done parts=1
+
+>> NET R12 PARAM SET behavior.band_range_low_hz 1850
+NET sent seq=5101 target=R12 text=PARAM SET behavior.band_range_low_hz 1850
+NET reply from=R12 seq=5101 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=1850 status=ok
+NET reply from=R12 seq=5101 done parts=1
+
+>> NET R12 PARAM SET behavior.band_range_high_hz 3150
+NET sent seq=5102 target=R12 text=PARAM SET behavior.band_range_high_hz 3150
+NET reply from=R12 seq=5102 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3500 new=3150 status=ok
+NET reply from=R12 seq=5102 done parts=1
+
+>> NET R12 PARAM SET output.silent 0
+NET sent seq=5103 target=R12 text=PARAM SET output.silent 0
+NET reply from=R12 seq=5103 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R12 seq=5103 part=0 RB silent=0
+NET reply from=R12 seq=5103 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R12 seq=5103 done parts=1
+
+>> NET R12 PARAM SET behavior.call_enabled 1
+NET sent seq=5104 target=R12 text=PARAM SET behavior.call_enabled 1
+NET reply from=R12 seq=5104 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=1 status=ok
+NET reply from=R12 seq=5104 done parts=1
+
+>> NET R12 PARAM SAVE
+NET sent seq=5105 target=R12 text=PARAM SAVE
+NET reply from=R12 seq=5105 part=0 PARAM SAVE written=2 unchanged=90 removed=0 failed=0 status=ok
+NET reply from=R12 seq=5105 done parts=1
+
+>> NET R12 PARAM GET behavior.band_range_low_hz
+NET sent seq=5106 target=R12 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R12 seq=5106 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R12 seq=5106 done parts=1
+
+>> NET R12 PARAM GET behavior.band_range_high_hz
+NET sent seq=5107 target=R12 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R12 seq=5107 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R12 seq=5107 done parts=1
+
+>> NET R12 PARAM GET output.silent
+NET sent seq=5108 target=R12 text=PARAM GET output.silent
+NET reply from=R12 seq=5108 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R12 seq=5108 done parts=1
+

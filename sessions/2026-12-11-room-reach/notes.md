@@ -80,3 +80,9 @@ All 12 muted; R4 alone played two calls per step with its range pinned to the st
 The owner chose the range 1850-3150 Hz. `save_range.log`: set on all 12, unmuted, `PARAM SAVE` per node
 (`written=2`, the two range ends, nothing else), read back 1850-3150, silent 0. Preset `tryout_chirp_rc2` on main
 (a8bbdba1).
+
+## Idle light
+
+Shown on R4 first (live), then on all 12 (`save_light.log`): `light.idle_dip_pct` 5, `floor_pct` 15, `idle_top_pct`
+25 (were 10, 35, 40), `PARAM SAVE` per node (`written=3`), read back, all unmuted. Added to `tryout_chirp_rc2` with the
+whole light block from R1 (main d65e1d2a).

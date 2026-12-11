@@ -1,0 +1,483 @@
+>> NET R1 PARAM SET light.idle_dip_pct 5
+NET sent seq=5121 target=R1 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R1 seq=5121 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R1 seq=5121 done parts=1
+
+>> NET R1 PARAM SET light.floor_pct 15
+NET sent seq=5122 target=R1 text=PARAM SET light.floor_pct 15
+NET reply from=R1 seq=5122 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R1 seq=5122 done parts=1
+
+>> NET R1 PARAM SET light.idle_top_pct 25
+NET sent seq=5123 target=R1 text=PARAM SET light.idle_top_pct 25
+NET reply from=R1 seq=5123 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R1 seq=5123 done parts=1
+
+>> NET R1 PARAM SAVE
+NET sent seq=5124 target=R1 text=PARAM SAVE
+NET reply from=R1 seq=5124 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R1 seq=5124 done parts=1
+
+>> NET R1 PARAM GET light.idle_dip_pct
+NET sent seq=5125 target=R1 text=PARAM GET light.idle_dip_pct
+NET reply from=R1 seq=5125 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R1 seq=5125 done parts=1
+
+>> NET R1 PARAM GET light.floor_pct
+NET sent seq=5126 target=R1 text=PARAM GET light.floor_pct
+NET reply from=R1 seq=5126 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R1 seq=5126 done parts=1
+
+>> NET R1 PARAM GET light.idle_top_pct
+NET sent seq=5127 target=R1 text=PARAM GET light.idle_top_pct
+NET reply from=R1 seq=5127 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R1 seq=5127 done parts=1
+
+>> NET R1 PARAM GET output.silent
+NET sent seq=5128 target=R1 text=PARAM GET output.silent
+NET reply from=R1 seq=5128 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R1 seq=5128 done parts=1
+
+>> NET R2 PARAM SET light.idle_dip_pct 5
+NET sent seq=5129 target=R2 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R2 seq=5129 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R2 seq=5129 done parts=1
+
+>> NET R2 PARAM SET light.floor_pct 15
+NET sent seq=5130 target=R2 text=PARAM SET light.floor_pct 15
+NET reply from=R2 seq=5130 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R2 seq=5130 done parts=1
+
+>> NET R2 PARAM SET light.idle_top_pct 25
+NET sent seq=5131 target=R2 text=PARAM SET light.idle_top_pct 25
+NET reply from=R2 seq=5131 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R2 seq=5131 done parts=1
+
+>> NET R2 PARAM SAVE
+NET sent seq=5132 target=R2 text=PARAM SAVE
+NET reply from=R2 seq=5132 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R2 seq=5132 done parts=1
+
+>> NET R2 PARAM GET light.idle_dip_pct
+NET sent seq=5133 target=R2 text=PARAM GET light.idle_dip_pct
+NET reply from=R2 seq=5133 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R2 seq=5133 done parts=1
+
+>> NET R2 PARAM GET light.floor_pct
+NET sent seq=5134 target=R2 text=PARAM GET light.floor_pct
+NET reply from=R2 seq=5134 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R2 seq=5134 done parts=1
+
+>> NET R2 PARAM GET light.idle_top_pct
+NET sent seq=5135 target=R2 text=PARAM GET light.idle_top_pct
+NET reply from=R2 seq=5135 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R2 seq=5135 done parts=1
+
+>> NET R2 PARAM GET output.silent
+NET sent seq=5136 target=R2 text=PARAM GET output.silent
+NET reply from=R2 seq=5136 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R2 seq=5136 done parts=1
+
+>> NET R3 PARAM SET light.idle_dip_pct 5
+NET sent seq=5137 target=R3 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R3 seq=5137 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R3 seq=5137 done parts=1
+
+>> NET R3 PARAM SET light.floor_pct 15
+NET sent seq=5138 target=R3 text=PARAM SET light.floor_pct 15
+NET reply from=R3 seq=5138 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R3 seq=5138 done parts=1
+
+>> NET R3 PARAM SET light.idle_top_pct 25
+NET sent seq=5139 target=R3 text=PARAM SET light.idle_top_pct 25
+NET reply from=R3 seq=5139 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R3 seq=5139 done parts=1
+
+>> NET R3 PARAM SAVE
+NET sent seq=5140 target=R3 text=PARAM SAVE
+NET reply from=R3 seq=5140 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R3 seq=5140 done parts=1
+
+>> NET R3 PARAM GET light.idle_dip_pct
+NET sent seq=5141 target=R3 text=PARAM GET light.idle_dip_pct
+NET reply from=R3 seq=5141 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R3 seq=5141 done parts=1
+
+>> NET R3 PARAM GET light.floor_pct
+NET sent seq=5142 target=R3 text=PARAM GET light.floor_pct
+NET reply from=R3 seq=5142 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R3 seq=5142 done parts=1
+
+>> NET R3 PARAM GET light.idle_top_pct
+NET sent seq=5143 target=R3 text=PARAM GET light.idle_top_pct
+NET reply from=R3 seq=5143 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R3 seq=5143 done parts=1
+
+>> NET R3 PARAM GET output.silent
+NET sent seq=5144 target=R3 text=PARAM GET output.silent
+NET reply from=R3 seq=5144 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R3 seq=5144 done parts=1
+
+>> NET R4 PARAM SET light.idle_dip_pct 5
+NET sent seq=5145 target=R4 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R4 seq=5145 part=0 PARAM SET path=light.idle_dip_pct module=light old=5 new=5 status=ok
+NET reply from=R4 seq=5145 done parts=1
+
+>> NET R4 PARAM SET light.floor_pct 15
+NET sent seq=5146 target=R4 text=PARAM SET light.floor_pct 15
+NET reply from=R4 seq=5146 part=0 PARAM SET path=light.floor_pct module=light old=15 new=15 status=ok
+NET reply from=R4 seq=5146 done parts=1
+
+>> NET R4 PARAM SET light.idle_top_pct 25
+NET sent seq=5147 target=R4 text=PARAM SET light.idle_top_pct 25
+NET reply from=R4 seq=5147 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=25 status=ok
+NET reply from=R4 seq=5147 done parts=1
+
+>> NET R4 PARAM SAVE
+NET sent seq=5148 target=R4 text=PARAM SAVE
+NET reply from=R4 seq=5148 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R4 seq=5148 done parts=1
+
+>> NET R4 PARAM GET light.idle_dip_pct
+NET sent seq=5149 target=R4 text=PARAM GET light.idle_dip_pct
+NET reply from=R4 seq=5149 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R4 seq=5149 done parts=1
+
+>> NET R4 PARAM GET light.floor_pct
+NET sent seq=5150 target=R4 text=PARAM GET light.floor_pct
+NET reply from=R4 seq=5150 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R4 seq=5150 done parts=1
+
+>> NET R4 PARAM GET light.idle_top_pct
+NET sent seq=5151 target=R4 text=PARAM GET light.idle_top_pct
+NET reply from=R4 seq=5151 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R4 seq=5151 done parts=1
+
+>> NET R4 PARAM GET output.silent
+NET sent seq=5152 target=R4 text=PARAM GET output.silent
+NET reply from=R4 seq=5152 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R4 seq=5152 done parts=1
+
+>> NET R5 PARAM SET light.idle_dip_pct 5
+NET sent seq=5153 target=R5 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R5 seq=5153 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R5 seq=5153 done parts=1
+
+>> NET R5 PARAM SET light.floor_pct 15
+NET sent seq=5154 target=R5 text=PARAM SET light.floor_pct 15
+NET reply from=R5 seq=5154 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R5 seq=5154 done parts=1
+
+>> NET R5 PARAM SET light.idle_top_pct 25
+NET sent seq=5155 target=R5 text=PARAM SET light.idle_top_pct 25
+NET reply from=R5 seq=5155 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R5 seq=5155 done parts=1
+
+>> NET R5 PARAM SAVE
+NET sent seq=5156 target=R5 text=PARAM SAVE
+NET reply from=R5 seq=5156 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R5 seq=5156 done parts=1
+
+>> NET R5 PARAM GET light.idle_dip_pct
+NET sent seq=5157 target=R5 text=PARAM GET light.idle_dip_pct
+NET reply from=R5 seq=5157 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R5 seq=5157 done parts=1
+
+>> NET R5 PARAM GET light.floor_pct
+NET sent seq=5158 target=R5 text=PARAM GET light.floor_pct
+NET reply from=R5 seq=5158 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R5 seq=5158 done parts=1
+
+>> NET R5 PARAM GET light.idle_top_pct
+NET sent seq=5159 target=R5 text=PARAM GET light.idle_top_pct
+
+>> NET R5 PARAM GET light.idle_top_pct
+NET sent seq=5160 target=R5 text=PARAM GET light.idle_top_pct
+NET reply from=R5 seq=5160 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R5 seq=5160 done parts=1
+
+>> NET R5 PARAM GET output.silent
+NET sent seq=5161 target=R5 text=PARAM GET output.silent
+NET reply from=R5 seq=5161 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R5 seq=5161 done parts=1
+
+>> NET R6 PARAM SET light.idle_dip_pct 5
+NET sent seq=5162 target=R6 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R6 seq=5162 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R6 seq=5162 done parts=1
+
+>> NET R6 PARAM SET light.floor_pct 15
+NET sent seq=5163 target=R6 text=PARAM SET light.floor_pct 15
+NET reply from=R6 seq=5163 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R6 seq=5163 done parts=1
+
+>> NET R6 PARAM SET light.idle_top_pct 25
+NET sent seq=5164 target=R6 text=PARAM SET light.idle_top_pct 25
+NET reply from=R6 seq=5164 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R6 seq=5164 done parts=1
+
+>> NET R6 PARAM SAVE
+NET sent seq=5165 target=R6 text=PARAM SAVE
+NET reply from=R6 seq=5165 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R6 seq=5165 done parts=1
+
+>> NET R6 PARAM GET light.idle_dip_pct
+NET sent seq=5166 target=R6 text=PARAM GET light.idle_dip_pct
+NET reply from=R6 seq=5166 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R6 seq=5166 done parts=1
+
+>> NET R6 PARAM GET light.floor_pct
+NET sent seq=5167 target=R6 text=PARAM GET light.floor_pct
+NET reply from=R6 seq=5167 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R6 seq=5167 done parts=1
+
+>> NET R6 PARAM GET light.idle_top_pct
+NET sent seq=5168 target=R6 text=PARAM GET light.idle_top_pct
+NET reply from=R6 seq=5168 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R6 seq=5168 done parts=1
+
+>> NET R6 PARAM GET output.silent
+NET sent seq=5169 target=R6 text=PARAM GET output.silent
+NET reply from=R6 seq=5169 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R6 seq=5169 done parts=1
+
+>> NET R7 PARAM SET light.idle_dip_pct 5
+NET sent seq=5170 target=R7 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R7 seq=5170 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R7 seq=5170 done parts=1
+
+>> NET R7 PARAM SET light.floor_pct 15
+NET sent seq=5171 target=R7 text=PARAM SET light.floor_pct 15
+NET reply from=R7 seq=5171 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R7 seq=5171 done parts=1
+
+>> NET R7 PARAM SET light.idle_top_pct 25
+NET sent seq=5172 target=R7 text=PARAM SET light.idle_top_pct 25
+NET reply from=R7 seq=5172 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R7 seq=5172 done parts=1
+
+>> NET R7 PARAM SAVE
+NET sent seq=5173 target=R7 text=PARAM SAVE
+NET reply from=R7 seq=5173 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R7 seq=5173 done parts=1
+
+>> NET R7 PARAM GET light.idle_dip_pct
+NET sent seq=5174 target=R7 text=PARAM GET light.idle_dip_pct
+NET reply from=R7 seq=5174 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R7 seq=5174 done parts=1
+
+>> NET R7 PARAM GET light.floor_pct
+NET sent seq=5175 target=R7 text=PARAM GET light.floor_pct
+NET reply from=R7 seq=5175 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R7 seq=5175 done parts=1
+
+>> NET R7 PARAM GET light.idle_top_pct
+NET sent seq=5176 target=R7 text=PARAM GET light.idle_top_pct
+NET reply from=R7 seq=5176 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R7 seq=5176 done parts=1
+
+>> NET R7 PARAM GET output.silent
+NET sent seq=5177 target=R7 text=PARAM GET output.silent
+NET reply from=R7 seq=5177 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R7 seq=5177 done parts=1
+
+>> NET R8 PARAM SET light.idle_dip_pct 5
+NET sent seq=5178 target=R8 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R8 seq=5178 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R8 seq=5178 done parts=1
+
+>> NET R8 PARAM SET light.floor_pct 15
+NET sent seq=5179 target=R8 text=PARAM SET light.floor_pct 15
+NET reply from=R8 seq=5179 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R8 seq=5179 done parts=1
+
+>> NET R8 PARAM SET light.idle_top_pct 25
+NET sent seq=5180 target=R8 text=PARAM SET light.idle_top_pct 25
+NET reply from=R8 seq=5180 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R8 seq=5180 done parts=1
+
+>> NET R8 PARAM SAVE
+NET sent seq=5181 target=R8 text=PARAM SAVE
+NET reply from=R8 seq=5181 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R8 seq=5181 done parts=1
+
+>> NET R8 PARAM GET light.idle_dip_pct
+NET sent seq=5182 target=R8 text=PARAM GET light.idle_dip_pct
+NET reply from=R8 seq=5182 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R8 seq=5182 done parts=1
+
+>> NET R8 PARAM GET light.floor_pct
+NET sent seq=5183 target=R8 text=PARAM GET light.floor_pct
+NET reply from=R8 seq=5183 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R8 seq=5183 done parts=1
+
+>> NET R8 PARAM GET light.idle_top_pct
+NET sent seq=5184 target=R8 text=PARAM GET light.idle_top_pct
+NET reply from=R8 seq=5184 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R8 seq=5184 done parts=1
+
+>> NET R8 PARAM GET output.silent
+NET sent seq=5185 target=R8 text=PARAM GET output.silent
+NET reply from=R8 seq=5185 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R8 seq=5185 done parts=1
+
+>> NET R9 PARAM SET light.idle_dip_pct 5
+NET sent seq=5186 target=R9 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R9 seq=5186 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R9 seq=5186 done parts=1
+
+>> NET R9 PARAM SET light.floor_pct 15
+NET sent seq=5187 target=R9 text=PARAM SET light.floor_pct 15
+NET reply from=R9 seq=5187 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R9 seq=5187 done parts=1
+
+>> NET R9 PARAM SET light.idle_top_pct 25
+NET sent seq=5188 target=R9 text=PARAM SET light.idle_top_pct 25
+NET reply from=R9 seq=5188 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R9 seq=5188 done parts=1
+
+>> NET R9 PARAM SAVE
+NET sent seq=5189 target=R9 text=PARAM SAVE
+NET reply from=R9 seq=5189 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R9 seq=5189 done parts=1
+
+>> NET R9 PARAM GET light.idle_dip_pct
+NET sent seq=5190 target=R9 text=PARAM GET light.idle_dip_pct
+NET reply from=R9 seq=5190 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R9 seq=5190 done parts=1
+
+>> NET R9 PARAM GET light.floor_pct
+NET sent seq=5191 target=R9 text=PARAM GET light.floor_pct
+NET reply from=R9 seq=5191 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R9 seq=5191 done parts=1
+
+>> NET R9 PARAM GET light.idle_top_pct
+NET sent seq=5192 target=R9 text=PARAM GET light.idle_top_pct
+NET reply from=R9 seq=5192 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R9 seq=5192 done parts=1
+
+>> NET R9 PARAM GET output.silent
+NET sent seq=5193 target=R9 text=PARAM GET output.silent
+NET reply from=R9 seq=5193 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R9 seq=5193 done parts=1
+
+>> NET R10 PARAM SET light.idle_dip_pct 5
+NET sent seq=5194 target=R10 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R10 seq=5194 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R10 seq=5194 done parts=1
+
+>> NET R10 PARAM SET light.floor_pct 15
+NET sent seq=5195 target=R10 text=PARAM SET light.floor_pct 15
+NET reply from=R10 seq=5195 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R10 seq=5195 done parts=1
+
+>> NET R10 PARAM SET light.idle_top_pct 25
+NET sent seq=5196 target=R10 text=PARAM SET light.idle_top_pct 25
+NET reply from=R10 seq=5196 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R10 seq=5196 done parts=1
+
+>> NET R10 PARAM SAVE
+NET sent seq=5197 target=R10 text=PARAM SAVE
+NET reply from=R10 seq=5197 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R10 seq=5197 done parts=1
+
+>> NET R10 PARAM GET light.idle_dip_pct
+NET sent seq=5198 target=R10 text=PARAM GET light.idle_dip_pct
+NET reply from=R10 seq=5198 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R10 seq=5198 done parts=1
+
+>> NET R10 PARAM GET light.floor_pct
+NET sent seq=5199 target=R10 text=PARAM GET light.floor_pct
+NET reply from=R10 seq=5199 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R10 seq=5199 done parts=1
+
+>> NET R10 PARAM GET light.idle_top_pct
+NET sent seq=5200 target=R10 text=PARAM GET light.idle_top_pct
+NET reply from=R10 seq=5200 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R10 seq=5200 done parts=1
+
+>> NET R10 PARAM GET output.silent
+NET sent seq=5201 target=R10 text=PARAM GET output.silent
+NET reply from=R10 seq=5201 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R10 seq=5201 done parts=1
+
+>> NET R11 PARAM SET light.idle_dip_pct 5
+NET sent seq=5202 target=R11 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R11 seq=5202 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R11 seq=5202 done parts=1
+
+>> NET R11 PARAM SET light.floor_pct 15
+NET sent seq=5203 target=R11 text=PARAM SET light.floor_pct 15
+NET reply from=R11 seq=5203 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R11 seq=5203 done parts=1
+
+>> NET R11 PARAM SET light.idle_top_pct 25
+NET sent seq=5204 target=R11 text=PARAM SET light.idle_top_pct 25
+NET reply from=R11 seq=5204 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R11 seq=5204 done parts=1
+
+>> NET R11 PARAM SAVE
+NET sent seq=5205 target=R11 text=PARAM SAVE
+NET reply from=R11 seq=5205 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R11 seq=5205 done parts=1
+
+>> NET R11 PARAM GET light.idle_dip_pct
+NET sent seq=5206 target=R11 text=PARAM GET light.idle_dip_pct
+NET reply from=R11 seq=5206 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R11 seq=5206 done parts=1
+
+>> NET R11 PARAM GET light.floor_pct
+NET sent seq=5207 target=R11 text=PARAM GET light.floor_pct
+NET reply from=R11 seq=5207 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R11 seq=5207 done parts=1
+
+>> NET R11 PARAM GET light.idle_top_pct
+NET sent seq=5208 target=R11 text=PARAM GET light.idle_top_pct
+NET reply from=R11 seq=5208 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R11 seq=5208 done parts=1
+
+>> NET R11 PARAM GET output.silent
+NET sent seq=5209 target=R11 text=PARAM GET output.silent
+NET reply from=R11 seq=5209 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R11 seq=5209 done parts=1
+
+>> NET R12 PARAM SET light.idle_dip_pct 5
+NET sent seq=5210 target=R12 text=PARAM SET light.idle_dip_pct 5
+NET reply from=R12 seq=5210 part=0 PARAM SET path=light.idle_dip_pct module=light old=10 new=5 status=ok
+NET reply from=R12 seq=5210 done parts=1
+
+>> NET R12 PARAM SET light.floor_pct 15
+NET sent seq=5211 target=R12 text=PARAM SET light.floor_pct 15
+NET reply from=R12 seq=5211 part=0 PARAM SET path=light.floor_pct module=light old=35 new=15 status=ok
+NET reply from=R12 seq=5211 done parts=1
+
+>> NET R12 PARAM SET light.idle_top_pct 25
+NET sent seq=5212 target=R12 text=PARAM SET light.idle_top_pct 25
+NET reply from=R12 seq=5212 part=0 PARAM SET path=light.idle_top_pct module=light old=40 new=25 status=ok
+NET reply from=R12 seq=5212 done parts=1
+
+>> NET R12 PARAM SAVE
+NET sent seq=5213 target=R12 text=PARAM SAVE
+NET reply from=R12 seq=5213 part=0 PARAM SAVE written=3 unchanged=89 removed=0 failed=0 status=ok
+NET reply from=R12 seq=5213 done parts=1
+
+>> NET R12 PARAM GET light.idle_dip_pct
+NET sent seq=5214 target=R12 text=PARAM GET light.idle_dip_pct
+NET reply from=R12 seq=5214 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R12 seq=5214 done parts=1
+
+>> NET R12 PARAM GET light.floor_pct
+NET sent seq=5215 target=R12 text=PARAM GET light.floor_pct
+NET reply from=R12 seq=5215 part=0 PARAM GET path=light.floor_pct module=light value=15
+NET reply from=R12 seq=5215 done parts=1
+
+>> NET R12 PARAM GET light.idle_top_pct
+NET sent seq=5216 target=R12 text=PARAM GET light.idle_top_pct
+NET reply from=R12 seq=5216 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+NET reply from=R12 seq=5216 done parts=1
+
+>> NET R12 PARAM GET output.silent
+NET sent seq=5217 target=R12 text=PARAM GET output.silent
+NET reply from=R12 seq=5217 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R12 seq=5217 done parts=1
+

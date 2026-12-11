@@ -1,6 +1,7 @@
-# Tryout state 2026-12-11 evening: tryout_chirp_rc1 with the range moved down to 1850-3150 Hz (was 2500-3500), stored on R1 to R12
+# Tryout state 2026-12-11 evening: tryout_chirp_rc1 with the range moved down to 1850-3150 Hz (was 2500-3500) and a darker idle light (floor 15, top 25, dip 5), stored on R1 to R12
 # Chosen 2026-12-11 by the owner in the tryout room after a pitch sweep by ear (one node, 50 Hz steps, 1550-3500 Hz); session bench/sessions/2026-12-11-room-reach
 # Everything else as tryout_chirp_rc1 (68 params, detection, behavior, output; not rotation or silent). detection.band_low_hz / band_high_hz stay 2950 / 4700: with behavior.band_per_node 1 the node's window rules, not that band.
+# Light added 2026-12-11 evening (owner, in the room): idle_dip_pct 5, floor_pct 15, idle_top_pct 25 (were 10, 35, 40); the light block captured from R1 by radio, without light.max_ma (per build). Stored on R1 to R12.
 PARAM SET detection.scalar_onset_threshold 2000
 PARAM SET detection.scalar_release_threshold 1500
 PARAM SET detection.scalar_cooldown_ms 50
@@ -69,3 +70,20 @@ PARAM SET detection.shape_medium_min_bins 1
 PARAM SET detection.shape_medium_min_rising_steps 0
 PARAM SET detection.shape_strong_min_bins 4
 PARAM SET detection.shape_strong_min_rising_steps 3
+PARAM SET light.enabled 1
+PARAM SET light.idle_mode 0
+PARAM SET light.floor_pct 15
+PARAM SET light.idle_top_pct 25
+PARAM SET light.heard_lift_pct 55
+PARAM SET light.heard_lift_ms 200
+PARAM SET light.heard_top_pct 65
+PARAM SET light.emit_ramp_ms 80
+PARAM SET light.glow_ms 2000
+PARAM SET light.yield_ms 1500
+PARAM SET light.breathe_ms 6000
+PARAM SET light.hue_low 20
+PARAM SET light.hue_high 200
+PARAM SET light.sat_pct 80
+PARAM SET light.idle_dip_ms 500
+PARAM SET light.idle_dip_pct 5
+PARAM SET light.idle_dip_hold_ms 500

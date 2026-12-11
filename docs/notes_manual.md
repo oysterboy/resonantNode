@@ -522,7 +522,7 @@ decisions/2026-12-08-grain15-stored-rise-fallback.md), layer 3 holds
 `trill-taper-glide-grain15`, `light.hue_high 200`, `behavior.base_step_hz 50`, `behavior.drift_step_hz 50`,
 `behavior.listen_widen_bins 1` and a random `output.hop_rotation` per node (14 values each). The safety fallback
 `trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call. Stored as well
-since 2026-12-10: `behavior.chain_length 100`; since 2026-12-11 the range 1850-3150 Hz (chosen by ear in the room); the
+since 2026-12-10: `behavior.chain_length 100`; since 2026-12-11 the range 1850-3150 Hz (chosen by ear in the room) and the idle light at floor 15, top 25, dip 5; the
 whole stored state is the preset `tryout_chirp_rc2`.
 
 ## The field timeline: every node's events on one clock (2026-12-08)
@@ -589,7 +589,8 @@ In play: the presets that matter now, pinned at the top of the cheatsheet's Pres
 last changed first). Edit this line when the room's choice changes.
 
 - In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `tryout_chirp_rc2` (the room's stored state
-  2026-12-11: `tryout_chirp_rc1` with the range 1850-3150 Hz), `tryout_chirp_rc1` (grain15, 50 Hz positions, range
+  2026-12-11: `tryout_chirp_rc1` with the range 1850-3150 Hz and a darker idle light: floor 15, idle top 25,
+  dip 5), `tryout_chirp_rc1` (grain15, 50 Hz positions, range
   2500-3500, chain length 100 since 2026-12-10, 50 before), `trill-taper-rise` (safety fallback),
   `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)
 

@@ -67,3 +67,8 @@ R10 / R11 and repeat the 3-call check. Detection limits not touched (tuning is i
 unmuted, idle calls on, chain length 100. R9 and R10 back on `RB log minimal`, `node.radio_log 0`.
 
 `scripts/`: the helper scripts of this session (ping, self-test by radio, set range, call check, grid by distance).
+
+Preset check (`preset_diff.log`, `scripts/presetdiff.py`): `PARAM DUMP` by radio on each node against
+`tools/bench/presets/tryout_chirp_rc1.preset`: all 12 match all 68 params. Not in the preset: `light.hue_high` 200 on
+all, `output.hop_rotation` R1 13, R2 12, R3 11, R4 10, R5 6, R6 6, R7 17, R8 8, R9 1, R10 5, R11 2, R12 9 (R5 and R6
+share 6).

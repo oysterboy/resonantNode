@@ -1,0 +1,308 @@
+>> NET R6 PARAM SET behavior.call_enabled 0
+NET sent seq=4255 target=R6 text=PARAM SET behavior.call_enabled 0
+NET reply from=R6 seq=4255 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R6 seq=4255 done parts=1
+
+>> NET R6 PARAM SET output.silent 1
+NET sent seq=4256 target=R6 text=PARAM SET output.silent 1
+NET reply from=R6 seq=4256 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R6 seq=4256 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R6 seq=4256 done parts=1
+
+>> NET R7 PARAM SET behavior.call_enabled 0
+NET sent seq=4257 target=R7 text=PARAM SET behavior.call_enabled 0
+NET reply from=R7 seq=4257 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R7 seq=4257 done parts=1
+
+>> NET R7 PARAM SET output.silent 1
+NET sent seq=4258 target=R7 text=PARAM SET output.silent 1
+NET reply from=R7 seq=4258 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R7 seq=4258 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R7 seq=4258 done parts=1
+
+>> NET R8 PARAM SET behavior.call_enabled 0
+NET sent seq=4259 target=R8 text=PARAM SET behavior.call_enabled 0
+NET reply from=R8 seq=4259 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R8 seq=4259 done parts=1
+
+>> NET R8 PARAM SET output.silent 1
+NET sent seq=4260 target=R8 text=PARAM SET output.silent 1
+NET reply from=R8 seq=4260 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R8 seq=4260 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R8 seq=4260 done parts=1
+
+>> NET R9 PARAM SET behavior.call_enabled 0
+NET sent seq=4261 target=R9 text=PARAM SET behavior.call_enabled 0
+NET reply from=R9 seq=4261 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R9 seq=4261 done parts=1
+
+>> NET R9 PARAM SET output.silent 1
+NET sent seq=4262 target=R9 text=PARAM SET output.silent 1
+NET reply from=R9 seq=4262 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R9 seq=4262 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=4262 done parts=1
+
+>> NET R10 PARAM SET behavior.call_enabled 0
+NET sent seq=4263 target=R10 text=PARAM SET behavior.call_enabled 0
+NET reply from=R10 seq=4263 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R10 seq=4263 done parts=1
+
+>> NET R10 PARAM SET output.silent 1
+NET sent seq=4264 target=R10 text=PARAM SET output.silent 1
+NET reply from=R10 seq=4264 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R10 seq=4264 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=4264 done parts=1
+
+>> NET R11 PARAM SET behavior.call_enabled 0
+NET sent seq=4265 target=R11 text=PARAM SET behavior.call_enabled 0
+NET reply from=R11 seq=4265 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R11 seq=4265 done parts=1
+
+>> NET R11 PARAM SET output.silent 1
+NET sent seq=4266 target=R11 text=PARAM SET output.silent 1
+NET reply from=R11 seq=4266 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R11 seq=4266 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R11 seq=4266 done parts=1
+
+>> NET R12 PARAM SET behavior.call_enabled 0
+NET sent seq=4267 target=R12 text=PARAM SET behavior.call_enabled 0
+NET reply from=R12 seq=4267 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R12 seq=4267 done parts=1
+
+>> NET R12 PARAM SET output.silent 1
+NET sent seq=4268 target=R12 text=PARAM SET output.silent 1
+NET reply from=R12 seq=4268 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R12 seq=4268 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R12 seq=4268 done parts=1
+
+>> NET R6 PARAM SET output.silent 0
+NET sent seq=4269 target=R6 text=PARAM SET output.silent 0
+NET reply from=R6 seq=4269 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R6 seq=4269 part=0 RB silent=0
+NET reply from=R6 seq=4269 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R6 seq=4269 done parts=1
+
+>> NET R6 SELFTEST
+NET sent seq=4270 target=R6 text=SELFTEST
+NET reply from=R6 seq=4270 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+NET reply from=R6 seq=4270 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+NET reply from=R6 seq=4270 part=1 SELFTEST check=board result=PASS mac=b8:d6:1a:2b:7e:d8 board=lochraster_v2 role=node version=0.4.0 git=058de11a built=Dec_10_2026 built_time=16:55:05 uptime_ms=3625597
+NET reply from=R6 seq=4270 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=251232 floor_mean=2272 floor_peak=23293 bit8_pct=49.7 framing=ok slot=0
+NET reply from=R6 seq=4270 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=3229 smooth_at_rebase=148.0 quiet_rebases=1 forced_rebases=0 baseline=-10.8
+NET reply from=R6 seq=4270 part=2 SELFTEST_AMP n=1 floor=2924 tone=651128 snr_db=47.0 samples=6400 valid=1
+NET reply from=R6 seq=4270 part=3 SELFTEST_AMP n=2 floor=2260 tone=649092 snr_db=49.2 samples=6400 valid=1
+NET reply from=R6 seq=4270 part=3 SELFTEST_AMP n=3 floor=2323 tone=647907 snr_db=48.9 samples=6400 valid=1
+NET reply from=R6 seq=4270 part=3 SELFTEST_AMP n=4 floor=2020 tone=647216 snr_db=50.1 samples=6400 valid=1
+NET reply from=R6 seq=4270 part=4 SELFTEST_AMP n=5 floor=1954 tone=647344 snr_db=50.4 samples=6400 valid=1
+NET reply from=R6 seq=4270 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=647907 floor=2260 snr_db=49.2 snr_min_db=47.0 snr_max_db=50.4 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+NET reply from=R6 seq=4270 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+NET reply from=R6 seq=4270 part=5 RB baseline active
+NET reply from=R6 seq=4270 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+NET reply from=R6 seq=4270 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+NET reply from=R6 seq=4270 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+NET reply from=R6 seq=4270 done parts=7
+>> NET R6 PARAM SET output.silent 1
+NET sent seq=4271 target=R6 text=PARAM SET output.silent 1
+NET reply from=R6 seq=4271 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R6 seq=4271 part=0 RB silent=1
+NET reply from=R6 seq=4271 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R6 seq=4271 done parts=1
+
+>> NET R7 PARAM SET output.silent 0
+NET sent seq=4272 target=R7 text=PARAM SET output.silent 0
+NET reply from=R7 seq=4272 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R7 seq=4272 part=0 RB silent=0
+NET reply from=R7 seq=4272 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R7 seq=4272 done parts=1
+
+>> NET R7 SELFTEST
+NET sent seq=4273 target=R7 text=SELFTEST
+NET reply from=R7 seq=4273 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+NET reply from=R7 seq=4273 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+NET reply from=R7 seq=4273 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4b:7d:74 board=lochraster_v2 role=node version=0.4.0 git=058de11a built=Dec_10_2026 built_time=16:55:05 uptime_ms=3645797
+NET reply from=R7 seq=4273 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=490461 floor_mean=1845 floor_peak=49813 bit8_pct=49.7 framing=ok slot=0
+NET reply from=R7 seq=4273 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=3241 smooth_at_rebase=64.0 quiet_rebases=1 forced_rebases=0 baseline=18.7
+NET reply from=R7 seq=4273 part=2 SELFTEST_AMP n=1 floor=3491 tone=847188 snr_db=47.7 samples=6400 valid=1
+NET reply from=R7 seq=4273 part=3 SELFTEST_AMP n=2 floor=5803 tone=837665 snr_db=43.2 samples=6400 valid=1
+NET reply from=R7 seq=4273 part=3 SELFTEST_AMP n=3 floor=2942 tone=836184 snr_db=49.1 samples=6400 valid=1
+NET reply from=R7 seq=4273 part=3 SELFTEST_AMP n=4 floor=1958 tone=834234 snr_db=52.6 samples=6400 valid=1
+NET reply from=R7 seq=4273 part=4 SELFTEST_AMP n=5 floor=1867 tone=834523 snr_db=53.0 samples=6400 valid=1
+NET reply from=R7 seq=4273 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=836184 floor=2942 snr_db=49.1 snr_min_db=43.2 snr_max_db=53.0 tone_spread=1.02 pass_db=30.0 max_spread=1.30
+NET reply from=R7 seq=4273 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+NET reply from=R7 seq=4273 part=5 RB baseline active
+NET reply from=R7 seq=4273 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+NET reply from=R7 seq=4273 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+NET reply from=R7 seq=4273 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+NET reply from=R7 seq=4273 done parts=7
+>> NET R7 PARAM SET output.silent 1
+NET sent seq=4274 target=R7 text=PARAM SET output.silent 1
+NET reply from=R7 seq=4274 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R7 seq=4274 part=0 RB silent=1
+NET reply from=R7 seq=4274 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R7 seq=4274 done parts=1
+
+>> NET R8 PARAM SET output.silent 0
+NET sent seq=4275 target=R8 text=PARAM SET output.silent 0
+NET reply from=R8 seq=4275 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R8 seq=4275 part=0 RB silent=0
+NET reply from=R8 seq=4275 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R8 seq=4275 done parts=1
+
+>> NET R8 SELFTEST
+NET sent seq=4276 target=R8 text=SELFTEST
+NET reply from=R8 seq=4276 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+NET reply from=R8 seq=4276 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+NET reply from=R8 seq=4276 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4a:ef:58 board=lochraster_v2 role=node version=0.4.0 git=058de11a built=Dec_10_2026 built_time=16:55:05 uptime_ms=3666007
+NET reply from=R8 seq=4276 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=102745 floor_mean=918 floor_peak=22896 bit8_pct=50.1 framing=ok slot=0
+NET reply from=R8 seq=4276 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=3225 smooth_at_rebase=35.0 quiet_rebases=1 forced_rebases=0 baseline=-36.6
+NET reply from=R8 seq=4276 part=2 SELFTEST_AMP n=1 floor=1640 tone=497493 snr_db=49.6 samples=6400 valid=1
+NET reply from=R8 seq=4276 part=3 SELFTEST_AMP n=2 floor=2106 tone=497666 snr_db=47.5 samples=6400 valid=1
+NET reply from=R8 seq=4276 part=3 SELFTEST_AMP n=3 floor=1715 tone=495384 snr_db=49.2 samples=6400 valid=1
+NET reply from=R8 seq=4276 part=3 SELFTEST_AMP n=4 floor=2802 tone=493001 snr_db=44.9 samples=6400 valid=1
+NET reply from=R8 seq=4276 part=4 SELFTEST_AMP n=5 floor=2020 tone=492747 snr_db=47.7 samples=6400 valid=1
+NET reply from=R8 seq=4276 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=495384 floor=2020 snr_db=47.7 snr_min_db=44.9 snr_max_db=49.6 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+NET reply from=R8 seq=4276 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+NET reply from=R8 seq=4276 part=5 RB baseline active
+NET reply from=R8 seq=4276 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+NET reply from=R8 seq=4276 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+NET reply from=R8 seq=4276 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+NET reply from=R8 seq=4276 done parts=7
+>> NET R8 PARAM SET output.silent 1
+NET sent seq=4277 target=R8 text=PARAM SET output.silent 1
+NET reply from=R8 seq=4277 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R8 seq=4277 part=0 RB silent=1
+NET reply from=R8 seq=4277 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R8 seq=4277 done parts=1
+
+>> NET R9 PARAM SET output.silent 0
+NET sent seq=4278 target=R9 text=PARAM SET output.silent 0
+NET reply from=R9 seq=4278 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R9 seq=4278 part=0 RB silent=0
+NET reply from=R9 seq=4278 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=4278 done parts=1
+
+>> NET R9 SELFTEST
+NET sent seq=4279 target=R9 text=SELFTEST
+NET reply from=R9 seq=4279 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+NET reply from=R9 seq=4279 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+NET reply from=R9 seq=4279 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4a:f8:fc board=lochraster_v2 role=node version=0.4.0 git=058de11a built=Dec_10_2026 built_time=16:55:05 uptime_ms=3686254
+NET reply from=R9 seq=4279 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=93268 floor_mean=785 floor_peak=17612 bit8_pct=50.0 framing=ok slot=0
+NET reply from=R9 seq=4279 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=3217 smooth_at_rebase=22.0 quiet_rebases=1 forced_rebases=0 baseline=55.5
+NET reply from=R9 seq=4279 part=2 SELFTEST_AMP n=1 floor=1938 tone=674987 snr_db=50.8 samples=6400 valid=1
+NET reply from=R9 seq=4279 part=3 SELFTEST_AMP n=2 floor=1413 tone=675652 snr_db=53.6 samples=6400 valid=1
+NET reply from=R9 seq=4279 part=3 SELFTEST_AMP n=3 floor=1717 tone=674528 snr_db=51.9 samples=6400 valid=1
+NET reply from=R9 seq=4279 part=3 SELFTEST_AMP n=4 floor=1788 tone=673278 snr_db=51.5 samples=6400 valid=1
+NET reply from=R9 seq=4279 part=4 SELFTEST_AMP n=5 floor=1458 tone=674421 snr_db=53.3 samples=6400 valid=1
+NET reply from=R9 seq=4279 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=674528 floor=1717 snr_db=51.9 snr_min_db=50.8 snr_max_db=53.6 tone_spread=1.00 pass_db=30.0 max_spread=1.30
+NET reply from=R9 seq=4279 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+NET reply from=R9 seq=4279 part=5 RB baseline active
+NET reply from=R9 seq=4279 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+NET reply from=R9 seq=4279 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+NET reply from=R9 seq=4279 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+NET reply from=R9 seq=4279 done parts=7
+>> NET R9 PARAM SET output.silent 1
+NET sent seq=4280 target=R9 text=PARAM SET output.silent 1
+NET reply from=R9 seq=4280 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R9 seq=4280 part=0 RB silent=1
+NET reply from=R9 seq=4280 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=4280 done parts=1
+
+>> NET R10 PARAM SET output.silent 0
+NET sent seq=4281 target=R10 text=PARAM SET output.silent 0
+NET reply from=R10 seq=4281 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R10 seq=4281 part=0 RB silent=0
+NET reply from=R10 seq=4281 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=4281 done parts=1
+
+>> NET R10 SELFTEST
+NET sent seq=4282 target=R10 text=SELFTEST
+NET reply from=R10 seq=4282 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+NET reply from=R10 seq=4282 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+NET reply from=R10 seq=4282 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4b:4c:90 board=lochraster_v2 role=node version=0.4.0 git=058de11a built=Dec_10_2026 built_time=16:55:05 uptime_ms=3706460
+NET reply from=R10 seq=4282 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=110950 floor_mean=879 floor_peak=24037 bit8_pct=49.9 framing=ok slot=0
+NET reply from=R10 seq=4282 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=3217 smooth_at_rebase=98.0 quiet_rebases=1 forced_rebases=0 baseline=-37.5
+NET reply from=R10 seq=4282 part=2 SELFTEST_AMP n=1 floor=2183 tone=561590 snr_db=48.2 samples=6400 valid=1
+NET reply from=R10 seq=4282 part=3 SELFTEST_AMP n=2 floor=2085 tone=562282 snr_db=48.6 samples=6400 valid=1
+NET reply from=R10 seq=4282 part=3 SELFTEST_AMP n=3 floor=3695 tone=560862 snr_db=43.6 samples=6400 valid=1
+NET reply from=R10 seq=4282 part=3 SELFTEST_AMP n=4 floor=2421 tone=560907 snr_db=47.3 samples=6400 valid=1
+NET reply from=R10 seq=4282 part=4 SELFTEST_AMP n=5 floor=1903 tone=561116 snr_db=49.4 samples=6400 valid=1
+NET reply from=R10 seq=4282 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=561116 floor=2183 snr_db=48.2 snr_min_db=43.6 snr_max_db=49.4 tone_spread=1.00 pass_db=30.0 max_spread=1.30
+NET reply from=R10 seq=4282 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+NET reply from=R10 seq=4282 part=5 RB baseline active
+NET reply from=R10 seq=4282 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+NET reply from=R10 seq=4282 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+NET reply from=R10 seq=4282 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+NET reply from=R10 seq=4282 done parts=7
+>> NET R10 PARAM SET output.silent 1
+NET sent seq=4283 target=R10 text=PARAM SET output.silent 1
+NET reply from=R10 seq=4283 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R10 seq=4283 part=0 RB silent=1
+NET reply from=R10 seq=4283 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=4283 done parts=1
+
+>> NET R11 PARAM SET output.silent 0
+NET sent seq=4284 target=R11 text=PARAM SET output.silent 0
+NET reply from=R11 seq=4284 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R11 seq=4284 part=0 RB silent=0
+NET reply from=R11 seq=4284 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R11 seq=4284 done parts=1
+
+>> NET R11 SELFTEST
+NET sent seq=4285 target=R11 text=SELFTEST
+NET reply from=R11 seq=4285 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+NET reply from=R11 seq=4285 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+NET reply from=R11 seq=4285 part=1 SELFTEST check=board result=PASS mac=20:50:0d:07:82:58 board=lochraster_v2 role=node version=0.4.0 git=058de11a built=Dec_10_2026 built_time=16:55:05 uptime_ms=3726740
+NET reply from=R11 seq=4285 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=298942 floor_mean=1091 floor_peak=75143 bit8_pct=50.4 framing=ok slot=0
+NET reply from=R11 seq=4285 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=3225 smooth_at_rebase=63.0 quiet_rebases=1 forced_rebases=0 baseline=-18.9
+NET reply from=R11 seq=4285 part=2 SELFTEST_AMP n=1 floor=1456 tone=490138 snr_db=50.5 samples=6400 valid=1
+NET reply from=R11 seq=4285 part=3 SELFTEST_AMP n=2 floor=1662 tone=488761 snr_db=49.4 samples=6400 valid=1
+NET reply from=R11 seq=4285 part=3 SELFTEST_AMP n=3 floor=2389 tone=489979 snr_db=46.2 samples=6400 valid=1
+NET reply from=R11 seq=4285 part=3 SELFTEST_AMP n=4 floor=1391 tone=489246 snr_db=50.9 samples=6400 valid=1
+NET reply from=R11 seq=4285 part=4 SELFTEST_AMP n=5 floor=1597 tone=488153 snr_db=49.7 samples=6400 valid=1
+NET reply from=R11 seq=4285 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=489246 floor=1597 snr_db=49.7 snr_min_db=46.2 snr_max_db=50.9 tone_spread=1.00 pass_db=30.0 max_spread=1.30
+NET reply from=R11 seq=4285 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+NET reply from=R11 seq=4285 part=5 RB baseline active
+NET reply from=R11 seq=4285 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+NET reply from=R11 seq=4285 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+NET reply from=R11 seq=4285 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+NET reply from=R11 seq=4285 done parts=7
+>> NET R11 PARAM SET output.silent 1
+NET sent seq=4286 target=R11 text=PARAM SET output.silent 1
+NET reply from=R11 seq=4286 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R11 seq=4286 part=0 RB silent=1
+NET reply from=R11 seq=4286 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R11 seq=4286 done parts=1
+
+>> NET R12 PARAM SET output.silent 0
+NET sent seq=4287 target=R12 text=PARAM SET output.silent 0
+NET reply from=R12 seq=4287 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R12 seq=4287 part=0 RB silent=0
+NET reply from=R12 seq=4287 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R12 seq=4287 done parts=1
+
+>> NET R12 SELFTEST
+NET sent seq=4288 target=R12 text=SELFTEST
+NET reply from=R12 seq=4288 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+NET reply from=R12 seq=4288 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+NET reply from=R12 seq=4288 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4a:b0:50 board=lochraster_v2 role=node version=0.4.0 git=058de11a built=Dec_10_2026 built_time=16:55:05 uptime_ms=3746925
+NET reply from=R12 seq=4288 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=210015 floor_mean=982 floor_peak=18006 bit8_pct=50.6 framing=ok slot=0
+NET reply from=R12 seq=4288 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=3225 smooth_at_rebase=122.0 quiet_rebases=1 forced_rebases=0 baseline=44.9
+NET reply from=R12 seq=4288 part=2 SELFTEST_AMP n=1 floor=1518 tone=476792 snr_db=49.9 samples=6400 valid=1
+NET reply from=R12 seq=4288 part=3 SELFTEST_AMP n=2 floor=1553 tone=476221 snr_db=49.7 samples=6400 valid=1
+NET reply from=R12 seq=4288 part=3 SELFTEST_AMP n=3 floor=1602 tone=476379 snr_db=49.5 samples=6400 valid=1
+NET reply from=R12 seq=4288 part=3 SELFTEST_AMP n=4 floor=1603 tone=476566 snr_db=49.5 samples=6400 valid=1
+NET reply from=R12 seq=4288 part=4 SELFTEST_AMP n=5 floor=1718 tone=475661 snr_db=48.8 samples=6400 valid=1
+NET reply from=R12 seq=4288 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=476379 floor=1602 snr_db=49.5 snr_min_db=48.8 snr_max_db=49.9 tone_spread=1.00 pass_db=30.0 max_spread=1.30
+NET reply from=R12 seq=4288 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+NET reply from=R12 seq=4288 part=5 RB baseline active
+NET reply from=R12 seq=4288 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+NET reply from=R12 seq=4288 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+NET reply from=R12 seq=4288 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+NET reply from=R12 seq=4288 done parts=7
+>> NET R12 PARAM SET output.silent 1
+NET sent seq=4289 target=R12 text=PARAM SET output.silent 1
+NET reply from=R12 seq=4289 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R12 seq=4289 part=0 RB silent=1
+NET reply from=R12 seq=4289 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R12 seq=4289 done parts=1
+

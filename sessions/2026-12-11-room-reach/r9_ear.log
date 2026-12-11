@@ -1,0 +1,80 @@
+>> NET R10 RB STATUS
+NET sent seq=4780 target=R10 text=RB STATUS
+NET reply from=R10 seq=4780 part=9 RB STATUS profile=TonalPulseScalar emitters=ScalarTransient inspectionPlan=contrast+amp+shape has_requirement=1 required_label=contrast behavior_state=Idle behavior_idle=1 behavior_suppressSelfChirpMs=100 behavior_detectionSuppressTailMsOwnEmit=60 output_busy=0 silent=1 output.phase=idle output.started=497 output.done=497 output.rejected=0 output.last_reject=none output.last_start_ms=5067908 output.last_done_ms=5068279 output.span_ms=425 band=2750-3250 hop_enabled=1 hop_rotation=5 hop_steps=1 hop_trill_pulses=10 hop_trill_gap_ms=15 broadband_level=15 broadband_scope=0 broadband_low_hz=6500 trill_fade_ms=4 trill_droop_hz=150 trill_swell_pulses=3 trill_shape_scope=0 trill_pulse_end_ms=15 trill_pulse_jitter_ms=0 hop_pulse_ms=25 hop_gap_ms=0 freq.window_samples=64 freq.window_ms=4.00 freq.update_every_samples=16 freq.update_period_ms=1.000 freq.target_hz=3200 freq.produced_fresh_packet=0 freq.packet_age_samples=10 freq.packet_age_ms=0.625 i2s.samples_read=87175936 i2s.dropped_dma_buffers=0 i2s.clock_rate_mhz=15999981 i2s.overflows=0 i2s.backsteps=125 i2s.max_backstep_us=687 i2s.clock_corrections=10809 i2s.max_clock_correction_us=699 i2s.read_errors=0 audio.uptime_ms=5451715 audio.deficit_s=3.2 audio.level=44 audio.level_max=3447 audio.us_per_sample=13.85 audio.block_us_max=1858 audio.baseline=42.0 heard.valid=580 heard.strength_sum=2771600 net.started=1 net.rx=2284 net.tx_failed=0 heap.free=75820 heap.free_min=74940 detection.verdict_queue_overflows=0 loop.stack_free_min_bytes=12876 clock.now_ms=5451715 audio.last_sample_ms=5451712 behavior.suppress_armed=0 behavior.suppress_until_ms=0 behavior.suppressed_now=0 behavior.suppressed_samples=3462619 chirp_active=0 field.patterns=0 behavior.resting=0 behavior.rest_until_ms=0 behavior.rests=0 behavior.level=0 behavior.declined=0 behavior.yielded=0 behavior.out_of_reach=0 behavior.held_off=0 behavior.base_bin=0 behavior.base_heard=0 behavior.base_glides=10 behavior.base_scatters=1 behavior.base_wanders=6 behavior.last_rest=none behavior.blocked_resting=0 BUILD role=node git=058de11a date=Dec 10 2026 time=16:55:02 version=0.4.0 board=lochraster_v2
+NET reply from=R10 seq=4780 part=9 
+NET reply from=R10 seq=4780 done parts=10
+
+>> NET R11 RB STATUS
+NET sent seq=4781 target=R11 text=RB STATUS
+NET reply from=R11 seq=4781 part=9 RB STATUS profile=TonalPulseScalar emitters=ScalarTransient inspectionPlan=contrast+amp+shape has_requirement=1 required_label=contrast behavior_state=Idle behavior_idle=1 behavior_suppressSelfChirpMs=100 behavior_detectionSuppressTailMsOwnEmit=60 output_busy=0 silent=1 output.phase=idle output.started=485 output.done=485 output.rejected=0 output.last_reject=none output.last_start_ms=5175412 output.last_done_ms=5175783 output.span_ms=425 band=2750-3250 hop_enabled=1 hop_rotation=2 hop_steps=1 hop_trill_pulses=10 hop_trill_gap_ms=15 broadband_level=15 broadband_scope=0 broadband_low_hz=6500 trill_fade_ms=4 trill_droop_hz=150 trill_swell_pulses=3 trill_shape_scope=0 trill_pulse_end_ms=15 trill_pulse_jitter_ms=0 hop_pulse_ms=25 hop_gap_ms=0 freq.window_samples=64 freq.window_ms=4.00 freq.update_every_samples=16 freq.update_period_ms=1.000 freq.target_hz=3200 freq.produced_fresh_packet=0 freq.packet_age_samples=10 freq.packet_age_ms=0.625 i2s.samples_read=87223296 i2s.dropped_dma_buffers=0 i2s.clock_rate_mhz=15999981 i2s.overflows=0 i2s.backsteps=91 i2s.max_backstep_us=666 i2s.clock_corrections=10814 i2s.max_clock_correction_us=676 i2s.read_errors=0 audio.uptime_ms=5454688 audio.deficit_s=3.2 audio.level=189 audio.level_max=9247 audio.us_per_sample=13.85 audio.block_us_max=1833 audio.baseline=-15.7 heard.valid=651 heard.strength_sum=3358581 net.started=1 net.rx=2270 net.tx_failed=0 heap.free=75820 heap.free_min=75380 detection.verdict_queue_overflows=0 loop.stack_free_min_bytes=12876 clock.now_ms=5454688 audio.last_sample_ms=5454680 behavior.suppress_armed=0 behavior.suppress_until_ms=0 behavior.suppressed_now=0 behavior.suppressed_samples=3379544 chirp_active=0 field.patterns=0 behavior.resting=0 behavior.rest_until_ms=0 behavior.rests=0 behavior.level=0 behavior.declined=0 behavior.yielded=0 behavior.out_of_reach=0 behavior.held_off=0 behavior.base_bin=0 behavior.base_heard=0 behavior.base_glides=19 behavior.base_scatters=2 behavior.base_wanders=6 behavior.last_rest=none behavior.blocked_resting=0 BUILD role=node git=058de11a date=Dec 10 2026 time=16:55:02 version=0.4.0 board=lochraster_v2
+NET reply from=R11 seq=4781 part=9 
+NET reply from=R11 seq=4781 done parts=10
+
+>> NET R12 RB STATUS
+NET sent seq=4782 target=R12 text=RB STATUS
+NET reply from=R12 seq=4782 part=9 RB STATUS profile=TonalPulseScalar emitters=ScalarTransient inspectionPlan=contrast+amp+shape has_requirement=1 required_label=contrast behavior_state=Idle behavior_idle=1 behavior_suppressSelfChirpMs=100 behavior_detectionSuppressTailMsOwnEmit=60 output_busy=0 silent=1 output.phase=idle output.started=431 output.done=431 output.rejected=0 output.last_reject=none output.last_start_ms=5291164 output.last_done_ms=5291535 output.span_ms=425 band=2750-3250 hop_enabled=1 hop_rotation=9 hop_steps=1 hop_trill_pulses=10 hop_trill_gap_ms=15 broadband_level=15 broadband_scope=0 broadband_low_hz=6500 trill_fade_ms=4 trill_droop_hz=150 trill_swell_pulses=3 trill_shape_scope=0 trill_pulse_end_ms=15 trill_pulse_jitter_ms=0 hop_pulse_ms=25 hop_gap_ms=0 freq.window_samples=64 freq.window_ms=4.00 freq.update_every_samples=16 freq.update_period_ms=1.000 freq.target_hz=3200 freq.produced_fresh_packet=0 freq.packet_age_samples=10 freq.packet_age_ms=0.625 i2s.samples_read=87269120 i2s.dropped_dma_buffers=0 i2s.clock_rate_mhz=15999997 i2s.overflows=0 i2s.backsteps=86 i2s.max_backstep_us=664 i2s.clock_corrections=10820 i2s.max_clock_correction_us=676 i2s.read_errors=0 audio.uptime_ms=5457552 audio.deficit_s=3.2 audio.level=24 audio.level_max=2354 audio.us_per_sample=13.87 audio.block_us_max=1830 audio.baseline=103.1 heard.valid=507 heard.strength_sum=2387021 net.started=1 net.rx=2261 net.tx_failed=0 heap.free=75820 heap.free_min=74940 detection.verdict_queue_overflows=0 loop.stack_free_min_bytes=12876 clock.now_ms=5457552 audio.last_sample_ms=5457544 behavior.suppress_armed=0 behavior.suppress_until_ms=0 behavior.suppressed_now=0 behavior.suppressed_samples=3001349 chirp_active=0 field.patterns=0 behavior.resting=0 behavior.rest_until_ms=0 behavior.rests=0 behavior.level=0 behavior.declined=0 behavior.yielded=0 behavior.out_of_reach=0 behavior.held_off=0 behavior.base_bin=0 behavior.base_heard=0 behavior.base_glides=29 behavior.base_scatters=1 behavior.base_wanders=7 behavior.last_rest=none behavior.blocked_resting=0 BUILD role=node git=058de11a date=Dec 10 2026 time=16:55:02 version=0.4.0 board=lochraster_v2
+NET reply from=R12 seq=4782 part=9 
+NET reply from=R12 seq=4782 done parts=10
+
+>> NET R9 PARAM SET output.silent 0
+NET sent seq=4783 target=R9 text=PARAM SET output.silent 0
+NET reply from=R9 seq=4783 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+NET reply from=R9 seq=4783 part=0 RB silent=0
+NET reply from=R9 seq=4783 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=4783 done parts=1
+
+>> NET R9 PARAM GET output.silent
+NET sent seq=4784 target=R9 text=PARAM GET output.silent
+NET reply from=R9 seq=4784 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R9 seq=4784 done parts=1
+
+>> NET R9 RB CALL
+NET sent seq=4785 target=R9 text=RB CALL
+NET reply from=R9 seq=4785 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R9 seq=4785 done parts=1
+
+>> NET R9 RB CALL
+NET sent seq=4786 target=R9 text=RB CALL
+NET reply from=R9 seq=4786 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R9 seq=4786 done parts=1
+
+>> NET R9 RB CALL
+NET sent seq=4787 target=R9 text=RB CALL
+NET reply from=R9 seq=4787 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R9 seq=4787 done parts=1
+
+>> NET R9 RB CALL
+NET sent seq=4788 target=R9 text=RB CALL
+NET reply from=R9 seq=4788 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R9 seq=4788 done parts=1
+
+>> NET R9 RB CALL
+NET sent seq=4789 target=R9 text=RB CALL
+NET reply from=R9 seq=4789 part=0 RB CALL queued resting=0 state=Idle
+NET reply from=R9 seq=4789 done parts=1
+
+>> NET R10 RB STATUS
+NET sent seq=4790 target=R10 text=RB STATUS
+NET reply from=R10 seq=4790 part=9 RB STATUS profile=TonalPulseScalar emitters=ScalarTransient inspectionPlan=contrast+amp+shape has_requirement=1 required_label=contrast behavior_state=Idle behavior_idle=1 behavior_suppressSelfChirpMs=100 behavior_detectionSuppressTailMsOwnEmit=60 output_busy=0 silent=1 output.phase=idle output.started=497 output.done=497 output.rejected=0 output.last_reject=none output.last_start_ms=5067908 output.last_done_ms=5068279 output.span_ms=425 band=2750-3250 hop_enabled=1 hop_rotation=5 hop_steps=1 hop_trill_pulses=10 hop_trill_gap_ms=15 broadband_level=15 broadband_scope=0 broadband_low_hz=6500 trill_fade_ms=4 trill_droop_hz=150 trill_swell_pulses=3 trill_shape_scope=0 trill_pulse_end_ms=15 trill_pulse_jitter_ms=0 hop_pulse_ms=25 hop_gap_ms=0 freq.window_samples=64 freq.window_ms=4.00 freq.update_every_samples=16 freq.update_period_ms=1.000 freq.target_hz=3200 freq.produced_fresh_packet=0 freq.packet_age_samples=10 freq.packet_age_ms=0.625 i2s.samples_read=87700736 i2s.dropped_dma_buffers=0 i2s.clock_rate_mhz=15999981 i2s.overflows=0 i2s.backsteps=125 i2s.max_backstep_us=687 i2s.clock_corrections=10874 i2s.max_clock_correction_us=699 i2s.read_errors=0 audio.uptime_ms=5484515 audio.deficit_s=3.2 audio.level=43 audio.level_max=3135 audio.us_per_sample=14.03 audio.block_us_max=3162 audio.baseline=-42.0 heard.valid=583 heard.strength_sum=2782991 net.started=1 net.rx=2313 net.tx_failed=0 heap.free=75820 heap.free_min=74940 detection.verdict_queue_overflows=0 loop.stack_free_min_bytes=12876 clock.now_ms=5484515 audio.last_sample_ms=5484512 behavior.suppress_armed=0 behavior.suppress_until_ms=0 behavior.suppressed_now=0 behavior.suppressed_samples=3462619 chirp_active=0 field.patterns=0 behavior.resting=0 behavior.rest_until_ms=0 behavior.rests=0 behavior.level=0 behavior.declined=0 behavior.yielded=0 behavior.out_of_reach=0 behavior.held_off=0 behavior.base_bin=0 behavior.base_heard=0 behavior.base_glides=10 behavior.base_scatters=1 behavior.base_wanders=6 behavior.last_rest=none behavior.blocked_resting=0 BUILD role=node git=058de11a date=Dec 10 2026 time=16:55:02 version=0.4.0 board=lochraster_v2
+NET reply from=R10 seq=4790 part=9 
+NET reply from=R10 seq=4790 done parts=10
+
+>> NET R11 RB STATUS
+NET sent seq=4791 target=R11 text=RB STATUS
+NET reply from=R11 seq=4791 part=9 RB STATUS profile=TonalPulseScalar emitters=ScalarTransient inspectionPlan=contrast+amp+shape has_requirement=1 required_label=contrast behavior_state=Idle behavior_idle=1 behavior_suppressSelfChirpMs=100 behavior_detectionSuppressTailMsOwnEmit=60 output_busy=0 silent=1 output.phase=idle output.started=485 output.done=485 output.rejected=0 output.last_reject=none output.last_start_ms=5175412 output.last_done_ms=5175783 output.span_ms=425 band=2750-3250 hop_enabled=1 hop_rotation=2 hop_steps=1 hop_trill_pulses=10 hop_trill_gap_ms=15 broadband_level=15 broadband_scope=0 broadband_low_hz=6500 trill_fade_ms=4 trill_droop_hz=150 trill_swell_pulses=3 trill_shape_scope=0 trill_pulse_end_ms=15 trill_pulse_jitter_ms=0 hop_pulse_ms=25 hop_gap_ms=0 freq.window_samples=64 freq.window_ms=4.00 freq.update_every_samples=16 freq.update_period_ms=1.000 freq.target_hz=3200 freq.produced_fresh_packet=0 freq.packet_age_samples=10 freq.packet_age_ms=0.625 i2s.samples_read=87748096 i2s.dropped_dma_buffers=0 i2s.clock_rate_mhz=15999997 i2s.overflows=0 i2s.backsteps=92 i2s.max_backstep_us=666 i2s.clock_corrections=10879 i2s.max_clock_correction_us=676 i2s.read_errors=0 audio.uptime_ms=5487483 audio.deficit_s=3.2 audio.level=78 audio.level_max=8143 audio.us_per_sample=13.88 audio.block_us_max=3151 audio.baseline=3.9 heard.valid=651 heard.strength_sum=3358581 net.started=1 net.rx=2297 net.tx_failed=0 heap.free=75820 heap.free_min=75380 detection.verdict_queue_overflows=0 loop.stack_free_min_bytes=12876 clock.now_ms=5487483 audio.last_sample_ms=5487480 behavior.suppress_armed=0 behavior.suppress_until_ms=0 behavior.suppressed_now=0 behavior.suppressed_samples=3379544 chirp_active=0 field.patterns=0 behavior.resting=0 behavior.rest_until_ms=0 behavior.rests=0 behavior.level=0 behavior.declined=0 behavior.yielded=0 behavior.out_of_reach=0 behavior.held_off=0 behavior.base_bin=0 behavior.base_heard=0 behavior.base_glides=19 behavior.base_scatters=2 behavior.base_wanders=6 behavior.last_rest=none behavior.blocked_resting=0 BUILD role=node git=058de11a date=Dec 10 2026 time=16:55:02 version=0.4.0 board=lochraster_v2
+NET reply from=R11 seq=4791 part=9 
+NET reply from=R11 seq=4791 done parts=10
+
+>> NET R12 RB STATUS
+NET sent seq=4792 target=R12 text=RB STATUS
+NET reply from=R12 seq=4792 part=9 RB STATUS profile=TonalPulseScalar emitters=ScalarTransient inspectionPlan=contrast+amp+shape has_requirement=1 required_label=contrast behavior_state=Idle behavior_idle=1 behavior_suppressSelfChirpMs=100 behavior_detectionSuppressTailMsOwnEmit=60 output_busy=0 silent=1 output.phase=idle output.started=431 output.done=431 output.rejected=0 output.last_reject=none output.last_start_ms=5291164 output.last_done_ms=5291535 output.span_ms=425 band=2750-3250 hop_enabled=1 hop_rotation=9 hop_steps=1 hop_trill_pulses=10 hop_trill_gap_ms=15 broadband_level=15 broadband_scope=0 broadband_low_hz=6500 trill_fade_ms=4 trill_droop_hz=150 trill_swell_pulses=3 trill_shape_scope=0 trill_pulse_end_ms=15 trill_pulse_jitter_ms=0 hop_pulse_ms=25 hop_gap_ms=0 freq.window_samples=64 freq.window_ms=4.00 freq.update_every_samples=16 freq.update_period_ms=1.000 freq.target_hz=3200 freq.produced_fresh_packet=0 freq.packet_age_samples=10 freq.packet_age_ms=0.625 i2s.samples_read=87793920 i2s.dropped_dma_buffers=0 i2s.clock_rate_mhz=15999981 i2s.overflows=0 i2s.backsteps=86 i2s.max_backstep_us=664 i2s.clock_corrections=10885 i2s.max_clock_correction_us=676 i2s.read_errors=0 audio.uptime_ms=5490351 audio.deficit_s=3.2 audio.level=79 audio.level_max=2291 audio.us_per_sample=14.01 audio.block_us_max=3217 audio.baseline=-34.1 heard.valid=508 heard.strength_sum=2390030 net.started=1 net.rx=2291 net.tx_failed=0 heap.free=75820 heap.free_min=74940 detection.verdict_queue_overflows=0 loop.stack_free_min_bytes=12876 clock.now_ms=5490351 audio.last_sample_ms=5490344 behavior.suppress_armed=0 behavior.suppress_until_ms=0 behavior.suppressed_now=0 behavior.suppressed_samples=3001349 chirp_active=0 field.patterns=0 behavior.resting=0 behavior.rest_until_ms=0 behavior.rests=0 behavior.level=0 behavior.declined=0 behavior.yielded=0 behavior.out_of_reach=0 behavior.held_off=0 behavior.base_bin=0 behavior.base_heard=0 behavior.base_glides=29 behavior.base_scatters=1 behavior.base_wanders=7 behavior.last_rest=none behavior.blocked_resting=0 BUILD role=node git=058de11a date=Dec 10 2026 time=16:55:02 version=0.4.0 board=lochraster_v2
+NET reply from=R12 seq=4792 part=9 
+NET reply from=R12 seq=4792 done parts=10
+
+>> NET R9 PARAM SET output.silent 1
+NET sent seq=4793 target=R9 text=PARAM SET output.silent 1
+NET reply from=R9 seq=4793 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R9 seq=4793 part=0 RB silent=1
+NET reply from=R9 seq=4793 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=4793 done parts=1
+

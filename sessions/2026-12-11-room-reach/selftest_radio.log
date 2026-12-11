@@ -1,0 +1,133 @@
+>> NET R1 PARAM SET behavior.call_enabled 0
+NET sent seq=4171 target=R1 text=PARAM SET behavior.call_enabled 0
+NET reply from=R1 seq=4171 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R1 seq=4171 done parts=1
+
+>> NET R1 PARAM SET output.silent 1
+NET sent seq=4172 target=R1 text=PARAM SET output.silent 1
+NET reply from=R1 seq=4172 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R1 seq=4172 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R1 seq=4172 done parts=1
+
+>> NET R2 PARAM SET behavior.call_enabled 0
+NET sent seq=4173 target=R2 text=PARAM SET behavior.call_enabled 0
+NET reply from=R2 seq=4173 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R2 seq=4173 done parts=1
+
+>> NET R2 PARAM SET output.silent 1
+NET sent seq=4174 target=R2 text=PARAM SET output.silent 1
+NET reply from=R2 seq=4174 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R2 seq=4174 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R2 seq=4174 done parts=1
+
+>> NET R3 PARAM SET behavior.call_enabled 0
+NET sent seq=4175 target=R3 text=PARAM SET behavior.call_enabled 0
+NET reply from=R3 seq=4175 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R3 seq=4175 done parts=1
+
+>> NET R3 PARAM SET output.silent 1
+NET sent seq=4176 target=R3 text=PARAM SET output.silent 1
+NET reply from=R3 seq=4176 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R3 seq=4176 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R3 seq=4176 done parts=1
+
+>> NET R4 PARAM SET behavior.call_enabled 0
+NET sent seq=4177 target=R4 text=PARAM SET behavior.call_enabled 0
+NET reply from=R4 seq=4177 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R4 seq=4177 done parts=1
+
+>> NET R4 PARAM SET output.silent 1
+NET sent seq=4178 target=R4 text=PARAM SET output.silent 1
+NET reply from=R4 seq=4178 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R4 seq=4178 part=0 RB silent=1
+NET reply from=R4 seq=4178 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R4 seq=4178 done parts=1
+
+>> NET R5 PARAM SET behavior.call_enabled 0
+NET sent seq=4179 target=R5 text=PARAM SET behavior.call_enabled 0
+NET reply from=R5 seq=4179 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R5 seq=4179 done parts=1
+
+>> NET R5 PARAM SET output.silent 1
+NET sent seq=4180 target=R5 text=PARAM SET output.silent 1
+NET reply from=R5 seq=4180 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R5 seq=4180 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R5 seq=4180 done parts=1
+
+>> NET R6 PARAM SET behavior.call_enabled 0
+NET sent seq=4181 target=R6 text=PARAM SET behavior.call_enabled 0
+NET reply from=R6 seq=4181 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R6 seq=4181 done parts=1
+
+>> NET R6 PARAM SET output.silent 1
+NET sent seq=4182 target=R6 text=PARAM SET output.silent 1
+NET reply from=R6 seq=4182 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R6 seq=4182 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R6 seq=4182 done parts=1
+
+>> NET R7 PARAM SET behavior.call_enabled 0
+NET sent seq=4183 target=R7 text=PARAM SET behavior.call_enabled 0
+NET reply from=R7 seq=4183 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R7 seq=4183 done parts=1
+
+>> NET R7 PARAM SET output.silent 1
+NET sent seq=4184 target=R7 text=PARAM SET output.silent 1
+NET reply from=R7 seq=4184 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R7 seq=4184 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R7 seq=4184 done parts=1
+
+>> NET R8 PARAM SET behavior.call_enabled 0
+NET sent seq=4185 target=R8 text=PARAM SET behavior.call_enabled 0
+NET reply from=R8 seq=4185 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R8 seq=4185 done parts=1
+
+>> NET R8 PARAM SET output.silent 1
+NET sent seq=4186 target=R8 text=PARAM SET output.silent 1
+NET reply from=R8 seq=4186 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R8 seq=4186 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R8 seq=4186 done parts=1
+
+>> NET R9 PARAM SET behavior.call_enabled 0
+NET sent seq=4187 target=R9 text=PARAM SET behavior.call_enabled 0
+NET reply from=R9 seq=4187 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R9 seq=4187 done parts=1
+
+>> NET R9 PARAM SET output.silent 1
+NET sent seq=4188 target=R9 text=PARAM SET output.silent 1
+NET reply from=R9 seq=4188 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R9 seq=4188 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=4188 done parts=1
+
+>> NET R10 PARAM SET behavior.call_enabled 0
+NET sent seq=4189 target=R10 text=PARAM SET behavior.call_enabled 0
+NET reply from=R10 seq=4189 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R10 seq=4189 done parts=1
+
+>> NET R10 PARAM SET output.silent 1
+NET sent seq=4190 target=R10 text=PARAM SET output.silent 1
+NET reply from=R10 seq=4190 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R10 seq=4190 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=4190 done parts=1
+
+>> NET R11 PARAM SET behavior.call_enabled 0
+NET sent seq=4191 target=R11 text=PARAM SET behavior.call_enabled 0
+NET reply from=R11 seq=4191 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R11 seq=4191 done parts=1
+
+>> NET R11 PARAM SET output.silent 1
+NET sent seq=4192 target=R11 text=PARAM SET output.silent 1
+NET reply from=R11 seq=4192 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R11 seq=4192 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R11 seq=4192 done parts=1
+
+>> NET R12 PARAM SET behavior.call_enabled 0
+NET sent seq=4193 target=R12 text=PARAM SET behavior.call_enabled 0
+NET reply from=R12 seq=4193 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=0 status=ok
+NET reply from=R12 seq=4193 done parts=1
+
+>> NET R12 PARAM SET output.silent 1
+NET sent seq=4194 target=R12 text=PARAM SET output.silent 1
+NET reply from=R12 seq=4194 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+NET reply from=R12 seq=4194 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R12 seq=4194 done parts=1
+

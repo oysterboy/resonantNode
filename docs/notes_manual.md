@@ -517,12 +517,12 @@ Rules that follow:
 - To make a preset the stored setup: `PARAM RESET`, the preset, the per-node values, `PARAM SAVE` (the lines in "The
   tryout setup"). `PARAM SAVE` without the reset also keeps whatever else was live.
 
-On the seven tryout nodes since 2026-12-08 (decisions/2026-12-08-grain15-stored-rise-fallback.md), layer 3 holds
+On the tryout nodes (R1 to R7 since 2026-12-08, R8 to R12 since 2026-12-10;
+decisions/2026-12-08-grain15-stored-rise-fallback.md), layer 3 holds
 `trill-taper-glide-grain15`, `light.hue_high 200`, `behavior.base_step_hz 50`, `behavior.drift_step_hz 50`,
 `behavior.listen_widen_bins 1` and a random `output.hop_rotation` per node (14 values each). The safety fallback
-`trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call. Live on top of that since
-2026-12-08 20:12, not stored: `behavior.chain_length 50` (rests about four times as often); the whole live state is the
-preset `tryout_chirp_rc1`.
+`trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call. Stored as well
+since 2026-12-10: `behavior.chain_length 100`; the whole stored state is the preset `tryout_chirp_rc1`.
 
 ## The field timeline: every node's events on one clock (2026-12-08)
 

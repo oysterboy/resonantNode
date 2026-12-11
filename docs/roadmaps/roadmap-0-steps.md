@@ -623,6 +623,9 @@ substeps marked "on site" wait for those days.
         start (the watchdog; the OTA deadline would have been 60 s). Then NET * OTA: all seven on 4adbcf13, confirmed.
         R1 (on dd22ab0a, stored=1 stale=1) reset, trill-taper-rise applied and saved: every node PARAM load stored=5
         applied=5 stale=0 invalid=0.
+        2026-12-10 (board): R8 to R12, the second batch, in the roster and on rc2 (058de11a, tag 2612_tryout-rc2) by
+        USB, R1 to R7 by OTA; tryout_chirp_rc1 with chain length 100 stored on all twelve. Setup faults and the
+        checks for the room: docs/lab/2026-12-10-second-batch-r8-r12.md.
    30.2 trill-taper-rise stored on every board by PARAM SAVE (survives every reflash); the check per board is
         `NET * PARAM LOAD` (stored=N, the same N everywhere, stale=0 invalid=0). The lines: notes_manual.md, "The
         tryout setup". 2026-12-08 evening, owner: the rise-less trill-taper-glide-grain15 is the stored call,

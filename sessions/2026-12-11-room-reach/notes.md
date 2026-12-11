@@ -54,12 +54,16 @@ direction differs per row. R1-R5 weak both ways (2 and 3/10). Strong callers: R4
 
 R9 as a caller: heard by nobody in the run. Rechecked (`r9_recheck.log`, `r9_ear.log`, `scripts/callcheck.py`): the
 unmute read back 0, every RB CALL `queued`, and the owner standing next to it: "sounds fine". Still R10 0/5 then 3/5,
-R11 0/5, R12 1/5. R9's 92 params equal R10's except `output.hop_rotation` (1 vs 5). Open: pitch or shape, to be
-told apart with R9's emit line and R10's reject reasons over the radio log.
+R11 0/5, R12 1/5. R9's 92 params equal R10's except `output.hop_rotation` (1 vs 5).
+`r9_why.log` (R9 and R10 on `RB log full`, `node.radio_log 20`, 3 calls): R9 plays 11 pulses at 3000 Hz, the right
+pitch. R10 hears each call in pieces just under the limits: coverage 56 ms of 60, a 143 ms pulse with amp 1363 of 1500
+(failed=amp), fragments of 5-57 ms (too short); strength 2400-3900 against 4000-7000 for calls heard elsewhere. R9's
+sound arrives at about half the strength and broken up: its placement or facing, not its settings. Next: turn R9 toward
+R10 / R11 and repeat the 3-call check. Detection limits not touched (tuning is its own pass).
 
 ## State at the end
 
-All 12 muted (`output.silent 1`), idle calls on, the range pinned to 3000-3000 Hz, all live. `PARAM LOAD` or a reboot
-restores the stored values (2500-3500, unmuted).
+`NET <n> PARAM LOAD` on each node (`param_load.log`): all 12 back on the stored preset, read back: range 2500-3500,
+unmuted, idle calls on, chain length 100. R9 and R10 back on `RB log minimal`, `node.radio_log 0`.
 
 `scripts/`: the helper scripts of this session (ping, self-test by radio, set range, call check, grid by distance).

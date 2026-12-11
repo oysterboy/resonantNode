@@ -1,0 +1,125 @@
+0.00 >> NET R9 RB log
+0.08 NET sent seq=4794 target=R9 text=RB log
+0.08 NET reply from=R9 seq=4794 part=0 RB log mode=minimal (use off|minimal|full)
+0.08 NET reply from=R9 seq=4794 done parts=1
+1.44 >> NET R9 RB log full
+1.52 NET sent seq=4795 target=R9 text=RB log full
+1.52 NET reply from=R9 seq=4795 part=0 RB log mode=full
+1.52 NET reply from=R9 seq=4795 done parts=1
+2.89 >> NET R9 PARAM SET node.radio_log 20
+2.97 NET sent seq=4796 target=R9 text=PARAM SET node.radio_log 20
+2.97 NET reply from=R9 seq=4796 part=0 PARAM SET path=node.radio_log module=node old=0 new=20 status=ok
+2.97 NET reply from=R9 seq=4796 done parts=1
+3.42 NET log from=R9 RB level peak=54 onset=2000 release=1500
+4.35 >> NET R10 RB log
+4.43 NET sent seq=4797 target=R10 text=RB log
+4.43 NET reply from=R10 seq=4797 part=0 RB log mode=minimal (use off|minimal|full)
+4.43 NET reply from=R10 seq=4797 done parts=1
+4.43 NET log from=R9 RB level peak=47 onset=2000 release=1500
+5.42 NET log from=R9 RB level peak=42 onset=2000 release=1500
+5.79 >> NET R10 RB log full
+5.87 NET sent seq=4798 target=R10 text=RB log full
+5.87 NET reply from=R10 seq=4798 part=0 RB log mode=full
+5.87 NET reply from=R10 seq=4798 done parts=1
+6.43 NET log from=R9 RB level peak=46 onset=2000 release=1500
+7.23 >> NET R10 PARAM SET node.radio_log 20
+7.31 NET sent seq=4799 target=R10 text=PARAM SET node.radio_log 20
+7.31 NET reply from=R10 seq=4799 part=0 PARAM SET path=node.radio_log module=node old=0 new=20 status=ok
+7.31 NET reply from=R10 seq=4799 done parts=1
+7.42 NET log from=R9 RB level peak=47 onset=2000 release=1500
+8.21 NET log from=R10 RB level peak=71 onset=2000 release=1500
+8.43 NET log from=R9 RB level peak=46 onset=2000 release=1500
+8.68 >> NET R9 PARAM SET output.silent 0
+8.79 NET sent seq=4800 target=R9 text=PARAM SET output.silent 0
+8.79 NET reply from=R9 seq=4800 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+8.79 NET reply from=R9 seq=4800 part=0 RB silent=0
+8.79 NET reply from=R9 seq=4800 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+8.79 NET reply from=R9 seq=4800 done parts=1
+9.23 NET log from=R10 RB level peak=66 onset=2000 release=1500
+9.44 NET log from=R9 RB level peak=75 onset=2000 release=1500
+10.22 NET log from=R10 RB level peak=67 onset=2000 release=1500
+10.42 NET log from=R9 RB level peak=55 onset=2000 release=1500
+11.23 NET log from=R10 RB level peak=67 onset=2000 release=1500
+11.43 NET log from=R9 RB level peak=44 onset=2000 release=1500
+12.22 NET log from=R10 RB level peak=62 onset=2000 release=1500
+12.22 >> NET R9 RB CALL
+12.33 NET sent seq=4801 target=R9 text=RB CALL
+12.33 NET reply from=R9 seq=4801 part=0 RB CALL queued resting=0 state=Idle
+12.33 NET reply from=R9 seq=4801 done parts=1
+12.33 NET log from=R9 BEH emit start now=5590431 source=call state=Chirping pattern=single
+12.33 NET log from=R9 RB emit accepted source=call state=Chirping pattern=single
+12.33 NET log from=R9 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3000,3000,3000,3000,3000,3000,3000,3000,3000,3000,3000
+12.47 NET log from=R10 RB reject reason=duration_too_short duration_ms=6 strength=2444 matched_mean=2154 coverage_ms=5 island_ms=6 gap_ms=0 new=1
+12.81 NET log from=R10 RB verdict=single_pulse fieldQuiet=0 fieldActive=1 fieldDense=0 behaviorEligible=0 decision=outputs_off valid=0 reject=support_too_low failed=amp strength=3889 duration_ms=143 profile=TonalPulseScalar
+12.81 NET log from=R10 RB inspect id=259 contrast=medium/medium:32463 amp=weak/medium:1363 shape=medium/medium:1.00 rising=0 bins_hz=3000-3000
+12.81 NET log from=R9 RB level peak=52 onset=2000 release=1500
+12.81 NET log from=R10 RB reject reason=duration_too_short duration_ms=57 strength=2843 matched_mean=2199 coverage_ms=26 island_ms=19 gap_ms=18 new=1
+12.81 NET log from=R9 RB reject reason=duration_too_short duration_ms=37 strength=2767 matched_mean=2000 coverage_ms=22 island_ms=15 gap_ms=14 new=1
+13.23 NET log from=R10 RB level peak=3889 onset=2000 release=1500
+13.74 NET log from=R9 RB level peak=2767 onset=2000 release=1500
+14.22 NET log from=R10 RB level peak=80 onset=2000 release=1500
+14.74 NET log from=R9 RB level peak=49 onset=2000 release=1500
+15.22 NET log from=R10 RB level peak=66 onset=2000 release=1500
+15.73 NET log from=R9 RB level peak=53 onset=2000 release=1500
+16.23 NET log from=R10 RB level peak=60 onset=2000 release=1500
+16.74 NET log from=R9 RB level peak=45 onset=2000 release=1500
+16.86 >> NET R9 RB CALL
+16.97 NET sent seq=4802 target=R9 text=RB CALL
+16.97 NET reply from=R9 seq=4802 part=0 RB CALL queued resting=0 state=Idle
+16.97 NET reply from=R9 seq=4802 done parts=1
+16.97 NET log from=R9 BEH emit start now=5595069 source=call state=Chirping pattern=single
+16.97 NET log from=R9 RB emit accepted source=call state=Chirping pattern=single
+16.97 NET log from=R9 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3000,3000,3000,3000,3000,3000,3000,3000,3000,3000,3000
+17.09 NET log from=R10 RB reject reason=duration_too_short duration_ms=6 strength=2467 matched_mean=2160 coverage_ms=5 island_ms=6 gap_ms=0 new=1
+17.30 NET log from=R10 RB level peak=3865 onset=2000 release=1500
+17.30 NET log from=R10 RB reject reason=coverage_too_low duration_ms=114 strength=3865 matched_mean=2400 coverage_ms=56 island_ms=13 gap_ms=10 new=1
+17.30 NET log from=R10 RB reject reason=duration_too_short duration_ms=6 strength=2271 matched_mean=2087 coverage_ms=5 island_ms=6 gap_ms=0 new=1
+17.44 NET log from=R10 RB reject reason=duration_too_short duration_ms=31 strength=2674 matched_mean=2173 coverage_ms=17 island_ms=16 gap_ms=13 new=1
+17.44 NET log from=R9 RB reject reason=duration_too_short duration_ms=35 strength=2388 matched_mean=1854 coverage_ms=21 island_ms=14 gap_ms=13 new=1
+17.74 NET log from=R9 RB level peak=2388 onset=2000 release=1500
+18.22 NET log from=R10 RB level peak=2674 onset=2000 release=1500
+18.73 NET log from=R9 RB level peak=149 onset=2000 release=1500
+19.21 NET log from=R10 RB level peak=65 onset=2000 release=1500
+19.74 NET log from=R9 RB level peak=49 onset=2000 release=1500
+20.22 NET log from=R10 RB level peak=66 onset=2000 release=1500
+20.74 NET log from=R9 RB level peak=43 onset=2000 release=1500
+21.22 NET log from=R10 RB level peak=73 onset=2000 release=1500
+21.47 >> NET R9 RB CALL
+21.58 NET sent seq=4803 target=R9 text=RB CALL
+21.58 NET reply from=R9 seq=4803 part=0 RB CALL queued resting=0 state=Idle
+21.58 NET reply from=R9 seq=4803 done parts=1
+21.58 NET log from=R9 BEH emit start now=5599676 source=call state=Chirping pattern=single
+21.58 NET log from=R9 RB emit accepted source=call state=Chirping pattern=single
+21.58 NET log from=R9 RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3000,3000,3000,3000,3000,3000,3000,3000,3000,3000,3000
+21.70 NET log from=R10 RB reject reason=duration_too_short duration_ms=6 strength=2450 matched_mean=2148 coverage_ms=5 island_ms=6 gap_ms=0 new=1
+21.90 NET log from=R10 RB reject reason=coverage_too_low duration_ms=114 strength=3788 matched_mean=2362 coverage_ms=56 island_ms=13 gap_ms=10 new=1
+21.90 NET log from=R10 RB reject reason=duration_too_short duration_ms=5 strength=2204 matched_mean=2041 coverage_ms=4 island_ms=5 gap_ms=0 new=1
+22.04 NET log from=R9 RB level peak=42 onset=2000 release=1500
+22.04 NET log from=R10 RB reject reason=duration_too_short duration_ms=31 strength=2657 matched_mean=2131 coverage_ms=17 island_ms=16 gap_ms=13 new=1
+22.04 NET log from=R9 RB reject reason=duration_too_short duration_ms=35 strength=2375 matched_mean=1828 coverage_ms=20 island_ms=14 gap_ms=14 new=1
+22.23 NET log from=R10 RB level peak=3788 onset=2000 release=1500
+22.97 NET log from=R9 RB level peak=2375 onset=2000 release=1500
+23.22 NET log from=R10 RB level peak=235 onset=2000 release=1500
+23.98 NET log from=R9 RB level peak=54 onset=2000 release=1500
+24.22 NET log from=R10 RB level peak=67 onset=2000 release=1500
+24.98 NET log from=R9 RB level peak=45 onset=2000 release=1500
+25.23 NET log from=R10 RB level peak=61 onset=2000 release=1500
+25.97 NET log from=R9 RB level peak=47 onset=2000 release=1500
+26.10 >> NET R9 PARAM SET output.silent 1
+26.22 NET sent seq=4804 target=R9 text=PARAM SET output.silent 1
+26.22 NET reply from=R9 seq=4804 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+26.22 NET reply from=R9 seq=4804 part=0 RB silent=1
+26.22 NET reply from=R9 seq=4804 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+26.22 NET reply from=R9 seq=4804 done parts=1
+26.22 NET log from=R10 RB level peak=68 onset=2000 release=1500
+26.99 NET log from=R9 RB level peak=81 onset=2000 release=1500
+27.22 NET log from=R10 RB level peak=69 onset=2000 release=1500
+27.53 >> NET R9 PARAM SET node.radio_log 0
+27.60 NET sent seq=4805 target=R9 text=PARAM SET node.radio_log 0
+27.60 NET reply from=R9 seq=4805 part=0 PARAM SET path=node.radio_log module=node old=20 new=0 status=ok
+27.60 NET reply from=R9 seq=4805 done parts=1
+28.22 NET log from=R10 RB level peak=62 onset=2000 release=1500
+28.96 >> NET R10 PARAM SET node.radio_log 0
+29.04 NET sent seq=4806 target=R10 text=PARAM SET node.radio_log 0
+29.04 NET reply from=R10 seq=4806 part=0 PARAM SET path=node.radio_log module=node old=20 new=0 status=ok
+29.04 NET reply from=R10 seq=4806 done parts=1

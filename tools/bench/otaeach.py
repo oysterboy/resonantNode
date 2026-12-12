@@ -89,7 +89,9 @@ for node in a.nodes.split(","):
     t0 = time.time()
     s.reset_input_buffer()
     s.write(("NET %s OTA url=%s token=%s\n" % (node, a.url, token)).encode())
-    buf, result, now, next_ping = "", None, None, t0 + 25
+    # First NET PING 10 s after the command, then every 3 s: a Node is back about 12 s after its download started
+    # (2026-12-12, the server's request times); a ping to a Node still on the WiFi channel is lost, not harmful.
+    buf, result, now, next_ping = "", None, None, t0 + 10
     while time.time() - t0 < a.timeout:
         buf += s.read(65536).decode(errors="replace")
         m = re.search(r"from=%s .*OTA result=(\S+)" % node, buf)
@@ -99,7 +101,7 @@ for node in a.nodes.split(","):
                 break
         if time.time() >= next_ping:
             now = ping(node)
-            next_ping = time.time() + 10
+            next_ping = time.time() + 3
             if updated(before, now, time.time() - t0):
                 break
     for line in buf.splitlines():

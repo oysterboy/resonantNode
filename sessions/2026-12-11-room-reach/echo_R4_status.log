@@ -1,0 +1,31 @@
+>> NET R4 ECHO STATUS
+ECHO status node=R4 uptime_s=19 window_s=19 rate_hz=24000 measured_mhz=23999984 samples=459520 dropped_bufs=11 dropped_total=11 passes=19104 pass_us_mean=75 pass_us_max=5110 block_us_max=4933 env_peak=226734 tone=0 free_heap=73344 largest_block=31732 net_rx=4 net_tx=1 level=2849 occurrences=18 claps=2 slow=16 replays=1 clip_missing=0 behavior=Idle level_auto=1
+>> NET R4 PARAM DUMP
+PARAM path=node.radio_log module=node type=uint32 value=0
+PARAM path=light.enabled module=light type=bool value=1
+PARAM path=light.max_ma module=light type=uint32 value=550
+PARAM path=light.hue module=light type=uint32 value=35
+PARAM path=light.sat_pct module=light type=uint32 value=70
+PARAM path=light.glow_pct module=light type=uint32 value=30
+PARAM path=echo.onset module=detection type=float value=1000.000
+PARAM path=echo.release module=detection type=float value=700.000
+PARAM path=echo.floor module=detection type=float value=300.000
+PARAM path=echo.min_peak module=detection type=float value=1200.000
+PARAM path=echo.attack_ms module=detection type=uint32 value=20
+PARAM path=echo.pre_ms module=output type=uint32 value=30
+PARAM path=echo.post_ms module=output type=uint32 value=270
+PARAM path=echo.damping_pct module=output type=uint32 value=25
+PARAM path=echo.fade_ms module=output type=uint32 value=40
+PARAM path=echo.gain module=output type=float value=128.000
+PARAM path=echo.enabled module=output type=bool value=1
+PARAM path=echo.chain_length module=behavior type=uint32 value=4
+PARAM path=echo.start_chance_pct module=behavior type=uint32 value=50
+PARAM path=echo.plateau_pct module=behavior type=uint32 value=100
+PARAM path=echo.level_fall_ms module=behavior type=uint32 value=3000
+PARAM path=echo.rest_ms module=behavior type=uint32 value=4000
+PARAM path=echo.wait_after_heard_ms module=behavior type=uint32 value=350
+PARAM path=echo.answer_spread_ms module=behavior type=uint32 value=300
+PARAM path=echo.after_own_tail_ms module=behavior type=uint32 value=150
+PARAM path=echo.after_own_no_answer_ms module=behavior type=uint32 value=300
+>> NET R4 NET PING
+NET node=R4 role=echo started=1 build=96c5783a uptime_s=26 rx=10 tx=11 commands=3 log=0 log_sent=0 log_dropped=0

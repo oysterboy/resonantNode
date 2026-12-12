@@ -103,3 +103,24 @@ All nodes pinned to 2500 Hz (mid of 1850-3150), live, PARAM LOAD after. `run_250
 Neighbours 84 % (3000 Hz: 63 %), 2-3.5 m 58 % (51 %), 3.5-5.5 m 54 % (19 %), beyond 6 % (3 %): 2500 Hz carries about
 two steps. R9 heard by R10-R12 9-10/10 (nobody at 3000). One-way still: R5->R2, R4->R5, R12->R9 0/10. Some cells above
 10/10 (a listener counted more trains than calls). The first try passed `R1..R12` as one name and left all muted.
+
+## Hearing test at 2000 Hz, 2026-12-12 12:02-12:25: not usable
+
+Counts far above the 10 calls (39-74 during R3's turn, 29-54 during R5's), far nodes hearing while neighbours did not:
+another sound near 2000 Hz in the room (voices, music, work), not the caller. Neighbour pairs at 0 here were 0 at
+2500 Hz too (R1<->R2). `run_2000.out`, `grid_by_distance_2000.txt`. A rerun wants a muted quiet minute first.
+
+## Hearing test with trill-taper-rise at 3000 Hz, 2026-12-12
+
+`nodepreset.py trill-taper-rise --only call` by radio, live. The first try pinned the range 3000-3000: one bin, so
+the 4-bin rise was cut (owner heard no rise), stopped (`run_rise3000_pinned_aborted.out`). The rise needs the range
+3000-3750 (bins = steps, so 3000 is the only base); R4's emit line 7 x 3000 then 3250, 3500, 3750
+(`rise_shape_R4.log`). Result (`grid_by_distance_rise3000.txt`), grain15 at 3000 Hz in brackets: neighbours 81 % (63),
+2-3.5 m 56 % (51), 3.5-5.5 m 55 % (19), beyond 14 % (3). No count above 10. PARAM LOAD after, all back on 0.
+
+## D: the echo image on R4, 2026-12-12
+
+`esp32dev-lr2-echo` (build 96c5783a) by `otaeach.py` to R4 alone, 38 s (`ota_echo_R4.log`). R4 reports
+`role=echo`, 24 kHz, radio up; in its first 19 s 2 claps and 1 replay from the room. Echo params at the defaults
+(gain 128, start chance 50 %, wait 350 ms, chain 4, rest 4 s, light hue 35). `echo_R4_status.log`. The other 11 still
+run the Node image; the Node's stored params are untouched (the echo mode keeps its own).

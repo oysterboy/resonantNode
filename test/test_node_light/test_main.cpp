@@ -298,6 +298,19 @@ void test_hs_to_rgb_primaries_and_wrap() {
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 1.0f, rgb[2]);
 }
 
+void test_echo_light_reads_the_played_stretch_of_the_clip() {
+    const int16_t clip[6] = {100, -16384, 200, 300, -400, 32767};
+    // The loudest sample of the stretch, as the amp gets it: |-16384| / 32768 * gain 1.
+    TEST_ASSERT_FLOAT_WITHIN(0.0001f, 0.5f, EchoLight::clipPeak(clip, 6, 0, 3, 1.0f));
+    // The gain lifts it as I2sToneOutput does; update() clamps above full scale.
+    TEST_ASSERT_FLOAT_WITHIN(0.0001f, 400.0f / 32768.0f * 128.0f, EchoLight::clipPeak(clip, 6, 2, 5, 128.0f));
+    // The end is held to the clip; a stretch past it, an empty one or no clip read 0.
+    TEST_ASSERT_FLOAT_WITHIN(0.0001f, 32767.0f / 32768.0f, EchoLight::clipPeak(clip, 6, 5, 50, 1.0f));
+    TEST_ASSERT_FLOAT_WITHIN(0.0001f, 0.0f, EchoLight::clipPeak(clip, 6, 6, 9, 1.0f));
+    TEST_ASSERT_FLOAT_WITHIN(0.0001f, 0.0f, EchoLight::clipPeak(clip, 6, 3, 3, 1.0f));
+    TEST_ASSERT_FLOAT_WITHIN(0.0001f, 0.0f, EchoLight::clipPeak(nullptr, 6, 0, 6, 1.0f));
+}
+
 void test_echo_light_glows_and_follows_the_replay() {
     EchoLight light;  // glow 30 %
     EchoLight::Hsb c = light.update(0, 0.0f);
@@ -335,5 +348,6 @@ int main(int, char**) {
     RUN_TEST(test_dither_spreads_a_total_over_the_pixels);
     RUN_TEST(test_hs_to_rgb_primaries_and_wrap);
     RUN_TEST(test_echo_light_glows_and_follows_the_replay);
+    RUN_TEST(test_echo_light_reads_the_played_stretch_of_the_clip);
     return UNITY_END();
 }

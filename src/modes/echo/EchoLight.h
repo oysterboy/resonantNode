@@ -1,6 +1,7 @@
 #pragma once
 
 #include <math.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #include <ParamRegistry.h>
@@ -14,7 +15,8 @@ The echo shell's light (decisions/2026-11-13-light-colour-model-and-states.md): 
 steady glow, and for Whispernet the brightness following what it plays. update() takes the loudest output sample
 since the last call (0..1 of full scale, after the gain); the brightness jumps up to it and falls back to the glow in
 release_ms. The level reads in dB (-48 dBFS dark, 0 dBFS full), so a whisper's replay shows, not only a loud one.
-The echo room hands in 0: its glow stays steady.
+The echo room hands in the stretch of its clip that played since the last call (clipPeak), so the light flashes with
+each replay as Whispernet's does (owner 2026-12-12, in the tryout room).
 
 Pure, header-only; host-tested in test/test_node_light.
 Owns: the light.* values of the echo modes and one colour per update.
@@ -36,6 +38,21 @@ public:
         float sat = 0.0f;
         float bright = 0.0f;
     };
+
+    // The loudest sample of clip[from, to) as the amp gets it (sample / 32768 * gain, as I2sToneOutput plays a clip),
+    // 0..1 and more before update() clamps it; 0 outside the clip.
+    static float clipPeak(const int16_t* clip, size_t count, size_t from, size_t to, float gain) {
+        if (clip == nullptr || from >= count) {
+            return 0.0f;
+        }
+        to = to < count ? to : count;
+        int32_t peak = 0;
+        for (size_t i = from; i < to; ++i) {
+            const int32_t a = clip[i] < 0 ? -static_cast<int32_t>(clip[i]) : clip[i];
+            peak = a > peak ? a : peak;
+        }
+        return static_cast<float>(peak) / 32768.0f * gain;
+    }
 
     Values& values() { return _values; }
     const Values& values() const { return _values; }
@@ -60,7 +77,7 @@ public:
     }
 
     // light.* of the echo modes; release_ms only where something plays through the light (Whispernet).
-    void describeParams(param::ParamRegistry& registry, bool followsPlayback) {
+    void describeParams(param::ParamRegistry& registry) {
         using param::ModuleId;
         using param::ParamId;
         registry.addBool(ParamId::Light_Enabled, ModuleId::Light, "light.enabled", &_values.enabled);
@@ -68,10 +85,8 @@ public:
         registry.addUInt32(ParamId::Light_ModeHue, ModuleId::Light, "light.hue", &_values.hue, 0U, 359U);
         registry.addUInt32(ParamId::Light_ModeSatPct, ModuleId::Light, "light.sat_pct", &_values.satPct, 0U, 100U);
         registry.addUInt32(ParamId::Light_GlowPct, ModuleId::Light, "light.glow_pct", &_values.glowPct, 0U, 100U);
-        if (followsPlayback) {
-            registry.addUInt32(ParamId::Light_ReleaseMs, ModuleId::Light, "light.release_ms", &_values.releaseMs, 0U,
-                               5000U);
-        }
+        registry.addUInt32(ParamId::Light_ReleaseMs, ModuleId::Light, "light.release_ms", &_values.releaseMs, 0U,
+                           5000U);
     }
 
 private:

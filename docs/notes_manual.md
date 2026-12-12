@@ -255,7 +255,8 @@ down. Why it looks the way it does: `docs/decisions/2026-11-15-node-light-one-co
   the call jumps it to full. The sound lead-in back: `NET * PARAM SET output.idle_announce_enabled 1`; no dip:
   `NET * PARAM SET light.idle_dip_ms 0` and `light.idle_dip_hold_ms 0`.
 - Echo shell (`esp32dev-lr*-echo` / `-whisper`): one colour per mode, `light.enabled`, `light.max_ma`, `light.hue`,
-  `light.sat_pct`, `light.glow_pct`; Whispernet also `light.release_ms` (its brightness follows what it plays). No
+  `light.sat_pct`, `light.glow_pct`, `light.release_ms`: the brightness follows what the board plays, Whispernet's
+  output and, since 2026-12-12, the echo room's replay (a flash per answer, back to the glow in `release_ms`). No
   `LIGHT` command there.
 
 ### Silent mode
@@ -600,6 +601,7 @@ last changed first). Edit this line when the room's choice changes.
   `tryout-c-rc1` (2026-12-12, `tryout-a-rc1` with the fallback's sound, `trill-taper-rise`, and its detection rules),
   `tryout-e-rc1` (2026-12-12, `tryout-a-rc1` with no idle call; then `tryout-e-r12-rc1` to R12 alone: the one caller,
   8 s after its last call once the field has been quiet 8 s),
+  `tryout-d-rc1` (2026-12-12, D: the echo room's settings tuned on R4, for the echo image only, sent whole),
   `tryout_chirp_rc1` (grain15, 50 Hz positions, range
   2500-3500, chain length 100 since 2026-12-10, 50 before), `trill-taper-rise` (safety fallback),
   `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)

@@ -182,11 +182,15 @@ private:
     EchoParams _params;  // echo.* or whisper.* (ECHO-003)
     bool _whisperDeaf = false;  // detection paused for Whispernet's own playback
 
-    // The light (when the build has one on LIGHT_PIN): the mode's glow, Whispernet's playback on top.
+    // The light (when the build has one on LIGHT_PIN): the mode's glow, the playback on top (Whispernet's output, the
+    // echo room's replay).
     PixelStrip _light;
     EchoLight _lightFx;
     float _lightPlayedPeak = 0.0f;  // the loudest output sample since the light's last tick, 0..1 after the gain
     unsigned long _lightLastMs = 0;
+    unsigned long _replayStartMs = 0;  // the echo room's replay as the light follows it: when it started
+    size_t _replayLitTo = 0;  // the clip samples the light has read so far
+    bool _replayLit = false;
     void updateLight(unsigned long now);
 
     Load _load;

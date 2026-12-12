@@ -166,6 +166,15 @@ void EchoApp::updateLight(unsigned long now) {
         return;
     }
     _lightLastMs = now;
+    if (_replayLit) {
+        // The clip's stretch that played since the last tick, by the clock: the replay starts with the request.
+        const uint64_t rate = _i2sPort.sampleRateHz();
+        const size_t to = static_cast<size_t>(static_cast<uint64_t>(now - _replayStartMs) * rate / 1000U);
+        const float played = EchoLight::clipPeak(_clip.get(), _clipCount, _replayLitTo, to, _gate.gain);
+        _lightPlayedPeak = played > _lightPlayedPeak ? played : _lightPlayedPeak;
+        _replayLitTo = to;
+        _replayLit = to < _clipCount;
+    }
     const EchoLight::Hsb c = _lightFx.update(now, _lightPlayedPeak);
     _lightPlayedPeak = 0.0f;
     _light.showHsb(c.hueDeg, c.sat, c.bright);
@@ -241,7 +250,7 @@ void EchoApp::configureParams() {
     lv.hue = kWhispernet ? 200U : 35U;
     lv.satPct = kWhispernet ? 60U : 70U;
     lv.glowPct = kWhispernet ? 15U : 30U;
-    _lightFx.describeParams(_params.registry(), kWhispernet);
+    _lightFx.describeParams(_params.registry());
     if (kWhispernet) {
         _whisper.describeParams(_params.registry());
     } else {
@@ -486,6 +495,9 @@ void EchoApp::startReplay(unsigned long now) {
         return;
     }
     ++_echo.replays;
+    _replayStartMs = now;
+    _replayLitTo = 0;
+    _replayLit = true;
     _behavior.notifyChirpStarted(now, request.clipMs);
     serialOut().print("ECHO replay onset_index=");
     serialOut().print(static_cast<unsigned long long>(_clipOnset));

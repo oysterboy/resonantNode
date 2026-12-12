@@ -132,3 +132,5 @@ R4 tuned by ear (`echo_R4_set.log`, captures `echo_R4_claps*.log`): start chance
 rests, partly from the node hearing its own loud replay. Firmware e96da1a7: the echo light flashes with each replay.
 All 12 updated one at a time (38 s each; 20 s of it is the absent first network's timeout), preset D sent, check
 `echo_all_check.log`: role=echo, build e96da1a7, chain 20, pre 80 on R1-R12. The Node's stored params stay in NVS.
+
+PARAM SAVE on R1-R12 in echo mode (2026-12-12): written=10 on each, the ten values tryout-d-rc2 changes from the echo defaults; stored under the echo mode ids, the Node's 0 untouched (`save_echo_d.log`).

@@ -147,3 +147,5 @@ A tuned live in the room (idle 15 then 20 s, quiet 20 s, chain 150 then 250; `a_
 Preset C (`tryout-c-rc1`) live on all twelve 2026-12-12 ~15:50 (over B rc2): rise sound (4 steps, 7 pulses, no grain, shape 3), 1850-3150, widen 3, reach 125, chain 100, start chance 85. Three lost replies resent and read back. `preset_c_check.log`.
 
 Preset B rc2 live on all twelve 2026-12-12 ~15:55 (over C): grain15, 3000 Hz, widen 1, chain 30, start 25, plateau 15, spread 500. R5 two lost replies resent. `preset_b3_check.log`.
+
+Preset A rc2 live on all twelve 2026-12-12 ~16:28 (over B rc2): 1850-3150, widen 3, reach 125, idle 20 s, quiet 20 s, chain 250, start 85. R4 had kept chain 30 (lost SET), resent; R10 one lost reply resent. `preset_a2_check.log`.

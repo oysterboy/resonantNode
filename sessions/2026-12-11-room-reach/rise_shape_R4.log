@@ -1,0 +1,8 @@
+ seq=6744 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+ seq=6744 part=0 RB silent=0
+ seq=6745 part=0 RB CALL queued resting=0 state=Idle
+ BEH emit start now=2669147 source=call state=Chirping pattern=single
+ RB emit accepted source=call state=Chirping pattern=single
+ RB emit shape=hop steps=11 pulse_ms=25 gap_ms=0 order=3000,3000,3000,3000,3000,3000,3000,3000,3250,3500,3750
+ seq=6748 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+ seq=6748 part=0 RB silent=1

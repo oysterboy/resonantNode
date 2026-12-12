@@ -1,0 +1,6 @@
+# tryout-e-r12-rc1 (2026-12-12, owner): the caller of tryout-e-rc1, for R12 alone, sent after it: idle call on, 8 s +- 2 s after its last call or answer, and only once the field has been quiet 8 s (A's 30 s shortened)
+# nodepreset.py tryout-e-r12-rc1 --gateway E0=COMx --targets R12 (after tryout-e-rc1 to all)
+PARAM SET behavior.call_enabled 1
+PARAM SET behavior.call_after_silence_ms 8000
+PARAM SET behavior.call_after_silence_spread_ms 2000
+PARAM SET behavior.call_blocked_after_heard_ms 8000

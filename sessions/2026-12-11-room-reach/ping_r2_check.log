@@ -1,0 +1,18 @@
+>> NET STATUS
+NET node=E0 role=gateway started=1 build=e7728e58 uptime_s=50147 rx=9439 rejected=0 queue_full=0 tx=5466 tx_failed=0 outbox_full=0
+
+>> NET R2 NET PING
+NET sent seq=5809 target=R2 text=NET PING
+NET reply from=R2 seq=5809 part=0 NET node=R2 started=1 build=c2c2685d silent=0 uptime_s=176 rx=1 rejected=0 queue_full=0 tx=0 tx_failed=0 outbox_full=0 commands=0 log=0 log_sent=0 log_dropped=0
+NET reply from=R2 seq=5809 done parts=1
+
+>> NET R1 NET PING
+NET sent seq=5810 target=R1 text=NET PING
+NET reply from=R1 seq=5810 part=0 NET node=R1 started=1 build=058de11a silent=0 uptime_s=2280 rx=1647 rejected=1062 queue_full=0 tx=267 tx_failed=0 outbox_full=0 commands=53 log=0 log_sent=0 log_dropped=0
+NET reply from=R1 seq=5810 done parts=1
+
+>> NET R3 NET PING
+NET sent seq=5811 target=R3 text=NET PING
+NET reply from=R3 seq=5811 part=0 NET node=R3 started=1 build=c2c2685d silent=0 uptime_s=443 rx=62 rejected=40 queue_full=0 tx=7 tx_failed=0 outbox_full=0 commands=7 log=0 log_sent=0 log_dropped=0
+NET reply from=R3 seq=5811 done parts=1
+

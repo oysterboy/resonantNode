@@ -86,3 +86,20 @@ The owner chose the range 1850-3150 Hz. `save_range.log`: set on all 12, unmuted
 Shown on R4 first (live), then on all 12 (`save_light.log`): `light.idle_dip_pct` 5, `floor_pct` 15, `idle_top_pct`
 25 (were 10, 35, 40), `PARAM SAVE` per node (`written=3`), read back, all unmuted. Added to `tryout_chirp_rc2` with the
 whole light block from R1 (main d65e1d2a).
+
+## Test OTA 2026-12-12 (same code, build c2c2685d from main)
+
+- `NET * OTA` to all at once over the router (RUT955, channel 6; the first network is not in the room): R3 updated, the
+  other 11 `OTA wifi not_joined` on both networks, `result=wifi_timeout`, old image kept (`ota_2612.log`).
+- One node at a time (`scripts/otaeach.py`): R2 alone, then R1, R4..R12, each about 38 s from command to the new
+  build, every one fetched the image (`ota_each.log`, `ota_each_R2.log`). Cause: twelve joins at the same moment on
+  the router, not range or channel.
+- After: all 12 on `c2c2685d`, unmuted, past the 60 s rollback deadline, and every node matches all 85 params of
+  `tryout_chirp_rc2` (`preset_diff_after_ota*.log`). For the room: OTA one node at a time.
+
+## Hearing test at 2500 Hz, 2026-12-12
+
+All nodes pinned to 2500 Hz (mid of 1850-3150), live, PARAM LOAD after. `run_2500.out`, `grid_by_distance_2500.txt`.
+Neighbours 84 % (3000 Hz: 63 %), 2-3.5 m 58 % (51 %), 3.5-5.5 m 54 % (19 %), beyond 6 % (3 %): 2500 Hz carries about
+two steps. R9 heard by R10-R12 9-10/10 (nobody at 3000). One-way still: R5->R2, R4->R5, R12->R9 0/10. Some cells above
+10/10 (a listener counted more trains than calls). The first try passed `R1..R12` as one name and left all muted.

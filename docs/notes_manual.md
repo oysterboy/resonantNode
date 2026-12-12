@@ -289,6 +289,10 @@ The boards pull a new image over WiFi (decisions/2026-10-28-ota-firmware-pull-ov
 3. On a USB Node: `NET * OTA url=http://<pc>:8070/node.bin token=<t>` (all other Nodes by radio), then
    `OTA url=http://<pc>:8070/node.bin token=<t>` (itself). On the Analyzer `.../analyzer.bin token=<t>`, on the
    Emitter's USB `.../emitter.bin token=<t>`. The Node closes a sounding emission first, the Emitter stops its tone.
+   Over the travelling router (RUT955) update the Nodes one at a time: `NET *` makes them all join at the same moment,
+   and in the tryout room 11 of 12 then failed with `OTA wifi not_joined` / `result=wifi_timeout`; one at a time all 12
+   updated, about 38 s each (2026-12-12). `python tools/bench/otaeach.py <port> --nodes R1,R2,... --url
+   http://<pc>:8070/node.bin` does that, waiting for each Node's new build in `NET PING` (token from the secrets file).
 4. Each board prints `OTA start`, `OTA wifi network=<n>/<count>`, `OTA wifi ip=`, `OTA progress pct=`,
    `OTA result=ok rebooting`, boots the new image (`OTA pending_verify confirm_after_ms=20000 reboot_deadline_ms=60000` at boot), and after 20 s of uptime,
    from its mode's loop, `OTA confirmed partition=app0|app1`. A new image that crashes, resets, or has not confirmed
@@ -593,6 +597,7 @@ last changed first). Edit this line when the room's choice changes.
   dip 5), `tryout-a-rc1` (2026-12-12, rc2 with the field split: listening 750 Hz each side, answers only within the
   own 250 Hz slot, the idle call only after 30 s without a heard train; `answer_reach_hz` is not in the older presets,
   so go back with `PARAM LOAD`), `tryout-b-rc1` (2026-12-12, rc2 with every node on 3000 Hz and chain length 150),
+  `tryout-c-rc1` (2026-12-12, `tryout-a-rc1` with the fallback's sound, `trill-taper-rise`, and its detection rules),
   `tryout_chirp_rc1` (grain15, 50 Hz positions, range
   2500-3500, chain length 100 since 2026-12-10, 50 before), `trill-taper-rise` (safety fallback),
   `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)

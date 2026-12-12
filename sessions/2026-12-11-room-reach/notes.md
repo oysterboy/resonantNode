@@ -139,3 +139,5 @@ PARAM SAVE on R1-R12 in echo mode (2026-12-12): written=10 on each, the ten valu
 
 All 12 to the Node image 38b6853f (tag 2612_tryout-rc3) one at a time, 35-40 s each (R8 63 s), then `tryout-b-rc1` live
 (not saved): 3000-3000 Hz, chain 150 on all twelve; R5 missed one reply (light.enabled), resent, 1. `preset_b_check.log`.
+
+Preset A (`tryout-a-rc1`) live on all twelve 2026-12-12 14:05 (over B): range 1850-3150, widen 3, reach 125, blocked 30000, chain 100, unmuted; R1 missed one reply (min_duration 70), read back 70. `preset_a_check.log`.

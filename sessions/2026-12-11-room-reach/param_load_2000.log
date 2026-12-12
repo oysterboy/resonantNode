@@ -1,0 +1,660 @@
+>> NET R1 PARAM LOAD
+NET sent seq=6343 target=R1 text=PARAM LOAD
+NET reply from=R1 seq=6343 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R1 seq=6343 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R1 seq=6343 part=0 PARAM load path=output.hop_rotation value=13 default=0
+NET reply from=R1 seq=6343 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R1 seq=6343 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R1 seq=6343 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R1 seq=6343 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R1 seq=6343 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R1 seq=6343 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R1 seq=6343 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R1 seq=6343 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R1 seq=6343 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R1 seq=6343 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R1 seq=6343 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R1 seq=6343 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R1 seq=6343 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R1 seq=6343 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R1 seq=6343 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R1 seq=6343 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R1 seq=6343 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R1 seq=6343 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R1 seq=6343 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R1 seq=6343 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R1 seq=6343 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R1 seq=6343 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R1 seq=6343 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R1 seq=6343 done parts=8
+
+>> NET R1 PARAM GET behavior.band_range_low_hz
+NET sent seq=6344 target=R1 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R1 seq=6344 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R1 seq=6344 done parts=1
+
+>> NET R1 PARAM GET behavior.band_range_high_hz
+NET sent seq=6345 target=R1 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R1 seq=6345 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R1 seq=6345 done parts=1
+
+>> NET R1 PARAM GET output.silent
+NET sent seq=6346 target=R1 text=PARAM GET output.silent
+NET reply from=R1 seq=6346 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R1 seq=6346 done parts=1
+
+>> NET R1 PARAM GET behavior.call_enabled
+NET sent seq=6347 target=R1 text=PARAM GET behavior.call_enabled
+NET reply from=R1 seq=6347 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R1 seq=6347 done parts=1
+
+>> NET R1 PARAM GET behavior.chain_length
+NET sent seq=6348 target=R1 text=PARAM GET behavior.chain_length
+NET reply from=R1 seq=6348 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R1 seq=6348 done parts=1
+
+>> NET R2 PARAM LOAD
+NET sent seq=6349 target=R2 text=PARAM LOAD
+NET reply from=R2 seq=6349 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R2 seq=6349 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R2 seq=6349 part=0 PARAM load path=output.hop_rotation value=12 default=0
+NET reply from=R2 seq=6349 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R2 seq=6349 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R2 seq=6349 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R2 seq=6349 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R2 seq=6349 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R2 seq=6349 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R2 seq=6349 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R2 seq=6349 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R2 seq=6349 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R2 seq=6349 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R2 seq=6349 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R2 seq=6349 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R2 seq=6349 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R2 seq=6349 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R2 seq=6349 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R2 seq=6349 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R2 seq=6349 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R2 seq=6349 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R2 seq=6349 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R2 seq=6349 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R2 seq=6349 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R2 seq=6349 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R2 seq=6349 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R2 seq=6349 done parts=8
+
+>> NET R2 PARAM GET behavior.band_range_low_hz
+NET sent seq=6350 target=R2 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R2 seq=6350 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R2 seq=6350 done parts=1
+
+>> NET R2 PARAM GET behavior.band_range_high_hz
+NET sent seq=6351 target=R2 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R2 seq=6351 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R2 seq=6351 done parts=1
+
+>> NET R2 PARAM GET output.silent
+NET sent seq=6352 target=R2 text=PARAM GET output.silent
+NET reply from=R2 seq=6352 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R2 seq=6352 done parts=1
+
+>> NET R2 PARAM GET behavior.call_enabled
+NET sent seq=6353 target=R2 text=PARAM GET behavior.call_enabled
+NET reply from=R2 seq=6353 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R2 seq=6353 done parts=1
+
+>> NET R2 PARAM GET behavior.chain_length
+NET sent seq=6354 target=R2 text=PARAM GET behavior.chain_length
+NET reply from=R2 seq=6354 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R2 seq=6354 done parts=1
+
+>> NET R3 PARAM LOAD
+NET sent seq=6355 target=R3 text=PARAM LOAD
+NET reply from=R3 seq=6355 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R3 seq=6355 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R3 seq=6355 part=0 PARAM load path=output.hop_rotation value=11 default=0
+NET reply from=R3 seq=6355 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R3 seq=6355 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R3 seq=6355 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R3 seq=6355 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R3 seq=6355 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R3 seq=6355 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R3 seq=6355 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R3 seq=6355 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R3 seq=6355 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R3 seq=6355 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R3 seq=6355 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R3 seq=6355 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R3 seq=6355 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R3 seq=6355 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R3 seq=6355 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R3 seq=6355 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R3 seq=6355 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R3 seq=6355 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R3 seq=6355 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R3 seq=6355 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R3 seq=6355 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R3 seq=6355 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R3 seq=6355 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R3 seq=6355 done parts=8
+
+>> NET R3 PARAM GET behavior.band_range_low_hz
+NET sent seq=6356 target=R3 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R3 seq=6356 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R3 seq=6356 done parts=1
+
+>> NET R3 PARAM GET behavior.band_range_high_hz
+NET sent seq=6357 target=R3 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R3 seq=6357 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R3 seq=6357 done parts=1
+
+>> NET R3 PARAM GET output.silent
+NET sent seq=6358 target=R3 text=PARAM GET output.silent
+NET reply from=R3 seq=6358 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R3 seq=6358 done parts=1
+
+>> NET R3 PARAM GET behavior.call_enabled
+NET sent seq=6359 target=R3 text=PARAM GET behavior.call_enabled
+NET reply from=R3 seq=6359 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R3 seq=6359 done parts=1
+
+>> NET R3 PARAM GET behavior.chain_length
+NET sent seq=6360 target=R3 text=PARAM GET behavior.chain_length
+NET reply from=R3 seq=6360 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R3 seq=6360 done parts=1
+
+>> NET R4 PARAM LOAD
+NET sent seq=6361 target=R4 text=PARAM LOAD
+NET reply from=R4 seq=6361 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R4 seq=6361 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R4 seq=6361 part=0 PARAM load path=output.hop_rotation value=10 default=0
+NET reply from=R4 seq=6361 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R4 seq=6361 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R4 seq=6361 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R4 seq=6361 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R4 seq=6361 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R4 seq=6361 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R4 seq=6361 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R4 seq=6361 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R4 seq=6361 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R4 seq=6361 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R4 seq=6361 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R4 seq=6361 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R4 seq=6361 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R4 seq=6361 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R4 seq=6361 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R4 seq=6361 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R4 seq=6361 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R4 seq=6361 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R4 seq=6361 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R4 seq=6361 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R4 seq=6361 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R4 seq=6361 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R4 seq=6361 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R4 seq=6361 done parts=8
+
+>> NET R4 PARAM GET behavior.band_range_low_hz
+NET sent seq=6362 target=R4 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R4 seq=6362 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R4 seq=6362 done parts=1
+
+>> NET R4 PARAM GET behavior.band_range_high_hz
+NET sent seq=6363 target=R4 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R4 seq=6363 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R4 seq=6363 done parts=1
+
+>> NET R4 PARAM GET output.silent
+NET sent seq=6364 target=R4 text=PARAM GET output.silent
+NET reply from=R4 seq=6364 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R4 seq=6364 done parts=1
+
+>> NET R4 PARAM GET behavior.call_enabled
+NET sent seq=6365 target=R4 text=PARAM GET behavior.call_enabled
+NET reply from=R4 seq=6365 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R4 seq=6365 done parts=1
+
+>> NET R4 PARAM GET behavior.chain_length
+NET sent seq=6366 target=R4 text=PARAM GET behavior.chain_length
+NET reply from=R4 seq=6366 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R4 seq=6366 done parts=1
+
+>> NET R5 PARAM LOAD
+NET sent seq=6367 target=R5 text=PARAM LOAD
+NET reply from=R5 seq=6367 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R5 seq=6367 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R5 seq=6367 part=0 PARAM load path=output.hop_rotation value=6 default=0
+NET reply from=R5 seq=6367 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R5 seq=6367 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R5 seq=6367 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R5 seq=6367 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R5 seq=6367 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R5 seq=6367 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R5 seq=6367 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R5 seq=6367 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R5 seq=6367 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R5 seq=6367 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R5 seq=6367 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R5 seq=6367 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R5 seq=6367 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R5 seq=6367 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R5 seq=6367 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R5 seq=6367 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R5 seq=6367 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R5 seq=6367 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R5 seq=6367 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R5 seq=6367 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R5 seq=6367 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R5 seq=6367 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R5 seq=6367 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R5 seq=6367 done parts=8
+
+>> NET R5 PARAM GET behavior.band_range_low_hz
+NET sent seq=6368 target=R5 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R5 seq=6368 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R5 seq=6368 done parts=1
+
+>> NET R5 PARAM GET behavior.band_range_high_hz
+NET sent seq=6369 target=R5 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R5 seq=6369 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R5 seq=6369 done parts=1
+
+>> NET R5 PARAM GET output.silent
+NET sent seq=6370 target=R5 text=PARAM GET output.silent
+NET reply from=R5 seq=6370 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R5 seq=6370 done parts=1
+
+>> NET R5 PARAM GET behavior.call_enabled
+NET sent seq=6371 target=R5 text=PARAM GET behavior.call_enabled
+NET reply from=R5 seq=6371 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R5 seq=6371 done parts=1
+
+>> NET R5 PARAM GET behavior.chain_length
+NET sent seq=6372 target=R5 text=PARAM GET behavior.chain_length
+NET reply from=R5 seq=6372 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R5 seq=6372 done parts=1
+
+>> NET R6 PARAM LOAD
+NET sent seq=6373 target=R6 text=PARAM LOAD
+NET reply from=R6 seq=6373 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R6 seq=6373 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R6 seq=6373 part=0 PARAM load path=output.hop_rotation value=6 default=0
+NET reply from=R6 seq=6373 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R6 seq=6373 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R6 seq=6373 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R6 seq=6373 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R6 seq=6373 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R6 seq=6373 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R6 seq=6373 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R6 seq=6373 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R6 seq=6373 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R6 seq=6373 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R6 seq=6373 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R6 seq=6373 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R6 seq=6373 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R6 seq=6373 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R6 seq=6373 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R6 seq=6373 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R6 seq=6373 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R6 seq=6373 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R6 seq=6373 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R6 seq=6373 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R6 seq=6373 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R6 seq=6373 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R6 seq=6373 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R6 seq=6373 done parts=8
+
+>> NET R6 PARAM GET behavior.band_range_low_hz
+NET sent seq=6374 target=R6 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R6 seq=6374 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R6 seq=6374 done parts=1
+
+>> NET R6 PARAM GET behavior.band_range_high_hz
+NET sent seq=6375 target=R6 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R6 seq=6375 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R6 seq=6375 done parts=1
+
+>> NET R6 PARAM GET output.silent
+NET sent seq=6376 target=R6 text=PARAM GET output.silent
+NET reply from=R6 seq=6376 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R6 seq=6376 done parts=1
+
+>> NET R6 PARAM GET behavior.call_enabled
+NET sent seq=6377 target=R6 text=PARAM GET behavior.call_enabled
+NET reply from=R6 seq=6377 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R6 seq=6377 done parts=1
+
+>> NET R6 PARAM GET behavior.chain_length
+NET sent seq=6378 target=R6 text=PARAM GET behavior.chain_length
+NET reply from=R6 seq=6378 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R6 seq=6378 done parts=1
+
+>> NET R7 PARAM LOAD
+NET sent seq=6379 target=R7 text=PARAM LOAD
+NET reply from=R7 seq=6379 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R7 seq=6379 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R7 seq=6379 part=0 PARAM load path=output.hop_rotation value=17 default=0
+NET reply from=R7 seq=6379 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R7 seq=6379 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R7 seq=6379 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R7 seq=6379 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R7 seq=6379 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R7 seq=6379 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R7 seq=6379 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R7 seq=6379 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R7 seq=6379 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R7 seq=6379 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R7 seq=6379 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R7 seq=6379 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R7 seq=6379 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R7 seq=6379 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R7 seq=6379 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R7 seq=6379 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R7 seq=6379 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R7 seq=6379 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R7 seq=6379 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R7 seq=6379 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R7 seq=6379 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R7 seq=6379 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R7 seq=6379 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R7 seq=6379 done parts=8
+
+>> NET R7 PARAM GET behavior.band_range_low_hz
+NET sent seq=6380 target=R7 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R7 seq=6380 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R7 seq=6380 done parts=1
+
+>> NET R7 PARAM GET behavior.band_range_high_hz
+NET sent seq=6381 target=R7 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R7 seq=6381 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R7 seq=6381 done parts=1
+
+>> NET R7 PARAM GET output.silent
+NET sent seq=6382 target=R7 text=PARAM GET output.silent
+NET reply from=R7 seq=6382 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R7 seq=6382 done parts=1
+
+>> NET R7 PARAM GET behavior.call_enabled
+NET sent seq=6383 target=R7 text=PARAM GET behavior.call_enabled
+NET reply from=R7 seq=6383 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R7 seq=6383 done parts=1
+
+>> NET R7 PARAM GET behavior.chain_length
+NET sent seq=6384 target=R7 text=PARAM GET behavior.chain_length
+NET reply from=R7 seq=6384 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R7 seq=6384 done parts=1
+
+>> NET R8 PARAM LOAD
+NET sent seq=6385 target=R8 text=PARAM LOAD
+NET reply from=R8 seq=6385 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R8 seq=6385 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R8 seq=6385 part=0 PARAM load path=output.hop_rotation value=8 default=0
+NET reply from=R8 seq=6385 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R8 seq=6385 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R8 seq=6385 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R8 seq=6385 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R8 seq=6385 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R8 seq=6385 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R8 seq=6385 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R8 seq=6385 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R8 seq=6385 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R8 seq=6385 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R8 seq=6385 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R8 seq=6385 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R8 seq=6385 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R8 seq=6385 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R8 seq=6385 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R8 seq=6385 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R8 seq=6385 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R8 seq=6385 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R8 seq=6385 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R8 seq=6385 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R8 seq=6385 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R8 seq=6385 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R8 seq=6385 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R8 seq=6385 done parts=8
+
+>> NET R8 PARAM GET behavior.band_range_low_hz
+NET sent seq=6386 target=R8 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R8 seq=6386 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R8 seq=6386 done parts=1
+
+>> NET R8 PARAM GET behavior.band_range_high_hz
+NET sent seq=6387 target=R8 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R8 seq=6387 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R8 seq=6387 done parts=1
+
+>> NET R8 PARAM GET output.silent
+NET sent seq=6388 target=R8 text=PARAM GET output.silent
+NET reply from=R8 seq=6388 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R8 seq=6388 done parts=1
+
+>> NET R8 PARAM GET behavior.call_enabled
+NET sent seq=6389 target=R8 text=PARAM GET behavior.call_enabled
+NET reply from=R8 seq=6389 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R8 seq=6389 done parts=1
+
+>> NET R8 PARAM GET behavior.chain_length
+NET sent seq=6390 target=R8 text=PARAM GET behavior.chain_length
+NET reply from=R8 seq=6390 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R8 seq=6390 done parts=1
+
+>> NET R9 PARAM LOAD
+NET sent seq=6391 target=R9 text=PARAM LOAD
+NET reply from=R9 seq=6391 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R9 seq=6391 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R9 seq=6391 part=0 PARAM load path=output.hop_rotation value=1 default=0
+NET reply from=R9 seq=6391 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R9 seq=6391 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R9 seq=6391 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R9 seq=6391 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R9 seq=6391 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R9 seq=6391 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R9 seq=6391 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R9 seq=6391 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R9 seq=6391 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R9 seq=6391 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R9 seq=6391 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R9 seq=6391 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R9 seq=6391 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R9 seq=6391 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R9 seq=6391 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R9 seq=6391 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R9 seq=6391 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R9 seq=6391 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R9 seq=6391 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R9 seq=6391 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R9 seq=6391 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R9 seq=6391 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=6391 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R9 seq=6391 done parts=8
+
+>> NET R9 PARAM GET behavior.band_range_low_hz
+NET sent seq=6392 target=R9 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R9 seq=6392 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R9 seq=6392 done parts=1
+
+>> NET R9 PARAM GET behavior.band_range_high_hz
+NET sent seq=6393 target=R9 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R9 seq=6393 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R9 seq=6393 done parts=1
+
+>> NET R9 PARAM GET output.silent
+NET sent seq=6394 target=R9 text=PARAM GET output.silent
+NET reply from=R9 seq=6394 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R9 seq=6394 done parts=1
+
+>> NET R9 PARAM GET behavior.call_enabled
+NET sent seq=6395 target=R9 text=PARAM GET behavior.call_enabled
+NET reply from=R9 seq=6395 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R9 seq=6395 done parts=1
+
+>> NET R9 PARAM GET behavior.chain_length
+NET sent seq=6396 target=R9 text=PARAM GET behavior.chain_length
+NET reply from=R9 seq=6396 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R9 seq=6396 done parts=1
+
+>> NET R10 PARAM LOAD
+NET sent seq=6397 target=R10 text=PARAM LOAD
+NET reply from=R10 seq=6397 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R10 seq=6397 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R10 seq=6397 part=0 PARAM load path=output.hop_rotation value=5 default=0
+NET reply from=R10 seq=6397 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R10 seq=6397 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R10 seq=6397 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R10 seq=6397 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R10 seq=6397 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R10 seq=6397 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R10 seq=6397 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R10 seq=6397 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R10 seq=6397 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R10 seq=6397 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R10 seq=6397 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R10 seq=6397 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R10 seq=6397 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R10 seq=6397 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R10 seq=6397 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R10 seq=6397 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R10 seq=6397 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R10 seq=6397 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R10 seq=6397 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R10 seq=6397 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R10 seq=6397 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R10 seq=6397 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=6397 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R10 seq=6397 done parts=8
+
+>> NET R10 PARAM GET behavior.band_range_low_hz
+NET sent seq=6398 target=R10 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R10 seq=6398 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R10 seq=6398 done parts=1
+
+>> NET R10 PARAM GET behavior.band_range_high_hz
+NET sent seq=6399 target=R10 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R10 seq=6399 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R10 seq=6399 done parts=1
+
+>> NET R10 PARAM GET output.silent
+NET sent seq=6400 target=R10 text=PARAM GET output.silent
+NET reply from=R10 seq=6400 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R10 seq=6400 done parts=1
+
+>> NET R10 PARAM GET behavior.call_enabled
+NET sent seq=6401 target=R10 text=PARAM GET behavior.call_enabled
+NET reply from=R10 seq=6401 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R10 seq=6401 done parts=1
+
+>> NET R10 PARAM GET behavior.chain_length
+NET sent seq=6402 target=R10 text=PARAM GET behavior.chain_length
+NET reply from=R10 seq=6402 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R10 seq=6402 done parts=1
+
+>> NET R11 PARAM LOAD
+NET sent seq=6403 target=R11 text=PARAM LOAD
+NET reply from=R11 seq=6403 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R11 seq=6403 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R11 seq=6403 part=0 PARAM load path=output.hop_rotation value=2 default=0
+NET reply from=R11 seq=6403 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R11 seq=6403 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R11 seq=6403 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R11 seq=6403 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R11 seq=6403 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R11 seq=6403 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R11 seq=6403 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R11 seq=6403 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R11 seq=6403 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R11 seq=6403 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R11 seq=6403 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R11 seq=6403 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R11 seq=6403 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R11 seq=6403 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R11 seq=6403 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R11 seq=6403 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R11 seq=6403 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R11 seq=6403 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R11 seq=6403 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R11 seq=6403 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R11 seq=6403 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R11 seq=6403 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R11 seq=6403 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R11 seq=6403 done parts=8
+
+>> NET R11 PARAM GET behavior.band_range_low_hz
+NET sent seq=6404 target=R11 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R11 seq=6404 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R11 seq=6404 done parts=1
+
+>> NET R11 PARAM GET behavior.band_range_high_hz
+NET sent seq=6405 target=R11 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R11 seq=6405 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R11 seq=6405 done parts=1
+
+>> NET R11 PARAM GET output.silent
+NET sent seq=6406 target=R11 text=PARAM GET output.silent
+NET reply from=R11 seq=6406 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R11 seq=6406 done parts=1
+
+>> NET R11 PARAM GET behavior.call_enabled
+NET sent seq=6407 target=R11 text=PARAM GET behavior.call_enabled
+NET reply from=R11 seq=6407 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R11 seq=6407 done parts=1
+
+>> NET R11 PARAM GET behavior.chain_length
+NET sent seq=6408 target=R11 text=PARAM GET behavior.chain_length
+NET reply from=R11 seq=6408 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R11 seq=6408 done parts=1
+
+>> NET R12 PARAM LOAD
+NET sent seq=6409 target=R12 text=PARAM LOAD
+NET reply from=R12 seq=6409 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+NET reply from=R12 seq=6409 part=0 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+NET reply from=R12 seq=6409 part=0 PARAM load path=output.hop_rotation value=9 default=0
+NET reply from=R12 seq=6409 part=1 PARAM load path=output.hop_pulse_ms value=25 default=15
+NET reply from=R12 seq=6409 part=1 PARAM load path=output.hop_steps value=1 default=5
+NET reply from=R12 seq=6409 part=1 PARAM load path=output.hop_trill_pulses value=10 default=0
+NET reply from=R12 seq=6409 part=1 PARAM load path=output.broadband_level value=15 default=0
+NET reply from=R12 seq=6409 part=2 PARAM load path=output.trill_fade_ms value=4 default=0
+NET reply from=R12 seq=6409 part=2 PARAM load path=output.trill_droop_hz value=150 default=0
+NET reply from=R12 seq=6409 part=2 PARAM load path=output.trill_swell_pulses value=3 default=0
+NET reply from=R12 seq=6409 part=2 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+NET reply from=R12 seq=6409 part=3 PARAM load path=behavior.chain_length value=100 default=200
+NET reply from=R12 seq=6409 part=3 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+NET reply from=R12 seq=6409 part=3 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+NET reply from=R12 seq=6409 part=3 PARAM load path=behavior.base_step_hz value=50 default=250
+NET reply from=R12 seq=6409 part=4 PARAM load path=behavior.listen_widen_bins value=1 default=0
+NET reply from=R12 seq=6409 part=4 PARAM load path=behavior.drift_step_hz value=50 default=250
+NET reply from=R12 seq=6409 part=4 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+NET reply from=R12 seq=6409 part=5 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+NET reply from=R12 seq=6409 part=5 PARAM load path=light.floor_pct value=15 default=35
+NET reply from=R12 seq=6409 part=5 PARAM load path=light.idle_top_pct value=25 default=40
+NET reply from=R12 seq=6409 part=5 PARAM load path=light.hue_high value=200 default=220
+NET reply from=R12 seq=6409 part=5 PARAM load path=light.idle_dip_pct value=5 default=10
+NET reply from=R12 seq=6409 part=6 PARAM load stored=23 applied=23 stale=0 invalid=0
+NET reply from=R12 seq=6409 part=6 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R12 seq=6409 part=7 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R12 seq=6409 done parts=8
+
+>> NET R12 PARAM GET behavior.band_range_low_hz
+NET sent seq=6410 target=R12 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R12 seq=6410 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=1850
+NET reply from=R12 seq=6410 done parts=1
+
+>> NET R12 PARAM GET behavior.band_range_high_hz
+NET sent seq=6411 target=R12 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R12 seq=6411 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3150
+NET reply from=R12 seq=6411 done parts=1
+
+>> NET R12 PARAM GET output.silent
+NET sent seq=6412 target=R12 text=PARAM GET output.silent
+NET reply from=R12 seq=6412 part=0 PARAM GET path=output.silent module=output value=0
+NET reply from=R12 seq=6412 done parts=1
+
+>> NET R12 PARAM GET behavior.call_enabled
+NET sent seq=6413 target=R12 text=PARAM GET behavior.call_enabled
+NET reply from=R12 seq=6413 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R12 seq=6413 done parts=1
+
+>> NET R12 PARAM GET behavior.chain_length
+NET sent seq=6414 target=R12 text=PARAM GET behavior.chain_length
+NET reply from=R12 seq=6414 part=0 PARAM GET path=behavior.chain_length module=behavior value=100
+NET reply from=R12 seq=6414 done parts=1
+

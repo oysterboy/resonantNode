@@ -1,0 +1,16 @@
+node hop_steps hop_trill_pulses broadband_level shape_medium_min_bins band_range_low_hz band_range_high_hz listen_widen_bins answer_reach_hz chain_length start_chance_pct silent
+R1 4 7 0 3 1850 3150 3 125 100 85 0
+R2 4 7 0 3 1850 3150 3 125 100 85 0
+R3 4 7 0 3 1850 3150 3 125 100 85 0
+R4 4 7 0 3 1850 3150 3 125 100 85 0
+R5 4 7 0 3 1850 3150 3 125 100 85 0
+R6 4 7 0 3 1850 3150 3 125 100 85 0
+R7 4 7 0 3 1850 3150 3 125 100 85 0
+R8 4 7 0 3 1850 3150 3 125 100 85 0
+R9 4 7 0 3 1850 3150 3 125 100 85 0
+R10 4 7 0 3 1850 3150 3 125 100 85 0
+R11 4 7 0 3 1850 3150 3 125 100 85 0
+R12 4 7 0 3 1850 3150 3 125 100 85 0
+R1 output.hop_trill_gap_ms preset 15 node 15
+R5 behavior.band_per_node preset 1 node 1
+R12 output.trill_swell_pulses preset 0 node 0

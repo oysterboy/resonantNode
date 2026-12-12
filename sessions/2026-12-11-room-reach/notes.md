@@ -143,3 +143,5 @@ All 12 to the Node image 38b6853f (tag 2612_tryout-rc3) one at a time, 35-40 s e
 Preset A (`tryout-a-rc1`) live on all twelve 2026-12-12 14:05 (over B): range 1850-3150, widen 3, reach 125, blocked 30000, chain 100, unmuted; R1 missed one reply (min_duration 70), read back 70. `preset_a_check.log`.
 
 A tuned live in the room (idle 15 then 20 s, quiet 20 s, chain 150 then 250; `a_denser.log`), kept as preset tryout-a-rc2 (main). Then preset B live on all twelve 2026-12-12 ~14:20 (`preset_b2_check.log`): 3000 Hz, chain 150, widen 1; answer_reach_hz stays 125 from A (B does not set it). Four lost replies resent and read back.
+
+Preset C (`tryout-c-rc1`) live on all twelve 2026-12-12 ~15:50 (over B rc2): rise sound (4 steps, 7 pulses, no grain, shape 3), 1850-3150, widen 3, reach 125, chain 100, start chance 85. Three lost replies resent and read back. `preset_c_check.log`.

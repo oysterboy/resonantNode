@@ -1,0 +1,78 @@
+NET sent seq=5789 target=* text=OTA url=http://192.168.1.236:8070/node.bin token=<hidden>
+NET reply from=R2 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R2 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R2 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R2 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R2 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R2 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R2 seq=5789 done parts=1
+NET reply from=R9 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R9 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R9 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R9 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R9 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R9 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R9 seq=5789 done parts=1
+NET reply from=R10 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R10 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R10 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R10 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R10 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R10 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R10 seq=5789 done parts=1
+NET reply from=R7 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R7 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R7 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R7 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R7 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R7 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R7 seq=5789 done parts=1
+NET reply from=R11 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R11 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R11 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R11 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R11 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R11 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R11 seq=5789 done parts=1
+NET reply from=R8 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R8 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R8 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R8 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R8 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R8 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R8 seq=5789 done parts=1
+NET reply from=R1 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R1 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R1 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R1 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R1 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R1 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R1 seq=5789 done parts=1
+NET reply from=R12 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R12 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R12 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R12 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R12 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R12 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R12 seq=5789 done parts=1
+NET reply from=R6 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R6 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R6 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R6 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R6 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R6 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R6 seq=5789 done parts=1
+NET reply from=R4 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R4 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R4 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R4 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R4 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R4 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R4 seq=5789 done parts=1
+NET reply from=R5 seq=5789 part=0 OTA start url=http://192.168.1.236:8070/node.bin
+NET reply from=R5 seq=5789 part=0 OTA wifi network=1/2
+NET reply from=R5 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R5 seq=5789 part=0 OTA wifi network=2/2
+NET reply from=R5 seq=5789 part=0 OTA wifi not_joined
+NET reply from=R5 seq=5789 part=0 OTA result=wifi_timeout
+NET reply from=R5 seq=5789 done parts=1

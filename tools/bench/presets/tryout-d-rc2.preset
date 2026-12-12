@@ -1,0 +1,28 @@
+# tryout-d-rc2 (2026-12-12, owner): D, the echo room as tuned by ear with all twelve on the echo image (firmware e96da1a7, the light flashing with each replay). Only for the echo image; send it whole, not with --only.
+# From tryout-d-rc1 (R4 alone): damping_pct 20 (25: 10 was harsh), post_ms 400 (270) and fade_ms 10 (40): less of the ring-down cut, pre_ms 120 (80), wait_after_heard_ms 700 (350; above post_ms, or the clip is not recorded when the answer is due).
+# Captured from R1 by radio (PARAM DUMP), without light.max_ma (per build) and node.radio_log. Session bench/sessions/2026-12-11-room-reach.
+PARAM SET light.enabled 1
+PARAM SET light.hue 35
+PARAM SET light.sat_pct 70
+PARAM SET light.glow_pct 30
+PARAM SET light.release_ms 300
+PARAM SET echo.onset 1000
+PARAM SET echo.release 700
+PARAM SET echo.floor 300
+PARAM SET echo.min_peak 1200
+PARAM SET echo.attack_ms 30
+PARAM SET echo.pre_ms 120
+PARAM SET echo.post_ms 400
+PARAM SET echo.damping_pct 20
+PARAM SET echo.fade_ms 10
+PARAM SET echo.gain 128
+PARAM SET echo.enabled 1
+PARAM SET echo.chain_length 20
+PARAM SET echo.start_chance_pct 100
+PARAM SET echo.plateau_pct 100
+PARAM SET echo.level_fall_ms 3000
+PARAM SET echo.rest_ms 1500
+PARAM SET echo.wait_after_heard_ms 700
+PARAM SET echo.answer_spread_ms 300
+PARAM SET echo.after_own_tail_ms 400
+PARAM SET echo.after_own_no_answer_ms 300

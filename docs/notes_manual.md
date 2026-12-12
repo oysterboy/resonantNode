@@ -601,7 +601,9 @@ last changed first). Edit this line when the room's choice changes.
   `tryout-c-rc1` (2026-12-12, `tryout-a-rc1` with the fallback's sound, `trill-taper-rise`, and its detection rules),
   `tryout-e-rc1` (2026-12-12, `tryout-a-rc1` with no idle call; then `tryout-e-r12-rc1` to R12 alone: the one caller,
   8 s after its last call once the field has been quiet 8 s),
-  `tryout-d-rc1` (2026-12-12, D: the echo room's settings tuned on R4, for the echo image only, sent whole),
+  `tryout-d-rc2` (2026-12-12, D: the echo room tuned with all twelve on the echo image: filter 20, clip 120 ms
+  before to 400 ms after the clap, end fade 10 ms, answer after 700 ms; for the echo image only, sent whole;
+  `tryout-d-rc1` the same tuned on R4 alone),
   `tryout_chirp_rc1` (grain15, 50 Hz positions, range
   2500-3500, chain length 100 since 2026-12-10, 50 before), `trill-taper-rise` (safety fallback),
   `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)

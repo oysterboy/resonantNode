@@ -3,8 +3,9 @@
 `NET * OTA` makes every Node join the WiFi at the same moment. On the travelling router (RUT955) in the tryout room
 that failed on 11 of 12 (`OTA wifi not_joined`, `result=wifi_timeout`); one at a time all 12 updated, about 38 s
 each (2026-12-12, bench/sessions/2026-12-11-room-reach/notes.md). This sends `NET <node> OTA url=... token=...` to
-one Node, waits until it answers NET PING with a build other than the one it had (or the one given with --build),
-then goes on to the next. The token comes from include/wifi_secrets.h, as in otaserve.py, and is never printed.
+one Node, waits until it answers NET PING with a build other than the one it had (or the one given with --build)
+or, with the same build (another mode's image from the same commit, e.g. the echo shell), with an uptime that
+restarted after the command, then goes on to the next. The token comes from include/wifi_secrets.h, as in otaserve.py, and is never printed.
 
   python tools/bench/otaserve.py                         (in another terminal; it prints the url)
   python tools/bench/otaeach.py COM14 --nodes R1,R2,R3 --url http://<pc>:8070/node.bin [--build <sha>]
@@ -56,6 +57,15 @@ s.rts = False
 s.open()
 
 
+def updated(before, now, since_s):
+    """The new image runs: the build asked for, another build, or the same build rebooted after the command."""
+    if not now:
+        return False
+    if a.build:
+        return now[0] == a.build
+    return now[0] != before[0] or now[1] < since_s
+
+
 def ping(node):
     """(build, uptime_s) from NET PING by radio, or None."""
     s.reset_input_buffer()
@@ -90,12 +100,12 @@ for node in a.nodes.split(","):
         if time.time() >= next_ping:
             now = ping(node)
             next_ping = time.time() + 10
-            if now and (now[0] == a.build if a.build else now[0] != before[0]):
+            if updated(before, now, time.time() - t0):
                 break
     for line in buf.splitlines():
         if "from=%s " % node in line and "OTA" in line:
             print("     " + hide(line).split("part=0 ", 1)[-1], flush=True)
-    done = now and (now[0] == a.build if a.build else now[0] != before[0])
+    done = updated(before, now, time.time() - t0)
     print("%-4s %s  %s -> %s  after %.0f s%s" % (node, "updated" if done else "NOT updated", before[0],
                                                 now[0] if now else "?", time.time() - t0,
                                                 "  result=" + result if result else ""), flush=True)

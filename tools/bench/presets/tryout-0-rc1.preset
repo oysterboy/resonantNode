@@ -1,3 +1,4 @@
+# tryout-0-rc1 (renamed 2026-12-12 from tryout_chirp_rc2, owner): the base of the tryout-<letter> presets, the state stored on R1 to R12; a, b, c, ... derive from it.
 # Tryout state 2026-12-11 evening: tryout_chirp_rc1 with the range moved down to 1850-3150 Hz (was 2500-3500) and a darker idle light (floor 15, top 25, dip 5), stored on R1 to R12
 # Chosen 2026-12-11 by the owner in the tryout room after a pitch sweep by ear (one node, 50 Hz steps, 1550-3500 Hz); session bench/sessions/2026-12-11-room-reach
 # Everything else as tryout_chirp_rc1 (68 params, detection, behavior, output; not rotation or silent). detection.band_low_hz / band_high_hz stay 2950 / 4700: with behavior.band_per_node 1 the node's window rules, not that band.

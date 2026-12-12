@@ -527,7 +527,7 @@ decisions/2026-12-08-grain15-stored-rise-fallback.md), layer 3 holds
 `behavior.listen_widen_bins 1` and a random `output.hop_rotation` per node (14 values each). The safety fallback
 `trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call. Stored as well
 since 2026-12-10: `behavior.chain_length 100`; since 2026-12-11 the range 1850-3150 Hz (chosen by ear in the room) and the idle light at floor 15, top 25, dip 5; the
-whole stored state is the preset `tryout_chirp_rc2`.
+whole stored state is the preset `tryout-0-rc1`.
 
 ## The field timeline: every node's events on one clock (2026-12-08)
 
@@ -576,8 +576,8 @@ setup's sound can run with another's behavior. Tweak single values from there, t
 | `detection` | the rest of `detection.*`, the same in every setup so far |
 
 ```text
-python tools/bench/nodepreset.py tryout_chirp_rc2 --only behavior --gateway E0=COMx --targets <all>
-python tools/bench/nodepreset.py tryout_chirp_rc2 --only call,range --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py tryout-0-rc1 --only behavior --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py tryout-0-rc1 --only call,range --gateway E0=COMx --targets <all>
 ```
 
 A preset without a value in a segment asked for is refused and nothing is sent (the call presets hold only `call`, the
@@ -592,11 +592,11 @@ own comments.
 In play: the presets that matter now, pinned at the top of the cheatsheet's Presets tab in this order (the rest follow,
 last changed first). Edit this line when the room's choice changes.
 
-- In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `tryout_chirp_rc2` (the room's stored state
+- In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `tryout-0-rc1` (the room's stored state, the base of a, b, c; tryout_chirp_rc2 until 2026-12-12)
   2026-12-11: `tryout_chirp_rc1` with the range 1850-3150 Hz and a darker idle light: floor 15, idle top 25,
-  dip 5), `tryout-a-rc1` (2026-12-12, rc2 with the field split: listening 750 Hz each side, answers only within the
+  dip 5), `tryout-a-rc1` (2026-12-12, tryout-0-rc1 with the field split: listening 750 Hz each side, answers only within the
   own 250 Hz slot, the idle call only after 30 s without a heard train; `answer_reach_hz` is not in the older presets,
-  so go back with `PARAM LOAD`), `tryout-b-rc1` (2026-12-12, rc2 with every node on 3000 Hz and chain length 150),
+  so go back with `PARAM LOAD`), `tryout-b-rc1` (2026-12-12, tryout-0-rc1 with every node on 3000 Hz and chain length 150),
   `tryout-c-rc1` (2026-12-12, `tryout-a-rc1` with the fallback's sound, `trill-taper-rise`, and its detection rules),
   `tryout_chirp_rc1` (grain15, 50 Hz positions, range
   2500-3500, chain length 100 since 2026-12-10, 50 before), `trill-taper-rise` (safety fallback),

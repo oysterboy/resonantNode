@@ -1,4 +1,4 @@
-# tryout-a-rc1 (2026-12-12, owner): tryout_chirp_rc2 with the field split: activity heard on a wide window, answers only near the own note, the idle call only after a quiet field
+# tryout-a-rc1 (2026-12-12, owner): tryout-0-rc1 with the field split: activity heard on a wide window, answers only near the own note, the idle call only after a quiet field
 # listen_widen_bins 3 (was 1: the window 750 Hz each side of the own note, the most the bank allows), answer_reach_hz 125 (was 0: answer only within the own 250 Hz slot; trains further out still raise the level, BEH-011)
 # call_blocked_after_heard_ms 30000 (was 1000): every valid train in the window, answered or not, holds the idle call 30 s, so a node calls on its own only after 30 s of quiet. Activity means recognised trains, not any sound.
 PARAM SET detection.scalar_onset_threshold 2000

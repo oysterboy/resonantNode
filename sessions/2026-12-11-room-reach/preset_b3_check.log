@@ -1,0 +1,15 @@
+node hop_steps broadband_level shape_medium_min_bins band_range_low_hz band_range_high_hz listen_widen_bins chain_length start_chance_pct plateau_pct answer_spread_ms silent
+R1 1 15 1 3000 3000 1 30 25 15 500 0
+R2 1 15 1 3000 3000 1 30 25 15 500 0
+R3 1 15 1 3000 3000 1 30 25 15 500 0
+R4 1 15 1 3000 3000 1 30 25 15 500 0
+R5 1 15 1 3000 3000 1 30 25 15 500 0
+R6 1 15 1 3000 3000 1 30 25 15 500 0
+R7 1 15 1 3000 3000 1 30 25 15 500 0
+R8 1 15 1 3000 3000 1 30 25 15 500 0
+R9 1 15 1 3000 3000 1 30 25 15 500 0
+R10 1 15 1 3000 3000 1 30 25 15 500 0
+R11 1 15 1 3000 3000 1 30 25 15 500 0
+R12 1 15 1 3000 3000 1 30 25 15 500 0
+R5 output.broadband_scope preset 0 node 0
+R5 behavior.wait_after_heard_ms preset 0 node 0

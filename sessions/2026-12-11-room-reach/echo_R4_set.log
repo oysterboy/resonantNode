@@ -1,0 +1,6 @@
+['PARAM SET path=echo.chain_length module=behavior old=4 new=10 status=ok']
+['PARAM SET path=echo.attack_ms module=detection old=20 new=30 status=ok']
+['PARAM SET path=echo.after_own_tail_ms module=behavior old=150 new=400 status=ok']
+['PARAM SET path=echo.chain_length module=behavior old=10 new=20 status=ok']
+['PARAM SET path=echo.rest_ms module=behavior old=4000 new=1500 status=ok']
+['PARAM SET path=echo.pre_ms module=output old=30 new=80 status=ok']

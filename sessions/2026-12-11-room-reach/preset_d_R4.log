@@ -1,0 +1,9 @@
+R4: ok
+tryout-d-rc1 (2026-12-12, owner): the echo room's settings for D, tuned by ear on R4 in the tryout room. Only for a board running the echo image (esp32dev-lr2-echo); the Node image refuses echo.* paths. Send it whole, not with --only.
+echo.start_chance_pct 100
+echo.chain_length 20
+echo.pre_ms 80
+light.release_ms 300
+['NET node=R4 role=echo started=1 build=e96da1a7 uptime_s=25 rx=87 tx=29 commands=29 log=0 log_sent=0 log_dropped=0']
+R4 build=e96da1a7 uptime_s=80
+chain_length 20

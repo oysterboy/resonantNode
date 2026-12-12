@@ -124,3 +124,11 @@ the 4-bin rise was cut (owner heard no rise), stopped (`run_rise3000_pinned_abor
 `role=echo`, 24 kHz, radio up; in its first 19 s 2 claps and 1 replay from the room. Echo params at the defaults
 (gain 128, start chance 50 %, wait 350 ms, chain 4, rest 4 s, light hue 35). `echo_R4_status.log`. The other 11 still
 run the Node image; the Node's stored params are untouched (the echo mode keeps its own).
+
+## D on all twelve, 2026-12-12 afternoon
+
+R4 tuned by ear (`echo_R4_set.log`, captures `echo_R4_claps*.log`): start chance 100, attack 30 ms, chain 20, rest
+1500 ms, own tail 400 ms, pre 80 ms; stored as preset `tryout-d-rc1` (main). Hard claps were accepted but fell into
+rests, partly from the node hearing its own loud replay. Firmware e96da1a7: the echo light flashes with each replay.
+All 12 updated one at a time (38 s each; 20 s of it is the absent first network's timeout), preset D sent, check
+`echo_all_check.log`: role=echo, build e96da1a7, chain 20, pre 80 on R1-R12. The Node's stored params stay in NVS.

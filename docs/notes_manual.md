@@ -597,7 +597,8 @@ last changed first). Edit this line when the room's choice changes.
   2026-12-11: `tryout_chirp_rc1` with the range 1850-3150 Hz and a darker idle light: floor 15, idle top 25,
   dip 5), `tryout-a-rc1` (2026-12-12, tryout-0-rc1 with the field split: listening 750 Hz each side, answers only within the
   own 250 Hz slot, the idle call only after 30 s without a heard train; `answer_reach_hz` is not in the older presets,
-  so go back with `PARAM LOAD`), `tryout-b-rc1` (2026-12-12, tryout-0-rc1 with every node on 3000 Hz and chain length 150),
+  so go back with `PARAM LOAD`; `tryout-a-rc2` the same tuned in the room: idle call 20 +- 5 s after 20 s of quiet,
+  chain length 250), `tryout-b-rc1` (2026-12-12, tryout-0-rc1 with every node on 3000 Hz and chain length 150),
   `tryout-c-rc1` (2026-12-12, `tryout-a-rc1` with the fallback's sound, `trill-taper-rise`, and its detection rules),
   `tryout-e-rc1` (2026-12-12, `tryout-a-rc1` with no idle call; then `tryout-e-r12-rc1` to R12 alone: the one caller,
   8 s after its last call once the field has been quiet 8 s),

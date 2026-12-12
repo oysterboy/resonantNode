@@ -149,3 +149,5 @@ Preset C (`tryout-c-rc1`) live on all twelve 2026-12-12 ~15:50 (over B rc2): ris
 Preset B rc2 live on all twelve 2026-12-12 ~15:55 (over C): grain15, 3000 Hz, widen 1, chain 30, start 25, plateau 15, spread 500. R5 two lost replies resent. `preset_b3_check.log`.
 
 Preset A rc2 live on all twelve 2026-12-12 ~16:28 (over B rc2): 1850-3150, widen 3, reach 125, idle 20 s, quiet 20 s, chain 250, start 85. R4 had kept chain 30 (lost SET), resent; R10 one lost reply resent. `preset_a2_check.log`.
+
+D again 2026-12-12 ~16:28-16:42: echo image from the rc3 release folder (otaserve --dir) to all twelve by otaeach.py, 30-39 s each; R5 fetched nothing in 200 s (no reply, likely the command lost), retried alone, 35 s. All twelve role=echo e96da1a7, the saved D values (chain 20, pre 120, damping 20, wait 700) loaded at boot. `ota_echo_d2*.log`, `echo_d2_check.log`.

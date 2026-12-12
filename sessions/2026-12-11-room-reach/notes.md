@@ -134,3 +134,8 @@ All 12 updated one at a time (38 s each; 20 s of it is the absent first network'
 `echo_all_check.log`: role=echo, build e96da1a7, chain 20, pre 80 on R1-R12. The Node's stored params stay in NVS.
 
 PARAM SAVE on R1-R12 in echo mode (2026-12-12): written=10 on each, the ten values tryout-d-rc2 changes from the echo defaults; stored under the echo mode ids, the Node's 0 untouched (`save_echo_d.log`).
+
+## Back to the Node, preset B, 2026-12-12 ~14:00
+
+All 12 to the Node image 38b6853f (tag 2612_tryout-rc3) one at a time, 35-40 s each (R8 63 s), then `tryout-b-rc1` live
+(not saved): 3000-3000 Hz, chain 150 on all twelve; R5 missed one reply (light.enabled), resent, 1. `preset_b_check.log`.

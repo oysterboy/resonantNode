@@ -160,3 +160,7 @@ The save afterwards got no reply from any node, not even `NET * NET PING` (`echo
 ## D rc3 stored (2026-12-14)
 
 All twelve up on the echo image (e96da1a7). `tryout-d-rc3` sent to all (`echo_d_rc3_apply.log`; R2 lost one reply, light.hue, the same value as stored), then `PARAM SAVE` on each: written=5 unchanged=22 failed=0, and gain 96, damping 15, chain 50, wait 1200, spread 500 read back on every node (`echo_d_rc3_save.log`).
+
+## Back to the Node image, F live (2026-12-14)
+
+OTA one at a time to `2612_tryout-rc3` (38b6853f) from the release folder: 11 of 12 in 35-72 s each, R8 not in 200 s and then in 44 s alone (`ota_node_f.log`; the token masked). Image server stopped after. Then `tryout-f-rc1` to all twelve (`preset_f_apply.log`): R5 and R6 each lost one reply, both values read back right; range 2500-2750, step 250, reach 125 read back on every node (`preset_f_check.log`). Live only: a reboot brings back the stored 0.

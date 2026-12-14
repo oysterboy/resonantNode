@@ -1,0 +1,13 @@
+R1: ok
+R2: ok
+R3: ok
+R4: ok
+R5: check detection.band_low_hz
+R6: check detection.scalar_min_longest_island_ms
+R7: ok
+R8: ok
+R9: ok
+R10: ok
+R11: ok
+R12: ok
+tryout-f-rc1 (2026-12-14, owner): F, tryout-a-rc2 on two pitches only, 2500 and 2750 Hz (range 2500-2750, positions a bin apart: base_step_hz 250, its maximum), for a clearer picture of the groups. Answer reach 125 keeps each group to its own pitch; a node alone since its last call may move to the other (wander). The first pitch comes from output.hop_rotation (the roster) mod 2.

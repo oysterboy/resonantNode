@@ -1,0 +1,79 @@
+# Jingle: a piece of music across the room
+
+Every node plays one voice of a piece; together they are the polyphony. The score goes to the nodes by radio as
+text, and one broadcast starts them all on the same beat. Built as a side project: everything lives in this folder,
+`tools/jingle/` and `test/test_jingle_score/`, plus one env block in `platformio.ini` and one word in
+`src/net/RemoteCommandPolicy.h`. Nothing here touches detection, behavior or the Node's params.
+
+## How it works
+
+- **A voice is text** (`Score.h`): `e5:4 e5 e5:8 r:4 g5`, pitch and length in sixteenths (4 = a quarter, a note
+  without `:n` lasts like the one before). One note is about 5 bytes, so a voice is one to six radio frames.
+- **Load, check, start.** `jingle.py` sends `JINGLE LOAD <part> <notes>` to each node by name, asks every node for
+  `JINGLE STATUS`, compares the node's `crc=` with its own, resends what did not arrive, and only then sends
+  `NET * JINGLE GO in=3000 bpm=130`.
+- **Sync without a clock.** GO carries a delay, not a time. Each node takes the first copy of the broadcast
+  (`SeqFilter` drops the repeats) and starts `in` ms later, so the nodes differ by the radio's delivery jitter,
+  a few ms, and then only by crystal drift (10 ppm: under 1 ms over a minute). Ticks are counted from the start in
+  integer microseconds, so no rounding adds up over a song.
+- **One tone per node.** `SoundOutput` and the tone writer play one sine at a time; the room is the chord. A tone
+  starts and stops on the writer task's 8 ms blocks, small next to a note, and a short gap closes every note so a
+  repeated pitch is heard twice.
+- **Range.** G#2 to E7 (about 104 Hz to 2.6 kHz): what the small speaker renders. Notes outside it are refused by
+  the node and folded into range by the MIDI reader.
+
+## Build and flash
+
+`esp32dev-jingle` (D-AMP), `esp32dev-lr1-jingle`, `esp32dev-lr2-jingle`: the same board rules as every other mode
+(CLAUDE.md, "Boards"; never a D-AMP image on a stripboard node). The jingle image does not listen and does not touch
+the stored params, so a board comes back from it with its Node saves. Update the nodes with the usual OTA
+(`tools/bench/otaserve.py`, `NET <name> OTA ...`), a few at a time.
+
+The gateway (`esp32dev-gateway`) stays on USB; `jingle.py` talks to it.
+
+## Playing
+
+```
+python tools/jingle/jingle.py list
+python tools/jingle/jingle.py show jingle                     # the voices as the nodes will get them
+python tools/jingle/jingle.py play jingle --nodes R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 --dry-run
+python tools/jingle/jingle.py play jingle --nodes R1,...,R12 --port COM8 --bpm 130 --repeat 2
+python tools/jingle/jingle.py play --midi theme.mid --nodes R1,...,R12 --port COM8
+python tools/jingle/jingle.py stop --port COM8
+```
+
+Voice 1 goes to the first node of `--nodes`, and so on. The pieces put the tune first and the bells last, so with
+fewer nodes the last voices drop. Put the nodes in the order you want the sound to go round the room: in Jingle
+Bells the tune hops from node to node a bar at a time (voices 1 to 4).
+
+`--midi` reads a Standard MIDI file: one voice per track and channel, a chord or an overlap becomes extra voices
+(a node plays one tone), the voices are ordered highest first so the melody is kept and the bass dropped first,
+tempo from the file, notes quantized to sixteenths (a triplet feel is lost). Percussion is skipped.
+
+Node commands, by USB or radio: `JINGLE LOAD <part> <notes>`, `JINGLE GO [in=ms] [bpm=n]`, `JINGLE STOP`,
+`JINGLE STATUS`, `JINGLE TONE <hz> [ms]` (a test tone). A lost part is detected (parts must arrive in order) and
+the status `crc=` shows what a node really holds.
+
+## Adding a piece
+
+Write a function in `tools/jingle/songs.py` that returns twelve voices of equal length (`[(midi, ticks)]` each)
+and the tempo, and put it in `SONGS`. `python tools/jingle/test_jingle.py` checks the lengths, the note limit
+(320 per voice) and the range.
+
+## The pieces
+
+- `jingle`: Jingle Bells (public domain), the chorus twice, 16 bars of 4/4 in C: four nodes pass the tune round a
+  bar each, one plays it an octave up throughout, one a diatonic third below, two the chord's third and fifth, two
+  an oom-pah bass, two sleigh bells on the off-beats. 30 s at 130 bpm.
+- `startrek`: **not the theme.** I did not trust my memory of the real melody, and it is not public domain, so this
+  is a placeholder in the spirit of it: twelve nodes join a beat apart on a rising chord, then a fanfare over
+  D, G, A, D with a shimmer. Replace it with a MIDI file of the real theme (`--midi`) or write its notes into
+  `songs.py`.
+
+## Checks, and what they do not show
+
+Host: `pio test -e native-test-behavior` (`test_jingle_score`: pitches, the text, the clock, the millisecond wrap)
+and `python tools/jingle/test_jingle.py`. CI compiles the three envs. **Nothing here has run on a board:** the
+sync, the 8 ms block timing and how twelve small speakers sound together are open until the first bench run.
+Suggested first run: one node (`JINGLE TONE 440`, then a single voice by USB), then two with a scope or a phone
+recording to see the offset of the starts, then the room.

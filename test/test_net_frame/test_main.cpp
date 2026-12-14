@@ -92,6 +92,8 @@ void test_targets_and_allowlist() {
     TEST_ASSERT_FALSE(net::remoteCommandAllowed("WHISPERING"));
     TEST_ASSERT_TRUE(net::remoteCommandAllowed("RB CALL"));
     TEST_ASSERT_TRUE(net::remoteCommandAllowed("LIGHT hsb 120 100 50"));  // the rings tested by radio (#102)
+    TEST_ASSERT_TRUE(net::remoteCommandAllowed("JINGLE GO in=1500"));
+    TEST_ASSERT_FALSE(net::remoteCommandAllowed("JINGLES"));
     TEST_ASSERT_TRUE(net::remoteCommandAllowed("light auto"));
     TEST_ASSERT_FALSE(net::remoteCommandAllowed("LIGHTS"));
     TEST_ASSERT_TRUE(net::remoteCommandAllowed("SELFTEST"));

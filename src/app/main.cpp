@@ -10,6 +10,7 @@
 // - EMITTER_MODE for the standalone output device
 // - ECHO_MODE for the echo modes' shell (ECHO-003)
 // - GATEWAY_MODE for the bare radio relay (no audio)
+// - JINGLE_MODE for the music node (modes/jingle/README.md)
 // - default for the resonant node sketch
 #if defined(ANALYZER_MODE)
 #include "modes/analyzer/AnalyzerModeApp.h"
@@ -19,6 +20,8 @@
 #include "modes/echo/EchoApp.h"
 #elif defined(GATEWAY_MODE)
 #include "modes/gateway/GatewayApp.h"
+#elif defined(JINGLE_MODE)
+#include "modes/jingle/JingleApp.h"
 #else
 #include "modes/resonant/ResonantNodeApp.h"
 #endif
@@ -32,6 +35,8 @@ EmitterApp app(CHIRP_PIN, CHIRP_BTL_PIN, EMITTER_UART_RX_PIN, EMITTER_UART_TX_PI
 EchoApp app;
 #elif defined(GATEWAY_MODE)
 GatewayApp app;
+#elif defined(JINGLE_MODE)
+JingleApp app;
 #else
 Node app(STATUS_LED_PIN, CHIRP_PIN, CHIRP_BTL_PIN);
 #endif
@@ -51,7 +56,8 @@ void setup() {
     // A just-updated image that has not confirmed by the deadline reboots into the previous one (FirmwareOta.h).
     ota::armRebootDeadline(serialOut());
     app.begin();
-#if !defined(ANALYZER_MODE) && !defined(EMITTER_MODE) && !defined(ECHO_MODE) && !defined(GATEWAY_MODE)
+#if !defined(ANALYZER_MODE) && !defined(EMITTER_MODE) && !defined(ECHO_MODE) && !defined(GATEWAY_MODE) && \
+    !defined(JINGLE_MODE)
     // The Node only: the mode in the room, where a stalled board must not hold a tone (LoopWatchdog.h). After begin(),
     // whose boot work is not inside the loop's budget.
     serialOut().print("WDT loop ");

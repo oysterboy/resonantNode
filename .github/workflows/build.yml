@@ -21,6 +21,7 @@ jobs:
           - esp32dev-echo
           - esp32dev-whisper
           - esp32dev-gateway
+          - esp32dev-jingle
           - esp32dev-piezo
           - esp32dev-piezo-analyzer
           - esp32dev-piezo-emitter
@@ -29,11 +30,13 @@ jobs:
           - esp32dev-lr1-emitter
           - esp32dev-lr1-echo
           - esp32dev-lr1-whisper
+          - esp32dev-lr1-jingle
           - esp32dev-lr2
           - esp32dev-lr2-analyzer
           - esp32dev-lr2-emitter
           - esp32dev-lr2-echo
           - esp32dev-lr2-whisper
+          - esp32dev-lr2-jingle
           - esp32dev-wraptest
           - esp32dev-analyzer-wraptest
     steps:

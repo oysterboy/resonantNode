@@ -194,3 +194,5 @@ H live (2026-12-14): muted, tryout-h-rc1 to all, tryout-h-r12-rc1 to R12 (`prese
 
 H, "nobody hears R12" (2026-12-14): R12 called (output.started +3 in 45 s), R6 and R9 answered once each, R9 recognised 3 trains, R11 2, R1 none (`h_nobody_hears.log`). call_enabled 0 blocks only the idle call (canIdle), not answers. Likely cause: B's start chance 25 % with only R12 starting and few nodes in its reach, so the first answer often does not come. Suggested start chance 75 % for H; not tried, the owner switched to A.
 A rc4 by difference (2026-12-14): only the 11 lines that differ from H sent to all, R12's three idle lines to R12, all ok in under a minute (`preset_h_to_a.log`); R1's and R12's full PARAM DUMP match tryout-a-rc4. Live only.
+
+B rc4 by difference (2026-12-14): the 10 lines A rc4 -> B rc4 to all, all ok (`preset_a_to_b.log`); R1 and R12 match tryout-b-rc4 in full. Live only.

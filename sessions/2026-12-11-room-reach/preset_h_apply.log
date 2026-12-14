@@ -1,0 +1,15 @@
+R1: ok
+R2: check behavior.band_range_high_hz
+R3: ok
+R4: ok
+R5: ok
+R6: ok
+R7: ok
+R8: check output.hop_gap_ms
+R9: ok
+R10: ok
+R11: ok
+R12: ok
+tryout-h-rc1 (2026-12-14, owner): H, tryout-b-rc4 (all on 3000 Hz, chain 30) with no idle call (behavior.call_enabled 0): the nodes only answer. Send it to all, then tryout-h-r12-rc1 to R12 alone, the one node that starts the chains (as E does for A).
+R12: ok
+tryout-h-r12-rc1 (2026-12-14, owner): the caller of tryout-h-rc1, for R12 alone, sent after it: idle call on, 20 s +- 2 s after its last call or answer, and only once the field has been quiet 20 s (B's quiet), so a chain starts about as often as in B.

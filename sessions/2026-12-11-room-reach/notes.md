@@ -178,3 +178,5 @@ Reseed (2026-12-14, G): output.hop_rotation set live to a random 6/6 split, red 
 G tuned (2026-12-14): chain_length 250 -> 50 on all twelve, read back (`g_tune.log`), for quicker pitch changes: the rest at the top of the level scatters the base to a random pitch (scatter_bins 0). Live only.
 
 F rc3 live (2026-12-14): from G rc2 only band_range_high_hz 2750 -> 3000 differs; set on all twelve and read back (`f3_apply.log`). Live only.
+
+Mute and unmute again for filming, then tryout-b-rc3 sent whole (`preset_b3_apply2.log`): R5 light.sat_pct had not arrived (100 from F), set to 80; range 3000-3000, chain 30 read back on every node (`preset_b3_check2.log`). Live only.

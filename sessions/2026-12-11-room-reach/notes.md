@@ -180,3 +180,6 @@ G tuned (2026-12-14): chain_length 250 -> 50 on all twelve, read back (`g_tune.l
 F rc3 live (2026-12-14): from G rc2 only band_range_high_hz 2750 -> 3000 differs; set on all twelve and read back (`f3_apply.log`). Live only.
 
 Mute and unmute again for filming, then tryout-b-rc3 sent whole (`preset_b3_apply2.log`): R5 light.sat_pct had not arrived (100 from F), set to 80; range 3000-3000, chain 30 read back on every node (`preset_b3_check2.log`). Live only.
+Muted, then tryout-a-rc3 sent whole (`preset_a3_apply.log`): three lost replies, all three values had arrived; range 1850-3150, chain 250, sat 100 read back on every node, still silent (`preset_a3_check.log`). Live only.
+
+Owner on B rc3 (2026-12-14): the light colour is "not as before". The colour settings equal Saturday's B (one pitch, so hue_low 20 at sat 80); only the idle floor / top went 15 / 25 -> 25 / 35. Likely the LED's orange shifting toward yellow when brighter. Open: lower B's hue (e.g. 10) or its floor if it should look as on Saturday.

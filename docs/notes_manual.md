@@ -595,6 +595,8 @@ last changed first). Edit this line when the room's choice changes.
 
 - Since 2026-12-14 every preset from before the tryout presets is named `pretryout_<name>` (`glide` is
   `pretryout_glide`); older docs, decisions and bench sessions use the old names.
+- Since 2026-12-14 the newest of A, B, F and G (`tryout-a-rc4`, `tryout-b-rc4`, `tryout-f-rc4`, `tryout-g-rc3`) are
+  the versions before them with the idle light set by eye in the room: floor 30, top 33.
 - In play: `pretryout_trill-taper-glide-grain15` (stored on the tryout nodes), `tryout-0-rc1` (the room's stored state, the base of a, b, c; tryout_chirp_rc2 until 2026-12-12)
   2026-12-11: `pretryout_tryout_chirp_rc1` with the range 1850-3150 Hz and a darker idle light: floor 15, idle top 25,
   dip 5), `tryout-a-rc1` (2026-12-12, tryout-0-rc1 with the field split: listening 750 Hz each side, answers only within the

@@ -609,7 +609,7 @@ last changed first). Edit this line when the room's choice changes.
   `tryout-f-rc1` (2026-12-14, F: `tryout-a-rc2` on two pitches only, 2500 and 2750 Hz, for a clearer picture of
   the groups; `tryout-f3-rc1` the same on three, 2500-3000),
   `tryout-d-rc3` (2026-12-12, D as tuned during the show: `tryout-d-rc2` with gain 96, filter 15, chain 50,
-  answer after 1200 ms plus up to 500 ms; not yet stored on the nodes, which boot with rc2),
+  answer after 1200 ms plus up to 500 ms; stored on R1-R12 since 2026-12-14),
   `tryout-d-rc2` (2026-12-12, D: the echo room tuned with all twelve on the echo image: filter 20, clip 120 ms
   before to 400 ms after the clap, end fade 10 ms, answer after 700 ms; for the echo image only, sent whole;
   `tryout-d-rc1` the same tuned on R4 alone),

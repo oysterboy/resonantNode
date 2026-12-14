@@ -1,6 +1,6 @@
 # tryout-d-rc3 (2026-12-12, owner): D as tuned by ear during the show on all twelve (echo image, firmware e96da1a7). Only for the echo image; send it whole, not with --only.
 # From tryout-d-rc2: gain 96 (128 clipped the clap peak), damping_pct 15 (20), chain_length 50 (20; 50 is the cap), wait_after_heard_ms 1200 (700), answer_spread_ms 500 (300).
-# Written from the values set live (each SET confirmed by all twelve); the nodes went off before PARAM SAVE, so they still boot with d-rc2. Session bench/sessions/2026-12-11-room-reach.
+# Written from the values set live (each SET confirmed by all twelve); applied again and PARAM SAVEd on R1-R12 on 2026-12-14 (each wrote these five). Session bench/sessions/2026-12-11-room-reach.
 PARAM SET light.enabled 1
 PARAM SET light.hue 35
 PARAM SET light.sat_pct 70

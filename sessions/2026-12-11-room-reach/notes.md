@@ -170,3 +170,5 @@ F tuned live (2026-12-14): range to 2500-3000 (three pitches), light floor 25 to
 G live (2026-12-14): band_range_high_hz 3000 -> 2750 on all twelve, read back (`g_apply.log`); the nodes now run tryout-g-rc1. Live only.
 
 B rc3 live (2026-12-14): tryout-b-rc3 to all twelve (`preset_b3_apply.log`); lost replies on R1, R4, R7, R12 checked: only R1 chain_length had not arrived (250 from G), set to 30; range 3000-3000, chain 30, floor 25 read back on every node (`preset_b3_check.log`). Live only.
+
+Camera (2026-12-14): output.silent 1 on all twelve for filming, then 0 again. Then tryout-g-rc1 sent whole (`preset_g_apply.log`): R1 lost one reply (base_scatter_bins, arrived); range 2500-2750, chain 250, hue 0-180, silent 0 read back on every node (`preset_g_check.log`). Live only.

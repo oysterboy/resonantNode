@@ -151,3 +151,8 @@ Preset B rc2 live on all twelve 2026-12-12 ~15:55 (over C): grain15, 3000 Hz, wi
 Preset A rc2 live on all twelve 2026-12-12 ~16:28 (over B rc2): 1850-3150, widen 3, reach 125, idle 20 s, quiet 20 s, chain 250, start 85. R4 had kept chain 30 (lost SET), resent; R10 one lost reply resent. `preset_a2_check.log`.
 
 D again 2026-12-12 ~16:28-16:42: echo image from the rc3 release folder (otaserve --dir) to all twelve by otaeach.py, 30-39 s each; R5 fetched nothing in 200 s (no reply, likely the command lost), retried alone, 35 s. All twelve role=echo e96da1a7, the saved D values (chain 20, pre 120, damping 20, wait 700) loaded at boot. `ota_echo_d2*.log`, `echo_d2_check.log`.
+
+## D tuned during the show, not saved (2026-12-12)
+
+Set live on all twelve (each SET confirmed): `echo.gain` 96 (128 clipped the clap peak; 48 and 64 tried), `echo.damping_pct` 15, `echo.chain_length` 50 (the cap; 60 refused), `echo.wait_after_heard_ms` 1200 (900 before), `echo.answer_spread_ms` 500. Log: `echo_d_tune2.log`.
+The save afterwards got no reply from any node, not even `NET * NET PING` (`echo_d_save.log`): the nodes were off. They boot with tryout-d-rc2. The values are preset `tryout-d-rc3` on main (ad855d44); open: apply and `PARAM SAVE` when the nodes are on.

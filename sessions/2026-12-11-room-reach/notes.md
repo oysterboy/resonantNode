@@ -156,3 +156,7 @@ D again 2026-12-12 ~16:28-16:42: echo image from the rc3 release folder (otaserv
 
 Set live on all twelve (each SET confirmed): `echo.gain` 96 (128 clipped the clap peak; 48 and 64 tried), `echo.damping_pct` 15, `echo.chain_length` 50 (the cap; 60 refused), `echo.wait_after_heard_ms` 1200 (900 before), `echo.answer_spread_ms` 500. Log: `echo_d_tune2.log`.
 The save afterwards got no reply from any node, not even `NET * NET PING` (`echo_d_save.log`): the nodes were off. They boot with tryout-d-rc2. The values are preset `tryout-d-rc3` on main (ad855d44); open: apply and `PARAM SAVE` when the nodes are on.
+
+## D rc3 stored (2026-12-14)
+
+All twelve up on the echo image (e96da1a7). `tryout-d-rc3` sent to all (`echo_d_rc3_apply.log`; R2 lost one reply, light.hue, the same value as stored), then `PARAM SAVE` on each: written=5 unchanged=22 failed=0, and gain 96, damping 15, chain 50, wait 1200, spread 500 read back on every node (`echo_d_rc3_save.log`).

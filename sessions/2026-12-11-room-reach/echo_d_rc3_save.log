@@ -1,0 +1,363 @@
+>> NET R1 PARAM SAVE
+NET sent seq=15782 target=R1 text=PARAM SAVE
+NET reply from=R1 seq=15782 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R1 seq=15782 done parts=1
+
+>> NET R1 PARAM GET echo.gain
+NET sent seq=15783 target=R1 text=PARAM GET echo.gain
+NET reply from=R1 seq=15783 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R1 seq=15783 done parts=1
+
+>> NET R1 PARAM GET echo.damping_pct
+NET sent seq=15784 target=R1 text=PARAM GET echo.damping_pct
+NET reply from=R1 seq=15784 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R1 seq=15784 done parts=1
+
+>> NET R1 PARAM GET echo.chain_length
+NET sent seq=15785 target=R1 text=PARAM GET echo.chain_length
+NET reply from=R1 seq=15785 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R1 seq=15785 done parts=1
+
+>> NET R1 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15786 target=R1 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R1 seq=15786 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R1 seq=15786 done parts=1
+
+>> NET R1 PARAM GET echo.answer_spread_ms
+NET sent seq=15787 target=R1 text=PARAM GET echo.answer_spread_ms
+NET reply from=R1 seq=15787 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R1 seq=15787 done parts=1
+
+>> NET R2 PARAM SAVE
+NET sent seq=15788 target=R2 text=PARAM SAVE
+NET reply from=R2 seq=15788 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R2 seq=15788 done parts=1
+
+>> NET R2 PARAM GET echo.gain
+NET sent seq=15789 target=R2 text=PARAM GET echo.gain
+NET reply from=R2 seq=15789 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R2 seq=15789 done parts=1
+
+>> NET R2 PARAM GET echo.damping_pct
+NET sent seq=15790 target=R2 text=PARAM GET echo.damping_pct
+NET reply from=R2 seq=15790 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R2 seq=15790 done parts=1
+
+>> NET R2 PARAM GET echo.chain_length
+NET sent seq=15791 target=R2 text=PARAM GET echo.chain_length
+NET reply from=R2 seq=15791 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R2 seq=15791 done parts=1
+
+>> NET R2 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15792 target=R2 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R2 seq=15792 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R2 seq=15792 done parts=1
+
+>> NET R2 PARAM GET echo.answer_spread_ms
+NET sent seq=15793 target=R2 text=PARAM GET echo.answer_spread_ms
+NET reply from=R2 seq=15793 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R2 seq=15793 done parts=1
+
+>> NET R3 PARAM SAVE
+NET sent seq=15794 target=R3 text=PARAM SAVE
+NET reply from=R3 seq=15794 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R3 seq=15794 done parts=1
+
+>> NET R3 PARAM GET echo.gain
+NET sent seq=15795 target=R3 text=PARAM GET echo.gain
+NET reply from=R3 seq=15795 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R3 seq=15795 done parts=1
+
+>> NET R3 PARAM GET echo.damping_pct
+NET sent seq=15796 target=R3 text=PARAM GET echo.damping_pct
+NET reply from=R3 seq=15796 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R3 seq=15796 done parts=1
+
+>> NET R3 PARAM GET echo.chain_length
+NET sent seq=15797 target=R3 text=PARAM GET echo.chain_length
+NET reply from=R3 seq=15797 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R3 seq=15797 done parts=1
+
+>> NET R3 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15798 target=R3 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R3 seq=15798 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R3 seq=15798 done parts=1
+
+>> NET R3 PARAM GET echo.answer_spread_ms
+NET sent seq=15799 target=R3 text=PARAM GET echo.answer_spread_ms
+NET reply from=R3 seq=15799 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R3 seq=15799 done parts=1
+
+>> NET R4 PARAM SAVE
+NET sent seq=15800 target=R4 text=PARAM SAVE
+NET reply from=R4 seq=15800 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R4 seq=15800 done parts=1
+
+>> NET R4 PARAM GET echo.gain
+NET sent seq=15801 target=R4 text=PARAM GET echo.gain
+NET reply from=R4 seq=15801 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R4 seq=15801 done parts=1
+
+>> NET R4 PARAM GET echo.damping_pct
+NET sent seq=15802 target=R4 text=PARAM GET echo.damping_pct
+NET reply from=R4 seq=15802 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R4 seq=15802 done parts=1
+
+>> NET R4 PARAM GET echo.chain_length
+NET sent seq=15803 target=R4 text=PARAM GET echo.chain_length
+NET reply from=R4 seq=15803 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R4 seq=15803 done parts=1
+
+>> NET R4 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15804 target=R4 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R4 seq=15804 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R4 seq=15804 done parts=1
+
+>> NET R4 PARAM GET echo.answer_spread_ms
+NET sent seq=15805 target=R4 text=PARAM GET echo.answer_spread_ms
+NET reply from=R4 seq=15805 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R4 seq=15805 done parts=1
+
+>> NET R5 PARAM SAVE
+NET sent seq=15806 target=R5 text=PARAM SAVE
+NET reply from=R5 seq=15806 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R5 seq=15806 done parts=1
+
+>> NET R5 PARAM GET echo.gain
+NET sent seq=15807 target=R5 text=PARAM GET echo.gain
+NET reply from=R5 seq=15807 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R5 seq=15807 done parts=1
+
+>> NET R5 PARAM GET echo.damping_pct
+NET sent seq=15808 target=R5 text=PARAM GET echo.damping_pct
+NET reply from=R5 seq=15808 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R5 seq=15808 done parts=1
+
+>> NET R5 PARAM GET echo.chain_length
+NET sent seq=15809 target=R5 text=PARAM GET echo.chain_length
+NET reply from=R5 seq=15809 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R5 seq=15809 done parts=1
+
+>> NET R5 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15810 target=R5 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R5 seq=15810 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R5 seq=15810 done parts=1
+
+>> NET R5 PARAM GET echo.answer_spread_ms
+NET sent seq=15811 target=R5 text=PARAM GET echo.answer_spread_ms
+NET reply from=R5 seq=15811 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R5 seq=15811 done parts=1
+
+>> NET R6 PARAM SAVE
+NET sent seq=15812 target=R6 text=PARAM SAVE
+NET reply from=R6 seq=15812 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R6 seq=15812 done parts=1
+
+>> NET R6 PARAM GET echo.gain
+NET sent seq=15813 target=R6 text=PARAM GET echo.gain
+NET reply from=R6 seq=15813 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R6 seq=15813 done parts=1
+
+>> NET R6 PARAM GET echo.damping_pct
+NET sent seq=15814 target=R6 text=PARAM GET echo.damping_pct
+NET reply from=R6 seq=15814 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R6 seq=15814 done parts=1
+
+>> NET R6 PARAM GET echo.chain_length
+NET sent seq=15815 target=R6 text=PARAM GET echo.chain_length
+NET reply from=R6 seq=15815 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R6 seq=15815 done parts=1
+
+>> NET R6 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15816 target=R6 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R6 seq=15816 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R6 seq=15816 done parts=1
+
+>> NET R6 PARAM GET echo.answer_spread_ms
+NET sent seq=15817 target=R6 text=PARAM GET echo.answer_spread_ms
+NET reply from=R6 seq=15817 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R6 seq=15817 done parts=1
+
+>> NET R7 PARAM SAVE
+NET sent seq=15818 target=R7 text=PARAM SAVE
+NET reply from=R7 seq=15818 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R7 seq=15818 done parts=1
+
+>> NET R7 PARAM GET echo.gain
+NET sent seq=15819 target=R7 text=PARAM GET echo.gain
+NET reply from=R7 seq=15819 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R7 seq=15819 done parts=1
+
+>> NET R7 PARAM GET echo.damping_pct
+NET sent seq=15820 target=R7 text=PARAM GET echo.damping_pct
+NET reply from=R7 seq=15820 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R7 seq=15820 done parts=1
+
+>> NET R7 PARAM GET echo.chain_length
+NET sent seq=15821 target=R7 text=PARAM GET echo.chain_length
+NET reply from=R7 seq=15821 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R7 seq=15821 done parts=1
+
+>> NET R7 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15822 target=R7 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R7 seq=15822 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R7 seq=15822 done parts=1
+
+>> NET R7 PARAM GET echo.answer_spread_ms
+NET sent seq=15823 target=R7 text=PARAM GET echo.answer_spread_ms
+NET reply from=R7 seq=15823 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R7 seq=15823 done parts=1
+
+>> NET R8 PARAM SAVE
+NET sent seq=15824 target=R8 text=PARAM SAVE
+NET reply from=R8 seq=15824 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R8 seq=15824 done parts=1
+
+>> NET R8 PARAM GET echo.gain
+NET sent seq=15825 target=R8 text=PARAM GET echo.gain
+NET reply from=R8 seq=15825 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R8 seq=15825 done parts=1
+
+>> NET R8 PARAM GET echo.damping_pct
+NET sent seq=15826 target=R8 text=PARAM GET echo.damping_pct
+NET reply from=R8 seq=15826 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R8 seq=15826 done parts=1
+
+>> NET R8 PARAM GET echo.chain_length
+NET sent seq=15827 target=R8 text=PARAM GET echo.chain_length
+NET reply from=R8 seq=15827 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R8 seq=15827 done parts=1
+
+>> NET R8 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15828 target=R8 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R8 seq=15828 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R8 seq=15828 done parts=1
+
+>> NET R8 PARAM GET echo.answer_spread_ms
+NET sent seq=15829 target=R8 text=PARAM GET echo.answer_spread_ms
+NET reply from=R8 seq=15829 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R8 seq=15829 done parts=1
+
+>> NET R9 PARAM SAVE
+NET sent seq=15830 target=R9 text=PARAM SAVE
+NET reply from=R9 seq=15830 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R9 seq=15830 done parts=1
+
+>> NET R9 PARAM GET echo.gain
+NET sent seq=15831 target=R9 text=PARAM GET echo.gain
+NET reply from=R9 seq=15831 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R9 seq=15831 done parts=1
+
+>> NET R9 PARAM GET echo.damping_pct
+NET sent seq=15832 target=R9 text=PARAM GET echo.damping_pct
+NET reply from=R9 seq=15832 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R9 seq=15832 done parts=1
+
+>> NET R9 PARAM GET echo.chain_length
+NET sent seq=15833 target=R9 text=PARAM GET echo.chain_length
+NET reply from=R9 seq=15833 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R9 seq=15833 done parts=1
+
+>> NET R9 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15834 target=R9 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R9 seq=15834 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R9 seq=15834 done parts=1
+
+>> NET R9 PARAM GET echo.answer_spread_ms
+NET sent seq=15835 target=R9 text=PARAM GET echo.answer_spread_ms
+NET reply from=R9 seq=15835 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R9 seq=15835 done parts=1
+
+>> NET R10 PARAM SAVE
+NET sent seq=15836 target=R10 text=PARAM SAVE
+NET reply from=R10 seq=15836 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R10 seq=15836 done parts=1
+
+>> NET R10 PARAM GET echo.gain
+NET sent seq=15837 target=R10 text=PARAM GET echo.gain
+NET reply from=R10 seq=15837 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R10 seq=15837 done parts=1
+
+>> NET R10 PARAM GET echo.damping_pct
+NET sent seq=15838 target=R10 text=PARAM GET echo.damping_pct
+NET reply from=R10 seq=15838 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R10 seq=15838 done parts=1
+
+>> NET R10 PARAM GET echo.chain_length
+NET sent seq=15839 target=R10 text=PARAM GET echo.chain_length
+NET reply from=R10 seq=15839 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R10 seq=15839 done parts=1
+
+>> NET R10 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15840 target=R10 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R10 seq=15840 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R10 seq=15840 done parts=1
+
+>> NET R10 PARAM GET echo.answer_spread_ms
+NET sent seq=15841 target=R10 text=PARAM GET echo.answer_spread_ms
+NET reply from=R10 seq=15841 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R10 seq=15841 done parts=1
+
+>> NET R11 PARAM SAVE
+NET sent seq=15842 target=R11 text=PARAM SAVE
+NET reply from=R11 seq=15842 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R11 seq=15842 done parts=1
+
+>> NET R11 PARAM GET echo.gain
+NET sent seq=15843 target=R11 text=PARAM GET echo.gain
+NET reply from=R11 seq=15843 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R11 seq=15843 done parts=1
+
+>> NET R11 PARAM GET echo.damping_pct
+NET sent seq=15844 target=R11 text=PARAM GET echo.damping_pct
+
+>> NET R11 PARAM GET echo.damping_pct
+NET sent seq=15845 target=R11 text=PARAM GET echo.damping_pct
+NET reply from=R11 seq=15845 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R11 seq=15845 done parts=1
+
+>> NET R11 PARAM GET echo.chain_length
+NET sent seq=15846 target=R11 text=PARAM GET echo.chain_length
+NET reply from=R11 seq=15846 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R11 seq=15846 done parts=1
+
+>> NET R11 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15847 target=R11 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R11 seq=15847 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R11 seq=15847 done parts=1
+
+>> NET R11 PARAM GET echo.answer_spread_ms
+NET sent seq=15848 target=R11 text=PARAM GET echo.answer_spread_ms
+NET reply from=R11 seq=15848 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R11 seq=15848 done parts=1
+
+>> NET R12 PARAM SAVE
+NET sent seq=15849 target=R12 text=PARAM SAVE
+NET reply from=R12 seq=15849 part=0 PARAM SAVE written=5 unchanged=22 removed=0 failed=0 status=ok
+NET reply from=R12 seq=15849 done parts=1
+
+>> NET R12 PARAM GET echo.gain
+NET sent seq=15850 target=R12 text=PARAM GET echo.gain
+NET reply from=R12 seq=15850 part=0 PARAM GET path=echo.gain module=output value=96.000
+NET reply from=R12 seq=15850 done parts=1
+
+>> NET R12 PARAM GET echo.damping_pct
+NET sent seq=15851 target=R12 text=PARAM GET echo.damping_pct
+NET reply from=R12 seq=15851 part=0 PARAM GET path=echo.damping_pct module=output value=15
+NET reply from=R12 seq=15851 done parts=1
+
+>> NET R12 PARAM GET echo.chain_length
+NET sent seq=15852 target=R12 text=PARAM GET echo.chain_length
+NET reply from=R12 seq=15852 part=0 PARAM GET path=echo.chain_length module=behavior value=50
+NET reply from=R12 seq=15852 done parts=1
+
+>> NET R12 PARAM GET echo.wait_after_heard_ms
+NET sent seq=15853 target=R12 text=PARAM GET echo.wait_after_heard_ms
+NET reply from=R12 seq=15853 part=0 PARAM GET path=echo.wait_after_heard_ms module=behavior value=1200
+NET reply from=R12 seq=15853 done parts=1
+
+>> NET R12 PARAM GET echo.answer_spread_ms
+NET sent seq=15854 target=R12 text=PARAM GET echo.answer_spread_ms
+NET reply from=R12 seq=15854 part=0 PARAM GET path=echo.answer_spread_ms module=behavior value=500
+NET reply from=R12 seq=15854 done parts=1
+

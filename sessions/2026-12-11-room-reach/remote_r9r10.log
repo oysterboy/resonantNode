@@ -1,0 +1,200 @@
+>> NET R9 PARAM SET behavior.call_enabled 0
+NET sent seq=24606 target=R9 text=PARAM SET behavior.call_enabled 0
+NET reply from=R9 seq=24606 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+NET reply from=R9 seq=24606 done parts=1
+
+>> NET R9 PARAM GET behavior.call_enabled
+NET sent seq=24607 target=R9 text=PARAM GET behavior.call_enabled
+NET reply from=R9 seq=24607 part=0 PARAM GET path=behavior.call_enabled module=behavior value=0
+NET reply from=R9 seq=24607 done parts=1
+
+>> NET R9 PARAM SET behavior.chain_length 0
+NET sent seq=24608 target=R9 text=PARAM SET behavior.chain_length 0
+NET reply from=R9 seq=24608 part=0 PARAM SET path=behavior.chain_length module=behavior old=30 new=0 status=ok
+NET reply from=R9 seq=24608 done parts=1
+
+>> NET R9 PARAM GET behavior.chain_length
+NET sent seq=24609 target=R9 text=PARAM GET behavior.chain_length
+NET reply from=R9 seq=24609 part=0 PARAM GET path=behavior.chain_length module=behavior value=0
+NET reply from=R9 seq=24609 done parts=1
+
+>> NET R9 PARAM SET detection.scalar_onset_threshold 200000
+NET sent seq=24610 target=R9 text=PARAM SET detection.scalar_onset_threshold 200000
+NET reply from=R9 seq=24610 part=0 PARAM SET path=detection.scalar_onset_threshold module=detection old=2000.000 new=200000.000 status=ok
+NET reply from=R9 seq=24610 part=1 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=24610 part=1 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R9 seq=24610 done parts=2
+
+>> NET R9 PARAM GET detection.scalar_onset_threshold
+NET sent seq=24611 target=R9 text=PARAM GET detection.scalar_onset_threshold
+NET reply from=R9 seq=24611 part=0 PARAM GET path=detection.scalar_onset_threshold module=detection value=200000.000
+NET reply from=R9 seq=24611 done parts=1
+
+>> NET R9 PARAM SET detection.scalar_release_threshold 150000
+NET sent seq=24612 target=R9 text=PARAM SET detection.scalar_release_threshold 150000
+NET reply from=R9 seq=24612 part=0 PARAM SET path=detection.scalar_release_threshold module=detection old=1500.000 new=150000.000 status=ok
+NET reply from=R9 seq=24612 part=1 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=24612 part=1 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection,shape_level_out_of_domain
+NET reply from=R9 seq=24612 done parts=2
+
+>> NET R9 PARAM GET detection.scalar_release_threshold
+NET sent seq=24613 target=R9 text=PARAM GET detection.scalar_release_threshold
+NET reply from=R9 seq=24613 part=0 PARAM GET path=detection.scalar_release_threshold module=detection value=150000.000
+NET reply from=R9 seq=24613 done parts=1
+
+>> NET R10 PARAM SET behavior.call_enabled 0
+NET sent seq=24614 target=R10 text=PARAM SET behavior.call_enabled 0
+NET reply from=R10 seq=24614 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+NET reply from=R10 seq=24614 done parts=1
+
+>> NET R10 PARAM GET behavior.call_enabled
+NET sent seq=24615 target=R10 text=PARAM GET behavior.call_enabled
+NET reply from=R10 seq=24615 part=0 PARAM GET path=behavior.call_enabled module=behavior value=0
+NET reply from=R10 seq=24615 done parts=1
+
+>> NET R10 PARAM SET behavior.chain_length 0
+NET sent seq=24616 target=R10 text=PARAM SET behavior.chain_length 0
+NET reply from=R10 seq=24616 part=0 PARAM SET path=behavior.chain_length module=behavior old=30 new=0 status=ok
+NET reply from=R10 seq=24616 done parts=1
+
+>> NET R10 PARAM GET behavior.chain_length
+NET sent seq=24617 target=R10 text=PARAM GET behavior.chain_length
+NET reply from=R10 seq=24617 part=0 PARAM GET path=behavior.chain_length module=behavior value=0
+NET reply from=R10 seq=24617 done parts=1
+
+>> NET R10 PARAM SET detection.scalar_onset_threshold 200000
+NET sent seq=24618 target=R10 text=PARAM SET detection.scalar_onset_threshold 200000
+NET reply from=R10 seq=24618 part=0 PARAM SET path=detection.scalar_onset_threshold module=detection old=2000.000 new=200000.000 status=ok
+NET reply from=R10 seq=24618 part=1 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=24618 part=1 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R10 seq=24618 done parts=2
+
+>> NET R10 PARAM GET detection.scalar_onset_threshold
+NET sent seq=24619 target=R10 text=PARAM GET detection.scalar_onset_threshold
+NET reply from=R10 seq=24619 part=0 PARAM GET path=detection.scalar_onset_threshold module=detection value=200000.000
+NET reply from=R10 seq=24619 done parts=1
+
+>> NET R10 PARAM SET detection.scalar_release_threshold 150000
+NET sent seq=24620 target=R10 text=PARAM SET detection.scalar_release_threshold 150000
+NET reply from=R10 seq=24620 part=0 PARAM SET path=detection.scalar_release_threshold module=detection old=1500.000 new=150000.000 status=ok
+NET reply from=R10 seq=24620 part=1 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=24620 part=1 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection,shape_level_out_of_domain
+NET reply from=R10 seq=24620 done parts=2
+
+>> NET R10 PARAM GET detection.scalar_release_threshold
+NET sent seq=24621 target=R10 text=PARAM GET detection.scalar_release_threshold
+NET reply from=R10 seq=24621 part=0 PARAM GET path=detection.scalar_release_threshold module=detection value=150000.000
+NET reply from=R10 seq=24621 done parts=1
+
+>> NET R9 PARAM SET behavior.call_enabled 1
+NET sent seq=24684 target=R9 text=PARAM SET behavior.call_enabled 1
+NET reply from=R9 seq=24684 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+NET reply from=R9 seq=24684 done parts=1
+
+>> NET R9 PARAM GET behavior.call_enabled
+NET sent seq=24685 target=R9 text=PARAM GET behavior.call_enabled
+NET reply from=R9 seq=24685 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R9 seq=24685 done parts=1
+
+>> NET R9 PARAM SET behavior.chain_length 30
+NET sent seq=24686 target=R9 text=PARAM SET behavior.chain_length 30
+NET reply from=R9 seq=24686 part=0 PARAM SET path=behavior.chain_length module=behavior old=0 new=30 status=ok
+NET reply from=R9 seq=24686 done parts=1
+
+>> NET R9 PARAM GET behavior.chain_length
+NET sent seq=24687 target=R9 text=PARAM GET behavior.chain_length
+NET reply from=R9 seq=24687 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R9 seq=24687 done parts=1
+
+>> NET R9 PARAM SET detection.scalar_onset_threshold 2000
+NET sent seq=24688 target=R9 text=PARAM SET detection.scalar_onset_threshold 2000
+NET reply from=R9 seq=24688 part=0 PARAM SET path=detection.scalar_onset_threshold module=detection old=200000.000 new=2000.000 status=ok
+NET reply from=R9 seq=24688 part=1 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=24688 part=1 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection,shape_level_out_of_domain
+NET reply from=R9 seq=24688 done parts=2
+
+>> NET R9 PARAM GET detection.scalar_onset_threshold
+NET sent seq=24689 target=R9 text=PARAM GET detection.scalar_onset_threshold
+NET reply from=R9 seq=24689 part=0 PARAM GET path=detection.scalar_onset_threshold module=detection value=2000.000
+NET reply from=R9 seq=24689 done parts=1
+
+>> NET R9 PARAM SET detection.scalar_release_threshold 1500
+NET sent seq=24690 target=R9 text=PARAM SET detection.scalar_release_threshold 1500
+NET reply from=R9 seq=24690 part=0 PARAM SET path=detection.scalar_release_threshold module=detection old=150000.000 new=1500.000 status=ok
+NET reply from=R9 seq=24690 part=1 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=24690 part=1 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R9 seq=24690 done parts=2
+
+>> NET R9 PARAM GET detection.scalar_release_threshold
+NET sent seq=24691 target=R9 text=PARAM GET detection.scalar_release_threshold
+NET reply from=R9 seq=24691 part=0 PARAM GET path=detection.scalar_release_threshold module=detection value=1500.000
+NET reply from=R9 seq=24691 done parts=1
+
+>> NET R9 PARAM SET output.silent 1
+NET sent seq=24692 target=R9 text=PARAM SET output.silent 1
+NET reply from=R9 seq=24692 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R9 seq=24692 part=0 RB silent=1
+NET reply from=R9 seq=24692 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=24692 done parts=1
+
+>> NET R9 PARAM GET output.silent
+NET sent seq=24693 target=R9 text=PARAM GET output.silent
+NET reply from=R9 seq=24693 part=0 PARAM GET path=output.silent module=output value=1
+NET reply from=R9 seq=24693 done parts=1
+
+>> NET R10 PARAM SET behavior.call_enabled 1
+NET sent seq=24694 target=R10 text=PARAM SET behavior.call_enabled 1
+NET reply from=R10 seq=24694 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+NET reply from=R10 seq=24694 done parts=1
+
+>> NET R10 PARAM GET behavior.call_enabled
+NET sent seq=24695 target=R10 text=PARAM GET behavior.call_enabled
+NET reply from=R10 seq=24695 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+NET reply from=R10 seq=24695 done parts=1
+
+>> NET R10 PARAM SET behavior.chain_length 30
+NET sent seq=24696 target=R10 text=PARAM SET behavior.chain_length 30
+NET reply from=R10 seq=24696 part=0 PARAM SET path=behavior.chain_length module=behavior old=0 new=30 status=ok
+NET reply from=R10 seq=24696 done parts=1
+
+>> NET R10 PARAM GET behavior.chain_length
+NET sent seq=24697 target=R10 text=PARAM GET behavior.chain_length
+NET reply from=R10 seq=24697 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R10 seq=24697 done parts=1
+
+>> NET R10 PARAM SET detection.scalar_onset_threshold 2000
+NET sent seq=24698 target=R10 text=PARAM SET detection.scalar_onset_threshold 2000
+NET reply from=R10 seq=24698 part=0 PARAM SET path=detection.scalar_onset_threshold module=detection old=200000.000 new=2000.000 status=ok
+NET reply from=R10 seq=24698 part=1 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=24698 part=1 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection,shape_level_out_of_domain
+NET reply from=R10 seq=24698 done parts=2
+
+>> NET R10 PARAM GET detection.scalar_onset_threshold
+NET sent seq=24699 target=R10 text=PARAM GET detection.scalar_onset_threshold
+NET reply from=R10 seq=24699 part=0 PARAM GET path=detection.scalar_onset_threshold module=detection value=2000.000
+NET reply from=R10 seq=24699 done parts=1
+
+>> NET R10 PARAM SET detection.scalar_release_threshold 1500
+NET sent seq=24700 target=R10 text=PARAM SET detection.scalar_release_threshold 1500
+NET reply from=R10 seq=24700 part=0 PARAM SET path=detection.scalar_release_threshold module=detection old=150000.000 new=1500.000 status=ok
+NET reply from=R10 seq=24700 part=1 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=24700 part=1 RB plan_check status=warn history_needed_ms=570 history_ms=576 early_window_ms=10 issues=window_after_inspection
+NET reply from=R10 seq=24700 done parts=2
+
+>> NET R10 PARAM GET detection.scalar_release_threshold
+NET sent seq=24701 target=R10 text=PARAM GET detection.scalar_release_threshold
+NET reply from=R10 seq=24701 part=0 PARAM GET path=detection.scalar_release_threshold module=detection value=1500.000
+NET reply from=R10 seq=24701 done parts=1
+
+>> NET R10 PARAM SET output.silent 1
+NET sent seq=24702 target=R10 text=PARAM SET output.silent 1
+NET reply from=R10 seq=24702 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+NET reply from=R10 seq=24702 part=0 RB silent=1
+NET reply from=R10 seq=24702 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=24702 done parts=1
+
+>> NET R10 PARAM GET output.silent
+NET sent seq=24703 target=R10 text=PARAM GET output.silent
+NET reply from=R10 seq=24703 part=0 PARAM GET path=output.silent module=output value=1
+NET reply from=R10 seq=24703 done parts=1
+

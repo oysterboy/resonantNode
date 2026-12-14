@@ -196,3 +196,7 @@ H, "nobody hears R12" (2026-12-14): R12 called (output.started +3 in 45 s), R6 a
 A rc4 by difference (2026-12-14): only the 11 lines that differ from H sent to all, R12's three idle lines to R12, all ok in under a minute (`preset_h_to_a.log`); R1's and R12's full PARAM DUMP match tryout-a-rc4. Live only.
 
 B rc4 by difference (2026-12-14): the 10 lines A rc4 -> B rc4 to all, all ok (`preset_a_to_b.log`); R1 and R12 match tryout-b-rc4 in full. Live only.
+
+Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radio plays a node's call now. The played nodes made passive first: call_enabled 0, chain_length 0 (no level, no rest), detection.scalar_onset_threshold 200000 / release 150000 (deaf, so no answers of their own); B's values (1, 30, 2000, 1500) set back after, every value read back (`remote_r9r10.log`, `remote_r3r6r8.log`).
+- `remote_duet.py`: R9 calls, R10 answers 1 s later, 8 s pause, every third round R10 first; 31 rounds (`remote_duet_r9r10.log`).
+- `remote_trio.py <cycle_s> <answerers>`: R3 leads every round (a second call one round in four), the answerers in random order (each 85 %), the tempo swinging slow -> fast -> slow over the cycle: answers 2.0 -> 0.45 s after, pauses 10 -> 2 s. Run with R6, R8, then R6, R8, R4 (`remote_trio_r3.log`). Stopped with all four muted. The owner's focus: R3.

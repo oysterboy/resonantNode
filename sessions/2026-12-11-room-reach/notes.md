@@ -187,3 +187,5 @@ Owner on B rc3 (2026-12-14): the light colour is "not as before". The colour set
 A rc3 light by eye (2026-12-14): muted, light.floor_pct 25 -> 30 and idle_top_pct 35 -> 33 on all twelve (`a_light.log`), the owner: floor up, top a bit lower. Live only.
 
 F rc4 live (2026-12-14): sent whole after A rc4 (`preset_f4_apply.log`); four lost replies, all four values had arrived; range 2500-3000, step 250, chain 50, hue 0-180, floor 30 read back on every node (`preset_f4_check.log`). Live only.
+
+G rc3 live (2026-12-14): from F rc4 only band_range_high_hz 3000 -> 2750; set on all twelve and read back (`g3_apply.log`). Live only.

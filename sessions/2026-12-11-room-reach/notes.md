@@ -166,3 +166,5 @@ All twelve up on the echo image (e96da1a7). `tryout-d-rc3` sent to all (`echo_d_
 OTA one at a time to `2612_tryout-rc3` (38b6853f) from the release folder: 11 of 12 in 35-72 s each, R8 not in 200 s and then in 44 s alone (`ota_node_f.log`; the token masked). Image server stopped after. Then `tryout-f-rc1` to all twelve (`preset_f_apply.log`): R5 and R6 each lost one reply, both values read back right; range 2500-2750, step 250, reach 125 read back on every node (`preset_f_check.log`). Live only: a reboot brings back the stored 0.
 
 F tuned live (2026-12-14): range to 2500-3000 (three pitches), light floor 25 top 35, hue 0-180, sat 100 on all twelve, each read back (`f_tune.log`); written as tryout-f-rc2. Live only.
+
+G live (2026-12-14): band_range_high_hz 3000 -> 2750 on all twelve, read back (`g_apply.log`); the nodes now run tryout-g-rc1. Live only.

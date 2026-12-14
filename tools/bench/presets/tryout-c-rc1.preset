@@ -1,5 +1,5 @@
-# tryout-c-rc1 (2026-12-12, owner): tryout-a-rc1 (the field split, idle call after 30 s of quiet) with the safety fallback's sound, trill-taper-rise: 7 tapered pulses, then a gapless rise over 4 bins (25 ms each), no glide, no grain
-# The call's lines (output.* and the call's detection rules: shape check 3 / 2, longest stretch 20 ms) taken whole from trill-taper-rise.preset; range, behavior, light and the rest of detection as tryout-a-rc1.
+# tryout-c-rc1 (2026-12-12, owner): tryout-a-rc1 (the field split, idle call after 30 s of quiet) with the safety fallback's sound, pretryout_trill-taper-rise: 7 tapered pulses, then a gapless rise over 4 bins (25 ms each), no glide, no grain
+# The call's lines (output.* and the call's detection rules: shape check 3 / 2, longest stretch 20 ms) taken whole from pretryout_trill-taper-rise.preset; range, behavior, light and the rest of detection as tryout-a-rc1.
 PARAM SET detection.scalar_onset_threshold 2000
 PARAM SET detection.scalar_release_threshold 1500
 PARAM SET detection.scalar_cooldown_ms 50

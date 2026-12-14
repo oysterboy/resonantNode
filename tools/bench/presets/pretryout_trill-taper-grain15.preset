@@ -1,4 +1,4 @@
-# Trill only: 10 pulses shrinking 25 -> 15 ms (taper), 15 ms gaps, then one 25 ms pulse on the same pitch; ~375 ms. The shape check off and the longest-stretch rule at 12 ms (decisions/2026-11-19-trill-only-drops-the-shape-check.md; owner 2026-11-20 accepts the 12 ms rule); no glide; grain 15: a broadband burst on every pulse, 15 % of the tone's peak, above 6500 Hz (half of trill-taper-grain; the tone gives up ~1.2 dB). Built 2026-11-21 for the night that splits glide from grain (bench/sessions/2026-11-21-line-*).
+# Trill only: 10 pulses shrinking 25 -> 15 ms (taper), 15 ms gaps, then one 25 ms pulse on the same pitch; ~375 ms. The shape check off and the longest-stretch rule at 12 ms (decisions/2026-11-19-trill-only-drops-the-shape-check.md; owner 2026-11-20 accepts the 12 ms rule); no glide; grain 15: a broadband burst on every pulse, 15 % of the tone's peak, above 6500 Hz (half of pretryout_trill-taper-grain; the tone gives up ~1.2 dB). Built 2026-11-21 for the night that splits glide from grain (bench/sessions/2026-11-21-line-*).
 PARAM SET output.hop_trill_gap_ms 15
 PARAM SET output.hop_gap_ms 0
 PARAM SET detection.scalar_release_debounce_ms 20

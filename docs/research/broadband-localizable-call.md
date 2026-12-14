@@ -79,7 +79,7 @@ C  as the detection signal itself        a new inspector (no moving ridge for th
 - Level sweep of the broadband against the tone (off, -20, -15, -10 dB) on one board and one listener: `contrast`,
   `shape.*` and `peak_bin` in SEQ_EXPLAIN. The knee is where contrast or shape starts to fail; the shipped level
   keeps at least 6 dB under it.
-- `tools/bench/callmatrix.py` against `glide` and `cricket` in the same windows for the detection rate.
+- `tools/bench/callmatrix.py` against `pretryout_glide` and `pretryout_cricket` in the same windows for the detection rate.
 - A listening test with people (several positions, eyes closed, point at the node) against the plain call: the
   whole point; the detector numbers only say it does no harm.
 - Before any board: a host replay of a synthetic call with the mix, if src/host/Replay takes synthetic PCM.

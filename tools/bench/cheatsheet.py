@@ -3,7 +3,7 @@
   python tools/bench/cheatsheet.py <out.html>     (from the repo root)
 
   Layers    docs/notes_manual.md, section "Where a value comes from: the settings layers", rendered as it stands
-  Defaults  every shipped detection.* / behavior.* / output.* value from tools/bench/presets/glide.preset, joined with
+  Defaults  every shipped detection.* / behavior.* / output.* value from tools/bench/presets/pretryout_glide.preset, joined with
             what each does from the guide's "Param reference (Node)" tables; each group most-used first (the more
             In play presets change a param, the higher; a value the tryout nodes store first; ties keep the table's order)
   Presets   the guide's "In play" line pinned on top in its order, then every other preset, last changed first (git);
@@ -119,7 +119,7 @@ end_first = next(i for i in range(first_blank, len(layer_lines)) if not layer_li
 layers_html = markdown(layer_lines[end_first:])
 layers_lede = inline(" ".join(x.strip() for x in layer_lines[first_blank:end_first]).split(" The cheatsheet")[0])
 
-# Defaults: glide.preset's values, what each does from the param reference tables.
+# Defaults: pretryout_glide.preset's values, what each does from the param reference tables.
 what = {}
 prefix = ""
 for line in section(guide, "### Param reference (Node)"):
@@ -132,7 +132,7 @@ for line in section(guide, "### Param reference (Node)"):
         for path in re.findall(r"`([^`]+)`", m.group(1)):
             what[prefix + path if not path.startswith(("output.", "node.")) else path] = (
                 m.group(2).strip(), m.group(3).strip(), m.group(4).strip())
-glide_sets = read_preset("glide")[2]
+glide_sets = read_preset("pretryout_glide")[2]
 shipped = dict(glide_sets)
 table_order = {p: i for i, p in enumerate(what)}
 at = next(i for i, x in enumerate(guide) if x.startswith("- In play:"))
@@ -146,7 +146,7 @@ roles = dict(inplay)
 preset_files = sorted(f[:-7] for f in os.listdir(DIR) if f.endswith(".preset"))
 changed_by = {}  # param -> the In play presets that set it away from the shipped value
 for n, _ in inplay:
-    if n != "glide" and os.path.exists(os.path.join(DIR, n + ".preset")):
+    if n != "pretryout_glide" and os.path.exists(os.path.join(DIR, n + ".preset")):
         for p, v in read_preset(n)[2]:
             if shipped.get(p, {"output.silent": "0"}.get(p)) != v:
                 changed_by.setdefault(p, []).append(n)
@@ -201,7 +201,7 @@ names = pinned + rest
 
 def card(n):
     pwhat, notes, sets, other = read_preset(n)
-    full = n == "glide"
+    full = n == "pretryout_glide"
     rows = []
     for path, value in sets:
         if full:
@@ -313,7 +313,7 @@ td.use { color: var(--muted); font-size: .8rem; }
   </div>
   <section class="panel" id="layers" role="tabpanel" aria-labelledby="tab-layers">@@LAYERS@@</section>
   <section class="panel" id="defaults" role="tabpanel" aria-labelledby="tab-defaults" hidden>
-    <p>The firmware's shipped values (layer 1), as <code>glide.preset</code> writes them out; a board shows its live
+    <p>The firmware's shipped values (layer 1), as <code>pretryout_glide.preset</code> writes them out; a board shows its live
     ones with <code>PARAM DUMP</code>. Not listed: <code>light.*</code> (ResonantNodeLight.h) and <code>node.*</code>.
     The tryout nodes store a few values over these: see Layers.</p>
     @@DEFAULTS@@

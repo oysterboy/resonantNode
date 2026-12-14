@@ -139,7 +139,7 @@ through `tools/logging/`; do not change these headers as a side effect of other 
 ### Param reference (Node)
 
 What each param does, its unit and when it acts. Values are not copied here: `PARAM DUMP` on the board shows them,
-the sites are listed above, and `tools/bench/presets/glide.preset` writes out every shipped `detection.*`,
+the sites are listed above, and `tools/bench/presets/pretryout_glide.preset` writes out every shipped `detection.*`,
 `behavior.*` and `output.*` value (the cheatsheet's Defaults tab, "Where a value comes from" below, joins it with this
 table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-param-review-owner-answers.md`; a
 `PARAM SET` with an old path answers `unknown_param`.
@@ -512,7 +512,7 @@ Rules that follow:
 
 - A preset holds `detection.*`, `behavior.*`, `output.*` and, when captured since 2026-12-10, `light.*`; never
   `output.hop_rotation`. A capture also leaves out `output.silent` (per node), which only the 2026-11-16 presets set
-  (`quiet` to 1), and `light.max_ma` (the limit for the board's supply). `glide.preset` is layer 1 written out, without
+  (`quiet` to 1), and `light.max_ma` (the limit for the board's supply). `pretryout_glide.preset` is layer 1 written out, without
   the light: apply it to undo any other preset (keep it complete: "Presets" below); the light goes back with
   `PARAM LOAD`.
 - A stored value hides a later code default: after a default changes, a board that stored the old value keeps it
@@ -524,9 +524,9 @@ Rules that follow:
 
 On the tryout nodes (R1 to R7 since 2026-12-08, R8 to R12 since 2026-12-10;
 decisions/2026-12-08-grain15-stored-rise-fallback.md), layer 3 holds
-`trill-taper-glide-grain15`, `light.hue_high 200`, `behavior.base_step_hz 50`, `behavior.drift_step_hz 50`,
+`pretryout_trill-taper-glide-grain15`, `light.hue_high 200`, `behavior.base_step_hz 50`, `behavior.drift_step_hz 50`,
 `behavior.listen_widen_bins 1` and a random `output.hop_rotation` per node (14 values each). The safety fallback
-`trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call. Stored as well
+`pretryout_trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call. Stored as well
 since 2026-12-10: `behavior.chain_length 100`; since 2026-12-11 the range 1850-3150 Hz (chosen by ear in the room) and the idle light at floor 15, top 25, dip 5; the
 whole stored state is the preset `tryout-0-rc1`.
 
@@ -584,24 +584,26 @@ python tools/bench/nodepreset.py tryout-0-rc1 --only call,range --gateway E0=COM
 A preset without a value in a segment asked for is refused and nothing is sent (the call presets hold only `call`, the
 ones from before 2026-12-10 no `light`). Per-node values (`output.silent`) go only with a whole preset.
 
-`glide` is the reference: the complete setup of the shipped field (70 params, 24 of them detection, the trill and the
+`pretryout_glide` is the reference: the complete setup of the shipped field (70 params, 24 of them detection, the trill and the
 idle lead-in off, BEH-010 at the bin grid; brought up to the code by hand 2026-12-08), so
-`nodepreset.py glide ...` restores any board after another preset. Keep it complete: when a default changes in the
-code, change `glide.preset` in the same commit, and a preset that differs from it on a detection param says so in its
+`nodepreset.py pretryout_glide ...` restores any board after another preset. Keep it complete: when a default changes in the
+code, change `pretryout_glide.preset` in the same commit, and a preset that differs from it on a detection param says so in its
 own comments.
 
 In play: the presets that matter now, pinned at the top of the cheatsheet's Presets tab in this order (the rest follow,
 last changed first). Edit this line when the room's choice changes.
 
-- In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `tryout-0-rc1` (the room's stored state, the base of a, b, c; tryout_chirp_rc2 until 2026-12-12)
-  2026-12-11: `tryout_chirp_rc1` with the range 1850-3150 Hz and a darker idle light: floor 15, idle top 25,
+- Since 2026-12-14 every preset from before the tryout presets is named `pretryout_<name>` (`glide` is
+  `pretryout_glide`); older docs, decisions and bench sessions use the old names.
+- In play: `pretryout_trill-taper-glide-grain15` (stored on the tryout nodes), `tryout-0-rc1` (the room's stored state, the base of a, b, c; tryout_chirp_rc2 until 2026-12-12)
+  2026-12-11: `pretryout_tryout_chirp_rc1` with the range 1850-3150 Hz and a darker idle light: floor 15, idle top 25,
   dip 5), `tryout-a-rc1` (2026-12-12, tryout-0-rc1 with the field split: listening 750 Hz each side, answers only within the
   own 250 Hz slot, the idle call only after 30 s without a heard train; `tryout-0-rc1` and `tryout-b-rc1` set
   `answer_reach_hz` 0 since 2026-12-14, so they undo it; other older presets do not: go back with `PARAM LOAD`; `tryout-a-rc2` the same tuned in the room: idle call 20 +- 5 s after 20 s of quiet,
   chain length 250), `tryout-b-rc1` (2026-12-12, tryout-0-rc1 with every node on 3000 Hz and chain length 150; `tryout-b-rc2` the
   same tuned in the room: chain 30, 20 s of quiet between chains, start chance 25 % reaching 100 % after 5 trains,
   answers within 0.5 s),
-  `tryout-c-rc1` (2026-12-12, `tryout-a-rc1` with the fallback's sound, `trill-taper-rise`, and its detection rules),
+  `tryout-c-rc1` (2026-12-12, `tryout-a-rc1` with the fallback's sound, `pretryout_trill-taper-rise`, and its detection rules),
   `tryout-e-rc1` (2026-12-12, `tryout-a-rc1` with no idle call; then `tryout-e-r12-rc1` to R12 alone: the one caller,
   8 s after its last call once the field has been quiet 8 s),
   `tryout-f-rc1` (2026-12-14, F: `tryout-a-rc2` on two pitches only, 2500 and 2750 Hz, for a clearer picture of
@@ -611,9 +613,9 @@ last changed first). Edit this line when the room's choice changes.
   `tryout-d-rc2` (2026-12-12, D: the echo room tuned with all twelve on the echo image: filter 20, clip 120 ms
   before to 400 ms after the clap, end fade 10 ms, answer after 700 ms; for the echo image only, sent whole;
   `tryout-d-rc1` the same tuned on R4 alone),
-  `tryout_chirp_rc1` (grain15, 50 Hz positions, range
-  2500-3500, chain length 100 since 2026-12-10, 50 before), `trill-taper-rise` (safety fallback),
-  `trill-taper-glide-risefall` (second call to try), `glide` (the shipped values written out)
+  `pretryout_tryout_chirp_rc1` (grain15, 50 Hz positions, range
+  2500-3500, chain length 100 since 2026-12-10, 50 before), `pretryout_trill-taper-rise` (safety fallback),
+  `pretryout_trill-taper-glide-risefall` (second call to try), `pretryout_glide` (the shipped values written out)
 
 The cheatsheet's Defaults tab orders each group by use: the key switches below first, in this order (each turns a
 whole part of the behavior or the sound on or off, so it matters even when no preset changes it), then a param that
@@ -626,8 +628,8 @@ keep the param reference's order.
 ## The tryout setup (2026-12-12 / 12-13)
 
 Owner 2026-12-07 (issue #102): every node on the one `esp32dev-lr2` image, one call stored on every board, the
-other calls tried live by radio. Since 2026-12-08 the stored call is `trill-taper-glide-grain15` and
-`trill-taper-rise` the safety fallback (decisions/2026-12-08-grain15-stored-rise-fallback.md). All lines
+other calls tried live by radio. Since 2026-12-08 the stored call is `pretryout_trill-taper-glide-grain15` and
+`pretryout_trill-taper-rise` the safety fallback (decisions/2026-12-08-grain15-stored-rise-fallback.md). All lines
 below go through the gateway (E0) on USB; `<all>` is every node's roster name, comma-separated (named, so a node that
 does not answer shows; a board not in `src/app/NodeRoster.h` has no name and is reached only by `*`).
 
@@ -635,7 +637,7 @@ Storing the call, once per board, outside a session (`PARAM SAVE` costs each nod
 
 ```text
 NET * PARAM RESET                                         clears every store: no stray output.silent or old path
-python tools/bench/nodepreset.py trill-taper-glide-grain15 --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py pretryout_trill-taper-glide-grain15 --gateway E0=COMx --targets <all>
 NET * PARAM SET light.hue_high 200                        the field's settings stored with it on 2026-12-08
 NET * PARAM SET behavior.base_step_hz 50
 NET * PARAM SET behavior.drift_step_hz 50
@@ -654,8 +656,8 @@ Switching in the room (live, nothing saved; a preset sets detection params too, 
 nodepreset names a node whose PARAM SET did not answer ok):
 
 ```text
-python tools/bench/nodepreset.py trill-taper-rise --gateway E0=COMx --targets <all>     the safety fallback
-python tools/bench/nodepreset.py trill-taper-glide-risefall --gateway E0=COMx --targets <all>
+python tools/bench/nodepreset.py pretryout_trill-taper-rise --gateway E0=COMx --targets <all>     the safety fallback
+python tools/bench/nodepreset.py pretryout_trill-taper-glide-risefall --gateway E0=COMx --targets <all>
 NET * PARAM LOAD                                          back to the stored grain15, on every node
 ```
 
@@ -866,13 +868,13 @@ on the `bench` branch, checked out as a worktree at `bench/` (its `README.md` ha
 layout). A gate result cites a `bench/sessions/...` path, never a run that only exists in `logs/`.
 
 Trying the trill (a cricket-like start of the call, `output.hop_trill_*`, "Param reference (Node)"; sound-layer work
-in `docs/roadmaps/roadmap-0-steps.md`, step 24): apply the `cricket` preset (`nodepreset.py cricket ...`, "Presets") to
-every board that plays, and `glide` to undo it (glide sets the trill to 0 pulses). Nothing is saved. `cricket` also sets
+in `docs/roadmaps/roadmap-0-steps.md`, step 24): apply the `pretryout_cricket` preset (`nodepreset.py pretryout_cricket ...`, "Presets") to
+every board that plays, and `pretryout_glide` to undo it (it sets the trill to 0 pulses). Nothing is saved. `pretryout_cricket` also sets
 `detection.scalar_release_debounce_ms 20` so the call stays one sound across the trill gaps: that is a detection
 param, kept on purpose (decisions/2026-11-17-sound-layer-may-set-detection-params.md), part of the trill and not a free choice. To read its effect on hearing, `tools/bench/callmatrix.py`
 runs the field cell by cell, one call (preset) and one frequency window at a time, through the gateway and reports the
 detection rate per call and window (usage in the file's header); commit the session to `bench/sessions/...` and cite
-it. A trill that lowers the rate against `glide` in the same window is a detection-side problem, not only a sound
+it. A trill that lowers the rate against `pretryout_glide` in the same window is a detection-side problem, not only a sound
 choice. The whole call, trill included, has to fit the 6 s output span and the node's boot check.
 
 The standing board check after a change is `tools/bench/nodecheck.py` (the Nodes, 26-27 checks on 2026-11-06) and,

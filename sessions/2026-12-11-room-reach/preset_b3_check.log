@@ -1,15 +1,275 @@
-node hop_steps broadband_level shape_medium_min_bins band_range_low_hz band_range_high_hz listen_widen_bins chain_length start_chance_pct plateau_pct answer_spread_ms silent
-R1 1 15 1 3000 3000 1 30 25 15 500 0
-R2 1 15 1 3000 3000 1 30 25 15 500 0
-R3 1 15 1 3000 3000 1 30 25 15 500 0
-R4 1 15 1 3000 3000 1 30 25 15 500 0
-R5 1 15 1 3000 3000 1 30 25 15 500 0
-R6 1 15 1 3000 3000 1 30 25 15 500 0
-R7 1 15 1 3000 3000 1 30 25 15 500 0
-R8 1 15 1 3000 3000 1 30 25 15 500 0
-R9 1 15 1 3000 3000 1 30 25 15 500 0
-R10 1 15 1 3000 3000 1 30 25 15 500 0
-R11 1 15 1 3000 3000 1 30 25 15 500 0
-R12 1 15 1 3000 3000 1 30 25 15 500 0
-R5 output.broadband_scope preset 0 node 0
-R5 behavior.wait_after_heard_ms preset 0 node 0
+>> NET R1 PARAM GET output.idle_announce_end_hz
+NET sent seq=18315 target=R1 text=PARAM GET output.idle_announce_end_hz
+NET reply from=R1 seq=18315 part=0 PARAM GET path=output.idle_announce_end_hz module=output value=500
+NET reply from=R1 seq=18315 done parts=1
+
+>> NET R1 PARAM GET behavior.chain_length
+NET sent seq=18316 target=R1 text=PARAM GET behavior.chain_length
+NET reply from=R1 seq=18316 part=0 PARAM GET path=behavior.chain_length module=behavior value=250
+NET reply from=R1 seq=18316 done parts=1
+
+>> NET R1 PARAM SET behavior.chain_length 30
+NET sent seq=18317 target=R1 text=PARAM SET behavior.chain_length 30
+NET reply from=R1 seq=18317 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=30 status=ok
+NET reply from=R1 seq=18317 done parts=1
+
+>> NET R1 PARAM GET behavior.chain_length
+NET sent seq=18318 target=R1 text=PARAM GET behavior.chain_length
+NET reply from=R1 seq=18318 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R1 seq=18318 done parts=1
+
+>> NET R4 PARAM GET output.broadband_level
+NET sent seq=18319 target=R4 text=PARAM GET output.broadband_level
+NET reply from=R4 seq=18319 part=0 PARAM GET path=output.broadband_level module=output value=15
+NET reply from=R4 seq=18319 done parts=1
+
+>> NET R7 PARAM GET behavior.after_own_no_answer_ms
+NET sent seq=18320 target=R7 text=PARAM GET behavior.after_own_no_answer_ms
+NET reply from=R7 seq=18320 part=0 PARAM GET path=behavior.after_own_no_answer_ms module=behavior value=200
+NET reply from=R7 seq=18320 done parts=1
+
+>> NET R12 PARAM GET output.hop_pulse_ms
+NET sent seq=18321 target=R12 text=PARAM GET output.hop_pulse_ms
+NET reply from=R12 seq=18321 part=0 PARAM GET path=output.hop_pulse_ms module=output value=25
+NET reply from=R12 seq=18321 done parts=1
+
+>> NET R1 PARAM GET behavior.band_range_low_hz
+NET sent seq=18322 target=R1 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R1 seq=18322 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R1 seq=18322 done parts=1
+
+>> NET R1 PARAM GET behavior.band_range_high_hz
+NET sent seq=18323 target=R1 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R1 seq=18323 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R1 seq=18323 done parts=1
+
+>> NET R1 PARAM GET behavior.chain_length
+NET sent seq=18324 target=R1 text=PARAM GET behavior.chain_length
+NET reply from=R1 seq=18324 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R1 seq=18324 done parts=1
+
+>> NET R1 PARAM GET light.floor_pct
+NET sent seq=18325 target=R1 text=PARAM GET light.floor_pct
+NET reply from=R1 seq=18325 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R1 seq=18325 done parts=1
+
+>> NET R2 PARAM GET behavior.band_range_low_hz
+NET sent seq=18326 target=R2 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R2 seq=18326 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R2 seq=18326 done parts=1
+
+>> NET R2 PARAM GET behavior.band_range_high_hz
+NET sent seq=18327 target=R2 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R2 seq=18327 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R2 seq=18327 done parts=1
+
+>> NET R2 PARAM GET behavior.chain_length
+NET sent seq=18328 target=R2 text=PARAM GET behavior.chain_length
+NET reply from=R2 seq=18328 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R2 seq=18328 done parts=1
+
+>> NET R2 PARAM GET light.floor_pct
+NET sent seq=18329 target=R2 text=PARAM GET light.floor_pct
+NET reply from=R2 seq=18329 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R2 seq=18329 done parts=1
+
+>> NET R3 PARAM GET behavior.band_range_low_hz
+NET sent seq=18330 target=R3 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R3 seq=18330 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R3 seq=18330 done parts=1
+
+>> NET R3 PARAM GET behavior.band_range_high_hz
+NET sent seq=18331 target=R3 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R3 seq=18331 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R3 seq=18331 done parts=1
+
+>> NET R3 PARAM GET behavior.chain_length
+NET sent seq=18332 target=R3 text=PARAM GET behavior.chain_length
+NET reply from=R3 seq=18332 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R3 seq=18332 done parts=1
+
+>> NET R3 PARAM GET light.floor_pct
+NET sent seq=18333 target=R3 text=PARAM GET light.floor_pct
+NET reply from=R3 seq=18333 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R3 seq=18333 done parts=1
+
+>> NET R4 PARAM GET behavior.band_range_low_hz
+NET sent seq=18334 target=R4 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R4 seq=18334 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R4 seq=18334 done parts=1
+
+>> NET R4 PARAM GET behavior.band_range_high_hz
+NET sent seq=18335 target=R4 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R4 seq=18335 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R4 seq=18335 done parts=1
+
+>> NET R4 PARAM GET behavior.chain_length
+NET sent seq=18336 target=R4 text=PARAM GET behavior.chain_length
+NET reply from=R4 seq=18336 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R4 seq=18336 done parts=1
+
+>> NET R4 PARAM GET light.floor_pct
+NET sent seq=18337 target=R4 text=PARAM GET light.floor_pct
+NET reply from=R4 seq=18337 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R4 seq=18337 done parts=1
+
+>> NET R5 PARAM GET behavior.band_range_low_hz
+NET sent seq=18338 target=R5 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R5 seq=18338 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R5 seq=18338 done parts=1
+
+>> NET R5 PARAM GET behavior.band_range_high_hz
+NET sent seq=18339 target=R5 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R5 seq=18339 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R5 seq=18339 done parts=1
+
+>> NET R5 PARAM GET behavior.chain_length
+NET sent seq=18340 target=R5 text=PARAM GET behavior.chain_length
+NET reply from=R5 seq=18340 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R5 seq=18340 done parts=1
+
+>> NET R5 PARAM GET light.floor_pct
+NET sent seq=18341 target=R5 text=PARAM GET light.floor_pct
+NET reply from=R5 seq=18341 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R5 seq=18341 done parts=1
+
+>> NET R6 PARAM GET behavior.band_range_low_hz
+NET sent seq=18342 target=R6 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R6 seq=18342 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R6 seq=18342 done parts=1
+
+>> NET R6 PARAM GET behavior.band_range_high_hz
+NET sent seq=18343 target=R6 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R6 seq=18343 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R6 seq=18343 done parts=1
+
+>> NET R6 PARAM GET behavior.chain_length
+NET sent seq=18344 target=R6 text=PARAM GET behavior.chain_length
+NET reply from=R6 seq=18344 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R6 seq=18344 done parts=1
+
+>> NET R6 PARAM GET light.floor_pct
+NET sent seq=18345 target=R6 text=PARAM GET light.floor_pct
+NET reply from=R6 seq=18345 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R6 seq=18345 done parts=1
+
+>> NET R7 PARAM GET behavior.band_range_low_hz
+NET sent seq=18346 target=R7 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R7 seq=18346 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R7 seq=18346 done parts=1
+
+>> NET R7 PARAM GET behavior.band_range_high_hz
+NET sent seq=18347 target=R7 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R7 seq=18347 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R7 seq=18347 done parts=1
+
+>> NET R7 PARAM GET behavior.chain_length
+NET sent seq=18348 target=R7 text=PARAM GET behavior.chain_length
+NET reply from=R7 seq=18348 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R7 seq=18348 done parts=1
+
+>> NET R7 PARAM GET light.floor_pct
+NET sent seq=18349 target=R7 text=PARAM GET light.floor_pct
+NET reply from=R7 seq=18349 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R7 seq=18349 done parts=1
+
+>> NET R8 PARAM GET behavior.band_range_low_hz
+NET sent seq=18350 target=R8 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R8 seq=18350 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R8 seq=18350 done parts=1
+
+>> NET R8 PARAM GET behavior.band_range_high_hz
+NET sent seq=18351 target=R8 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R8 seq=18351 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R8 seq=18351 done parts=1
+
+>> NET R8 PARAM GET behavior.chain_length
+NET sent seq=18352 target=R8 text=PARAM GET behavior.chain_length
+NET reply from=R8 seq=18352 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R8 seq=18352 done parts=1
+
+>> NET R8 PARAM GET light.floor_pct
+NET sent seq=18353 target=R8 text=PARAM GET light.floor_pct
+NET reply from=R8 seq=18353 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R8 seq=18353 done parts=1
+
+>> NET R9 PARAM GET behavior.band_range_low_hz
+NET sent seq=18354 target=R9 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R9 seq=18354 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R9 seq=18354 done parts=1
+
+>> NET R9 PARAM GET behavior.band_range_high_hz
+NET sent seq=18355 target=R9 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R9 seq=18355 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R9 seq=18355 done parts=1
+
+>> NET R9 PARAM GET behavior.chain_length
+NET sent seq=18356 target=R9 text=PARAM GET behavior.chain_length
+NET reply from=R9 seq=18356 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R9 seq=18356 done parts=1
+
+>> NET R9 PARAM GET light.floor_pct
+NET sent seq=18357 target=R9 text=PARAM GET light.floor_pct
+NET reply from=R9 seq=18357 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R9 seq=18357 done parts=1
+
+>> NET R10 PARAM GET behavior.band_range_low_hz
+NET sent seq=18358 target=R10 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R10 seq=18358 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R10 seq=18358 done parts=1
+
+>> NET R10 PARAM GET behavior.band_range_high_hz
+NET sent seq=18359 target=R10 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R10 seq=18359 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R10 seq=18359 done parts=1
+
+>> NET R10 PARAM GET behavior.chain_length
+NET sent seq=18360 target=R10 text=PARAM GET behavior.chain_length
+NET reply from=R10 seq=18360 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R10 seq=18360 done parts=1
+
+>> NET R10 PARAM GET light.floor_pct
+NET sent seq=18361 target=R10 text=PARAM GET light.floor_pct
+NET reply from=R10 seq=18361 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R10 seq=18361 done parts=1
+
+>> NET R11 PARAM GET behavior.band_range_low_hz
+NET sent seq=18362 target=R11 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R11 seq=18362 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R11 seq=18362 done parts=1
+
+>> NET R11 PARAM GET behavior.band_range_high_hz
+NET sent seq=18363 target=R11 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R11 seq=18363 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R11 seq=18363 done parts=1
+
+>> NET R11 PARAM GET behavior.chain_length
+NET sent seq=18364 target=R11 text=PARAM GET behavior.chain_length
+NET reply from=R11 seq=18364 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R11 seq=18364 done parts=1
+
+>> NET R11 PARAM GET light.floor_pct
+NET sent seq=18365 target=R11 text=PARAM GET light.floor_pct
+NET reply from=R11 seq=18365 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R11 seq=18365 done parts=1
+
+>> NET R12 PARAM GET behavior.band_range_low_hz
+NET sent seq=18366 target=R12 text=PARAM GET behavior.band_range_low_hz
+NET reply from=R12 seq=18366 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=3000
+NET reply from=R12 seq=18366 done parts=1
+
+>> NET R12 PARAM GET behavior.band_range_high_hz
+NET sent seq=18367 target=R12 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R12 seq=18367 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R12 seq=18367 done parts=1
+
+>> NET R12 PARAM GET behavior.chain_length
+NET sent seq=18368 target=R12 text=PARAM GET behavior.chain_length
+NET reply from=R12 seq=18368 part=0 PARAM GET path=behavior.chain_length module=behavior value=30
+NET reply from=R12 seq=18368 done parts=1
+
+>> NET R12 PARAM GET light.floor_pct
+NET sent seq=18369 target=R12 text=PARAM GET light.floor_pct
+NET reply from=R12 seq=18369 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R12 seq=18369 done parts=1
+

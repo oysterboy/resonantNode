@@ -174,3 +174,5 @@ B rc3 live (2026-12-14): tryout-b-rc3 to all twelve (`preset_b3_apply.log`); los
 Camera (2026-12-14): output.silent 1 on all twelve for filming, then 0 again. Then tryout-g-rc1 sent whole (`preset_g_apply.log`): R1 lost one reply (base_scatter_bins, arrived); range 2500-2750, chain 250, hue 0-180, silent 0 read back on every node (`preset_g_check.log`). Live only.
 
 Reseed (2026-12-14, G): output.hop_rotation set live to a random 6/6 split, red 2500 R2 R3 R7 R10 R11 R12, cyan 2750 R1 R4 R5 R6 R8 R9 (values in `reseed_g.log`). A minute later R2 read base_bin=1 (cyan) with base_glides=10, base_wanders=6 since boot: the nodes move between the two pitches on their own, so the seed only sets the start.
+
+G tuned (2026-12-14): chain_length 250 -> 50 on all twelve, read back (`g_tune.log`), for quicker pitch changes: the rest at the top of the level scatters the base to a random pitch (scatter_bins 0). Live only.

@@ -1,0 +1,120 @@
+>> NET R1 PARAM SET behavior.chain_length 50
+NET sent seq=19585 target=R1 text=PARAM SET behavior.chain_length 50
+NET reply from=R1 seq=19585 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R1 seq=19585 done parts=1
+
+>> NET R1 PARAM GET behavior.chain_length
+NET sent seq=19586 target=R1 text=PARAM GET behavior.chain_length
+NET reply from=R1 seq=19586 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R1 seq=19586 done parts=1
+
+>> NET R2 PARAM SET behavior.chain_length 50
+NET sent seq=19587 target=R2 text=PARAM SET behavior.chain_length 50
+NET reply from=R2 seq=19587 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R2 seq=19587 done parts=1
+
+>> NET R2 PARAM GET behavior.chain_length
+NET sent seq=19588 target=R2 text=PARAM GET behavior.chain_length
+NET reply from=R2 seq=19588 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R2 seq=19588 done parts=1
+
+>> NET R3 PARAM SET behavior.chain_length 50
+NET sent seq=19589 target=R3 text=PARAM SET behavior.chain_length 50
+NET reply from=R3 seq=19589 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R3 seq=19589 done parts=1
+
+>> NET R3 PARAM GET behavior.chain_length
+NET sent seq=19590 target=R3 text=PARAM GET behavior.chain_length
+NET reply from=R3 seq=19590 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R3 seq=19590 done parts=1
+
+>> NET R4 PARAM SET behavior.chain_length 50
+NET sent seq=19591 target=R4 text=PARAM SET behavior.chain_length 50
+NET reply from=R4 seq=19591 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R4 seq=19591 done parts=1
+
+>> NET R4 PARAM GET behavior.chain_length
+NET sent seq=19592 target=R4 text=PARAM GET behavior.chain_length
+NET reply from=R4 seq=19592 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R4 seq=19592 done parts=1
+
+>> NET R5 PARAM SET behavior.chain_length 50
+NET sent seq=19593 target=R5 text=PARAM SET behavior.chain_length 50
+NET reply from=R5 seq=19593 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R5 seq=19593 done parts=1
+
+>> NET R5 PARAM GET behavior.chain_length
+NET sent seq=19594 target=R5 text=PARAM GET behavior.chain_length
+NET reply from=R5 seq=19594 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R5 seq=19594 done parts=1
+
+>> NET R6 PARAM SET behavior.chain_length 50
+NET sent seq=19595 target=R6 text=PARAM SET behavior.chain_length 50
+NET reply from=R6 seq=19595 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R6 seq=19595 done parts=1
+
+>> NET R6 PARAM GET behavior.chain_length
+NET sent seq=19596 target=R6 text=PARAM GET behavior.chain_length
+NET reply from=R6 seq=19596 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R6 seq=19596 done parts=1
+
+>> NET R7 PARAM SET behavior.chain_length 50
+NET sent seq=19597 target=R7 text=PARAM SET behavior.chain_length 50
+NET reply from=R7 seq=19597 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R7 seq=19597 done parts=1
+
+>> NET R7 PARAM GET behavior.chain_length
+NET sent seq=19598 target=R7 text=PARAM GET behavior.chain_length
+NET reply from=R7 seq=19598 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R7 seq=19598 done parts=1
+
+>> NET R8 PARAM SET behavior.chain_length 50
+NET sent seq=19599 target=R8 text=PARAM SET behavior.chain_length 50
+NET reply from=R8 seq=19599 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R8 seq=19599 done parts=1
+
+>> NET R8 PARAM GET behavior.chain_length
+NET sent seq=19600 target=R8 text=PARAM GET behavior.chain_length
+NET reply from=R8 seq=19600 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R8 seq=19600 done parts=1
+
+>> NET R9 PARAM SET behavior.chain_length 50
+NET sent seq=19601 target=R9 text=PARAM SET behavior.chain_length 50
+NET reply from=R9 seq=19601 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R9 seq=19601 done parts=1
+
+>> NET R9 PARAM GET behavior.chain_length
+NET sent seq=19602 target=R9 text=PARAM GET behavior.chain_length
+NET reply from=R9 seq=19602 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R9 seq=19602 done parts=1
+
+>> NET R10 PARAM SET behavior.chain_length 50
+NET sent seq=19603 target=R10 text=PARAM SET behavior.chain_length 50
+NET reply from=R10 seq=19603 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R10 seq=19603 done parts=1
+
+>> NET R10 PARAM GET behavior.chain_length
+NET sent seq=19604 target=R10 text=PARAM GET behavior.chain_length
+NET reply from=R10 seq=19604 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R10 seq=19604 done parts=1
+
+>> NET R11 PARAM SET behavior.chain_length 50
+NET sent seq=19605 target=R11 text=PARAM SET behavior.chain_length 50
+NET reply from=R11 seq=19605 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R11 seq=19605 done parts=1
+
+>> NET R11 PARAM GET behavior.chain_length
+NET sent seq=19606 target=R11 text=PARAM GET behavior.chain_length
+NET reply from=R11 seq=19606 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R11 seq=19606 done parts=1
+
+>> NET R12 PARAM SET behavior.chain_length 50
+NET sent seq=19607 target=R12 text=PARAM SET behavior.chain_length 50
+NET reply from=R12 seq=19607 part=0 PARAM SET path=behavior.chain_length module=behavior old=250 new=50 status=ok
+NET reply from=R12 seq=19607 done parts=1
+
+>> NET R12 PARAM GET behavior.chain_length
+NET sent seq=19608 target=R12 text=PARAM GET behavior.chain_length
+NET reply from=R12 seq=19608 part=0 PARAM GET path=behavior.chain_length module=behavior value=50
+NET reply from=R12 seq=19608 done parts=1
+

@@ -1,0 +1,28 @@
+# tryout-d-rc3 (2026-12-12, owner): D as tuned by ear during the show on all twelve (echo image, firmware e96da1a7). Only for the echo image; send it whole, not with --only.
+# From tryout-d-rc2: gain 96 (128 clipped the clap peak), damping_pct 15 (20), chain_length 50 (20; 50 is the cap), wait_after_heard_ms 1200 (700), answer_spread_ms 500 (300).
+# Written from the values set live (each SET confirmed by all twelve); the nodes went off before PARAM SAVE, so they still boot with d-rc2. Session bench/sessions/2026-12-11-room-reach.
+PARAM SET light.enabled 1
+PARAM SET light.hue 35
+PARAM SET light.sat_pct 70
+PARAM SET light.glow_pct 30
+PARAM SET light.release_ms 300
+PARAM SET echo.onset 1000
+PARAM SET echo.release 700
+PARAM SET echo.floor 300
+PARAM SET echo.min_peak 1200
+PARAM SET echo.attack_ms 30
+PARAM SET echo.pre_ms 120
+PARAM SET echo.post_ms 400
+PARAM SET echo.damping_pct 15
+PARAM SET echo.fade_ms 10
+PARAM SET echo.gain 96
+PARAM SET echo.enabled 1
+PARAM SET echo.chain_length 50
+PARAM SET echo.start_chance_pct 100
+PARAM SET echo.plateau_pct 100
+PARAM SET echo.level_fall_ms 3000
+PARAM SET echo.rest_ms 1500
+PARAM SET echo.wait_after_heard_ms 1200
+PARAM SET echo.answer_spread_ms 500
+PARAM SET echo.after_own_tail_ms 400
+PARAM SET echo.after_own_no_answer_ms 300

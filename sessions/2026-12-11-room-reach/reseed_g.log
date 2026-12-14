@@ -1,0 +1,140 @@
+>> NET R1 PARAM SET output.hop_rotation 465
+NET sent seq=19535 target=R1 text=PARAM SET output.hop_rotation 465
+NET reply from=R1 seq=19535 part=0 PARAM SET path=output.hop_rotation module=output old=13 new=465 status=ok
+NET reply from=R1 seq=19535 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R1 seq=19535 done parts=1
+
+>> NET R1 PARAM GET output.hop_rotation
+NET sent seq=19536 target=R1 text=PARAM GET output.hop_rotation
+NET reply from=R1 seq=19536 part=0 PARAM GET path=output.hop_rotation module=output value=465
+NET reply from=R1 seq=19536 done parts=1
+
+>> NET R2 PARAM SET output.hop_rotation 728
+NET sent seq=19537 target=R2 text=PARAM SET output.hop_rotation 728
+NET reply from=R2 seq=19537 part=0 PARAM SET path=output.hop_rotation module=output old=12 new=728 status=ok
+NET reply from=R2 seq=19537 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R2 seq=19537 done parts=1
+
+>> NET R2 PARAM GET output.hop_rotation
+NET sent seq=19538 target=R2 text=PARAM GET output.hop_rotation
+NET reply from=R2 seq=19538 part=0 PARAM GET path=output.hop_rotation module=output value=728
+NET reply from=R2 seq=19538 done parts=1
+
+>> NET R3 PARAM SET output.hop_rotation 740
+NET sent seq=19539 target=R3 text=PARAM SET output.hop_rotation 740
+NET reply from=R3 seq=19539 part=0 PARAM SET path=output.hop_rotation module=output old=11 new=740 status=ok
+NET reply from=R3 seq=19539 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R3 seq=19539 done parts=1
+
+>> NET R3 PARAM GET output.hop_rotation
+NET sent seq=19540 target=R3 text=PARAM GET output.hop_rotation
+NET reply from=R3 seq=19540 part=0 PARAM GET path=output.hop_rotation module=output value=740
+NET reply from=R3 seq=19540 done parts=1
+
+>> NET R4 PARAM SET output.hop_rotation 103
+NET sent seq=19541 target=R4 text=PARAM SET output.hop_rotation 103
+NET reply from=R4 seq=19541 part=0 PARAM SET path=output.hop_rotation module=output old=10 new=103 status=ok
+NET reply from=R4 seq=19541 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R4 seq=19541 done parts=1
+
+>> NET R4 PARAM GET output.hop_rotation
+NET sent seq=19542 target=R4 text=PARAM GET output.hop_rotation
+NET reply from=R4 seq=19542 part=0 PARAM GET path=output.hop_rotation module=output value=103
+NET reply from=R4 seq=19542 done parts=1
+
+>> NET R5 PARAM SET output.hop_rotation 499
+NET sent seq=19543 target=R5 text=PARAM SET output.hop_rotation 499
+NET reply from=R5 seq=19543 part=0 PARAM SET path=output.hop_rotation module=output old=6 new=499 status=ok
+NET reply from=R5 seq=19543 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R5 seq=19543 done parts=1
+
+>> NET R5 PARAM GET output.hop_rotation
+NET sent seq=19544 target=R5 text=PARAM GET output.hop_rotation
+NET reply from=R5 seq=19544 part=0 PARAM GET path=output.hop_rotation module=output value=499
+NET reply from=R5 seq=19544 done parts=1
+
+>> NET R6 PARAM SET output.hop_rotation 395
+NET sent seq=19545 target=R6 text=PARAM SET output.hop_rotation 395
+NET reply from=R6 seq=19545 part=0 PARAM SET path=output.hop_rotation module=output old=6 new=395 status=ok
+NET reply from=R6 seq=19545 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R6 seq=19545 done parts=1
+
+>> NET R6 PARAM GET output.hop_rotation
+NET sent seq=19546 target=R6 text=PARAM GET output.hop_rotation
+NET reply from=R6 seq=19546 part=0 PARAM GET path=output.hop_rotation module=output value=395
+NET reply from=R6 seq=19546 done parts=1
+
+>> NET R7 PARAM SET output.hop_rotation 854
+NET sent seq=19547 target=R7 text=PARAM SET output.hop_rotation 854
+NET reply from=R7 seq=19547 part=0 PARAM SET path=output.hop_rotation module=output old=17 new=854 status=ok
+NET reply from=R7 seq=19547 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R7 seq=19547 done parts=1
+
+>> NET R7 PARAM GET output.hop_rotation
+NET sent seq=19548 target=R7 text=PARAM GET output.hop_rotation
+NET reply from=R7 seq=19548 part=0 PARAM GET path=output.hop_rotation module=output value=854
+NET reply from=R7 seq=19548 done parts=1
+
+>> NET R8 PARAM SET output.hop_rotation 621
+NET sent seq=19549 target=R8 text=PARAM SET output.hop_rotation 621
+NET reply from=R8 seq=19549 part=0 PARAM SET path=output.hop_rotation module=output old=8 new=621 status=ok
+NET reply from=R8 seq=19549 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R8 seq=19549 done parts=1
+
+>> NET R8 PARAM GET output.hop_rotation
+NET sent seq=19550 target=R8 text=PARAM GET output.hop_rotation
+NET reply from=R8 seq=19550 part=0 PARAM GET path=output.hop_rotation module=output value=621
+NET reply from=R8 seq=19550 done parts=1
+
+>> NET R9 PARAM SET output.hop_rotation 585
+NET sent seq=19551 target=R9 text=PARAM SET output.hop_rotation 585
+NET reply from=R9 seq=19551 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=585 status=ok
+NET reply from=R9 seq=19551 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R9 seq=19551 done parts=1
+
+>> NET R9 PARAM GET output.hop_rotation
+NET sent seq=19552 target=R9 text=PARAM GET output.hop_rotation
+NET reply from=R9 seq=19552 part=0 PARAM GET path=output.hop_rotation module=output value=585
+NET reply from=R9 seq=19552 done parts=1
+
+>> NET R10 PARAM SET output.hop_rotation 308
+NET sent seq=19553 target=R10 text=PARAM SET output.hop_rotation 308
+NET reply from=R10 seq=19553 part=0 PARAM SET path=output.hop_rotation module=output old=5 new=308 status=ok
+NET reply from=R10 seq=19553 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R10 seq=19553 done parts=1
+
+>> NET R10 PARAM GET output.hop_rotation
+NET sent seq=19554 target=R10 text=PARAM GET output.hop_rotation
+NET reply from=R10 seq=19554 part=0 PARAM GET path=output.hop_rotation module=output value=308
+NET reply from=R10 seq=19554 done parts=1
+
+>> NET R11 PARAM SET output.hop_rotation 746
+NET sent seq=19555 target=R11 text=PARAM SET output.hop_rotation 746
+NET reply from=R11 seq=19555 part=0 PARAM SET path=output.hop_rotation module=output old=2 new=746 status=ok
+NET reply from=R11 seq=19555 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R11 seq=19555 done parts=1
+
+>> NET R11 PARAM GET output.hop_rotation
+NET sent seq=19556 target=R11 text=PARAM GET output.hop_rotation
+NET reply from=R11 seq=19556 part=0 PARAM GET path=output.hop_rotation module=output value=746
+NET reply from=R11 seq=19556 done parts=1
+
+>> NET R12 PARAM SET output.hop_rotation 16
+NET sent seq=19557 target=R12 text=PARAM SET output.hop_rotation 16
+NET reply from=R12 seq=19557 part=0 PARAM SET path=output.hop_rotation module=output old=9 new=16 status=ok
+NET reply from=R12 seq=19557 part=0 RB hop_check status=warn train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=70..450 issues=no_tail_margin
+NET reply from=R12 seq=19557 done parts=1
+
+>> NET R12 PARAM GET output.hop_rotation
+NET sent seq=19558 target=R12 text=PARAM GET output.hop_rotation
+NET reply from=R12 seq=19558 part=0 PARAM GET path=output.hop_rotation module=output value=16
+NET reply from=R12 seq=19558 done parts=1
+
+NET sent seq=19559 target=R1 text=RB STATUS
+NET reply from=R1 seq=19559 part=9 RB STATUS profile=TonalPulseScalar emitters=ScalarTransient inspectionPlan=contrast+amp+shape has_requirement=1 required_label=contrast behavior_state=Idle behavior_idle=1 behavior_suppressSelfChirpMs=100 behavior_detectionSuppressTailMsOwnEmit=60 output_busy=0 silent=0 output.phase=idle output.started=879 output.done=878 output.rejected=0 output.last_reject=none output.last_start_ms=3942210 output.last_done_ms=3942587 output.span_ms=425 band=2000-3500 hop_enabled=1 hop_rotation=465 hop_steps=1 hop_trill_pulses=10 hop_trill_gap_ms=15 broadband_level=15 broadband_scope=0 broadband_low_hz=6500 trill_fade_ms=4 trill_droop_hz=150 trill_swell_pulses=3 trill_shape_scope=0 trill_pulse_end_ms=15 trill_pulse_jitter_ms=0 hop_pulse_ms=25 hop_gap_ms=0 freq.window_samples=64 freq.window_ms=4.00 freq.update_every_samples=16 freq.update_period_ms=1.000 freq.target_hz=3200 freq.produced_fresh_packet=0 freq.packet_age_samples=4 freq.packet_age_ms=0.250 i2s.samples_read=68527616 i2s.dropped_dma_buffers=18 i2s.clock_rate_mhz=15999968 i2s.overflows=18 i2s.backsteps=573 i2s.max_backstep_us=14635 i2s.clock_corrections=8497 i2s.max_clock_correction_us=16000 i2s.read_errors=0 audio.uptime_ms=4283224 audio.deficit_s=0.2 audio.level=74 audio.level_max=32154 audio.us_per_sample=14.27 audio.block_us_max=3567 audio.baseline=34.0 heard.valid=1639 heard.strength_sum=8845782 net.started=1 net.rx=10162 net.tx_failed=0 heap.free=75164 heap.free_min=74684 detection.verdict_queue_overflows=0 loop.stack_free_min_bytes=12876 clock.now_ms=4283224 audio.last_sample_ms=4283220 behavior.suppress_armed=1 behavior.suppress_until_ms=3942647 behavior.suppressed_now=0 behavior.suppressed_samples=6136884 chirp_active=0 field.patterns=4 behavior.resting=0 behavior.rest_until_ms=0 behavior.rests=0 behavior.level=149 behavior.declined=0 behavior.yielded=0 behavior.out_of_reach=217 behavior.held_off=0 behavior.base_bin=1 behavior.base_heard=0 behavior.base_glides=11 behavior.base_scatters=5 behavior.base_wanders=6 behavior.last_rest=none behavior.blocked_resting=0 BUILD role=node git=38b6853f date=Dec 12 2026 time=13:45:31 version=0.4.0 board=lochraster_v2
+NET reply from=R1 seq=19559 part=9 
+NET reply from=R1 seq=19559 done parts=10
+NET sent seq=19560 target=R2 text=RB STATUS
+NET reply from=R2 seq=19560 part=9 RB STATUS profile=TonalPulseScalar emitters=ScalarTransient inspectionPlan=contrast+amp+shape has_requirement=1 required_label=contrast behavior_state=Idle behavior_idle=1 behavior_suppressSelfChirpMs=100 behavior_detectionSuppressTailMsOwnEmit=60 output_busy=0 silent=0 output.phase=idle output.started=1049 output.done=1048 output.rejected=0 output.last_reject=none output.last_start_ms=4223240 output.last_done_ms=4223611 output.span_ms=425 band=2000-3500 hop_enabled=1 hop_rotation=728 hop_steps=1 hop_trill_pulses=10 hop_trill_gap_ms=15 broadband_level=15 broadband_scope=0 broadband_low_hz=6500 trill_fade_ms=4 trill_droop_hz=150 trill_swell_pulses=3 trill_shape_scope=0 trill_pulse_end_ms=15 trill_pulse_jitter_ms=0 hop_pulse_ms=25 hop_gap_ms=0 freq.window_samples=64 freq.window_ms=4.00 freq.update_every_samples=16 freq.update_period_ms=1.000 freq.target_hz=3200 freq.produced_fresh_packet=0 freq.packet_age_samples=15 freq.packet_age_ms=0.937 i2s.samples_read=67999616 i2s.dropped_dma_buffers=19 i2s.clock_rate_mhz=15999968 i2s.overflows=19 i2s.backsteps=95 i2s.max_backstep_us=9999 i2s.clock_corrections=8432 i2s.max_clock_correction_us=24000 i2s.read_errors=0 audio.uptime_ms=4250216 audio.deficit_s=0.2 audio.level=396 audio.level_max=32586 audio.us_per_sample=14.07 audio.block_us_max=3588 audio.baseline=17.7 heard.valid=1698 heard.strength_sum=10081887 net.started=1 net.rx=10665 net.tx_failed=0 heap.free=75164 heap.free_min=74684 detection.verdict_queue_overflows=0 loop.stack_free_min_bytes=12876 clock.now_ms=4250216 audio.last_sample_ms=4250212 behavior.suppress_armed=1 behavior.suppress_until_ms=4223671 behavior.suppressed_now=0 behavior.suppressed_samples=7304081 chirp_active=0 field.patterns=0 behavior.resting=0 behavior.rest_until_ms=4232388 behavior.rests=1 behavior.level=8 behavior.declined=11 behavior.yielded=2 behavior.out_of_reach=11 behavior.held_off=0 behavior.base_bin=1 behavior.base_heard=0 behavior.base_glides=10 behavior.base_scatters=6 behavior.base_wanders=6 behavior.last_rest=rest_level behavior.blocked_resting=8 BUILD role=node git=38b6853f date=Dec 12 2026 time=13:45:31 version=0.4.0 board=lochraster_v2
+NET reply from=R2 seq=19560 part=9 
+NET reply from=R2 seq=19560 done parts=10

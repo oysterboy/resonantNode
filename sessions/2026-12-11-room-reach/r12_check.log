@@ -1,0 +1,115 @@
+>> NET R12 NET PING
+NET sent seq=21991 target=R12 text=NET PING
+NET reply from=R12 seq=21991 part=0 NET node=R12 started=1 build=38b6853f silent=1 uptime_s=6181 rx=16861 rejected=10883 queue_full=0 tx=622 tx_failed=0 outbox_full=0 commands=502 log=0 log_sent=0 log_dropped=0
+NET reply from=R12 seq=21991 done parts=1
+
+>> NET R12 PARAM GET output.silent
+NET sent seq=21992 target=R12 text=PARAM GET output.silent
+NET reply from=R12 seq=21992 part=0 PARAM GET path=output.silent module=output value=1
+NET reply from=R12 seq=21992 done parts=1
+
+>> NET R12 PARAM GET light.enabled
+NET sent seq=21993 target=R12 text=PARAM GET light.enabled
+NET reply from=R12 seq=21993 part=0 PARAM GET path=light.enabled module=light value=1
+NET reply from=R12 seq=21993 done parts=1
+
+>> NET R12 PARAM GET light.floor_pct
+NET sent seq=21994 target=R12 text=PARAM GET light.floor_pct
+NET reply from=R12 seq=21994 part=0 PARAM GET path=light.floor_pct module=light value=30
+NET reply from=R12 seq=21994 done parts=1
+
+>> NET R12 PARAM GET light.idle_top_pct
+NET sent seq=21995 target=R12 text=PARAM GET light.idle_top_pct
+NET reply from=R12 seq=21995 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+NET reply from=R12 seq=21995 done parts=1
+
+>> NET R12 PARAM GET light.idle_mode
+NET sent seq=21996 target=R12 text=PARAM GET light.idle_mode
+NET reply from=R12 seq=21996 part=0 PARAM GET path=light.idle_mode module=light value=0
+NET reply from=R12 seq=21996 done parts=1
+
+>> NET R12 PARAM GET light.max_ma
+NET sent seq=21997 target=R12 text=PARAM GET light.max_ma
+NET reply from=R12 seq=21997 part=0 PARAM GET path=light.max_ma module=light value=550
+NET reply from=R12 seq=21997 done parts=1
+
+>> NET R12 PARAM GET light.hue_low
+NET sent seq=21998 target=R12 text=PARAM GET light.hue_low
+NET reply from=R12 seq=21998 part=0 PARAM GET path=light.hue_low module=light value=20
+NET reply from=R12 seq=21998 done parts=1
+
+>> NET R12 PARAM GET light.hue_high
+NET sent seq=21999 target=R12 text=PARAM GET light.hue_high
+NET reply from=R12 seq=21999 part=0 PARAM GET path=light.hue_high module=light value=200
+NET reply from=R12 seq=21999 done parts=1
+
+>> NET R12 PARAM GET light.sat_pct
+NET sent seq=22000 target=R12 text=PARAM GET light.sat_pct
+NET reply from=R12 seq=22000 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R12 seq=22000 done parts=1
+
+>> NET R12 PARAM GET light.breathe_ms
+NET sent seq=22001 target=R12 text=PARAM GET light.breathe_ms
+NET reply from=R12 seq=22001 part=0 PARAM GET path=light.breathe_ms module=light value=6000
+NET reply from=R12 seq=22001 done parts=1
+
+>> NET R12 PARAM GET light.idle_dip_pct
+NET sent seq=22002 target=R12 text=PARAM GET light.idle_dip_pct
+NET reply from=R12 seq=22002 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R12 seq=22002 done parts=1
+
+>> NET R11 PARAM GET output.silent
+NET sent seq=22003 target=R11 text=PARAM GET output.silent
+NET reply from=R11 seq=22003 part=0 PARAM GET path=output.silent module=output value=1
+NET reply from=R11 seq=22003 done parts=1
+
+>> NET R11 PARAM GET light.enabled
+NET sent seq=22004 target=R11 text=PARAM GET light.enabled
+NET reply from=R11 seq=22004 part=0 PARAM GET path=light.enabled module=light value=1
+NET reply from=R11 seq=22004 done parts=1
+
+>> NET R11 PARAM GET light.floor_pct
+NET sent seq=22005 target=R11 text=PARAM GET light.floor_pct
+NET reply from=R11 seq=22005 part=0 PARAM GET path=light.floor_pct module=light value=30
+NET reply from=R11 seq=22005 done parts=1
+
+>> NET R11 PARAM GET light.idle_top_pct
+NET sent seq=22006 target=R11 text=PARAM GET light.idle_top_pct
+NET reply from=R11 seq=22006 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+NET reply from=R11 seq=22006 done parts=1
+
+>> NET R11 PARAM GET light.idle_mode
+NET sent seq=22007 target=R11 text=PARAM GET light.idle_mode
+NET reply from=R11 seq=22007 part=0 PARAM GET path=light.idle_mode module=light value=0
+NET reply from=R11 seq=22007 done parts=1
+
+>> NET R11 PARAM GET light.max_ma
+NET sent seq=22008 target=R11 text=PARAM GET light.max_ma
+NET reply from=R11 seq=22008 part=0 PARAM GET path=light.max_ma module=light value=550
+NET reply from=R11 seq=22008 done parts=1
+
+>> NET R11 PARAM GET light.hue_low
+NET sent seq=22009 target=R11 text=PARAM GET light.hue_low
+NET reply from=R11 seq=22009 part=0 PARAM GET path=light.hue_low module=light value=20
+NET reply from=R11 seq=22009 done parts=1
+
+>> NET R11 PARAM GET light.hue_high
+NET sent seq=22010 target=R11 text=PARAM GET light.hue_high
+NET reply from=R11 seq=22010 part=0 PARAM GET path=light.hue_high module=light value=200
+NET reply from=R11 seq=22010 done parts=1
+
+>> NET R11 PARAM GET light.sat_pct
+NET sent seq=22011 target=R11 text=PARAM GET light.sat_pct
+NET reply from=R11 seq=22011 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R11 seq=22011 done parts=1
+
+>> NET R11 PARAM GET light.breathe_ms
+NET sent seq=22012 target=R11 text=PARAM GET light.breathe_ms
+NET reply from=R11 seq=22012 part=0 PARAM GET path=light.breathe_ms module=light value=6000
+NET reply from=R11 seq=22012 done parts=1
+
+>> NET R11 PARAM GET light.idle_dip_pct
+NET sent seq=22013 target=R11 text=PARAM GET light.idle_dip_pct
+NET reply from=R11 seq=22013 part=0 PARAM GET path=light.idle_dip_pct module=light value=5
+NET reply from=R11 seq=22013 done parts=1
+

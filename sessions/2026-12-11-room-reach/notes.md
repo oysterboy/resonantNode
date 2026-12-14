@@ -185,3 +185,5 @@ Muted, then tryout-a-rc3 sent whole (`preset_a3_apply.log`): three lost replies,
 Owner on B rc3 (2026-12-14): the light colour is "not as before". The colour settings equal Saturday's B (one pitch, so hue_low 20 at sat 80); only the idle floor / top went 15 / 25 -> 25 / 35. Likely the LED's orange shifting toward yellow when brighter. Open: lower B's hue (e.g. 10) or its floor if it should look as on Saturday.
 
 A rc3 light by eye (2026-12-14): muted, light.floor_pct 25 -> 30 and idle_top_pct 35 -> 33 on all twelve (`a_light.log`), the owner: floor up, top a bit lower. Live only.
+
+F rc4 live (2026-12-14): sent whole after A rc4 (`preset_f4_apply.log`); four lost replies, all four values had arrived; range 2500-3000, step 250, chain 50, hue 0-180, floor 30 read back on every node (`preset_f4_check.log`). Live only.

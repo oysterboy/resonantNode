@@ -609,7 +609,7 @@ last changed first). Edit this line when the room's choice changes.
   8 s after its last call once the field has been quiet 8 s),
   `tryout-f-rc1` (2026-12-14, F: `tryout-a-rc2` on two pitches only, 2500 and 2750 Hz, for a clearer picture of
   the groups; `tryout-f3-rc1` the same on three, 2500-3000; `tryout-f-rc2` F3 tuned in the room: idle light floor
-  25 top 35, the groups red, lime and cyan at full saturation; `tryout-g-rc1` the same with two groups, 2500 and
+  25 top 35, the groups red, lime and cyan at full saturation; `tryout-f-rc3` the same with chain 50; `tryout-g-rc1` the same with two groups, 2500 and
   2750 Hz, red and cyan; `tryout-g-rc2` with chain 50, so
   nodes rest and change pitch more often),
   `tryout-d-rc3` (2026-12-12, D as tuned during the show: `tryout-d-rc2` with gain 96, filter 15, chain 50,

@@ -1,0 +1,120 @@
+>> NET R1 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19609 target=R1 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R1 seq=19609 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R1 seq=19609 done parts=1
+
+>> NET R1 PARAM GET behavior.band_range_high_hz
+NET sent seq=19610 target=R1 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R1 seq=19610 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R1 seq=19610 done parts=1
+
+>> NET R2 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19611 target=R2 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R2 seq=19611 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R2 seq=19611 done parts=1
+
+>> NET R2 PARAM GET behavior.band_range_high_hz
+NET sent seq=19612 target=R2 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R2 seq=19612 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R2 seq=19612 done parts=1
+
+>> NET R3 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19613 target=R3 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R3 seq=19613 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R3 seq=19613 done parts=1
+
+>> NET R3 PARAM GET behavior.band_range_high_hz
+NET sent seq=19614 target=R3 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R3 seq=19614 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R3 seq=19614 done parts=1
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19615 target=R4 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R4 seq=19615 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R4 seq=19615 done parts=1
+
+>> NET R4 PARAM GET behavior.band_range_high_hz
+NET sent seq=19616 target=R4 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R4 seq=19616 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R4 seq=19616 done parts=1
+
+>> NET R5 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19617 target=R5 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R5 seq=19617 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R5 seq=19617 done parts=1
+
+>> NET R5 PARAM GET behavior.band_range_high_hz
+NET sent seq=19618 target=R5 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R5 seq=19618 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R5 seq=19618 done parts=1
+
+>> NET R6 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19619 target=R6 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R6 seq=19619 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R6 seq=19619 done parts=1
+
+>> NET R6 PARAM GET behavior.band_range_high_hz
+NET sent seq=19620 target=R6 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R6 seq=19620 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R6 seq=19620 done parts=1
+
+>> NET R7 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19621 target=R7 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R7 seq=19621 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R7 seq=19621 done parts=1
+
+>> NET R7 PARAM GET behavior.band_range_high_hz
+NET sent seq=19622 target=R7 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R7 seq=19622 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R7 seq=19622 done parts=1
+
+>> NET R8 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19623 target=R8 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R8 seq=19623 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R8 seq=19623 done parts=1
+
+>> NET R8 PARAM GET behavior.band_range_high_hz
+NET sent seq=19624 target=R8 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R8 seq=19624 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R8 seq=19624 done parts=1
+
+>> NET R9 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19625 target=R9 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R9 seq=19625 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R9 seq=19625 done parts=1
+
+>> NET R9 PARAM GET behavior.band_range_high_hz
+NET sent seq=19626 target=R9 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R9 seq=19626 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R9 seq=19626 done parts=1
+
+>> NET R10 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19627 target=R10 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R10 seq=19627 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R10 seq=19627 done parts=1
+
+>> NET R10 PARAM GET behavior.band_range_high_hz
+NET sent seq=19628 target=R10 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R10 seq=19628 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R10 seq=19628 done parts=1
+
+>> NET R11 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19629 target=R11 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R11 seq=19629 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R11 seq=19629 done parts=1
+
+>> NET R11 PARAM GET behavior.band_range_high_hz
+NET sent seq=19630 target=R11 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R11 seq=19630 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R11 seq=19630 done parts=1
+
+>> NET R12 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=19631 target=R12 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R12 seq=19631 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R12 seq=19631 done parts=1
+
+>> NET R12 PARAM GET behavior.band_range_high_hz
+NET sent seq=19632 target=R12 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R12 seq=19632 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R12 seq=19632 done parts=1
+

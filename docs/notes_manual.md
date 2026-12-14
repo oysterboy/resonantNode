@@ -606,6 +606,8 @@ last changed first). Edit this line when the room's choice changes.
   `tryout-b-rc1` (2026-12-12, tryout-0-rc1 with every node on 3000 Hz and chain length 150; `tryout-b-rc2` the
   same tuned in the room: chain 30, 20 s of quiet between chains, start chance 25 % reaching 100 % after 5 trains,
   answers within 0.5 s; `tryout-b-rc3` (2026-12-14) with F's idle light, floor 25 top 35),
+  `tryout-h-rc1` (2026-12-14, H: `tryout-b-rc4` with no idle call; then `tryout-h-r12-rc1` to R12 alone, the one node
+  that starts the chains, 20 s after its last call once the field has been quiet 20 s),
   `tryout-c-rc1` (2026-12-12, `tryout-a-rc1` with the fallback's sound, `pretryout_trill-taper-rise`, and its detection rules),
   `tryout-e-rc1` (2026-12-12, `tryout-a-rc1` with no idle call; then `tryout-e-r12-rc1` to R12 alone: the one caller,
   8 s after its last call once the field has been quiet 8 s),

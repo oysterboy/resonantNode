@@ -7,9 +7,10 @@ The bench's radio gateway (esp32dev-gateway, on USB) sends the commands; the nod
   python tools/jingle/jingle.py list
   python tools/jingle/jingle.py show jingle                       # the voices as the nodes will get them
   python tools/jingle/jingle.py play jingle --nodes R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 --dry-run
-  python tools/jingle/jingle.py play jingle --nodes ... --port COM8 [--bpm 130] [--in-ms 3000] [--repeat 2]
+  python tools/jingle/jingle.py play jingle --nodes ... --port COM8 [--bpm 130] [--in-ms 3000] [--repeat 2] [--no-save]
   python tools/jingle/jingle.py play --midi theme.mid --nodes ... --port COM8
   python tools/jingle/jingle.py stop --port COM8
+  python tools/jingle/jingle.py go --port COM8 [--bpm 130] [--in-ms 3000]   # replay what the nodes kept
   python tools/jingle/jingle.py status --nodes ... --port COM8
 
 Voice i goes to node i of --nodes. With fewer nodes than voices the last voices are dropped (the songs put the
@@ -116,7 +117,7 @@ def cmd_play(args):
         lines += commands_for(node, text)
     go = "NET * JINGLE GO in=%d bpm=%d" % (args.in_ms, bpm)
     if args.dry_run or not args.port:
-        for line in lines + [go]:
+        for line in lines + (["NET * JINGLE SAVE"] if args.save else []) + [go]:
             print(line)
         if not args.dry_run:
             print("(no --port: nothing sent)")
@@ -139,6 +140,16 @@ def cmd_play(args):
         print("giving up: %s did not take their voice; nothing started" % ",".join(todo))
         return 1
     print("every voice checked (crc); starting in %.1f s" % (args.in_ms / 1000.0))
+    if args.save:
+        gw.send("NET * JINGLE SAVE")
+        time.sleep(PACE_S)
+        gw.drain(1.0)
+        after = status(gw, [n for n, _ in pairs])
+        unsaved = [n for n, _ in pairs if after.get(n, {}).get("saved") != "1"]
+        if unsaved:
+            print("warning: %s did not keep the voice in NVS (saved=0); it plays now, gone at reboot" % ",".join(unsaved))
+        else:
+            print("every voice saved on its node (survives a reboot; JINGLE GO alone replays it)")
     gw.send(go)
     time.sleep(0.1)
     for line in gw.drain(1.0):
@@ -171,6 +182,15 @@ def cmd_stop(args):
     return 0
 
 
+def cmd_go(args):
+    gw = Gateway(args.port)
+    gw.send("NET * JINGLE GO in=%d bpm=%d" % (args.in_ms, args.bpm))
+    for line in gw.drain(1.0):
+        if line:
+            print(line)
+    return 0
+
+
 def cmd_status(args):
     gw = Gateway(args.port)
     nodes = [n for n in args.nodes.split(",") if n]
@@ -195,10 +215,17 @@ def main():
             p.add_argument("--port", help="the gateway's serial port; without it nothing is sent")
             p.add_argument("--in-ms", type=int, default=3000, help="start this long after the command (default 3000)")
             p.add_argument("--dry-run", action="store_true", help="print the gateway lines, send nothing")
+            p.add_argument("--no-save", dest="save", action="store_false",
+                           help="do not keep the voices in the nodes' NVS (the default keeps them over a reboot)")
         p.set_defaults(fn=fn)
     p = sub.add_parser("stop")
     p.add_argument("--port", required=True)
     p.set_defaults(fn=cmd_stop)
+    p = sub.add_parser("go")
+    p.add_argument("--port", required=True)
+    p.add_argument("--bpm", type=int, required=True, help="the tempo of the stored piece (jingle 130, startrek 76)")
+    p.add_argument("--in-ms", type=int, default=3000)
+    p.set_defaults(fn=cmd_go)
     p = sub.add_parser("status")
     p.add_argument("--port", required=True)
     p.add_argument("--nodes", required=True)

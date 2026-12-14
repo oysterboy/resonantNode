@@ -5,8 +5,10 @@
 #include "../../app/SerialLine.h"
 #include "../../hal/AudioSourceI2S.h"
 #include "../../hal/I2sToneOutput.h"
+#include "../../hal/PixelStrip.h"
 #include "../../net/NetGateway.h"
 #include "../../net/NodeNet.h"
+#include "JingleLight.h"
 #include "Score.h"
 
 /*
@@ -20,14 +22,17 @@ The nodes of the room each play a voice; together they are the polyphony (a node
 Commands, by USB or by radio (net/RemoteCommandPolicy.h allows JINGLE):
   JINGLE LOAD <part> <notes>   part 0 starts a new voice, parts 1, 2, ... append in order (Score.h for the text)
   JINGLE GO [in=<ms>] [bpm=<n>]  start after `in` ms (default 1500) at `bpm` quarter notes per minute (default 120)
+  JINGLE SAVE                  keep this voice over a reboot (NVS namespace "jingle"; JINGLE FORGET erases it)
   JINGLE STOP                  silence at once
   JINGLE STATUS                state, notes, ticks, crc (the sender checks that every part arrived)
   JINGLE TONE <hz> [ms]        one test tone (default 500 ms)
   NET PING, OTA                as on the other modes
 
-Owns: the I2S port and the tone writer, the voice, its clock, the radio's receive side.
+The light (the strip on LIGHT_PIN, when the build has one) pulses in the colour of each note (JingleLight.h).
+
+Owns: the I2S port and the tone writer, the voice and its stored copy, its clock, the light, the radio's receive side.
 Does not: listen (no detection, no mic reads), decide who plays which voice (tools/jingle/jingle.py), keep params
-(the Node's NVS store stays untouched, as in the echo modes).
+(the Node's NVS store "params" stays untouched, as in the echo modes: the voice has its own namespace).
 */
 class JingleApp {
 public:
@@ -37,7 +42,12 @@ public:
     void update();
 
 private:
-    enum class State : uint8_t { Empty, Loaded, Waiting, Playing };
+    enum class State : uint8_t {
+        Empty,
+        Loaded,
+        Waiting,
+        Playing
+    };
 
     void pollUsb();
     void pollNet();
@@ -46,6 +56,10 @@ private:
     void handleLoad(const char* args);
     void handleGo(const char* args);
     void handleTone(const char* args);
+    void saveVoice();
+    void forgetVoice();
+    void loadStoredVoice();
+    void updateLight(uint32_t now);
     void handleOtaCommand(const char* line);
     void stopPlaying(const char* why);
     void applyOutput(uint32_t now);
@@ -70,5 +84,11 @@ private:
     bool _toneOn = false;
     uint8_t _toneMidi = 0;
     bool _testTone = false;
+    // The voice kept in NVS: its checksum, valid once a save or a boot load has read it.
+    bool _savedValid = false;
+    uint16_t _savedCrc = 0;
+    PixelStrip _light;
+    uint32_t _lightLastMs = 0;
+    uint32_t _noteOnMs = 0;  // when the sounding note began, for the light
     uint32_t _testToneOffMs = 0;
 };

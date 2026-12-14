@@ -1,6 +1,7 @@
 #include "JingleApp.h"
 
 #include <Arduino.h>
+#include <Preferences.h>
 #include <string.h>
 
 #include "../../app/BoardConfig.h"
@@ -23,6 +24,8 @@ constexpr uint32_t kDefaultBpm = 120;
 constexpr uint32_t kMinBpm = 30;
 constexpr uint32_t kMaxBpm = 300;
 constexpr uint32_t kMaxTestToneMs = 5000;
+constexpr const char* kNvsNamespace = "jingle";  // not the Node's "params": a board keeps its Node saves
+constexpr const char* kNvsKey = "voice";
 
 // The value of `key` as a whole number among the tokens of `args`; false when the key is absent or not a number.
 bool numberArg(const char* args, const char* key, uint32_t& out) {
@@ -47,13 +50,20 @@ void JingleApp::begin() {
     _toneOutput.begin();
     const bool netUp = _net.begin();
     _netGateway.begin();
+    const bool lightUp = LIGHT_PIN >= 0 && _light.begin(LIGHT_PIN, LIGHT_PIXELS, LIGHT_MAX_MA);
+    loadStoredVoice();
     serialOut().print("JINGLE boot node=");
     serialOut().print(_nodeName);
+    serialOut().print(" stored_notes=");
+    serialOut().print(static_cast<unsigned long>(_savedValid ? _score.size() : 0));
+    serialOut().print(" light=");
+    serialOut().print(lightUp ? 1 : 0);
     serialOut().print(" net_started=");
     serialOut().print(netUp ? 1 : 0);
     serialOut().print(" channel=");
     serialOut().println(NET_CHANNEL);
-    serialOut().println("JINGLE CMD: LOAD <part> <notes> / GO [in=ms] [bpm=n] / STOP / STATUS / TONE <hz> [ms]");
+    serialOut().println(
+        "JINGLE CMD: LOAD <part> <notes> / SAVE / FORGET / GO [in=ms] [bpm=n] / STOP / STATUS / TONE <hz> [ms]");
 }
 
 void JingleApp::update() {
@@ -61,6 +71,7 @@ void JingleApp::update() {
     pollNet();
     const uint32_t now = timebase::nowMs();
     applyOutput(now);
+    updateLight(now);
     ota::confirmRunningImage(serialOut(), _net.started());
 }
 
@@ -118,6 +129,10 @@ void JingleApp::handleJingle(const char* line) {
         handleLoad(text_parse::rest(args, "LOAD"));
     } else if (startsWithWordIgnoreCase(args, "GO")) {
         handleGo(text_parse::rest(args, "GO"));
+    } else if (equalsIgnoreCase(args, "SAVE")) {
+        saveVoice();
+    } else if (equalsIgnoreCase(args, "FORGET")) {
+        forgetVoice();
     } else if (equalsIgnoreCase(args, "STOP")) {
         stopPlaying("stop");
     } else if (equalsIgnoreCase(args, "STATUS") || *args == '\0') {
@@ -125,7 +140,7 @@ void JingleApp::handleJingle(const char* line) {
     } else if (startsWithWordIgnoreCase(args, "TONE")) {
         handleTone(text_parse::rest(args, "TONE"));
     } else {
-        serialOut().println("JINGLE ERR unknown_command (LOAD / GO / STOP / STATUS / TONE)");
+        serialOut().println("JINGLE ERR unknown_command (LOAD / SAVE / FORGET / GO / STOP / STATUS / TONE)");
     }
 }
 
@@ -186,8 +201,8 @@ void JingleApp::handleGo(const char* args) {
     uint32_t inMs = kDefaultGoDelayMs;
     uint32_t bpm = kDefaultBpm;
     if ((strstr(args, "in=") != nullptr && !numberArg(args, "in=", inMs)) ||
-        (strstr(args, "bpm=") != nullptr && !numberArg(args, "bpm=", bpm)) || inMs > kMaxGoDelayMs ||
-        bpm < kMinBpm || bpm > kMaxBpm) {
+        (strstr(args, "bpm=") != nullptr && !numberArg(args, "bpm=", bpm)) || inMs > kMaxGoDelayMs || bpm < kMinBpm ||
+        bpm > kMaxBpm) {
         serialOut().println("JINGLE ERR go_args (in=0..60000 bpm=30..300)");
         return;
     }
@@ -271,6 +286,9 @@ void JingleApp::applyOutput(uint32_t now) {
     const bool sounding = running && _player.sounding();
     if (sounding) {
         if (!_toneOn || _player.midi() != _toneMidi) {
+            if (_player.midi() != _toneMidi || !_toneOn) {
+                _noteOnMs = now;
+            }
             if (_player.midi() != _toneMidi) {
                 ++_noteCount;
             }
@@ -324,6 +342,8 @@ void JingleApp::printStatus() {
     serialOut().print(_score.totalTicks());
     serialOut().print(" crc=");
     serialOut().print(_score.checksum(), HEX);
+    serialOut().print(" saved=");
+    serialOut().print(_savedValid && _score.size() > 0 && _savedCrc == _score.checksum() ? 1 : 0);
     serialOut().print(" next_part=");
     serialOut().print(_nextPart);
     serialOut().print(" bpm=");
@@ -366,4 +386,71 @@ void JingleApp::handleOtaCommand(const char* line) {
     if (_net.started()) {
         _net.restoreChannel();
     }
+}
+
+// JINGLE SAVE: the voice in NVS, so it survives a reboot or a power cycle. Not while it plays: a flash write can stall
+// the loop for a few ms, and the writer task must not hear it.
+void JingleApp::saveVoice() {
+    if (_score.size() == 0 || _nextPart < 0) {
+        serialOut().println("JINGLE ERR save_no_voice (JINGLE LOAD first)");
+        return;
+    }
+    if (_player.running() || _testTone) {
+        serialOut().println("JINGLE ERR save_busy (JINGLE STOP first)");
+        return;
+    }
+    uint8_t bytes[jingle::kMaxNotes * jingle::Score::kBytesPerNote];
+    const size_t n = _score.toBytes(bytes, sizeof(bytes));
+    Preferences prefs;
+    const bool ok = n > 0 && prefs.begin(kNvsNamespace, false) && prefs.putBytes(kNvsKey, bytes, n) == n;
+    prefs.end();
+    if (!ok) {
+        serialOut().println("JINGLE ERR save_failed (NVS)");
+        return;
+    }
+    _savedValid = true;
+    _savedCrc = _score.checksum();
+    serialOut().print("JINGLE saved notes=");
+    serialOut().print(static_cast<unsigned long>(_score.size()));
+    serialOut().print(" crc=");
+    serialOut().println(_savedCrc, HEX);
+}
+
+void JingleApp::forgetVoice() {
+    Preferences prefs;
+    if (prefs.begin(kNvsNamespace, false)) {
+        prefs.remove(kNvsKey);
+    }
+    prefs.end();
+    _savedValid = false;
+    serialOut().println("JINGLE forgot the stored voice (the one in memory stays until reboot)");
+}
+
+// At boot: the stored voice, if any, is the loaded one. A new JINGLE LOAD part 0 replaces it.
+void JingleApp::loadStoredVoice() {
+    Preferences prefs;
+    if (!prefs.begin(kNvsNamespace, false)) {
+        return;
+    }
+    uint8_t bytes[jingle::kMaxNotes * jingle::Score::kBytesPerNote];
+    const size_t len = prefs.isKey(kNvsKey) ? prefs.getBytes(kNvsKey, bytes, sizeof(bytes)) : 0;
+    prefs.end();
+    if (len > 0 && _score.fromBytes(bytes, len)) {
+        _nextPart = 0;
+        _savedValid = true;
+        _savedCrc = _score.checksum();
+    } else {
+        _score.clear();
+    }
+}
+
+// The light, 50 frames a second (the driver sends nothing when a frame equals the last).
+void JingleApp::updateLight(uint32_t now) {
+    if (!_light.ready() || now - _lightLastMs < 20UL) {
+        return;
+    }
+    _lightLastMs = now;
+    const bool playing = _player.running() && !_player.waiting(now);
+    const jingle::LightHsb c = jingle::lightFrame(playing, _toneOn && !_testTone, _toneMidi, now - _noteOnMs);
+    _light.showHsb(c.hueDeg, c.sat, c.bright);
 }

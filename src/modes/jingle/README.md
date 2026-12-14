@@ -50,9 +50,26 @@ Bells the tune hops from node to node a bar at a time (voices 1 to 4).
 (a node plays one tone), the voices are ordered highest first so the melody is kept and the bass dropped first,
 tempo from the file, notes quantized to sixteenths (a triplet feel is lost). Percussion is skipped.
 
-Node commands, by USB or radio: `JINGLE LOAD <part> <notes>`, `JINGLE GO [in=ms] [bpm=n]`, `JINGLE STOP`,
-`JINGLE STATUS`, `JINGLE TONE <hz> [ms]` (a test tone). A lost part is detected (parts must arrive in order) and
+Node commands, by USB or radio: `JINGLE LOAD <part> <notes>`, `JINGLE SAVE`, `JINGLE FORGET`,
+`JINGLE GO [in=ms] [bpm=n]`, `JINGLE STOP`, `JINGLE STATUS`, `JINGLE TONE <hz> [ms]` (a test tone). A lost part is detected (parts must arrive in order) and
 the status `crc=` shows what a node really holds.
+
+## Saved on the node
+
+`play` ends by sending `JINGLE SAVE` (turn it off with `--no-save`), and each node then keeps its voice in its own NVS
+namespace `jingle` (the Node's `params` and its saved values are not touched). After a reboot or a power cycle the
+node boots with the voice loaded (`JINGLE boot ... stored_notes=N`; `JINGLE STATUS` shows `saved=1`), so the room
+can replay without loading: `python tools/jingle/jingle.py go --port COM8 --bpm 130`. The tempo is not stored; GO
+carries it. A new `JINGLE LOAD 0 ...` replaces the stored voice in memory, and `JINGLE SAVE` replaces the stored copy;
+`JINGLE FORGET` erases it. SAVE refuses while a voice plays (a flash write can stall the loop).
+
+## The light
+
+The strip on the board's light pin (when the build has one; `light=1` in the boot line) pulses with the notes:
+each note in the colour of its pitch class (C red, E green, G blue-green ..., the same colour in every octave) at full
+brightness, settling to a third while it is held; a rest or the gap between notes is almost dark, and an idle node
+glows warm as in the echo modes. The nodes flash together because they sound together. Colours and levels are
+constants in `JingleLight.h` (host-tested in `test/test_jingle_light`).
 
 ## Adding a piece
 
@@ -72,8 +89,9 @@ and the tempo, and put it in `SONGS`. `python tools/jingle/test_jingle.py` check
 
 ## Checks, and what they do not show
 
-Host: `pio test -e native-test-behavior` (`test_jingle_score`: pitches, the text, the clock, the millisecond wrap)
+Host: `pio test -e native-test-behavior` (`test_jingle_score`: pitches, the text, the clock, the millisecond wrap, the
+stored bytes; `test_jingle_light`)
 and `python tools/jingle/test_jingle.py`. CI compiles the three envs. **Nothing here has run on a board:** the
-sync, the 8 ms block timing and how twelve small speakers sound together are open until the first bench run.
+sync, NVS saving, the light, the 8 ms block timing and how twelve small speakers sound together are open until the first bench run.
 Suggested first run: one node (`JINGLE TONE 440`, then a single voice by USB), then two with a scope or a phone
 recording to see the offset of the starts, then the room.

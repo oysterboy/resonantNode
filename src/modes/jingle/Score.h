@@ -119,6 +119,43 @@ public:
         return true;
     }
 
+    // The voice as bytes for storage (JINGLE SAVE): midi, ticks low, ticks high per note. Returns the length, 0 when
+    // `capacity` is too small.
+    static constexpr size_t kBytesPerNote = 3;
+    size_t toBytes(uint8_t* out, size_t capacity) const {
+        if (capacity < _count * kBytesPerNote) {
+            return 0;
+        }
+        for (size_t i = 0; i < _count; ++i) {
+            out[i * kBytesPerNote] = _notes[i].midi;
+            out[i * kBytesPerNote + 1] = static_cast<uint8_t>(_notes[i].ticks & 0xFF);
+            out[i * kBytesPerNote + 2] = static_cast<uint8_t>(_notes[i].ticks >> 8);
+        }
+        return _count * kBytesPerNote;
+    }
+    // Replaces the voice by stored bytes. All or nothing: anything a typed voice could not hold (a pitch outside the
+    // range, ticks 0 or above kMaxNoteTicks, a cut-off note, too many notes) refuses the lot and clears the score.
+    bool fromBytes(const uint8_t* in, size_t len) {
+        clear();
+        if (in == nullptr || len % kBytesPerNote != 0 || len / kBytesPerNote > kMaxNotes) {
+            return false;
+        }
+        for (size_t i = 0; i < len / kBytesPerNote; ++i) {
+            const uint8_t midi = in[i * kBytesPerNote];
+            const uint16_t ticks = static_cast<uint16_t>(in[i * kBytesPerNote + 1] | (in[i * kBytesPerNote + 2] << 8));
+            if ((midi != 0 && (midi < kMinMidi || midi > kMaxMidi)) || ticks == 0 || ticks > kMaxNoteTicks) {
+                clear();
+                return false;
+            }
+            _notes[_count].midi = midi;
+            _notes[_count].ticks = ticks;
+            ++_count;
+            _totalTicks += ticks;
+            _lastTicks = ticks;
+        }
+        return true;
+    }
+
     size_t size() const { return _count; }
     uint32_t totalTicks() const { return _totalTicks; }
     const Note& at(size_t i) const { return _notes[i]; }

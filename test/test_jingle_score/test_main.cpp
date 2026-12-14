@@ -201,6 +201,35 @@ void test_an_empty_score_does_not_run() {
     TEST_ASSERT_FALSE(p.update(10));
 }
 
+void test_a_voice_survives_its_bytes() {
+    Score a, b;
+    a.append("c4:4 r:3 f#5:16 e7:1");
+    uint8_t bytes[jingle::kMaxNotes * Score::kBytesPerNote];
+    const size_t n = a.toBytes(bytes, sizeof(bytes));
+    TEST_ASSERT_EQUAL_size_t(4 * Score::kBytesPerNote, n);
+    TEST_ASSERT_TRUE(b.fromBytes(bytes, n));
+    TEST_ASSERT_EQUAL_size_t(a.size(), b.size());
+    TEST_ASSERT_EQUAL_UINT32(a.totalTicks(), b.totalTicks());
+    TEST_ASSERT_EQUAL_UINT16(a.checksum(), b.checksum());
+    TEST_ASSERT_EQUAL_size_t(0, a.toBytes(bytes, 3));  // too small
+}
+
+void test_damaged_stored_bytes_are_refused_whole() {
+    Score s;
+    s.append("c4");
+    const uint8_t cutOff[] = {60, 4};                       // a note short of its last byte
+    const uint8_t badPitch[] = {60, 4, 0, 200, 4, 0};      // 200 is no pitch
+    const uint8_t zeroTicks[] = {60, 0, 0};
+    const uint8_t tooLong[] = {60, 0x01, 0x02};             // 513 ticks
+    TEST_ASSERT_FALSE(s.fromBytes(cutOff, sizeof(cutOff)));
+    TEST_ASSERT_EQUAL_size_t(0, s.size());
+    TEST_ASSERT_FALSE(s.fromBytes(badPitch, sizeof(badPitch)));
+    TEST_ASSERT_EQUAL_size_t(0, s.size());
+    TEST_ASSERT_FALSE(s.fromBytes(zeroTicks, sizeof(zeroTicks)));
+    TEST_ASSERT_FALSE(s.fromBytes(tooLong, sizeof(tooLong)));
+    TEST_ASSERT_EQUAL_UINT32(0, s.totalTicks());
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(test_pitches_are_equal_temperament);
@@ -217,5 +246,7 @@ int main() {
     RUN_TEST(test_the_clock_survives_the_millisecond_wrap);
     RUN_TEST(test_a_short_note_keeps_half_its_length);
     RUN_TEST(test_an_empty_score_does_not_run);
+    RUN_TEST(test_a_voice_survives_its_bytes);
+    RUN_TEST(test_damaged_stored_bytes_are_refused_whole);
     return UNITY_END();
 }

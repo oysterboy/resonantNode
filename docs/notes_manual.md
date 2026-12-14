@@ -596,8 +596,8 @@ last changed first). Edit this line when the room's choice changes.
 - In play: `trill-taper-glide-grain15` (stored on the tryout nodes), `tryout-0-rc1` (the room's stored state, the base of a, b, c; tryout_chirp_rc2 until 2026-12-12)
   2026-12-11: `tryout_chirp_rc1` with the range 1850-3150 Hz and a darker idle light: floor 15, idle top 25,
   dip 5), `tryout-a-rc1` (2026-12-12, tryout-0-rc1 with the field split: listening 750 Hz each side, answers only within the
-  own 250 Hz slot, the idle call only after 30 s without a heard train; `answer_reach_hz` is not in the older presets,
-  so go back with `PARAM LOAD`; `tryout-a-rc2` the same tuned in the room: idle call 20 +- 5 s after 20 s of quiet,
+  own 250 Hz slot, the idle call only after 30 s without a heard train; `tryout-0-rc1` and `tryout-b-rc1` set
+  `answer_reach_hz` 0 since 2026-12-14, so they undo it; other older presets do not: go back with `PARAM LOAD`; `tryout-a-rc2` the same tuned in the room: idle call 20 +- 5 s after 20 s of quiet,
   chain length 250), `tryout-b-rc1` (2026-12-12, tryout-0-rc1 with every node on 3000 Hz and chain length 150; `tryout-b-rc2` the
   same tuned in the room: chain 30, 20 s of quiet between chains, start chance 25 % reaching 100 % after 5 trains,
   answers within 0.5 s),

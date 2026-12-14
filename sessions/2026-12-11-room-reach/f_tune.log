@@ -1,0 +1,720 @@
+>> NET R1 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17102 target=R1 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R1 seq=17102 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R1 seq=17102 done parts=1
+
+>> NET R1 PARAM GET behavior.band_range_high_hz
+NET sent seq=17103 target=R1 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R1 seq=17103 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R1 seq=17103 done parts=1
+
+>> NET R1 PARAM SET light.idle_top_pct 35
+NET sent seq=17104 target=R1 text=PARAM SET light.idle_top_pct 35
+NET reply from=R1 seq=17104 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R1 seq=17104 done parts=1
+
+>> NET R1 PARAM GET light.idle_top_pct
+NET sent seq=17105 target=R1 text=PARAM GET light.idle_top_pct
+NET reply from=R1 seq=17105 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R1 seq=17105 done parts=1
+
+>> NET R1 PARAM SET light.floor_pct 25
+NET sent seq=17106 target=R1 text=PARAM SET light.floor_pct 25
+NET reply from=R1 seq=17106 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R1 seq=17106 done parts=1
+
+>> NET R1 PARAM GET light.floor_pct
+NET sent seq=17107 target=R1 text=PARAM GET light.floor_pct
+NET reply from=R1 seq=17107 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R1 seq=17107 done parts=1
+
+>> NET R1 PARAM SET light.hue_low 0
+NET sent seq=17108 target=R1 text=PARAM SET light.hue_low 0
+NET reply from=R1 seq=17108 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R1 seq=17108 done parts=1
+
+>> NET R1 PARAM GET light.hue_low
+NET sent seq=17109 target=R1 text=PARAM GET light.hue_low
+NET reply from=R1 seq=17109 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R1 seq=17109 done parts=1
+
+>> NET R1 PARAM SET light.hue_high 180
+NET sent seq=17110 target=R1 text=PARAM SET light.hue_high 180
+NET reply from=R1 seq=17110 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R1 seq=17110 done parts=1
+
+>> NET R1 PARAM GET light.hue_high
+NET sent seq=17111 target=R1 text=PARAM GET light.hue_high
+NET reply from=R1 seq=17111 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R1 seq=17111 done parts=1
+
+>> NET R1 PARAM SET light.sat_pct 100
+NET sent seq=17112 target=R1 text=PARAM SET light.sat_pct 100
+NET reply from=R1 seq=17112 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R1 seq=17112 done parts=1
+
+>> NET R1 PARAM GET light.sat_pct
+NET sent seq=17113 target=R1 text=PARAM GET light.sat_pct
+NET reply from=R1 seq=17113 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R1 seq=17113 done parts=1
+
+>> NET R2 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17114 target=R2 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R2 seq=17114 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R2 seq=17114 done parts=1
+
+>> NET R2 PARAM GET behavior.band_range_high_hz
+NET sent seq=17115 target=R2 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R2 seq=17115 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R2 seq=17115 done parts=1
+
+>> NET R2 PARAM SET light.idle_top_pct 35
+NET sent seq=17116 target=R2 text=PARAM SET light.idle_top_pct 35
+NET reply from=R2 seq=17116 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R2 seq=17116 done parts=1
+
+>> NET R2 PARAM GET light.idle_top_pct
+NET sent seq=17117 target=R2 text=PARAM GET light.idle_top_pct
+NET reply from=R2 seq=17117 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R2 seq=17117 done parts=1
+
+>> NET R2 PARAM SET light.floor_pct 25
+NET sent seq=17118 target=R2 text=PARAM SET light.floor_pct 25
+NET reply from=R2 seq=17118 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R2 seq=17118 done parts=1
+
+>> NET R2 PARAM GET light.floor_pct
+NET sent seq=17119 target=R2 text=PARAM GET light.floor_pct
+NET reply from=R2 seq=17119 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R2 seq=17119 done parts=1
+
+>> NET R2 PARAM SET light.hue_low 0
+NET sent seq=17120 target=R2 text=PARAM SET light.hue_low 0
+NET reply from=R2 seq=17120 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R2 seq=17120 done parts=1
+
+>> NET R2 PARAM GET light.hue_low
+NET sent seq=17121 target=R2 text=PARAM GET light.hue_low
+NET reply from=R2 seq=17121 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R2 seq=17121 done parts=1
+
+>> NET R2 PARAM SET light.hue_high 180
+NET sent seq=17122 target=R2 text=PARAM SET light.hue_high 180
+NET reply from=R2 seq=17122 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R2 seq=17122 done parts=1
+
+>> NET R2 PARAM GET light.hue_high
+NET sent seq=17123 target=R2 text=PARAM GET light.hue_high
+NET reply from=R2 seq=17123 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R2 seq=17123 done parts=1
+
+>> NET R2 PARAM SET light.sat_pct 100
+NET sent seq=17124 target=R2 text=PARAM SET light.sat_pct 100
+NET reply from=R2 seq=17124 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R2 seq=17124 done parts=1
+
+>> NET R2 PARAM GET light.sat_pct
+NET sent seq=17125 target=R2 text=PARAM GET light.sat_pct
+NET reply from=R2 seq=17125 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R2 seq=17125 done parts=1
+
+>> NET R3 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17126 target=R3 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R3 seq=17126 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R3 seq=17126 done parts=1
+
+>> NET R3 PARAM GET behavior.band_range_high_hz
+NET sent seq=17127 target=R3 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R3 seq=17127 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R3 seq=17127 done parts=1
+
+>> NET R3 PARAM SET light.idle_top_pct 35
+NET sent seq=17128 target=R3 text=PARAM SET light.idle_top_pct 35
+NET reply from=R3 seq=17128 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R3 seq=17128 done parts=1
+
+>> NET R3 PARAM GET light.idle_top_pct
+NET sent seq=17129 target=R3 text=PARAM GET light.idle_top_pct
+NET reply from=R3 seq=17129 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R3 seq=17129 done parts=1
+
+>> NET R3 PARAM SET light.floor_pct 25
+NET sent seq=17130 target=R3 text=PARAM SET light.floor_pct 25
+NET reply from=R3 seq=17130 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R3 seq=17130 done parts=1
+
+>> NET R3 PARAM GET light.floor_pct
+NET sent seq=17131 target=R3 text=PARAM GET light.floor_pct
+NET reply from=R3 seq=17131 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R3 seq=17131 done parts=1
+
+>> NET R3 PARAM SET light.hue_low 0
+NET sent seq=17132 target=R3 text=PARAM SET light.hue_low 0
+NET reply from=R3 seq=17132 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R3 seq=17132 done parts=1
+
+>> NET R3 PARAM GET light.hue_low
+NET sent seq=17133 target=R3 text=PARAM GET light.hue_low
+NET reply from=R3 seq=17133 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R3 seq=17133 done parts=1
+
+>> NET R3 PARAM SET light.hue_high 180
+NET sent seq=17134 target=R3 text=PARAM SET light.hue_high 180
+NET reply from=R3 seq=17134 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R3 seq=17134 done parts=1
+
+>> NET R3 PARAM GET light.hue_high
+NET sent seq=17135 target=R3 text=PARAM GET light.hue_high
+NET reply from=R3 seq=17135 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R3 seq=17135 done parts=1
+
+>> NET R3 PARAM SET light.sat_pct 100
+NET sent seq=17136 target=R3 text=PARAM SET light.sat_pct 100
+NET reply from=R3 seq=17136 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R3 seq=17136 done parts=1
+
+>> NET R3 PARAM GET light.sat_pct
+NET sent seq=17137 target=R3 text=PARAM GET light.sat_pct
+NET reply from=R3 seq=17137 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R3 seq=17137 done parts=1
+
+>> NET R4 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17138 target=R4 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R4 seq=17138 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R4 seq=17138 done parts=1
+
+>> NET R4 PARAM GET behavior.band_range_high_hz
+NET sent seq=17139 target=R4 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R4 seq=17139 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R4 seq=17139 done parts=1
+
+>> NET R4 PARAM SET light.idle_top_pct 35
+NET sent seq=17140 target=R4 text=PARAM SET light.idle_top_pct 35
+NET reply from=R4 seq=17140 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R4 seq=17140 done parts=1
+
+>> NET R4 PARAM GET light.idle_top_pct
+NET sent seq=17141 target=R4 text=PARAM GET light.idle_top_pct
+NET reply from=R4 seq=17141 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R4 seq=17141 done parts=1
+
+>> NET R4 PARAM SET light.floor_pct 25
+NET sent seq=17142 target=R4 text=PARAM SET light.floor_pct 25
+NET reply from=R4 seq=17142 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R4 seq=17142 done parts=1
+
+>> NET R4 PARAM GET light.floor_pct
+NET sent seq=17143 target=R4 text=PARAM GET light.floor_pct
+NET reply from=R4 seq=17143 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R4 seq=17143 done parts=1
+
+>> NET R4 PARAM SET light.hue_low 0
+NET sent seq=17144 target=R4 text=PARAM SET light.hue_low 0
+NET reply from=R4 seq=17144 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R4 seq=17144 done parts=1
+
+>> NET R4 PARAM GET light.hue_low
+NET sent seq=17145 target=R4 text=PARAM GET light.hue_low
+NET reply from=R4 seq=17145 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R4 seq=17145 done parts=1
+
+>> NET R4 PARAM SET light.hue_high 180
+NET sent seq=17146 target=R4 text=PARAM SET light.hue_high 180
+NET reply from=R4 seq=17146 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R4 seq=17146 done parts=1
+
+>> NET R4 PARAM GET light.hue_high
+NET sent seq=17147 target=R4 text=PARAM GET light.hue_high
+NET reply from=R4 seq=17147 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R4 seq=17147 done parts=1
+
+>> NET R4 PARAM SET light.sat_pct 100
+NET sent seq=17148 target=R4 text=PARAM SET light.sat_pct 100
+NET reply from=R4 seq=17148 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R4 seq=17148 done parts=1
+
+>> NET R4 PARAM GET light.sat_pct
+NET sent seq=17149 target=R4 text=PARAM GET light.sat_pct
+NET reply from=R4 seq=17149 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R4 seq=17149 done parts=1
+
+>> NET R5 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17150 target=R5 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R5 seq=17150 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R5 seq=17150 done parts=1
+
+>> NET R5 PARAM GET behavior.band_range_high_hz
+NET sent seq=17151 target=R5 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R5 seq=17151 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R5 seq=17151 done parts=1
+
+>> NET R5 PARAM SET light.idle_top_pct 35
+NET sent seq=17152 target=R5 text=PARAM SET light.idle_top_pct 35
+NET reply from=R5 seq=17152 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R5 seq=17152 done parts=1
+
+>> NET R5 PARAM GET light.idle_top_pct
+NET sent seq=17153 target=R5 text=PARAM GET light.idle_top_pct
+NET reply from=R5 seq=17153 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R5 seq=17153 done parts=1
+
+>> NET R5 PARAM SET light.floor_pct 25
+NET sent seq=17154 target=R5 text=PARAM SET light.floor_pct 25
+NET reply from=R5 seq=17154 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R5 seq=17154 done parts=1
+
+>> NET R5 PARAM GET light.floor_pct
+NET sent seq=17155 target=R5 text=PARAM GET light.floor_pct
+NET reply from=R5 seq=17155 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R5 seq=17155 done parts=1
+
+>> NET R5 PARAM SET light.hue_low 0
+NET sent seq=17156 target=R5 text=PARAM SET light.hue_low 0
+NET reply from=R5 seq=17156 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R5 seq=17156 done parts=1
+
+>> NET R5 PARAM GET light.hue_low
+NET sent seq=17157 target=R5 text=PARAM GET light.hue_low
+NET reply from=R5 seq=17157 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R5 seq=17157 done parts=1
+
+>> NET R5 PARAM SET light.hue_high 180
+NET sent seq=17158 target=R5 text=PARAM SET light.hue_high 180
+NET reply from=R5 seq=17158 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R5 seq=17158 done parts=1
+
+>> NET R5 PARAM GET light.hue_high
+NET sent seq=17159 target=R5 text=PARAM GET light.hue_high
+NET reply from=R5 seq=17159 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R5 seq=17159 done parts=1
+
+>> NET R5 PARAM SET light.sat_pct 100
+NET sent seq=17160 target=R5 text=PARAM SET light.sat_pct 100
+NET reply from=R5 seq=17160 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R5 seq=17160 done parts=1
+
+>> NET R5 PARAM GET light.sat_pct
+NET sent seq=17161 target=R5 text=PARAM GET light.sat_pct
+NET reply from=R5 seq=17161 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R5 seq=17161 done parts=1
+
+>> NET R6 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17162 target=R6 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R6 seq=17162 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R6 seq=17162 done parts=1
+
+>> NET R6 PARAM GET behavior.band_range_high_hz
+NET sent seq=17163 target=R6 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R6 seq=17163 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R6 seq=17163 done parts=1
+
+>> NET R6 PARAM SET light.idle_top_pct 35
+NET sent seq=17164 target=R6 text=PARAM SET light.idle_top_pct 35
+NET reply from=R6 seq=17164 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R6 seq=17164 done parts=1
+
+>> NET R6 PARAM GET light.idle_top_pct
+NET sent seq=17165 target=R6 text=PARAM GET light.idle_top_pct
+NET reply from=R6 seq=17165 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R6 seq=17165 done parts=1
+
+>> NET R6 PARAM SET light.floor_pct 25
+NET sent seq=17166 target=R6 text=PARAM SET light.floor_pct 25
+NET reply from=R6 seq=17166 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R6 seq=17166 done parts=1
+
+>> NET R6 PARAM GET light.floor_pct
+NET sent seq=17167 target=R6 text=PARAM GET light.floor_pct
+NET reply from=R6 seq=17167 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R6 seq=17167 done parts=1
+
+>> NET R6 PARAM SET light.hue_low 0
+NET sent seq=17168 target=R6 text=PARAM SET light.hue_low 0
+NET reply from=R6 seq=17168 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R6 seq=17168 done parts=1
+
+>> NET R6 PARAM GET light.hue_low
+NET sent seq=17169 target=R6 text=PARAM GET light.hue_low
+NET reply from=R6 seq=17169 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R6 seq=17169 done parts=1
+
+>> NET R6 PARAM SET light.hue_high 180
+NET sent seq=17170 target=R6 text=PARAM SET light.hue_high 180
+NET reply from=R6 seq=17170 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R6 seq=17170 done parts=1
+
+>> NET R6 PARAM GET light.hue_high
+NET sent seq=17171 target=R6 text=PARAM GET light.hue_high
+NET reply from=R6 seq=17171 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R6 seq=17171 done parts=1
+
+>> NET R6 PARAM SET light.sat_pct 100
+NET sent seq=17172 target=R6 text=PARAM SET light.sat_pct 100
+NET reply from=R6 seq=17172 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R6 seq=17172 done parts=1
+
+>> NET R6 PARAM GET light.sat_pct
+NET sent seq=17173 target=R6 text=PARAM GET light.sat_pct
+NET reply from=R6 seq=17173 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R6 seq=17173 done parts=1
+
+>> NET R7 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17174 target=R7 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R7 seq=17174 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R7 seq=17174 done parts=1
+
+>> NET R7 PARAM GET behavior.band_range_high_hz
+NET sent seq=17175 target=R7 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R7 seq=17175 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R7 seq=17175 done parts=1
+
+>> NET R7 PARAM SET light.idle_top_pct 35
+NET sent seq=17176 target=R7 text=PARAM SET light.idle_top_pct 35
+NET reply from=R7 seq=17176 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R7 seq=17176 done parts=1
+
+>> NET R7 PARAM GET light.idle_top_pct
+NET sent seq=17177 target=R7 text=PARAM GET light.idle_top_pct
+NET reply from=R7 seq=17177 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R7 seq=17177 done parts=1
+
+>> NET R7 PARAM SET light.floor_pct 25
+NET sent seq=17178 target=R7 text=PARAM SET light.floor_pct 25
+NET reply from=R7 seq=17178 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R7 seq=17178 done parts=1
+
+>> NET R7 PARAM GET light.floor_pct
+NET sent seq=17179 target=R7 text=PARAM GET light.floor_pct
+NET reply from=R7 seq=17179 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R7 seq=17179 done parts=1
+
+>> NET R7 PARAM SET light.hue_low 0
+NET sent seq=17180 target=R7 text=PARAM SET light.hue_low 0
+NET reply from=R7 seq=17180 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R7 seq=17180 done parts=1
+
+>> NET R7 PARAM GET light.hue_low
+NET sent seq=17181 target=R7 text=PARAM GET light.hue_low
+NET reply from=R7 seq=17181 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R7 seq=17181 done parts=1
+
+>> NET R7 PARAM SET light.hue_high 180
+NET sent seq=17182 target=R7 text=PARAM SET light.hue_high 180
+NET reply from=R7 seq=17182 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R7 seq=17182 done parts=1
+
+>> NET R7 PARAM GET light.hue_high
+NET sent seq=17183 target=R7 text=PARAM GET light.hue_high
+NET reply from=R7 seq=17183 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R7 seq=17183 done parts=1
+
+>> NET R7 PARAM SET light.sat_pct 100
+NET sent seq=17184 target=R7 text=PARAM SET light.sat_pct 100
+NET reply from=R7 seq=17184 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R7 seq=17184 done parts=1
+
+>> NET R7 PARAM GET light.sat_pct
+NET sent seq=17185 target=R7 text=PARAM GET light.sat_pct
+NET reply from=R7 seq=17185 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R7 seq=17185 done parts=1
+
+>> NET R8 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17186 target=R8 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R8 seq=17186 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R8 seq=17186 done parts=1
+
+>> NET R8 PARAM GET behavior.band_range_high_hz
+NET sent seq=17187 target=R8 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R8 seq=17187 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R8 seq=17187 done parts=1
+
+>> NET R8 PARAM SET light.idle_top_pct 35
+NET sent seq=17188 target=R8 text=PARAM SET light.idle_top_pct 35
+NET reply from=R8 seq=17188 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R8 seq=17188 done parts=1
+
+>> NET R8 PARAM GET light.idle_top_pct
+NET sent seq=17189 target=R8 text=PARAM GET light.idle_top_pct
+NET reply from=R8 seq=17189 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R8 seq=17189 done parts=1
+
+>> NET R8 PARAM SET light.floor_pct 25
+NET sent seq=17190 target=R8 text=PARAM SET light.floor_pct 25
+NET reply from=R8 seq=17190 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R8 seq=17190 done parts=1
+
+>> NET R8 PARAM GET light.floor_pct
+NET sent seq=17191 target=R8 text=PARAM GET light.floor_pct
+NET reply from=R8 seq=17191 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R8 seq=17191 done parts=1
+
+>> NET R8 PARAM SET light.hue_low 0
+NET sent seq=17192 target=R8 text=PARAM SET light.hue_low 0
+NET reply from=R8 seq=17192 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R8 seq=17192 done parts=1
+
+>> NET R8 PARAM GET light.hue_low
+NET sent seq=17193 target=R8 text=PARAM GET light.hue_low
+NET reply from=R8 seq=17193 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R8 seq=17193 done parts=1
+
+>> NET R8 PARAM SET light.hue_high 180
+NET sent seq=17194 target=R8 text=PARAM SET light.hue_high 180
+NET reply from=R8 seq=17194 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R8 seq=17194 done parts=1
+
+>> NET R8 PARAM GET light.hue_high
+NET sent seq=17195 target=R8 text=PARAM GET light.hue_high
+NET reply from=R8 seq=17195 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R8 seq=17195 done parts=1
+
+>> NET R8 PARAM SET light.sat_pct 100
+NET sent seq=17196 target=R8 text=PARAM SET light.sat_pct 100
+NET reply from=R8 seq=17196 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R8 seq=17196 done parts=1
+
+>> NET R8 PARAM GET light.sat_pct
+NET sent seq=17197 target=R8 text=PARAM GET light.sat_pct
+NET reply from=R8 seq=17197 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R8 seq=17197 done parts=1
+
+>> NET R9 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17198 target=R9 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R9 seq=17198 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R9 seq=17198 done parts=1
+
+>> NET R9 PARAM GET behavior.band_range_high_hz
+NET sent seq=17199 target=R9 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R9 seq=17199 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R9 seq=17199 done parts=1
+
+>> NET R9 PARAM SET light.idle_top_pct 35
+NET sent seq=17200 target=R9 text=PARAM SET light.idle_top_pct 35
+NET reply from=R9 seq=17200 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R9 seq=17200 done parts=1
+
+>> NET R9 PARAM GET light.idle_top_pct
+NET sent seq=17201 target=R9 text=PARAM GET light.idle_top_pct
+NET reply from=R9 seq=17201 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R9 seq=17201 done parts=1
+
+>> NET R9 PARAM SET light.floor_pct 25
+NET sent seq=17202 target=R9 text=PARAM SET light.floor_pct 25
+NET reply from=R9 seq=17202 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R9 seq=17202 done parts=1
+
+>> NET R9 PARAM GET light.floor_pct
+NET sent seq=17203 target=R9 text=PARAM GET light.floor_pct
+NET reply from=R9 seq=17203 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R9 seq=17203 done parts=1
+
+>> NET R9 PARAM SET light.hue_low 0
+NET sent seq=17204 target=R9 text=PARAM SET light.hue_low 0
+NET reply from=R9 seq=17204 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R9 seq=17204 done parts=1
+
+>> NET R9 PARAM GET light.hue_low
+NET sent seq=17205 target=R9 text=PARAM GET light.hue_low
+NET reply from=R9 seq=17205 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R9 seq=17205 done parts=1
+
+>> NET R9 PARAM SET light.hue_high 180
+NET sent seq=17206 target=R9 text=PARAM SET light.hue_high 180
+NET reply from=R9 seq=17206 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R9 seq=17206 done parts=1
+
+>> NET R9 PARAM GET light.hue_high
+NET sent seq=17207 target=R9 text=PARAM GET light.hue_high
+NET reply from=R9 seq=17207 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R9 seq=17207 done parts=1
+
+>> NET R9 PARAM SET light.sat_pct 100
+NET sent seq=17208 target=R9 text=PARAM SET light.sat_pct 100
+NET reply from=R9 seq=17208 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R9 seq=17208 done parts=1
+
+>> NET R9 PARAM GET light.sat_pct
+NET sent seq=17209 target=R9 text=PARAM GET light.sat_pct
+NET reply from=R9 seq=17209 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R9 seq=17209 done parts=1
+
+>> NET R10 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17210 target=R10 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R10 seq=17210 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R10 seq=17210 done parts=1
+
+>> NET R10 PARAM GET behavior.band_range_high_hz
+NET sent seq=17211 target=R10 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R10 seq=17211 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R10 seq=17211 done parts=1
+
+>> NET R10 PARAM SET light.idle_top_pct 35
+NET sent seq=17212 target=R10 text=PARAM SET light.idle_top_pct 35
+NET reply from=R10 seq=17212 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R10 seq=17212 done parts=1
+
+>> NET R10 PARAM GET light.idle_top_pct
+NET sent seq=17213 target=R10 text=PARAM GET light.idle_top_pct
+NET reply from=R10 seq=17213 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R10 seq=17213 done parts=1
+
+>> NET R10 PARAM SET light.floor_pct 25
+NET sent seq=17214 target=R10 text=PARAM SET light.floor_pct 25
+NET reply from=R10 seq=17214 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R10 seq=17214 done parts=1
+
+>> NET R10 PARAM GET light.floor_pct
+NET sent seq=17215 target=R10 text=PARAM GET light.floor_pct
+NET reply from=R10 seq=17215 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R10 seq=17215 done parts=1
+
+>> NET R10 PARAM SET light.hue_low 0
+NET sent seq=17216 target=R10 text=PARAM SET light.hue_low 0
+NET reply from=R10 seq=17216 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R10 seq=17216 done parts=1
+
+>> NET R10 PARAM GET light.hue_low
+NET sent seq=17217 target=R10 text=PARAM GET light.hue_low
+NET reply from=R10 seq=17217 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R10 seq=17217 done parts=1
+
+>> NET R10 PARAM SET light.hue_high 180
+NET sent seq=17218 target=R10 text=PARAM SET light.hue_high 180
+NET reply from=R10 seq=17218 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R10 seq=17218 done parts=1
+
+>> NET R10 PARAM GET light.hue_high
+NET sent seq=17219 target=R10 text=PARAM GET light.hue_high
+NET reply from=R10 seq=17219 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R10 seq=17219 done parts=1
+
+>> NET R10 PARAM SET light.sat_pct 100
+NET sent seq=17220 target=R10 text=PARAM SET light.sat_pct 100
+NET reply from=R10 seq=17220 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R10 seq=17220 done parts=1
+
+>> NET R10 PARAM GET light.sat_pct
+NET sent seq=17221 target=R10 text=PARAM GET light.sat_pct
+NET reply from=R10 seq=17221 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R10 seq=17221 done parts=1
+
+>> NET R11 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17222 target=R11 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R11 seq=17222 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R11 seq=17222 done parts=1
+
+>> NET R11 PARAM GET behavior.band_range_high_hz
+NET sent seq=17223 target=R11 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R11 seq=17223 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R11 seq=17223 done parts=1
+
+>> NET R11 PARAM SET light.idle_top_pct 35
+NET sent seq=17224 target=R11 text=PARAM SET light.idle_top_pct 35
+NET reply from=R11 seq=17224 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R11 seq=17224 done parts=1
+
+>> NET R11 PARAM GET light.idle_top_pct
+NET sent seq=17225 target=R11 text=PARAM GET light.idle_top_pct
+NET reply from=R11 seq=17225 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R11 seq=17225 done parts=1
+
+>> NET R11 PARAM SET light.floor_pct 25
+NET sent seq=17226 target=R11 text=PARAM SET light.floor_pct 25
+NET reply from=R11 seq=17226 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R11 seq=17226 done parts=1
+
+>> NET R11 PARAM GET light.floor_pct
+NET sent seq=17227 target=R11 text=PARAM GET light.floor_pct
+NET reply from=R11 seq=17227 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R11 seq=17227 done parts=1
+
+>> NET R11 PARAM SET light.hue_low 0
+NET sent seq=17228 target=R11 text=PARAM SET light.hue_low 0
+NET reply from=R11 seq=17228 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R11 seq=17228 done parts=1
+
+>> NET R11 PARAM GET light.hue_low
+NET sent seq=17229 target=R11 text=PARAM GET light.hue_low
+NET reply from=R11 seq=17229 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R11 seq=17229 done parts=1
+
+>> NET R11 PARAM SET light.hue_high 180
+NET sent seq=17230 target=R11 text=PARAM SET light.hue_high 180
+NET reply from=R11 seq=17230 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R11 seq=17230 done parts=1
+
+>> NET R11 PARAM GET light.hue_high
+NET sent seq=17231 target=R11 text=PARAM GET light.hue_high
+NET reply from=R11 seq=17231 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R11 seq=17231 done parts=1
+
+>> NET R11 PARAM SET light.sat_pct 100
+NET sent seq=17232 target=R11 text=PARAM SET light.sat_pct 100
+NET reply from=R11 seq=17232 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R11 seq=17232 done parts=1
+
+>> NET R11 PARAM GET light.sat_pct
+NET sent seq=17233 target=R11 text=PARAM GET light.sat_pct
+NET reply from=R11 seq=17233 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R11 seq=17233 done parts=1
+
+>> NET R12 PARAM SET behavior.band_range_high_hz 3000
+NET sent seq=17234 target=R12 text=PARAM SET behavior.band_range_high_hz 3000
+NET reply from=R12 seq=17234 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+NET reply from=R12 seq=17234 done parts=1
+
+>> NET R12 PARAM GET behavior.band_range_high_hz
+NET sent seq=17235 target=R12 text=PARAM GET behavior.band_range_high_hz
+NET reply from=R12 seq=17235 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+NET reply from=R12 seq=17235 done parts=1
+
+>> NET R12 PARAM SET light.idle_top_pct 35
+NET sent seq=17236 target=R12 text=PARAM SET light.idle_top_pct 35
+NET reply from=R12 seq=17236 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=35 status=ok
+NET reply from=R12 seq=17236 done parts=1
+
+>> NET R12 PARAM GET light.idle_top_pct
+NET sent seq=17237 target=R12 text=PARAM GET light.idle_top_pct
+NET reply from=R12 seq=17237 part=0 PARAM GET path=light.idle_top_pct module=light value=35
+NET reply from=R12 seq=17237 done parts=1
+
+>> NET R12 PARAM SET light.floor_pct 25
+NET sent seq=17238 target=R12 text=PARAM SET light.floor_pct 25
+NET reply from=R12 seq=17238 part=0 PARAM SET path=light.floor_pct module=light old=15 new=25 status=ok
+NET reply from=R12 seq=17238 done parts=1
+
+>> NET R12 PARAM GET light.floor_pct
+NET sent seq=17239 target=R12 text=PARAM GET light.floor_pct
+NET reply from=R12 seq=17239 part=0 PARAM GET path=light.floor_pct module=light value=25
+NET reply from=R12 seq=17239 done parts=1
+
+>> NET R12 PARAM SET light.hue_low 0
+NET sent seq=17240 target=R12 text=PARAM SET light.hue_low 0
+NET reply from=R12 seq=17240 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+NET reply from=R12 seq=17240 done parts=1
+
+>> NET R12 PARAM GET light.hue_low
+NET sent seq=17241 target=R12 text=PARAM GET light.hue_low
+NET reply from=R12 seq=17241 part=0 PARAM GET path=light.hue_low module=light value=0
+NET reply from=R12 seq=17241 done parts=1
+
+>> NET R12 PARAM SET light.hue_high 180
+NET sent seq=17242 target=R12 text=PARAM SET light.hue_high 180
+NET reply from=R12 seq=17242 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+NET reply from=R12 seq=17242 done parts=1
+
+>> NET R12 PARAM GET light.hue_high
+NET sent seq=17243 target=R12 text=PARAM GET light.hue_high
+NET reply from=R12 seq=17243 part=0 PARAM GET path=light.hue_high module=light value=180
+NET reply from=R12 seq=17243 done parts=1
+
+>> NET R12 PARAM SET light.sat_pct 100
+NET sent seq=17244 target=R12 text=PARAM SET light.sat_pct 100
+NET reply from=R12 seq=17244 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+NET reply from=R12 seq=17244 done parts=1
+
+>> NET R12 PARAM GET light.sat_pct
+NET sent seq=17245 target=R12 text=PARAM GET light.sat_pct
+NET reply from=R12 seq=17245 part=0 PARAM GET path=light.sat_pct module=light value=100
+NET reply from=R12 seq=17245 done parts=1
+

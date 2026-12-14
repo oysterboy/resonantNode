@@ -183,3 +183,5 @@ Mute and unmute again for filming, then tryout-b-rc3 sent whole (`preset_b3_appl
 Muted, then tryout-a-rc3 sent whole (`preset_a3_apply.log`): three lost replies, all three values had arrived; range 1850-3150, chain 250, sat 100 read back on every node, still silent (`preset_a3_check.log`). Live only.
 
 Owner on B rc3 (2026-12-14): the light colour is "not as before". The colour settings equal Saturday's B (one pitch, so hue_low 20 at sat 80); only the idle floor / top went 15 / 25 -> 25 / 35. Likely the LED's orange shifting toward yellow when brighter. Open: lower B's hue (e.g. 10) or its floor if it should look as on Saturday.
+
+A rc3 light by eye (2026-12-14): muted, light.floor_pct 25 -> 30 and idle_top_pct 35 -> 33 on all twelve (`a_light.log`), the owner: floor up, top a bit lower. Live only.

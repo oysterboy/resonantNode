@@ -607,7 +607,8 @@ last changed first). Edit this line when the room's choice changes.
   `tryout-e-rc1` (2026-12-12, `tryout-a-rc1` with no idle call; then `tryout-e-r12-rc1` to R12 alone: the one caller,
   8 s after its last call once the field has been quiet 8 s),
   `tryout-f-rc1` (2026-12-14, F: `tryout-a-rc2` on two pitches only, 2500 and 2750 Hz, for a clearer picture of
-  the groups; `tryout-f3-rc1` the same on three, 2500-3000),
+  the groups; `tryout-f3-rc1` the same on three, 2500-3000; `tryout-f-rc2` F3 tuned in the room: idle light floor
+  25 top 35, the groups red, lime and cyan at full saturation),
   `tryout-d-rc3` (2026-12-12, D as tuned during the show: `tryout-d-rc2` with gain 96, filter 15, chain 50,
   answer after 1200 ms plus up to 500 ms; stored on R1-R12 since 2026-12-14),
   `tryout-d-rc2` (2026-12-12, D: the echo room tuned with all twelve on the echo image: filter 20, clip 120 ms

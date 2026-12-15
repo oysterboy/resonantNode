@@ -224,3 +224,7 @@ Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radi
   R4 second trumpet; R7 R6 R11 horns and a trombone; R9 R10 R12 trombone and low strings. `play` gave up on R12 three
   times (a part lost each time at the 0.25 s pace); loaded by hand 0.8-1.5 s apart, all twelve saved and started
   (`starwars_play_layout.log`, `starwars_layout_go.log`).
+- Star Wars b: timpani in place of the second trombone, the drum track as a tick line in place of the keyboard line
+  (`swlanes.py`, lanes 8.0 8.1 6.0 4.1 4.0 3.0 3.1 5.0 9.0 9.1 11.0 D.0). Ticks on R12, timpani on R10, low strings R9
+  R11, the rest as before. Loaded 0.9 s apart: all 29 parts first time, R12 too. Saved and started on all twelve
+  (`starwars_b_go.log`).

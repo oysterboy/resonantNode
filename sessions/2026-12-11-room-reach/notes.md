@@ -212,3 +212,7 @@ Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radi
 - After a power cycle (`r12_jingle_3.log`): `state=loaded notes=3 crc=B428 saved=1`, same build (no rollback);
   GO replays without LOAD. The NVS save holds.
 - Not judged here: sound and light by ear and eye (owner), sync between two nodes.
+- 2026-12-15 13:20: R1-R10 to the jingle image by radio, 35-40 s each (`all_jingle_ota.log`); R11 never fetched the
+  image (200 s timeout), stays on the Node image 38b6853f. Owner's note: "R11 is perp" (unclear).
+- `jingle.py play jingle --nodes R1..R10,R12 --bpm 120` (`jingle_play_120.log`): every voice loaded and crc-checked,
+  saved, GO in=3000 answered by all eleven (length 32 s). R12 got voice 11 (sleigh bells); voice 12 dropped.

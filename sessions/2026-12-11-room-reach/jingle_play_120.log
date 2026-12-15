@@ -1,0 +1,38 @@
+note: 12 voices, 11 nodes: dropping 'sleigh bells, the 'a'' and the voices after it
+Jingle Bells, polyphonic: the tune goes round the room: 12 voices on 11 nodes, 120 bpm, 32 s
+  R1   tune, bars 0 mod 4                  18 notes    79 chars
+  R2   tune, bars 1 mod 4                  21 notes    88 chars
+  R3   tune, bars 2 mod 4                  21 notes    88 chars
+  R4   tune, bars 3 mod 4                   9 notes    45 chars
+  R5   tune, an octave up, all the way     51 notes   213 chars
+  R6   harmony, a third below the tune     51 notes   213 chars
+  R7   chord, the third                    32 notes    97 chars
+  R8   chord, the fifth                    32 notes    97 chars
+  R9   bass, beats 1 and 3 (the root)      64 notes   159 chars
+  R10  bass, beats 2 and 4 (the fifth)     64 notes   159 chars
+  R12  sleigh bells, the 'and'            129 notes   577 chars
+every voice checked (crc); starting in 3.0 s
+every voice saved on its node (survives a reboot; JINGLE GO alone replays it)
+NET sent seq=36901 target=* text=JINGLE GO in=3000 bpm=120
+NET reply from=R10 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R10 seq=36901 done parts=1
+NET reply from=R3 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R3 seq=36901 done parts=1
+NET reply from=R4 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R4 seq=36901 done parts=1
+NET reply from=R9 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R9 seq=36901 done parts=1
+NET reply from=R7 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R7 seq=36901 done parts=1
+NET reply from=R2 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R2 seq=36901 done parts=1
+NET reply from=R1 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R1 seq=36901 done parts=1
+NET reply from=R12 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R12 seq=36901 done parts=1
+NET reply from=R8 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R8 seq=36901 done parts=1
+NET reply from=R5 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R5 seq=36901 done parts=1
+NET reply from=R6 seq=36901 part=0 JINGLE go in_ms=3000 bpm=120 length_ms=32000
+NET reply from=R6 seq=36901 done parts=1

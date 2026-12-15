@@ -89,6 +89,10 @@ constants in `JingleLight.h` (host-tested in `test/test_jingle_light`).
   floor) so the bass is not folded up an octave. 30 Hz is out of reach of this speaker. Below its floor a sine is
   heard only through its harmonics, and a sine has none: a richer wave would let the ear fill in the fundamental,
   but that leaves "cheap sines".
+  **Measured on R12, 2026-12-15** (`JINGLE TONE` 30-300 Hz, 2 s each, the owner by ear in the room): nothing from 120
+  Hz down; on the way up "faint", "there", "good" over 140, 160 and 200 Hz (the order of the replies, the exact step of
+  each is not certain). So the floor goes *up*, not down: about 150-160 Hz (D#3-E3, MIDI 51-52) instead of G#2, and the
+  bass folds up one octave more. Repeat on a second node before changing `kMinMidi`.
 - **Percussion:** the MIDI reader skips channel 10. In the Star Wars run (2026-12-15) the drum hits became a tick line
   by hand (one sixteenth per hit: cymbal E7, snare D7, the rest A6, highest wins on a shared beat), and the timpani took
   a voice. Worth folding into `midi.py` as an option.

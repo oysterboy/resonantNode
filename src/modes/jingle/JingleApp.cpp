@@ -24,6 +24,8 @@ constexpr uint32_t kDefaultBpm = 120;
 constexpr uint32_t kMinBpm = 30;
 constexpr uint32_t kMaxBpm = 300;
 constexpr uint32_t kMaxTestToneMs = 5000;
+// Below the score's floor (kMinMidi, about 104 Hz), so a listening test can find where the speaker stops carrying.
+constexpr uint32_t kMinTestToneHz = 30;
 constexpr const char* kNvsNamespace = "jingle";  // not the Node's "params": a board keeps its Node saves
 constexpr const char* kNvsKey = "voice";
 
@@ -234,9 +236,9 @@ void JingleApp::handleTone(const char* args) {
     while (*second == ' ') {
         ++second;
     }
-    if (!text_parse::parseUnsigned(first, hz) || hz < 100 || hz > runtime::kMaxToneHz ||
+    if (!text_parse::parseUnsigned(first, hz) || hz < kMinTestToneHz || hz > runtime::kMaxToneHz ||
         (*second != '\0' && !text_parse::parseUnsigned(second, ms)) || ms == 0 || ms > kMaxTestToneMs) {
-        serialOut().println("JINGLE ERR tone_args (JINGLE TONE <100..7900 Hz> [1..5000 ms])");
+        serialOut().println("JINGLE ERR tone_args (JINGLE TONE <30..7900 Hz> [1..5000 ms])");
         return;
     }
     stopPlaying(nullptr);

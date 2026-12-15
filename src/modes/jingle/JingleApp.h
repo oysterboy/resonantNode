@@ -25,7 +25,7 @@ Commands, by USB or by radio (net/RemoteCommandPolicy.h allows JINGLE):
   JINGLE SAVE                  keep this voice over a reboot (NVS namespace "jingle"; JINGLE FORGET erases it)
   JINGLE STOP                  silence at once
   JINGLE STATUS                state, notes, ticks, crc (the sender checks that every part arrived)
-  JINGLE TONE <hz> [ms]        one test tone (default 500 ms)
+  JINGLE TONE <hz> [ms]        one test tone (30-7900 Hz, default 500 ms)
   NET PING, OTA                as on the other modes
 
 The light (the strip on LIGHT_PIN, when the build has one) pulses in the colour of each note (JingleLight.h).

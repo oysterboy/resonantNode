@@ -147,13 +147,15 @@ def solo_grid():
             if g[node][t] == 0:
                 hit(node, t, K)
     # bar 6: everyone: snare 8ths, then 16ths
-    for node in ORDER:
+    # (half the room per hit, alternating: the whole room on one beat peaks the 6 A supply)
+    for i, node in enumerate(ORDER):
         for t in list(range(96, 104, 2)) + list(range(104, 112)):
-            hit(node, t, S)
+            if (t // (2 if t < 104 else 1)) % 2 == i % 2:
+                hit(node, t, S)
     # bar 7: three stop hits (crash on all), a breath, kick-kick-snare pickup into the hook
     for node in ORDER:
         for t in (112, 115, 118):
-            hit(node, t, C)
+            hit(node, t, C if node in ("R6", "R11") else K)  # the long white flash on two nodes only
         for t, c in ((122, K), (123, K), (124, S), (126, S), (127, S)):
             hit(node, t, c)
     return g

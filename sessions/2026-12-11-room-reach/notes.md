@@ -232,3 +232,5 @@ Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radi
   120, 100, 90, 80, 70, 60, 50, 40, 30 Hz 2 s each: owner "nada". Then 140, 160, 200, 250, 300 Hz: owner "faint",
   "there", "good" while they played (`r12_lowtone_run1.log`, `r12_lowtone_run2.log`). The speaker's floor is about
   140-160 Hz, above the score's 104 Hz.
+- Low-tone test on R12 again, one tone at a time, 3 s (`r12_lowtone_run3.log`): 120 super faint, 130 a bit there,
+  140 there, 160 there but still faint, 180 acceptable, 200 a big jump.

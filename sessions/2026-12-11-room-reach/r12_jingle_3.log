@@ -1,0 +1,6 @@
+>> NET R12 NET PING
+NET reply from=R12 seq=36734 part=0 NET node=R12 role=jingle started=1 build=a7a18e54 uptime_s=8 rx=1 rejected=0 queue_full=0 tx=0 tx_failed=0 outbox_full=0
+>> NET R12 JINGLE STATUS
+NET reply from=R12 seq=36735 part=0 JINGLE node=R12 state=loaded notes=3 ticks=16 crc=B428 saved=1 next_part=0 bpm=0 build=a7a18e54
+>> NET R12 JINGLE GO in=500 bpm=120
+NET reply from=R12 seq=36736 part=0 JINGLE go in_ms=500 bpm=120 length_ms=2000

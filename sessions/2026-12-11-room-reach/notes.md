@@ -200,3 +200,15 @@ B rc4 by difference (2026-12-14): the 10 lines A rc4 -> B rc4 to all, all ok (`p
 Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radio plays a node's call now. The played nodes made passive first: call_enabled 0, chain_length 0 (no level, no rest), detection.scalar_onset_threshold 200000 / release 150000 (deaf, so no answers of their own); B's values (1, 30, 2000, 1500) set back after, every value read back (`remote_r9r10.log`, `remote_r3r6r8.log`).
 - `remote_duet.py`: R9 calls, R10 answers 1 s later, 8 s pause, every third round R10 first; 31 rounds (`remote_duet_r9r10.log`).
 - `remote_trio.py <cycle_s> <answerers>`: R3 leads every round (a second call one round in four), the answerers in random order (each 85 %), the tempo swinging slow -> fast -> slow over the cycle: answers 2.0 -> 0.45 s after, pauses 10 -> 2 s. Run with R6, R8, then R6, R8, R4 (`remote_trio_r3.log`). Stopped with all four muted. The owner's focus: R3.
+
+## 2026-12-15: jingle mode, first board run (R12, branch claude/vigilant-thompson-er71qo a7a18e54)
+
+- E0: WiFi OTA of the gateway failed (`OTA result=wifi_timeout`, no reboot); flashed by USB on COM14 with the
+  owner's go. E0 now `role=gateway build=a7a18e54`: the older gateway refuses to relay JINGLE.
+- R12: OTA to esp32dev-lr2-jingle by radio in 40 s (`r12_jingle_ota.log`); boots `role=jingle`, `notes=0 saved=0`.
+- By radio (`r12_jingle_1.log`, `r12_jingle_2.log`): TONE 440 ok; LOAD 0 `e5 e5 e5:8` -> notes=3 crc=B428; SAVE ->
+  saved=1; `NET * JINGLE GO in=500 bpm=120` -> R12 `go length_ms=2000`, the eleven Node-image boards answer
+  `NET ERR not_allowed` (harmless).
+- After a power cycle (`r12_jingle_3.log`): `state=loaded notes=3 crc=B428 saved=1`, same build (no rollback);
+  GO replays without LOAD. The NVS save holds.
+- Not judged here: sound and light by ear and eye (owner), sync between two nodes.

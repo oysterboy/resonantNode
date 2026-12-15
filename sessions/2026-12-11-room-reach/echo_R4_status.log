@@ -29,3 +29,5 @@ PARAM path=echo.after_own_tail_ms module=behavior type=uint32 value=150
 PARAM path=echo.after_own_no_answer_ms module=behavior type=uint32 value=300
 >> NET R4 NET PING
 NET node=R4 role=echo started=1 build=96c5783a uptime_s=26 rx=10 tx=11 commands=3 log=0 log_sent=0 log_dropped=0
+>> after the deadline
+ECHO status node=R4 uptime_s=99 window_s=99 rate_hz=24000 measured_mhz=23999960 samples=2392576 dropped_bufs=11 dropped_total=11 passes=99620 pass_us_mean=75 pass_us_max=5298 block_us_max=4937 env_peak=345894 tone=0 free_heap=73384 largest_block=31732 net_rx=26 net_tx=22 level=2885 occurrences=86 claps=10 slow=76 replays=5 clip_missing=0 behavior=Idle level_auto=0

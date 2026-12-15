@@ -1,0 +1,21 @@
+>> NET R12 JINGLE LOAD 0 e5 e5 e5:8
+NET reply from=R12 seq=36729 part=0 JINGLE load part=0 notes=3 ticks=16 crc=B428
+>> NET R12 JINGLE SAVE
+NET reply from=R12 seq=36730 part=0 JINGLE saved notes=3 crc=B428
+>> NET R12 JINGLE STATUS
+NET reply from=R12 seq=36731 part=0 JINGLE node=R12 state=loaded notes=3 ticks=16 crc=B428 saved=1 next_part=1 bpm=0 build=a7a18e54
+>> NET * JINGLE GO in=500 bpm=120
+NET reply from=R12 seq=36732 part=0 JINGLE go in_ms=500 bpm=120 length_ms=2000
+NET reply from=R7 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R3 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R1 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R2 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R8 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R10 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R4 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R9 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R11 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R5 seq=36732 part=0 NET ERR not_allowed
+NET reply from=R6 seq=36732 part=0 NET ERR not_allowed
+>> NET R12 JINGLE STATUS
+NET reply from=R12 seq=36733 part=0 JINGLE node=R12 state=loaded notes=3 ticks=16 crc=B428 saved=1 next_part=1 bpm=120 build=a7a18e54

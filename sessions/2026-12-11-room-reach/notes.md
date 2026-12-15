@@ -234,3 +234,7 @@ Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radi
   140-160 Hz, above the score's 104 Hz.
 - Low-tone test on R12 again, one tone at a time, 3 s (`r12_lowtone_run3.log`): 120 super faint, 130 a bit there,
   140 there, 160 there but still faint, 180 acceptable, 200 a big jump.
+- Jingle v2 (instruments, drum hits, the jingle mode's own synth, light by register, JINGLE LIGHT; branch
+  claude/vigilant-thompson-er71qo 0dcab55f): all twelve by OTA, 30-54 s each (`jingle_v2_ota.log`), server stopped.
+  Every node booted with its stored Star Wars voice from the old image, crc unchanged, `inst=sine`
+  (`jingle_v2_status.log`): the stored format is compatible. Nothing played (owner: nothing plays until they say).

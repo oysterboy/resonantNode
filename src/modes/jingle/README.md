@@ -93,6 +93,9 @@ constants in `JingleLight.h` (host-tested in `test/test_jingle_light`).
   Hz down; on the way up "faint", "there", "good" over 140, 160 and 200 Hz (the order of the replies, the exact step of
   each is not certain). So the floor goes *up*, not down: about 150-160 Hz (D#3-E3, MIDI 51-52) instead of G#2, and the
   bass folds up one octave more. Repeat on a second node before changing `kMinMidi`.
+  One tone at a time, 3 s each, same node and listener: 120 Hz super faint, 130 a bit there, 140 there, 160 there but
+  still faint, 180 acceptable, 200 a big jump. Audible from about 140 Hz (C#3, MIDI 49), carrying from about 180 Hz
+  (F#3, MIDI 54). A floor of F#3 keeps every bass note clearly heard; C#3 keeps more range at a quieter bottom.
 - **Percussion:** the MIDI reader skips channel 10. In the Star Wars run (2026-12-15) the drum hits became a tick line
   by hand (one sixteenth per hit: cymbal E7, snare D7, the rest A6, highest wins on a shared beat), and the timpani took
   a voice. Worth folding into `midi.py` as an option.

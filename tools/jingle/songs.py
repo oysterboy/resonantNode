@@ -1,11 +1,12 @@
-"""The pieces the room plays, as voices: [(role, [(midi, ticks), ...])], every voice the same total ticks.
+"""The pieces the room plays, as voices: [(role, instrument, [(midi, ticks), ...])], every voice the same total ticks.
 
 Twelve voices each (one per node, in the order of --nodes); a piece with fewer nodes drops voices from the end, so the
-roles are ordered from the most important (the tune) to the least (the sleigh bells).
+roles are ordered from the most important (the tune) to the least (the drums). Instruments and drum codes:
+score.INSTRUMENTS, score.DRUMS.
 Add a piece: write a function that returns the voices and put it in SONGS. Or play any MIDI file instead
 (`jingle.py play --midi file.mid`).
 """
-from score import midi_of, fold
+from score import DRUMS, midi_of, fold
 
 Q = 4  # ticks in a quarter note (a tick is a sixteenth)
 BAR = 16
@@ -17,6 +18,10 @@ def n(text, ticks):
 
 def rest(ticks):
     return (0, ticks)
+
+
+def hit(letter, ticks):
+    return (DRUMS[letter], ticks)
 
 
 def up(notes, semitones):
@@ -77,7 +82,7 @@ def _diatonic_third_below(midi):
 def jingle_bells():
     melody = [n(p, t) for bar in _MELODY_BARS for p, t in bar]
     voices = []
-    # The tune hops from node to node, a bar at a time: it goes round the room.
+    # The tune hops from node to node, a bar at a time: it goes round the room, brass and flute in turn.
     for who in range(4):
         seq = []
         for b, bar in enumerate(_MELODY_BARS):
@@ -85,25 +90,26 @@ def jingle_bells():
                 seq.extend(n(p, t) for p, t in bar)
             else:
                 seq.append(rest(BAR))
-        voices.append(("tune, bars %d mod 4" % who, seq))
-    voices.append(("tune, an octave up, all the way", up(melody, 12)))
-    voices.append(("harmony, a third below the tune", [(_diatonic_third_below(m) if m else 0, t) for m, t in melody]))
+        voices.append(("tune, bars %d mod 4" % who, "brass" if who % 2 == 0 else "flute", seq))
+    voices.append(("tune, an octave up, all the way", "flute", up(melody, 12)))
+    voices.append(("harmony, a third below the tune", "reed",
+                   [(_diatonic_third_below(m) if m else 0, t) for m, t in melody]))
     third, fifth, bass_root, bass_fifth = [], [], [], []
     for chord in _CHORDS:
         third += [(_chord_tone(_THIRD, chord, 4), 8)]
         fifth += [(_chord_tone(_FIFTH, chord, 4), 8)]
         bass_root += [(_pitch(_ROOT[chord], 3), 4), rest(4)]
         bass_fifth += [rest(4), (_chord_tone(_FIFTH, chord, 3), 4)]
-    voices.append(("chord, the third", third))
-    voices.append(("chord, the fifth", fifth))
-    voices.append(("bass, beats 1 and 3 (the root)", bass_root))
-    voices.append(("bass, beats 2 and 4 (the fifth)", bass_fifth))
-    bell_a, bell_b = [], []
-    for _ in range(len(_MELODY_BARS) * 4):  # per beat: the sleigh bells, off the beat
-        bell_a += [rest(2), n("c6", 1), rest(1)]
-        bell_b += [rest(3), n("e6", 1)]
-    voices.append(("sleigh bells, the 'and'", bell_a))
-    voices.append(("sleigh bells, the 'a'", bell_b))
+    voices.append(("chord, the third", "string", third))
+    voices.append(("chord, the fifth", "string", fifth))
+    voices.append(("bass, beats 1 and 3 (the root)", "bass", bass_root))
+    voices.append(("bass, beats 2 and 4 (the fifth)", "bass", bass_fifth))
+    kick_hat, hat = [], []
+    for beat in range(len(_MELODY_BARS) * 4):  # per beat: the sleigh bells as hats, off the beat
+        kick_hat += [hit("k", 2) if beat % 2 == 0 else rest(2), hit("h", 2)]  # kick on beats 1 and 3
+        hat += [rest(3), hit("h", 1)]
+    voices.append(("drums, kick on 1 and 3, hat on the 'and'", "drums", kick_hat))
+    voices.append(("drums, hat on the 'a'", "drums", hat))
     return voices, 130
 
 
@@ -141,17 +147,17 @@ def star_trek():
         if k < 9:
             for chord, bars in _SECTIONS:
                 seq.append(n(_PADS[chord][k], bars * BAR))
-            voices.append(("pad %d" % (k + 1), seq))
+            voices.append(("pad %d" % (k + 1), "string", seq))
         elif k == 9:
-            voices.append(("fanfare", seq + fan))
+            voices.append(("fanfare", "brass", seq + fan))
         elif k == 10:
-            voices.append(("fanfare, an octave up", seq + up(fan, 12)))
+            voices.append(("fanfare, an octave up", "flute", seq + up(fan, 12)))
         else:
             shimmer = []
             for chord, bars in _SECTIONS:
                 low, high = _TOP[chord]
                 shimmer += [n(low, 1), n(high, 1)] * (bars * BAR // 2)
-            voices.append(("shimmer", seq + shimmer))
+            voices.append(("shimmer", "bell", seq + shimmer))
     return voices, 76
 
 

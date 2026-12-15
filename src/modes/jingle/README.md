@@ -78,6 +78,11 @@ constants in `JingleLight.h` (host-tested in `test/test_jingle_light`).
   offered, not chosen yet: a held note stays near full brightness, or fades slowly (1-2 s), or swells while it lasts.
   The levels are constants in `JingleLight.h`; making them `JINGLE` settings would let the room tune them without an
   update.
+- **Colour by register** (owner's choice, 2026-12-15): the hue follows how high a note is, not its pitch class: low
+  voices warm (red, orange), the middle green, high blue to white. Today `hueOfMidi` maps the pitch class round the
+  wheel (C red), so the bass at the back and the strings at the front can share a colour and the room's grouping by
+  register (layout.txt order) does not show. The mapping over the speaker's range (G#2 to E7) and the white end are
+  open.
 - **Load pace:** at `PACE_S` 0.25 s the back-row node R12 (farthest from the gateway) lost a part on every try three
   times in a row, and `play` gave up. The same lines sent 0.8-1.5 s apart all arrived. A slower pace per resend, or
   per node after a miss, would fix it (bench/sessions/2026-12-11-room-reach/notes.md, 2026-12-15).

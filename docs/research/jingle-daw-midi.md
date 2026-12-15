@@ -113,7 +113,8 @@ A node plays one note; the room is the polyphony.
 | Glide / legato (CC5, CC65) | a pitch slide in `JingleSynth` | medium |
 | Mod wheel CC1 | vibrato depth | small |
 | Aftertouch (channel, poly) | level, brightness | small |
-| CC7 / CC11 | volume and expression per node | small |
+| CC7 | the node's level: **`JINGLE VOL <0..100>` exists** (by radio to one node or `*`); the bridge maps 0..127 to 0..100, sends on change at a few Hz at most (one command each, with its 3 copies and reply), never with `save` during a set | none on the node; bridge |
+| CC11 | expression: fast level changes inside a phrase, as ramps (too fast for one VOL command each) | small |
 | CC10 pan | in the room, "pan" could pick which node of a row plays: a voice moving through space | bridge |
 | CC64 sustain | hold | small |
 | CC120 / CC123 | panic: `JINGLE STOP` | trivial |
@@ -130,9 +131,9 @@ a few breakpoints, the node draws the line per block. With C the ramps arrive ah
 
 ## A possible order
 
-1. Notes, velocity, program change, transport, panic (the core; C with its SYNC and AT, the bridge with loopMIDI
+1. Notes, velocity, program change, CC7 as `JINGLE VOL`, transport, panic (the core; C with its SYNC and AT, the bridge with loopMIDI
    and Link).
-2. Expression: CC7/11, aftertouch, mod wheel as vibrato, all as ramps.
+2. Expression: CC11, aftertouch, mod wheel as vibrato, all as ramps.
 3. MPE, pitch bend, glide.
 4. The Max for Live device with clip lookahead.
 

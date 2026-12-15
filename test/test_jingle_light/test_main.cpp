@@ -1,5 +1,5 @@
 /*
-Host test for the jingle mode's light (modes/jingle/JingleLight.h): a colour per register, a white flash per drum hit,
+Host test for the jingle mode's light (modes/jingle/JingleLight.h): a colour per register, a flash in each drum's own colour,
 a slow fall to the hold level for a long note, a dim rest and the idle glow, and the settings JINGLE LIGHT changes.
 Runs in native-test-behavior.
 */
@@ -30,11 +30,20 @@ void test_the_colour_rises_with_the_register() {
     TEST_ASSERT_EQUAL_FLOAT(0.0f, lightFrame(true, true, 96, 0).sat);  // white above
 }
 
-void test_a_drum_hit_is_a_short_white_flash() {
+void test_a_drum_hit_is_a_short_flash_in_its_own_colour() {
     const jingle::LightHsb hit = lightFrame(true, true, jingle::kDrumSnare, 0);
-    TEST_ASSERT_EQUAL_FLOAT(0.0f, hit.sat);
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 1.0f, hit.bright);
     TEST_ASSERT_TRUE(lightFrame(true, true, jingle::kDrumSnare, 300).bright < 0.05f);
+    // every drum its own colour; the crash is white and rings longest
+    for (uint8_t a = jingle::kDrumKick; a < jingle::kDrumCount; ++a) {
+        for (uint8_t b = a + 1; b < jingle::kDrumCount; ++b) {
+            const jingle::LightHsb x = lightFrame(true, true, a, 0), y = lightFrame(true, true, b, 0);
+            TEST_ASSERT_TRUE(x.hueDeg != y.hueDeg || x.sat != y.sat);
+        }
+    }
+    TEST_ASSERT_EQUAL_FLOAT(0.0f, lightFrame(true, true, jingle::kDrumCrash, 0).sat);
+    TEST_ASSERT_TRUE(lightFrame(true, true, jingle::kDrumCrash, 300).bright >
+                     lightFrame(true, true, jingle::kDrumHat, 300).bright);
 }
 
 void test_a_long_note_stays_lit_and_a_short_hold_can_be_set() {
@@ -61,7 +70,7 @@ int main() {
     UNITY_BEGIN();
     RUN_TEST(test_idle_is_the_warm_glow);
     RUN_TEST(test_the_colour_rises_with_the_register);
-    RUN_TEST(test_a_drum_hit_is_a_short_white_flash);
+    RUN_TEST(test_a_drum_hit_is_a_short_flash_in_its_own_colour);
     RUN_TEST(test_a_long_note_stays_lit_and_a_short_hold_can_be_set);
     RUN_TEST(test_a_rest_or_a_note_gap_is_dark_next_to_a_note);
     return UNITY_END();

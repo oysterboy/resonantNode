@@ -27,6 +27,7 @@ Commands, by USB or by radio (net/RemoteCommandPolicy.h allows JINGLE):
   JINGLE STATUS                state, notes, ticks, crc (the sender checks that every part arrived)
   JINGLE TONE <hz> [ms]        one test tone (30-7900 Hz, default 500 ms)
   JINGLE LIGHT [hold= decay= rest= idle=] [save]   the light's levels (JingleLight.h); no arguments: show them
+  JINGLE VOL [0..100] [save]   the output level in % of the build's amplitude; no arguments: show it
   NET PING, OTA                as on the other modes
 
 A voice has an instrument (`@name` in its text, Instruments.h) and may hold drum hits; JingleSynth renders both.
@@ -61,6 +62,7 @@ private:
     void handleTone(const char* args);
     void handleLight(const char* args);
     void loadStoredLight();
+    void handleVolume(const char* args);
     void saveVoice();
     void forgetVoice();
     void loadStoredVoice();
@@ -99,4 +101,6 @@ private:
     uint32_t _testToneOffMs = 0;
     jingle::LightSettings _lightSettings;
     bool _lightSaved = false;
+    uint8_t _volumePct = 100;
+    bool _volumeSaved = false;
 };

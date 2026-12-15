@@ -166,7 +166,7 @@ void JingleSynth::renderBlock(int32_t* frames, size_t frameCount) {
     }
     const float startLevel = _level;
     const float levelStep = (endLevel - startLevel) / static_cast<float>(frameCount);
-    const float amplitude = runtime::kDefaultI2sToneAmplitude;
+    const float amplitude = runtime::kDefaultI2sToneAmplitude * _volume;
     const bool sounding = startLevel > 0.0f || endLevel > 0.0f;
 
     for (size_t i = 0; i < frameCount; ++i) {

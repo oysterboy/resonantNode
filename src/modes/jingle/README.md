@@ -68,7 +68,8 @@ fast pace on 2026-12-15).
 
 Node commands, by USB or radio: `JINGLE LOAD <part> <notes>`, `JINGLE SAVE`, `JINGLE FORGET`,
 `JINGLE GO [in=ms] [bpm=n]`, `JINGLE STOP`, `JINGLE STATUS`, `JINGLE TONE <30..7900 Hz> [ms]` (a plain sine test
-tone), `JINGLE LIGHT ...` (below). A lost part is detected (parts must arrive in order) and the status `crc=` (which
+tone), `JINGLE LIGHT ...` (below), `JINGLE VOL [0..100] [save]` (the output level in % of the build's tone
+amplitude; it takes effect while playing, `save` keeps it in the `jingle` namespace, key `vol`). A lost part is detected (parts must arrive in order) and the status `crc=` (which
 covers the instrument) and `inst=` show what a node really holds.
 
 ## Saved on the node
@@ -84,7 +85,8 @@ carries it. A new `JINGLE LOAD 0 ...` replaces the stored voice in memory, and `
 
 The strip on the board's light pin (when the build has one; `light=1` in the boot line) pulses with the notes. The
 colour follows the register, so the room's grouping shows: red for the bass (C3 and below), through green, to blue
-at C6, then paler to white by C7; a drum hit is a short white flash. A note flashes at full brightness and falls to
+at C6, then paler to white by C7; a drum hit is a short flash in its drum's colour (kick magenta, snare yellow,
+hat cyan, open hat teal, crash white, tom orange), as long as the drum sounds. A note flashes at full brightness and falls to
 the hold level over the fall time (defaults 55 % and 1.2 s), so a long note stays lit and a short one is a pulse; a
 rest or the gap between notes is almost dark, and an idle node glows warm as in the echo modes. The nodes flash
 together because they sound together.

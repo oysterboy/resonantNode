@@ -83,6 +83,15 @@ constants in `JingleLight.h` (host-tested in `test/test_jingle_light`).
   wheel (C red), so the bass at the back and the strings at the front can share a colour and the room's grouping by
   register (layout.txt order) does not show. The mapping over the speaker's range (G#2 to E7) and the white end are
   open.
+- **Lower bass** (owner asked for 60 or 30 Hz, 2026-12-15): measure first. `kMinMidi` 44 (G#2, 104 Hz) and `JINGLE
+  TONE`'s 100 Hz floor are a guess at what the small speaker renders, not a measurement. Listen to test tones from 60
+  to 120 Hz on one node in the room; if 70-80 Hz still carries, lower `kMinMidi` (and `score.py`'s copy, and TONE's
+  floor) so the bass is not folded up an octave. 30 Hz is out of reach of this speaker. Below its floor a sine is
+  heard only through its harmonics, and a sine has none: a richer wave would let the ear fill in the fundamental,
+  but that leaves "cheap sines".
+- **Percussion:** the MIDI reader skips channel 10. In the Star Wars run (2026-12-15) the drum hits became a tick line
+  by hand (one sixteenth per hit: cymbal E7, snare D7, the rest A6, highest wins on a shared beat), and the timpani took
+  a voice. Worth folding into `midi.py` as an option.
 - **Load pace:** at `PACE_S` 0.25 s the back-row node R12 (farthest from the gateway) lost a part on every try three
   times in a row, and `play` gave up. The same lines sent 0.8-1.5 s apart all arrived. A slower pace per resend, or
   per node after a miss, would fix it (bench/sessions/2026-12-11-room-reach/notes.md, 2026-12-15).

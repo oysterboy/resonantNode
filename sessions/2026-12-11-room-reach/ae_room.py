@@ -10,7 +10,8 @@ sys.path.insert(0, "tools/jingle")
 import jingle  # noqa: E402
 import score  # noqa: E402
 
-BAR, BARS = 32, 40
+FAST = "--double" in sys.argv  # double time: every step and bar half as long (the grid is 64ths then)
+BAR, BARS = (16 if FAST else 32), 40
 TOTAL = BAR * BARS
 K, S, H, O, C, T = (score.DRUMS[x] for x in "kshoct")
 rng = random.Random(4417)
@@ -44,7 +45,7 @@ INST = {"R2": "bell", "R1": "pluck", "R5": "pluck", "R3": "bell", "R4": "bass"}
 
 ev = {n: {} for n in VOICES}
 for node, (kind, values, k, cycle, step, dens) in VOICES.items():
-    n_steps, unit = cycle, step  # the cycle counts steps of `step` ticks
+    n_steps, unit = cycle, (step // 2 if FAST else step)  # the cycle counts steps of `step` ticks
     pat = euclid(k, n_steps)
     vi = 0
     t = 0
@@ -74,9 +75,10 @@ for i, node in enumerate(ORDER):
             del ev[node][t]
     ev[node][end] = 0
     kind, values = VOICES[node][0], VOICES[node][1]
-    ev[node][end + 2 * i] = values[0]
+    gap = 1 if FAST else 2
+    ev[node][end + gap * i] = values[0]
     if kind == "note":
-        ev[node][end + 2 * i + 1] = 0
+        ev[node][end + gap * i + 1] = 0
 
 
 def voice(node):

@@ -71,6 +71,17 @@ brightness, settling to a third while it is held; a rest or the gap between note
 glows warm as in the echo modes. The nodes flash together because they sound together. Colours and levels are
 constants in `JingleLight.h` (host-tested in `test/test_jingle_light`).
 
+## Planned
+
+- **Long notes in the light** (owner, 2026-12-15, first room run): a held note settles to `kHoldBright` (35 %) within
+  `kDecayMs` (250 ms), so a long note looks like any short one after its flash. Make long holds readable. Options
+  offered, not chosen yet: a held note stays near full brightness, or fades slowly (1-2 s), or swells while it lasts.
+  The levels are constants in `JingleLight.h`; making them `JINGLE` settings would let the room tune them without an
+  update.
+- **Load pace:** at `PACE_S` 0.25 s the back-row node R12 (farthest from the gateway) lost a part on every try three
+  times in a row, and `play` gave up. The same lines sent 0.8-1.5 s apart all arrived. A slower pace per resend, or
+  per node after a miss, would fix it (bench/sessions/2026-12-11-room-reach/notes.md, 2026-12-15).
+
 ## Adding a piece
 
 Write a function in `tools/jingle/songs.py` that returns twelve voices of equal length (`[(midi, ticks)]` each)

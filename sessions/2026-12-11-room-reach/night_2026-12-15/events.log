@@ -1,0 +1,24 @@
+2026-12-15 19:06:41 PASS 0 order [3000, 500, 750, 1000, 1500, 2000, 2500, 3500, 4000, 5000, 6000]
+2026-12-15 19:06:44 SKIP R1 build=859a3a06 role=jingle
+2026-12-15 19:07:00 MATRIX pass=0 pitch=3000 nodes=R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12
+2026-12-15 19:07:17 WINDOWS @3000 R2=2750-3250 R3=2750-3250 R4=2750-3250 R5=2750-3250 R6=2750-3250 R7=2750-3250 R8=2750-3250 R9=2750-3250 R10=2750-3250 R11=2750-3250 R12=2750-3250
+2026-12-15 19:08:01 R2 @3000 queued 8/8: R3=3 R4=0 R5=8 R6=0 R7=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-15 19:08:44 R3 @3000 queued 8/8: R2=8 R4=8 R5=5 R6=0 R7=2 R8=0 R9=0 R10=0 R11=2 R12=0
+2026-12-15 19:09:28 R4 @3000 queued 8/8: R2=8 R3=8 R5=8 R6=0 R7=4 R8=8 R9=0 R10=0 R11=0 R12=0
+2026-12-15 19:10:12 R5 @3000 queued 8/8: R2=8 R3=8 R4=7 R6=0 R7=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-15 19:10:56 R6 @3000 queued 8/8: R2=0 R3=0 R4=2 R5=0 R7=7 R8=1 R9=0 R10=0 R11=0 R12=0
+2026-12-15 19:11:41 R7 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-15 19:12:25 R8 @3000 queued 8/8: R2=8 R3=8 R4=8 R5=8 R6=0 R7=8 R9=8 R10=0 R11=0 R12=0
+2026-12-15 19:18:29 RESTORE: PARAM LOAD, then mute
+2026-12-15 19:18:31 restored R1 muted=False ping_silent=False
+2026-12-15 19:18:32 restored R2 muted=True ping_silent=True
+2026-12-15 19:18:34 restored R3 muted=True ping_silent=True
+2026-12-15 19:18:35 restored R4 muted=True ping_silent=True
+2026-12-15 19:18:36 restored R5 muted=True ping_silent=True
+2026-12-15 19:18:38 restored R6 muted=True ping_silent=True
+2026-12-15 19:18:39 restored R7 muted=True ping_silent=True
+2026-12-15 19:18:41 restored R8 muted=True ping_silent=True
+2026-12-15 19:18:42 restored R9 muted=True ping_silent=True
+2026-12-15 19:18:44 restored R10 muted=True ping_silent=True
+2026-12-15 19:18:45 restored R11 muted=True ping_silent=True
+2026-12-15 19:18:54 restored R12 muted=True ping_silent=True

@@ -112,6 +112,9 @@ def set_one(n, path, value, tries=4):
     return False
 
 
+windows = {}  # node -> "low-high": the detector's applied listening window, from the last RB STATUS
+
+
 def counters(nodes):
     """{node: (valid, strength_sum)} for the nodes that answered. One node at a time: a broadcast's twelve long
     replies arrive broken (measured 2026-12-15: none of twelve carried the counters)."""
@@ -123,6 +126,9 @@ def counters(nodes):
             m = re.search(r"heard\.strength_sum=(\d+)", txt)
             if v and m:
                 out[n] = (int(v.group(1)), int(m.group(1)))
+                w = re.findall(r"(?<![a-z_.])band=(\d+)-(\d+)", txt)
+                if w:
+                    windows[n] = "%s-%s" % w[-1]
                 break
     return out
 
@@ -175,6 +181,12 @@ def matrix(pas, pitch):
     log("MATRIX pass=%d pitch=%d nodes=%s" % (pas, pitch, ",".join(usable)))
     t0 = time.time()
     before = counters(usable)
+    # Every node should listen around the pinned pitch (band per node: the window follows the base).
+    log("WINDOWS @%d %s" % (pitch, " ".join("%s=%s" % (n, windows.get(n, "?")) for n in usable)))
+    for n in usable:
+        w = windows.get(n)
+        if w and not (int(w.split("-")[0]) <= pitch <= int(w.split("-")[1])):
+            log("OFFPITCH %s window %s does not hold %d" % (n, w, pitch))
     for caller in usable:
         if not set_one(caller, "output.silent", 0):
             log("UNMUTEFAIL %s" % caller)
@@ -198,7 +210,8 @@ def matrix(pas, pitch):
                 row[b] = [d, round((after[b][1] - before[b][1]) / d) if d > 0 else 0]
             else:
                 row[b] = None
-        rec = {"t": now(), "pass": pas, "pitch": pitch, "caller": caller, "n": a.n, "queued": queued, "row": row}
+        rec = {"t": now(), "pass": pas, "pitch": pitch, "caller": caller, "n": a.n, "queued": queued, "row": row,
+               "windows": {n: windows.get(n) for n in usable}}
         mats.write(json.dumps(rec) + "\n")
         mats.flush()
         log("%s @%d queued %d/%d: %s" % (caller, pitch, queued, a.n, " ".join(

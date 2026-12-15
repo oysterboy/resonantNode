@@ -96,6 +96,27 @@ constants in `JingleLight.h` (host-tested in `test/test_jingle_light`).
   times in a row, and `play` gave up. The same lines sent 0.8-1.5 s apart all arrived. A slower pace per resend, or
   per node after a miss, would fix it (bench/sessions/2026-12-11-room-reach/notes.md, 2026-12-15).
 
+Checked against the code (2026-12-15), what the items above need beyond their text:
+
+- **Order:** load pace first (Python only, and every room run needs it), then colour by register, then long notes,
+  then the light settings by command (their knobs are clear only once the first two are settled).
+- **Load pace:** a node that misses a part refuses everything until part 0 comes again, and `cmd_play` resends at the
+  same pace, so each retry fails alike. Slow down per node after a miss (0.25, 0.8, 1.5 s); STATUS's `next_part` says
+  how far it got. Whether the loss is distance or collisions with replies is not shown: log the lost part. Put the
+  pacing in pure functions tested in `test_jingle.py`.
+- **Colour by register:** spread evenly over MIDI 44-100, the real voices (about 55-84) all come out green: it needs an
+  anchor range or a curve. `lightFrame` sets `sat = 1` today and must take saturation from the mapping. White is
+  reachable (sat 0) and stays under the current cap, but at full brightness it draws up to three times a primary and
+  looks much brighter; saturated blue looks dimmest. The idle and rest hue (35, warm) matches a low note's orange.
+  Rewrites the two hue tests in `test_jingle_light`.
+- **Long notes:** "stay bright" and "slow fade" change only `lightFrame`; a swell needs the note's length, which
+  `Player` does not expose yet. `test_a_note_flashes_then_settles` expects the hold level at 2 s and changes with a
+  slow fade. Gaps closing a note are 10-40 ms against 20 ms light frames, so fast repeats can blur.
+- **Light settings by command:** store them under their own key in the `jingle` NVS namespace, not as registered
+  params: the echo modes' params live in the Node's `params` namespace, which PARAM RESET clears, against this
+  mode's promise to leave the Node's saves alone. A `JINGLE LIGHT ...` command departs from "every tunable knob is a
+  registered param" (CLAUDE.md), so it needs a `docs/decisions/` file first.
+
 ## Adding a piece
 
 Write a function in `tools/jingle/songs.py` that returns twelve voices of equal length (`[(midi, ticks)]` each)

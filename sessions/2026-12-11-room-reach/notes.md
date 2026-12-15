@@ -238,3 +238,19 @@ Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radi
   claude/vigilant-thompson-er71qo 0dcab55f): all twelve by OTA, 30-54 s each (`jingle_v2_ota.log`), server stopped.
   Every node booted with its stored Star Wars voice from the old image, crc unchanged, `inst=sine`
   (`jingle_v2_status.log`): the stored format is compatible. Nothing played (owner: nothing plays until they say).
+- Played on jingle v2 (2026-12-15 evening; scripts here, `*_room.py`, each prints the LOAD lines): Star Wars and Jingle
+  Bells again; Ives, The Unanswered Question (owner's MIDI); Glass, Opening (owner's MIDI, the running line dealt
+  note by note round nine nodes, `glass_room.py`); Daft Punk, Around the World (owner's MIDI, lines doubled, a house
+  beat added, kick on six nodes, `dp_room.py`); original sketches: drum and bass 174 bpm (`dnb_room.py`), hip-hop
+  104 bpm with an 8-bar drum solo on all twelve (`boom_room.py`), drill'n'bass on a 32nd grid at bpm=300
+  (`drill_room.py`), polymetric percussion and blips, also in double time (`ae_room.py`); Tien Quan Ca, the melody
+  read from the CC BY-SA voice-and-piano score on cantorion.org, harmony by hand (`anthem_room.py`).
+- Jingle 859a3a06 on all twelve by OTA, 30-54 s each (`jingle_drumlight_ota.log`): each drum its own light colour,
+  JINGLE VOL. Volumes saved: drums and bass 100, melody nodes 70.
+- Power: the main supply is 12 V, 6 A. R8 stopped answering after the hip-hop solo (every node hitting together,
+  the crash a long full-white flash) and R7, R8, R9 still reported playing past the piece's end; the owner rebooted
+  all, R8 came back after its own reboot (`alive_check.log`, `alive_r8.log`). Estimated peak with every node's
+  light and amp together: 7-8 A, over the supply. Since then the arrangements stagger unison hits (crash on two
+  nodes only) and the melody nodes run at JINGLE VOL 70. Open: a cap on the flash brightness while playing.
+- Loads by radio lose parts while nodes are busy; the room loads at 1.0-1.5 s per part and checks every node's
+  STATUS (ticks, saved) before GO.

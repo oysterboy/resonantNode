@@ -1,0 +1,110 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:1344
+load:0x40078000,len:13964
+load:0x40080400,len:3600
+entry 0x400805f0
+BUILD role=gateway git=a7a18e54 date=Dec 15 2026 time=13:15:33 version=0.4.0 board=damp
+GATEWAY efuse_mac=0x809071F4E9D4
+GATEWAY node=E0 net_started=1 channel=1
+GATEWAY CMD: NET <name|*> <command> / NET PING / NET STATUS / OTA url=... token=... / HELP
+>> NET R1 JINGLE STATUS
+NET sent seq=55928 target=R1 text=JINGLE STATUS
+NET reply from=R1 seq=55928 part=0 JINGLE node=R1 state=loaded notes=138 ticks=848 inst=brass crc=24D saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R1 seq=55928 done parts=1
+>> NET R1 JINGLE VOL
+NET sent seq=55929 target=R1 text=JINGLE VOL
+NET reply from=R1 seq=55929 part=0 JINGLE vol=100 saved=0
+NET reply from=R1 seq=55929 done parts=1
+>> NET R2 JINGLE STATUS
+NET sent seq=55930 target=R2 text=JINGLE STATUS
+NET reply from=R2 seq=55930 part=0 JINGLE node=R2 state=loaded notes=191 ticks=640 inst=bell crc=4760 saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R2 seq=55930 done parts=1
+>> NET R2 JINGLE VOL
+NET sent seq=55931 target=R2 text=JINGLE VOL
+NET reply from=R2 seq=55931 part=0 JINGLE vol=70 saved=1
+NET reply from=R2 seq=55931 done parts=1
+>> NET R3 JINGLE STATUS
+NET sent seq=55932 target=R3 text=JINGLE STATUS
+NET reply from=R3 seq=55932 part=0 JINGLE node=R3 state=loaded notes=51 ticks=640 inst=bell crc=5D88 saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R3 seq=55932 done parts=1
+>> NET R3 JINGLE VOL
+NET sent seq=55933 target=R3 text=JINGLE VOL
+NET reply from=R3 seq=55933 part=0 JINGLE vol=70 saved=1
+NET reply from=R3 seq=55933 done parts=1
+>> NET R4 JINGLE STATUS
+NET sent seq=55934 target=R4 text=JINGLE STATUS
+NET reply from=R4 seq=55934 part=0 JINGLE node=R4 state=loaded notes=83 ticks=640 inst=bass crc=328D saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R4 seq=55934 done parts=1
+>> NET R4 JINGLE VOL
+NET sent seq=55935 target=R4 text=JINGLE VOL
+NET reply from=R4 seq=55935 part=0 JINGLE vol=100 saved=1
+NET reply from=R4 seq=55935 done parts=1
+>> NET R5 JINGLE STATUS
+NET sent seq=55936 target=R5 text=JINGLE STATUS
+NET reply from=R5 seq=55936 part=0 JINGLE node=R5 state=loaded notes=82 ticks=640 inst=pluck crc=2E9E saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R5 seq=55936 done parts=1
+>> NET R5 JINGLE VOL
+NET sent seq=55937 target=R5 text=JINGLE VOL
+NET reply from=R5 seq=55937 part=0 JINGLE vol=70 saved=1
+NET reply from=R5 seq=55937 done parts=1
+>> NET R6 JINGLE STATUS
+NET sent seq=55938 target=R6 text=JINGLE STATUS
+NET reply from=R6 seq=55938 part=0 JINGLE node=R6 state=loaded notes=89 ticks=640 inst=drums crc=68BA saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R6 seq=55938 done parts=1
+>> NET R6 JINGLE VOL
+NET sent seq=55939 target=R6 text=JINGLE VOL
+NET reply from=R6 seq=55939 part=0 JINGLE vol=100 saved=1
+NET reply from=R6 seq=55939 done parts=1
+>> NET R7 JINGLE STATUS
+NET sent seq=55940 target=R7 text=JINGLE STATUS
+NET reply from=R7 seq=55940 part=0 JINGLE node=R7 state=loaded notes=168 ticks=640 inst=drums crc=8BC6 saved=1 next_part=3 bpm=240 build=859a3a06
+NET reply from=R7 seq=55940 done parts=1
+>> NET R7 JINGLE VOL
+NET sent seq=55941 target=R7 text=JINGLE VOL
+NET reply from=R7 seq=55941 part=0 JINGLE vol=100 saved=1
+NET reply from=R7 seq=55941 done parts=1
+>> NET R8 JINGLE STATUS
+NET sent seq=55942 target=R8 text=JINGLE STATUS
+NET reply from=R8 seq=55942 part=0 JINGLE node=R8 state=loaded notes=217 ticks=640 inst=drums crc=74DA saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R8 seq=55942 done parts=1
+>> NET R8 JINGLE VOL
+NET sent seq=55943 target=R8 text=JINGLE VOL
+NET reply from=R8 seq=55943 part=0 JINGLE vol=100 saved=1
+NET reply from=R8 seq=55943 done parts=1
+>> NET R9 JINGLE STATUS
+NET sent seq=55944 target=R9 text=JINGLE STATUS
+NET reply from=R9 seq=55944 part=0 JINGLE node=R9 state=loaded notes=28 ticks=640 inst=drums crc=4777 saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R9 seq=55944 done parts=1
+>> NET R9 JINGLE VOL
+NET sent seq=55945 target=R9 text=JINGLE VOL
+NET reply from=R9 seq=55945 part=0 JINGLE vol=100 saved=1
+NET reply from=R9 seq=55945 done parts=1
+>> NET R10 JINGLE STATUS
+NET sent seq=55946 target=R10 text=JINGLE STATUS
+NET reply from=R10 seq=55946 part=0 JINGLE node=R10 state=loaded notes=143 ticks=640 inst=drums crc=8AE1 saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R10 seq=55946 done parts=1
+>> NET R10 JINGLE VOL
+NET sent seq=55947 target=R10 text=JINGLE VOL
+NET reply from=R10 seq=55947 part=0 JINGLE vol=100 saved=1
+NET reply from=R10 seq=55947 done parts=1
+>> NET R11 JINGLE STATUS
+NET sent seq=55948 target=R11 text=JINGLE STATUS
+NET reply from=R11 seq=55948 part=0 JINGLE node=R11 state=loaded notes=125 ticks=640 inst=drums crc=CE50 saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R11 seq=55948 done parts=1
+>> NET R11 JINGLE VOL
+NET sent seq=55949 target=R11 text=JINGLE VOL
+NET reply from=R11 seq=55949 part=0 JINGLE vol=100 saved=1
+NET reply from=R11 seq=55949 done parts=1
+>> NET R12 JINGLE STATUS
+NET sent seq=55950 target=R12 text=JINGLE STATUS
+NET reply from=R12 seq=55950 part=0 JINGLE node=R12 state=loaded notes=147 ticks=640 inst=drums crc=548F saved=1 next_part=0 bpm=0 build=859a3a06
+NET reply from=R12 seq=55950 done parts=1
+>> NET R12 JINGLE VOL
+NET sent seq=55951 target=R12 text=JINGLE VOL
+NET reply from=R12 seq=55951 part=0 JINGLE vol=100 saved=1
+NET reply from=R12 seq=55951 done parts=1

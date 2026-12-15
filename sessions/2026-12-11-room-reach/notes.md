@@ -254,3 +254,11 @@ Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radi
   nodes only) and the melody nodes run at JINGLE VOL 70. Open: a cap on the flash brightness while playing.
 - Loads by radio lose parts while nodes are busy; the room loads at 1.0-1.5 s per part and checks every node's
   STATUS (ticks, saved) before GO.
+- 2026-12-15 17:00-18:40, the night test prepared, then held (owner): 10 of 12 went to the Node image rc3 (38b6853f)
+  and were muted live (`node_rc3_back_ota.log`, `mute_after_ota.log`); R7 never took it (WiFi rssi -77, downloads
+  fail "Verify Bin Header Failed", or no join), R1 downloads, reboots and comes back on jingle every time. Night driver
+  `scripts/nightreach.py` (pitch per matrix, 11 pitches 500-6000 Hz, counters per node read until the reply is done:
+  a broadcast RB STATUS brought no complete reply from any of twelve), two dry runs at 3000 Hz
+  (`night_dryrun*/`): about 25 s per caller at 2 calls; front and back halves hear among themselves, few links across
+  the middle. Then the owner held the test: all twelve back to jingle 859a3a06 (`jingle_back_ota.log`, R12 on the
+  third try). R1 had lost its saves after the hip-hop (voice and volume): reloaded (`r1_reload.log`).

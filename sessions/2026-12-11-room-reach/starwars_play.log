@@ -1,0 +1,38 @@
+starwars12.mid: 12 voices on 12 nodes, 104 bpm, 46 s
+  R1   midi voice 1                       136 notes   547 chars
+  R2   midi voice 2                        74 notes   321 chars
+  R3   midi voice 3                        65 notes   203 chars
+  R4   midi voice 4                        87 notes   326 chars
+  R5   midi voice 5                       101 notes   391 chars
+  R6   midi voice 6                        21 notes   101 chars
+  R7   midi voice 7                        78 notes   339 chars
+  R8   midi voice 8                       109 notes   454 chars
+  R9   midi voice 9                       115 notes   455 chars
+  R10  midi voice 10                       77 notes   307 chars
+  R11  midi voice 11                      146 notes   576 chars
+  R12  midi voice 12                      131 notes   513 chars
+every voice checked (crc); starting in 3.0 s
+warning: R1 did not keep the voice in NVS (saved=0); it plays now, gone at reboot
+NET sent seq=27616 target=* text=JINGLE GO in=3000 bpm=104
+NET reply from=R9 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R9 seq=27616 done parts=1
+NET reply from=R1 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R1 seq=27616 done parts=1
+NET reply from=R8 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R8 seq=27616 done parts=1
+NET reply from=R7 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R7 seq=27616 done parts=1
+NET reply from=R2 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R2 seq=27616 done parts=1
+NET reply from=R3 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R3 seq=27616 done parts=1
+NET reply from=R4 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R4 seq=27616 done parts=1
+NET reply from=R6 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R6 seq=27616 done parts=1
+NET reply from=R11 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R11 seq=27616 done parts=1
+NET reply from=R5 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R5 seq=27616 done parts=1
+NET reply from=R10 seq=27616 part=0 JINGLE go in_ms=3000 bpm=104 length_ms=46153
+NET reply from=R10 seq=27616 done parts=1

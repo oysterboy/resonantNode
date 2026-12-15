@@ -216,3 +216,11 @@ Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radi
   image (200 s timeout), stays on the Node image 38b6853f. Owner's note: "R11 is perp" (unclear).
 - `jingle.py play jingle --nodes R1..R10,R12 --bpm 120` (`jingle_play_120.log`): every voice loaded and crc-checked,
   saved, GO in=3000 answered by all eleven (length 32 s). R12 got voice 11 (sleigh bells); voice 12 dropped.
+- Jingle Bells on all twelve at 120 bpm (`jingle_play_120_all12.log`; R12 needed one resend).
+- Star Wars from the owner's MIDI file (orchestral, 3:40, 13 tracks): the first 20 bars at 104 bpm (46 s) as 12 lanes:
+  top strings, second strings, a keyboard line, harp, the trumpet melody, second trumpet, two horns, two trombones,
+  two low string lines (woodwinds, timpani, percussion dropped). First play R1..R12 (`starwars_play.log`).
+- Regrouped by layout.txt, high at the front, bass at the back: R2 R1 R5 strings and keys; R3 harp, R8 melody,
+  R4 second trumpet; R7 R6 R11 horns and a trombone; R9 R10 R12 trombone and low strings. `play` gave up on R12 three
+  times (a part lost each time at the 0.25 s pace); loaded by hand 0.8-1.5 s apart, all twelve saved and started
+  (`starwars_play_layout.log`, `starwars_layout_go.log`).

@@ -45,7 +45,9 @@ python tools/jingle/jingle.py list
 python tools/jingle/jingle.py show jingle                     # the voices as the nodes will get them
 python tools/jingle/jingle.py play jingle --nodes R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 --dry-run
 python tools/jingle/jingle.py play jingle --nodes R1,...,R12 --port COM8 --bpm 130 --repeat 2
-python tools/jingle/jingle.py play --midi theme.mid --nodes R1,...,R12 --port COM8
+python tools/jingle/jingle.py play --midi theme.mid --bars 0-20 --max-voices 12 --nodes R2,R1,...,R12 --port COM8
+python tools/jingle/jingle.py light --port COM8 --hold 55 --decay 1200 [--save]
+python tools/jingle/jingle.py status --nodes R1,...,R12 --port COM8
 python tools/jingle/jingle.py stop --port COM8
 ```
 
@@ -54,8 +56,15 @@ fewer nodes the last voices drop. Put the nodes in the order you want the sound 
 Bells the tune hops from node to node a bar at a time (voices 1 to 4).
 
 `--midi` reads a Standard MIDI file: one voice per track and channel, a chord or an overlap becomes extra voices
-(a node plays one tone), the voices are ordered highest first so the melody is kept and the bass dropped first,
-tempo from the file, notes quantized to sixteenths (a triplet feel is lost). Percussion is skipped.
+(a node plays one note), notes quantized to sixteenths (a triplet feel is lost). Each voice takes the instrument of
+its General MIDI program and is folded to that instrument's floor; channel 10 becomes one drum voice. `--bars 0-20`
+cuts a window (4/4 assumed; the tempo is the one at the window's start), `--max-voices N` keeps every track's top
+line before any track's second. The voices come highest first and the drums last, so with `--nodes` listed front
+to back (the room's layout) the tune is at the front and the bass and drums at the back.
+
+Loading goes to every node at a quarter second per part; a node that missed a part gets its voice again alone, at
+0.8, then 1.5, then 2.5 s per part, and the tool prints which part it lost (the back-row node R12 lost parts at the
+fast pace on 2026-12-15).
 
 Node commands, by USB or radio: `JINGLE LOAD <part> <notes>`, `JINGLE SAVE`, `JINGLE FORGET`,
 `JINGLE GO [in=ms] [bpm=n]`, `JINGLE STOP`, `JINGLE STATUS`, `JINGLE TONE <30..7900 Hz> [ms]` (a plain sine test
@@ -85,58 +94,24 @@ update, by radio to one node or `*`; `save` keeps them over a reboot (NVS `jingl
 params: docs/decisions/2026-12-15-jingle-light-settings.md). Colours and the register span are constants in
 `JingleLight.h` (host-tested in `test/test_jingle_light`).
 
-## Planned
+## Done from the first room run's plan (2026-12-15)
 
-- **Long notes in the light** (owner, 2026-12-15, first room run): a held note settles to `kHoldBright` (35 %) within
-  `kDecayMs` (250 ms), so a long note looks like any short one after its flash. Make long holds readable. Options
-  offered, not chosen yet: a held note stays near full brightness, or fades slowly (1-2 s), or swells while it lasts.
-  The levels are constants in `JingleLight.h`; making them `JINGLE` settings would let the room tune them without an
-  update.
-- **Colour by register** (owner's choice, 2026-12-15): the hue follows how high a note is, not its pitch class: low
-  voices warm (red, orange), the middle green, high blue to white. Today `hueOfMidi` maps the pitch class round the
-  wheel (C red), so the bass at the back and the strings at the front can share a colour and the room's grouping by
-  register (layout.txt order) does not show. The mapping over the speaker's range (G#2 to E7) and the white end are
-  open.
-- **Lower bass** (owner asked for 60 or 30 Hz, 2026-12-15): measure first. `kMinMidi` 44 (G#2, 104 Hz) and `JINGLE
-  TONE`'s 100 Hz floor are a guess at what the small speaker renders, not a measurement. Listen to test tones from 60
-  to 120 Hz on one node in the room; if 70-80 Hz still carries, lower `kMinMidi` (and `score.py`'s copy, and TONE's
-  floor) so the bass is not folded up an octave. 30 Hz is out of reach of this speaker. Below its floor a sine is
-  heard only through its harmonics, and a sine has none: a richer wave would let the ear fill in the fundamental,
-  but that leaves "cheap sines".
-  **Measured on R12, 2026-12-15** (`JINGLE TONE` 30-300 Hz, 2 s each, the owner by ear in the room): nothing from 120
-  Hz down; on the way up "faint", "there", "good" over 140, 160 and 200 Hz (the order of the replies, the exact step of
-  each is not certain). So the floor goes *up*, not down: about 150-160 Hz (D#3-E3, MIDI 51-52) instead of G#2, and the
-  bass folds up one octave more. Repeat on a second node before changing `kMinMidi`.
-  One tone at a time, 3 s each, same node and listener: 120 Hz super faint, 130 a bit there, 140 there, 160 there but
-  still faint, 180 acceptable, 200 a big jump. Audible from about 140 Hz (C#3, MIDI 49), carrying from about 180 Hz
-  (F#3, MIDI 54). A floor of F#3 keeps every bass note clearly heard; C#3 keeps more range at a quieter bottom.
-- **Percussion:** the MIDI reader skips channel 10. In the Star Wars run (2026-12-15) the drum hits became a tick line
-  by hand (one sixteenth per hit: cymbal E7, snare D7, the rest A6, highest wins on a shared beat), and the timpani took
-  a voice. Worth folding into `midi.py` as an option.
-- **Load pace:** at `PACE_S` 0.25 s the back-row node R12 (farthest from the gateway) lost a part on every try three
-  times in a row, and `play` gave up. The same lines sent 0.8-1.5 s apart all arrived. A slower pace per resend, or
-  per node after a miss, would fix it (bench/sessions/2026-12-11-room-reach/notes.md, 2026-12-15).
+- **Long notes in the light:** a note falls to the hold level over 1.2 s (was 35 % in 250 ms); settable.
+- **Colour by register:** red C3 and below, green in the middle, blue at C6, white by C7; drum hits white.
+- **Light settings by command:** `JINGLE LIGHT`, stored in the jingle namespace
+  (docs/decisions/2026-12-15-jingle-light-settings.md).
+- **Bass:** measured on R12 by ear, one tone at a time, 3 s each: 120 Hz super faint, 130 a bit there, 140 there,
+  160 there but still faint, 180 acceptable, 200 a big jump. A sine voice is folded to C#3 (139 Hz) at the lowest;
+  instruments with overtones go down to C2 (docs/decisions/2026-12-15-jingle-instruments-and-drums.md).
+- **Percussion and instruments:** drum hits and `@instrument` voices, the MIDI reader maps both.
+- **Load pace:** per node, slower after a miss, the lost part logged.
 
-Checked against the code (2026-12-15), what the items above need beyond their text:
+## Still open
 
-- **Order:** load pace first (Python only, and every room run needs it), then colour by register, then long notes,
-  then the light settings by command (their knobs are clear only once the first two are settled).
-- **Load pace:** a node that misses a part refuses everything until part 0 comes again, and `cmd_play` resends at the
-  same pace, so each retry fails alike. Slow down per node after a miss (0.25, 0.8, 1.5 s); STATUS's `next_part` says
-  how far it got. Whether the loss is distance or collisions with replies is not shown: log the lost part. Put the
-  pacing in pure functions tested in `test_jingle.py`.
-- **Colour by register:** spread evenly over MIDI 44-100, the real voices (about 55-84) all come out green: it needs an
-  anchor range or a curve. `lightFrame` sets `sat = 1` today and must take saturation from the mapping. White is
-  reachable (sat 0) and stays under the current cap, but at full brightness it draws up to three times a primary and
-  looks much brighter; saturated blue looks dimmest. The idle and rest hue (35, warm) matches a low note's orange.
-  Rewrites the two hue tests in `test_jingle_light`.
-- **Long notes:** "stay bright" and "slow fade" change only `lightFrame`; a swell needs the note's length, which
-  `Player` does not expose yet. `test_a_note_flashes_then_settles` expects the hold level at 2 s and changes with a
-  slow fade. Gaps closing a note are 10-40 ms against 20 ms light frames, so fast repeats can blur.
-- **Light settings by command:** store them under their own key in the `jingle` NVS namespace, not as registered
-  params: the echo modes' params live in the Node's `params` namespace, which PARAM RESET clears, against this
-  mode's promise to leave the Node's saves alone. A `JINGLE LIGHT ...` command departs from "every tunable knob is a
-  registered param" (CLAUDE.md), so it needs a `docs/decisions/` file first.
+- How the instruments and drums sound in the room, and whether the overtone bass carries at the back (not heard yet).
+- The light's levels in the room (`JINGLE LIGHT` lets them be tuned there).
+- The bass floor on a second node: one speaker by one listener so far.
+- Whether R12's losses are distance or collisions: the tool now logs the lost part.
 
 ## Adding a piece
 

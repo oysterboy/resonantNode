@@ -1,0 +1,236 @@
+>> NET * JINGLE STOP
+NET sent seq=6349 target=* text=JINGLE STOP
+NET reply from=R5 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R5 seq=6349 done parts=1
+NET reply from=R8 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R8 seq=6349 done parts=1
+NET reply from=R3 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R3 seq=6349 done parts=1
+NET reply from=R12 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R12 seq=6349 done parts=1
+NET reply from=R9 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R9 seq=6349 done parts=1
+NET reply from=R10 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R10 seq=6349 done parts=1
+NET reply from=R1 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R1 seq=6349 done parts=1
+NET reply from=R7 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R7 seq=6349 done parts=1
+NET reply from=R2 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R2 seq=6349 done parts=1
+NET reply from=R4 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R4 seq=6349 done parts=1
+NET reply from=R11 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R11 seq=6349 done parts=1
+NET reply from=R6 seq=6349 part=0 JINGLE stop (idle)
+NET reply from=R6 seq=6349 done parts=1
+>> NET R2 JINGLE LOAD 0 @reed r:14 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1
+NET sent seq=6350 target=R2 text=JINGLE LOAD 0 @reed r:14 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1
+NET reply from=R2 seq=6350 part=0 JINGLE load part=0 notes=47 ticks=146 inst=reed crc=AC02
+NET reply from=R2 seq=6350 done parts=1
+>> NET R2 JINGLE LOAD 1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1
+NET sent seq=6351 target=R2 text=JINGLE LOAD 1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1
+NET reply from=R2 seq=6351 part=0 JINGLE load part=1 notes=98 ticks=303 inst=reed crc=42A8
+NET reply from=R2 seq=6351 done parts=1
+>> NET R2 JINGLE LOAD 2 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4
+NET sent seq=6352 target=R2 text=JINGLE LOAD 2 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4
+NET reply from=R2 seq=6352 part=0 JINGLE load part=2 notes=149 ticks=472 inst=reed crc=14DA
+NET reply from=R2 seq=6352 done parts=1
+>> NET R2 JINGLE LOAD 3 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:16
+NET sent seq=6353 target=R2 text=JINGLE LOAD 3 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:16
+NET reply from=R2 seq=6353 part=0 JINGLE load part=3 notes=199 ticks=624 inst=reed crc=ACD
+NET reply from=R2 seq=6353 done parts=1
+>> NET R1 JINGLE LOAD 0 @reed r:14 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1
+NET sent seq=6354 target=R1 text=JINGLE LOAD 0 @reed r:14 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1
+NET reply from=R1 seq=6354 part=0 JINGLE load part=0 notes=47 ticks=146 inst=reed crc=AC02
+NET reply from=R1 seq=6354 done parts=1
+>> NET R1 JINGLE LOAD 1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1
+NET sent seq=6355 target=R1 text=JINGLE LOAD 1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1
+NET reply from=R1 seq=6355 part=0 JINGLE load part=1 notes=98 ticks=303 inst=reed crc=42A8
+NET reply from=R1 seq=6355 done parts=1
+>> NET R1 JINGLE LOAD 2 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4
+NET sent seq=6356 target=R1 text=JINGLE LOAD 2 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4
+NET reply from=R1 seq=6356 part=0 JINGLE load part=2 notes=149 ticks=472 inst=reed crc=14DA
+NET reply from=R1 seq=6356 done parts=1
+>> NET R1 JINGLE LOAD 3 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:16
+NET sent seq=6357 target=R1 text=JINGLE LOAD 3 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:16
+NET reply from=R1 seq=6357 part=0 JINGLE load part=3 notes=199 ticks=624 inst=reed crc=ACD
+NET reply from=R1 seq=6357 done parts=1
+>> NET R5 JINGLE LOAD 0 @reed r:14 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1
+NET sent seq=6358 target=R5 text=JINGLE LOAD 0 @reed r:14 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1
+NET reply from=R5 seq=6358 part=0 JINGLE load part=0 notes=47 ticks=146 inst=reed crc=AC02
+NET reply from=R5 seq=6358 done parts=1
+>> NET R5 JINGLE LOAD 1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1
+NET sent seq=6359 target=R5 text=JINGLE LOAD 1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1
+NET reply from=R5 seq=6359 part=0 JINGLE load part=1 notes=98 ticks=303 inst=reed crc=42A8
+NET reply from=R5 seq=6359 done parts=1
+>> NET R5 JINGLE LOAD 2 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4
+NET sent seq=6360 target=R5 text=JINGLE LOAD 2 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4
+NET reply from=R5 seq=6360 part=0 JINGLE load part=2 notes=149 ticks=472 inst=reed crc=14DA
+NET reply from=R5 seq=6360 done parts=1
+>> NET R5 JINGLE LOAD 3 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:16
+NET sent seq=6361 target=R5 text=JINGLE LOAD 3 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:16
+NET reply from=R5 seq=6361 part=0 JINGLE load part=3 notes=199 ticks=624 inst=reed crc=ACD
+NET reply from=R5 seq=6361 done parts=1
+>> NET R3 JINGLE LOAD 0 @reed r:14 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1
+NET sent seq=6362 target=R3 text=JINGLE LOAD 0 @reed r:14 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1
+NET reply from=R3 seq=6362 part=0 JINGLE load part=0 notes=47 ticks=146 inst=reed crc=AC02
+NET reply from=R3 seq=6362 done parts=1
+>> NET R3 JINGLE LOAD 1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1
+NET sent seq=6363 target=R3 text=JINGLE LOAD 1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1
+NET reply from=R3 seq=6363 part=0 JINGLE load part=1 notes=98 ticks=303 inst=reed crc=42A8
+NET reply from=R3 seq=6363 done parts=1
+>> NET R3 JINGLE LOAD 2 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4
+NET sent seq=6364 target=R3 text=JINGLE LOAD 2 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:30 d4:1 e4:3 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4
+NET reply from=R3 seq=6364 part=0 JINGLE load part=2 notes=149 ticks=472 inst=reed crc=14DA
+NET reply from=R3 seq=6364 done parts=1
+>> NET R3 JINGLE LOAD 3 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:16
+NET sent seq=6365 target=R3 text=JINGLE LOAD 3 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4:15 d4:1 e4:2 e4:1 c5:2 c5 a4 g4 a4 g4 a4:1 b4:15 e4:1 e4 e5:2 d5 b4 a4 g4 a4 g4 a4:1 e4 r:16
+NET reply from=R3 seq=6365 part=0 JINGLE load part=3 notes=199 ticks=624 inst=reed crc=ACD
+NET reply from=R3 seq=6365 done parts=1
+>> NET R4 JINGLE LOAD 0 @organ r:6 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4
+NET sent seq=6366 target=R4 text=JINGLE LOAD 0 @organ r:6 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4
+NET reply from=R4 seq=6366 part=0 JINGLE load part=0 notes=53 ticks=170 inst=organ crc=63F9
+NET reply from=R4 seq=6366 done parts=1
+>> NET R4 JINGLE LOAD 1 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4
+NET sent seq=6367 target=R4 text=JINGLE LOAD 1 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4
+NET reply from=R4 seq=6367 part=0 JINGLE load part=1 notes=108 ticks=358 inst=organ crc=1CAF
+NET reply from=R4 seq=6367 done parts=1
+>> NET R4 JINGLE LOAD 2 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4
+NET sent seq=6368 target=R4 text=JINGLE LOAD 2 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4
+NET reply from=R4 seq=6368 part=0 JINGLE load part=2 notes=163 ticks=550 inst=organ crc=1769
+NET reply from=R4 seq=6368 done parts=1
+>> NET R4 JINGLE LOAD 3 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:12
+NET sent seq=6369 target=R4 text=JINGLE LOAD 3 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:12
+NET reply from=R4 seq=6369 part=0 JINGLE load part=3 notes=184 ticks=624 inst=organ crc=8DDC
+NET reply from=R4 seq=6369 done parts=1
+>> NET R8 JINGLE LOAD 0 @organ r:6 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4
+NET sent seq=6370 target=R8 text=JINGLE LOAD 0 @organ r:6 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4
+NET reply from=R8 seq=6370 part=0 JINGLE load part=0 notes=53 ticks=170 inst=organ crc=63F9
+NET reply from=R8 seq=6370 done parts=1
+>> NET R8 JINGLE LOAD 1 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4
+NET sent seq=6371 target=R8 text=JINGLE LOAD 1 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4
+NET reply from=R8 seq=6371 part=0 JINGLE load part=1 notes=108 ticks=358 inst=organ crc=1CAF
+NET reply from=R8 seq=6371 done parts=1
+>> NET R8 JINGLE LOAD 2 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4
+NET sent seq=6372 target=R8 text=JINGLE LOAD 2 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4
+NET reply from=R8 seq=6372 part=0 JINGLE load part=2 notes=163 ticks=550 inst=organ crc=1769
+NET reply from=R8 seq=6372 done parts=1
+>> NET R8 JINGLE LOAD 3 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:12
+NET sent seq=6373 target=R8 text=JINGLE LOAD 3 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:12
+NET reply from=R8 seq=6373 part=0 JINGLE load part=3 notes=184 ticks=624 inst=organ crc=8DDC
+NET reply from=R8 seq=6373 done parts=1
+>> NET R7 JINGLE LOAD 0 @organ r:6 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4
+NET sent seq=6374 target=R7 text=JINGLE LOAD 0 @organ r:6 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4
+NET reply from=R7 seq=6374 part=0 JINGLE load part=0 notes=53 ticks=170 inst=organ crc=63F9
+NET reply from=R7 seq=6374 done parts=1
+>> NET R7 JINGLE LOAD 1 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4
+NET sent seq=6375 target=R7 text=JINGLE LOAD 1 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4
+NET reply from=R7 seq=6375 part=0 JINGLE load part=1 notes=108 ticks=358 inst=organ crc=1CAF
+NET reply from=R7 seq=6375 done parts=1
+>> NET R7 JINGLE LOAD 2 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4
+NET sent seq=6376 target=R7 text=JINGLE LOAD 2 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:18 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4
+NET reply from=R7 seq=6376 part=0 JINGLE load part=2 notes=163 ticks=550 inst=organ crc=1769
+NET reply from=R7 seq=6376 done parts=1
+>> NET R7 JINGLE LOAD 3 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:12
+NET sent seq=6377 target=R7 text=JINGLE LOAD 3 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4 g4:2 f#4 g4 g4 a4:4 g4 f#4 g4 b4 g4:2 r:12
+NET reply from=R7 seq=6377 part=0 JINGLE load part=3 notes=184 ticks=624 inst=organ crc=8DDC
+NET reply from=R7 seq=6377 done parts=1
+>> NET R9 JINGLE LOAD 0 @bass a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5
+NET sent seq=6378 target=R9 text=JINGLE LOAD 0 @bass a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5
+NET reply from=R9 seq=6378 part=0 JINGLE load part=0 notes=48 ticks=148 inst=bass crc=9D3E
+NET reply from=R9 seq=6378 done parts=1
+>> NET R9 JINGLE LOAD 1 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5
+NET sent seq=6379 target=R9 text=JINGLE LOAD 1 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5
+NET reply from=R9 seq=6379 part=0 JINGLE load part=1 notes=96 ticks=308 inst=bass crc=1A92
+NET reply from=R9 seq=6379 done parts=1
+>> NET R9 JINGLE LOAD 2 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2
+NET sent seq=6380 target=R9 text=JINGLE LOAD 2 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2
+NET reply from=R9 seq=6380 part=0 JINGLE load part=2 notes=146 ticks=472 inst=bass crc=FA40
+NET reply from=R9 seq=6380 done parts=1
+>> NET R9 JINGLE LOAD 3 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16
+NET sent seq=6381 target=R9 text=JINGLE LOAD 3 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16
+NET reply from=R9 seq=6381 part=0 JINGLE load part=3 notes=192 ticks=624 inst=bass crc=6832
+NET reply from=R9 seq=6381 done parts=1
+>> NET R10 JINGLE LOAD 0 @bass a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5
+NET sent seq=6382 target=R10 text=JINGLE LOAD 0 @bass a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5
+NET reply from=R10 seq=6382 part=0 JINGLE load part=0 notes=48 ticks=148 inst=bass crc=9D3E
+NET reply from=R10 seq=6382 done parts=1
+>> NET R10 JINGLE LOAD 1 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5
+NET sent seq=6383 target=R10 text=JINGLE LOAD 1 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5
+NET reply from=R10 seq=6383 part=0 JINGLE load part=1 notes=96 ticks=308 inst=bass crc=1A92
+NET reply from=R10 seq=6383 done parts=1
+>> NET R10 JINGLE LOAD 2 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2
+NET sent seq=6384 target=R10 text=JINGLE LOAD 2 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2
+NET reply from=R10 seq=6384 part=0 JINGLE load part=2 notes=146 ticks=472 inst=bass crc=FA40
+NET reply from=R10 seq=6384 done parts=1
+>> NET R10 JINGLE LOAD 3 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16
+NET sent seq=6385 target=R10 text=JINGLE LOAD 3 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16
+NET reply from=R10 seq=6385 part=0 JINGLE load part=3 notes=192 ticks=624 inst=bass crc=6832
+NET reply from=R10 seq=6385 done parts=1
+>> NET R12 JINGLE LOAD 0 @bass a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5
+NET sent seq=6386 target=R12 text=JINGLE LOAD 0 @bass a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5
+NET reply from=R12 seq=6386 part=0 JINGLE load part=0 notes=48 ticks=148 inst=bass crc=9D3E
+NET reply from=R12 seq=6386 done parts=1
+>> NET R12 JINGLE LOAD 1 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5
+NET sent seq=6387 target=R12 text=JINGLE LOAD 1 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5
+NET reply from=R12 seq=6387 part=0 JINGLE load part=1 notes=96 ticks=308 inst=bass crc=1A92
+NET reply from=R12 seq=6387 done parts=1
+>> NET R12 JINGLE LOAD 2 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2
+NET sent seq=6388 target=R12 text=JINGLE LOAD 2 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16 a2:4 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2
+NET reply from=R12 seq=6388 part=0 JINGLE load part=2 notes=146 ticks=472 inst=bass crc=FA40
+NET reply from=R12 seq=6388 done parts=1
+>> NET R12 JINGLE LOAD 3 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16
+NET sent seq=6389 target=R12 text=JINGLE LOAD 3 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 a2 a2 a2 a2:2 b2:1 c3:5 c3:4 c3 c3:2 d3:1 e3:5 e3:4 e3 e3 f#3:2 e3 d3 b2 b2 a2 g2:4 r:16
+NET reply from=R12 seq=6389 part=0 JINGLE load part=3 notes=192 ticks=624 inst=bass crc=6832
+NET reply from=R12 seq=6389 done parts=1
+>> NET R6 JINGLE LOAD 0 @drums k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET sent seq=6390 target=R6 text=JINGLE LOAD 0 @drums k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET reply from=R6 seq=6390 part=0 JINGLE load part=0 notes=97 ticks=388 inst=drums crc=2FD9
+NET reply from=R6 seq=6390 done parts=1
+>> NET R6 JINGLE LOAD 1 k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET sent seq=6391 target=R6 text=JINGLE LOAD 1 k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET reply from=R6 seq=6391 part=0 JINGLE load part=1 notes=156 ticks=624 inst=drums crc=1362
+NET reply from=R6 seq=6391 done parts=1
+>> NET R11 JINGLE LOAD 0 @drums r:2 h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h
+NET sent seq=6392 target=R11 text=JINGLE LOAD 0 @drums r:2 h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h
+NET reply from=R11 seq=6392 part=0 JINGLE load part=0 notes=96 ticks=192 inst=drums crc=E181
+NET reply from=R11 seq=6392 done parts=1
+>> NET R11 JINGLE LOAD 1 r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h
+NET sent seq=6393 target=R11 text=JINGLE LOAD 1 r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h
+NET reply from=R11 seq=6393 part=0 JINGLE load part=1 notes=196 ticks=392 inst=drums crc=C790
+NET reply from=R11 seq=6393 done parts=1
+>> NET R11 JINGLE LOAD 2 r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h
+NET sent seq=6394 target=R11 text=JINGLE LOAD 2 r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h r h
+NET reply from=R11 seq=6394 part=0 JINGLE load part=2 notes=296 ticks=592 inst=drums crc=A171
+NET reply from=R11 seq=6394 done parts=1
+>> NET R11 JINGLE LOAD 3 r h r h r h r h r h r h r h r h
+NET sent seq=6395 target=R11 text=JINGLE LOAD 3 r h r h r h r h r h r h r h r h
+NET reply from=R11 seq=6395 part=0 JINGLE load part=3 notes=312 ticks=624 inst=drums crc=703A
+NET reply from=R11 seq=6395 done parts=1
+>> NET * JINGLE STATUS
+NET sent seq=6396 target=* text=JINGLE STATUS
+NET reply from=R3 seq=6396 part=0 JINGLE node=R3 state=loaded notes=199 ticks=624 inst=reed crc=ACD saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R3 seq=6396 done parts=1
+NET reply from=R5 seq=6396 part=0 JINGLE node=R5 state=loaded notes=199 ticks=624 inst=reed crc=ACD saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R5 seq=6396 done parts=1
+NET reply from=R2 seq=6396 part=0 JINGLE node=R2 state=loaded notes=199 ticks=624 inst=reed crc=ACD saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R2 seq=6396 done parts=1
+NET reply from=R10 seq=6396 part=0 JINGLE node=R10 state=loaded notes=192 ticks=624 inst=bass crc=6832 saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R10 seq=6396 done parts=1
+NET reply from=R11 seq=6396 part=0 JINGLE node=R11 state=loaded notes=312 ticks=624 inst=drums crc=703A saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R11 seq=6396 done parts=1
+NET reply from=R9 seq=6396 part=0 JINGLE node=R9 state=loaded notes=192 ticks=624 inst=bass crc=6832 saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R9 seq=6396 done parts=1
+NET reply from=R7 seq=6396 part=0 JINGLE node=R7 state=loaded notes=184 ticks=624 inst=organ crc=8DDC saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R7 seq=6396 done parts=1
+NET reply from=R1 seq=6396 part=0 JINGLE node=R1 state=loaded notes=199 ticks=624 inst=reed crc=ACD saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R1 seq=6396 done parts=1
+NET reply from=R6 seq=6396 part=0 JINGLE node=R6 state=loaded notes=156 ticks=624 inst=drums crc=1362 saved=0 next_part=2 bpm=140 build=0dcab55f
+NET reply from=R6 seq=6396 done parts=1
+NET reply from=R8 seq=6396 part=0 JINGLE node=R8 state=loaded notes=184 ticks=624 inst=organ crc=8DDC saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R8 seq=6396 done parts=1
+NET reply from=R12 seq=6396 part=0 JINGLE node=R12 state=loaded notes=192 ticks=624 inst=bass crc=6832 saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R12 seq=6396 done parts=1
+NET reply from=R4 seq=6396 part=0 JINGLE node=R4 state=loaded notes=184 ticks=624 inst=organ crc=8DDC saved=0 next_part=4 bpm=140 build=0dcab55f
+NET reply from=R4 seq=6396 done parts=1

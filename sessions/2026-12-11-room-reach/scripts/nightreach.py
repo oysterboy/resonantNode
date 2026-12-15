@@ -1,0 +1,256 @@
+"""Night run: who hears whom, one pitch at a time, repeated through the night (owner, 2026-12-15: find the missing
+links and one-way directions, how they change with pitch and over time, for repositioning the next day).
+
+Per matrix: every node muted with idle calls off and its band range pinned to one pitch (live, nothing saved); each
+caller in turn is unmuted, plays `--n` RB CALLs, is muted again; every listener's own heard.valid /
+heard.strength_sum counters (RB STATUS) before and after give its row. Counters come from one broadcast
+`NET * RB STATUS`, the nodes that did not answer are asked one by one; a sweep after a caller is the next caller's
+"before". Between matrices: NET PING to all (build, uptime): a node that rebooted gets its live settings again and is
+logged; a node not on the Node build (or silent) is left out of that matrix.
+
+At the end (or Ctrl+C): PARAM LOAD on every node (its stored params), then output.silent 1 (muted, nothing saved).
+
+  python nightreach.py COM14 --out night/ [--pitches 500,750,...] [--n 8] [--gap 3.0] [--until 05:00] [--passes 1]
+
+Writes <out>/matrices.jsonl (one line per caller per matrix), <out>/events.log.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import random
+import re
+import sys
+import time
+
+import serial
+
+NODES = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12"]
+NODE_BUILD = "38b6853f"
+
+ap = argparse.ArgumentParser()
+ap.add_argument("port")
+ap.add_argument("--out", required=True)
+ap.add_argument("--pitches", default="500,750,1000,1500,2000,2500,3000,3500,4000,5000,6000")
+ap.add_argument("--reference", type=int, default=3000, help="first pitch of every pass")
+ap.add_argument("--n", type=int, default=8)
+ap.add_argument("--gap", type=float, default=3.0)
+ap.add_argument("--until", default="", help="HH:MM: no matrix starts that would end after this")
+ap.add_argument("--passes", type=int, default=99)
+ap.add_argument("--start-at", default="", help="HH:MM: wait until then")
+a = ap.parse_args()
+os.makedirs(a.out, exist_ok=True)
+pitches = [int(p) for p in a.pitches.split(",")]
+
+s = serial.Serial()
+s.port, s.baudrate, s.timeout = a.port, 115200, 0.1
+s.dtr = s.rts = False
+s.open()
+events = open(os.path.join(a.out, "events.log"), "a", encoding="utf-8")
+mats = open(os.path.join(a.out, "matrices.jsonl"), "a", encoding="utf-8")
+
+
+def now():
+    return dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def log(t):
+    line = "%s %s" % (now(), t)
+    print(line, flush=True)
+    events.write(line + "\n")
+    events.flush()
+
+
+def send(line, wait):
+    s.reset_input_buffer()
+    s.write((line + "\n").encode())
+    end, buf = time.time() + wait, b""
+    while time.time() < end:
+        buf += s.read(65536)
+    return buf.decode(errors="replace")
+
+
+def ask(node, line, timeout):
+    """Send `line` to one node; return its reply text as soon as the gateway reports the reply done."""
+    s.reset_input_buffer()
+    s.write(("NET %s %s\n" % (node, line)).encode())
+    end, buf = time.time() + timeout, b""
+    pat = re.compile(r"reply from=%s seq=\d+ done parts" % node)
+    while time.time() < end:
+        buf += s.read(65536)
+        if pat.search(buf.decode(errors="replace")):
+            break
+    return replies(buf.decode(errors="replace")).get(node, "")
+
+
+def replies(text):
+    """{node: joined reply text}"""
+    out = {}
+    for ln in text.splitlines():
+        m = re.search(r"reply from=(R\d+) .*?part=\d+ (.*)", ln)
+        if m:
+            out[m.group(1)] = out.get(m.group(1), "") + " " + m.group(2)
+    return out
+
+
+def set_all(nodes, path, value):
+    """PARAM SET on every node, broadcast first, then one by one where no ok came back. -> nodes that failed."""
+    got = replies(send("NET * PARAM SET %s %s" % (path, value), 3.0))
+    bad = [n for n in nodes if "status=ok" not in got.get(n, "")]
+    for n in list(bad):
+        for _ in range(3):
+            if "status=ok" in ask(n, "PARAM SET %s %s" % (path, value), 2.5):
+                bad.remove(n)
+                break
+    return bad
+
+
+def set_one(n, path, value, tries=4):
+    for _ in range(tries):
+        if "status=ok" in ask(n, "PARAM SET %s %s" % (path, value), 2.5):
+            return True
+    return False
+
+
+def counters(nodes):
+    """{node: (valid, strength_sum)} for the nodes that answered. One node at a time: a broadcast's twelve long
+    replies arrive broken (measured 2026-12-15: none of twelve carried the counters)."""
+    out = {}
+    for n in nodes:
+        for attempt in range(3):
+            txt = ask(n, "RB STATUS", 3.5)
+            v = re.search(r"heard\.valid=(\d+)", txt)
+            m = re.search(r"heard\.strength_sum=(\d+)", txt)
+            if v and m:
+                out[n] = (int(v.group(1)), int(m.group(1)))
+                break
+    return out
+
+
+def ping():
+    """{node: (build, uptime_s)}"""
+    got = replies(send("NET * NET PING", 3.0))
+    for n in NODES:
+        if n not in got:
+            got.update(replies(send("NET %s NET PING" % n, 1.6)))
+    out = {}
+    for n, txt in got.items():
+        b = re.search(r"build=(\w+)", txt)
+        u = re.search(r"uptime_s=(\d+)", txt)
+        role = re.search(r"role=(\w+)", txt)
+        out[n] = (b.group(1) if b else "?", int(u.group(1)) if u else -1, role.group(1) if role else "node")
+    return out
+
+
+last_uptime = {}
+
+
+def prepare(pitch):
+    """Ping, find the usable nodes, put every one on mute / idle off / the pitch. -> usable nodes."""
+    p = ping()
+    usable = []
+    for n in NODES:
+        if n not in p:
+            log("ABSENT %s (no ping)" % n)
+            continue
+        build, up, role = p[n]
+        if n in last_uptime and 0 <= up < last_uptime[n]:
+            log("REBOOT %s uptime %d after %d" % (n, up, last_uptime[n]))
+        last_uptime[n] = up
+        if build != NODE_BUILD or role == "jingle":
+            log("SKIP %s build=%s role=%s" % (n, build, role))
+            continue
+        usable.append(n)
+    for path, value in (("output.silent", 1), ("behavior.call_enabled", 0), ("behavior.band_range_low_hz", 250),
+                        ("behavior.band_range_high_hz", pitch), ("behavior.band_range_low_hz", pitch)):
+        bad = set_all(usable, path, value)
+        for n in bad:
+            log("SETFAIL %s %s=%s, left out" % (n, path, value))
+            usable.remove(n)
+    return usable
+
+
+def matrix(pas, pitch):
+    usable = prepare(pitch)
+    log("MATRIX pass=%d pitch=%d nodes=%s" % (pas, pitch, ",".join(usable)))
+    t0 = time.time()
+    before = counters(usable)
+    for caller in usable:
+        if not set_one(caller, "output.silent", 0):
+            log("UNMUTEFAIL %s" % caller)
+            continue
+        time.sleep(0.8)
+        queued = 0
+        for _ in range(a.n):
+            t1 = time.time()
+            queued += "queued" in ask(caller, "RB CALL", 1.5)
+            time.sleep(max(0.0, a.gap - (time.time() - t1)))
+        time.sleep(1.5)
+        if not set_one(caller, "output.silent", 1):
+            log("MUTEFAIL %s: it stays unmuted but idle calls are off" % caller)
+        after = counters(usable)
+        row = {}
+        for b in usable:
+            if b == caller:
+                continue
+            if b in before and b in after:
+                d = after[b][0] - before[b][0]
+                row[b] = [d, round((after[b][1] - before[b][1]) / d) if d > 0 else 0]
+            else:
+                row[b] = None
+        rec = {"t": now(), "pass": pas, "pitch": pitch, "caller": caller, "n": a.n, "queued": queued, "row": row}
+        mats.write(json.dumps(rec) + "\n")
+        mats.flush()
+        log("%s @%d queued %d/%d: %s" % (caller, pitch, queued, a.n, " ".join(
+            "%s=%s" % (b, v[0] if v else "-") for b, v in row.items())))
+        before = after
+    log("MATRIX done pass=%d pitch=%d in %.0f s" % (pas, pitch, time.time() - t0))
+    return time.time() - t0
+
+
+def until_ts(hhmm):
+    if not hhmm:
+        return None
+    h, m = map(int, hhmm.split(":"))
+    t = dt.datetime.now().replace(hour=h, minute=m, second=0, microsecond=0)
+    if t < dt.datetime.now():
+        t += dt.timedelta(days=1)
+    return t.timestamp()
+
+
+def restore():
+    log("RESTORE: PARAM LOAD, then mute")
+    for n in NODES:
+        for _ in range(3):
+            if "PARAM load stored=" in ask(n, "PARAM LOAD", 4.0):
+                break
+        ok = set_one(n, "output.silent", 1, tries=10)
+        silent = "silent=1" in ask(n, "NET PING", 2.5)
+        log("restored %s muted=%s ping_silent=%s" % (n, ok, silent))
+
+
+start_ts = until_ts(a.start_at)
+if start_ts:
+    log("waiting until %s" % a.start_at)
+    while time.time() < start_ts:
+        time.sleep(20)
+stop_ts = until_ts(a.until)
+rng = random.Random(1215)
+est = 420.0
+try:
+    for pas in range(a.passes):
+        rest = [p for p in pitches if p != a.reference]
+        order = sorted(rest) if pas % 3 == 0 else (sorted(rest, reverse=True) if pas % 3 == 1 else rng.sample(rest, len(rest)))
+        if a.reference in pitches:
+            order = [a.reference] + order
+        log("PASS %d order %s" % (pas, order))
+        for pitch in order:
+            if stop_ts and time.time() + est > stop_ts:
+                raise StopIteration
+            took = matrix(pas, pitch)
+            est = max(est, took * 1.1)
+except (StopIteration, KeyboardInterrupt):
+    log("stop")
+finally:
+    restore()
+    s.close()

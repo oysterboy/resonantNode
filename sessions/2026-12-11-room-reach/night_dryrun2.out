@@ -1,0 +1,28 @@
+2026-12-15 17:58:29 PASS 0 order [3000]
+2026-12-15 17:58:32 SKIP R1 build=859a3a06 role=jingle
+2026-12-15 17:58:32 SKIP R7 build=859a3a06 role=jingle
+2026-12-15 17:58:47 MATRIX pass=0 pitch=3000 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11,R12
+2026-12-15 17:59:32 R2 @3000 queued 2/2: R3=0 R4=0 R5=2 R6=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-15 17:59:58 R3 @3000 queued 2/2: R2=2 R4=2 R5=2 R6=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-15 18:00:23 R4 @3000 queued 2/2: R2=2 R3=2 R5=2 R6=0 R8=2 R9=0 R10=0 R11=0 R12=0
+2026-12-15 18:00:48 R5 @3000 queued 2/2: R2=2 R3=2 R4=2 R6=2 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-15 18:01:13 R6 @3000 queued 2/2: R2=0 R3=0 R4=0 R5=0 R8=2 R9=0 R10=0 R11=0 R12=0
+2026-12-15 18:01:39 R8 @3000 queued 2/2: R2=2 R3=2 R4=2 R5=2 R6=2 R9=1 R10=0 R11=0 R12=0
+2026-12-15 18:02:04 R9 @3000 queued 2/2: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R10=2 R11=2 R12=2
+2026-12-15 18:02:29 R10 @3000 queued 2/2: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=2 R11=2 R12=0
+2026-12-15 18:02:54 R11 @3000 queued 2/2: R2=0 R3=0 R4=0 R5=0 R6=4 R8=0 R9=0 R10=0 R12=0
+2026-12-15 18:03:20 R12 @3000 queued 2/2: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=2 R10=0 R11=0
+2026-12-15 18:03:20 MATRIX done pass=0 pitch=3000 in 273 s
+2026-12-15 18:03:20 RESTORE: PARAM LOAD, then mute
+2026-12-15 18:03:24 restored R1 muted=False ping_silent=False
+2026-12-15 18:03:25 restored R2 muted=True ping_silent=True
+2026-12-15 18:03:27 restored R3 muted=True ping_silent=True
+2026-12-15 18:03:28 restored R4 muted=True ping_silent=True
+2026-12-15 18:03:30 restored R5 muted=True ping_silent=True
+2026-12-15 18:03:31 restored R6 muted=True ping_silent=True
+2026-12-15 18:03:33 restored R7 muted=False ping_silent=False
+2026-12-15 18:03:35 restored R8 muted=True ping_silent=True
+2026-12-15 18:03:36 restored R9 muted=True ping_silent=True
+2026-12-15 18:03:38 restored R10 muted=True ping_silent=True
+2026-12-15 18:03:39 restored R11 muted=True ping_silent=True
+2026-12-15 18:03:43 restored R12 muted=True ping_silent=True

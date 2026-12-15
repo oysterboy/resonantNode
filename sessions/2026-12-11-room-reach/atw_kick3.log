@@ -1,0 +1,50 @@
+>> NET * JINGLE STOP
+NET sent seq=6413 target=* text=JINGLE STOP
+NET reply from=R8 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R8 seq=6413 done parts=1
+NET reply from=R4 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R4 seq=6413 done parts=1
+NET reply from=R3 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R3 seq=6413 done parts=1
+NET reply from=R10 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R10 seq=6413 done parts=1
+NET reply from=R9 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R9 seq=6413 done parts=1
+NET reply from=R6 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R6 seq=6413 done parts=1
+NET reply from=R5 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R5 seq=6413 done parts=1
+NET reply from=R2 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R2 seq=6413 done parts=1
+NET reply from=R12 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R12 seq=6413 done parts=1
+NET reply from=R11 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R11 seq=6413 done parts=1
+NET reply from=R7 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R7 seq=6413 done parts=1
+NET reply from=R1 seq=6413 part=0 JINGLE stop playing=0
+NET reply from=R1 seq=6413 done parts=1
+>> NET R7 JINGLE LOAD 0 @drums k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET sent seq=6414 target=R7 text=JINGLE LOAD 0 @drums k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET reply from=R7 seq=6414 part=0 JINGLE load part=0 notes=97 ticks=388 inst=drums crc=2FD9
+NET reply from=R7 seq=6414 done parts=1
+>> NET R7 JINGLE LOAD 1 k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET sent seq=6415 target=R7 text=JINGLE LOAD 1 k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET reply from=R7 seq=6415 part=0 JINGLE load part=1 notes=156 ticks=624 inst=drums crc=1362
+NET reply from=R7 seq=6415 done parts=1
+>> NET R3 JINGLE LOAD 0 @drums k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET sent seq=6416 target=R3 text=JINGLE LOAD 0 @drums k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET reply from=R3 seq=6416 part=0 JINGLE load part=0 notes=97 ticks=388 inst=drums crc=2FD9
+NET reply from=R3 seq=6416 done parts=1
+>> NET R3 JINGLE LOAD 1 k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET sent seq=6417 target=R3 text=JINGLE LOAD 1 k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k k
+NET reply from=R3 seq=6417 part=0 JINGLE load part=1 notes=156 ticks=624 inst=drums crc=1362
+NET reply from=R3 seq=6417 done parts=1
+>> NET R7 JINGLE STATUS
+NET sent seq=6418 target=R7 text=JINGLE STATUS
+NET reply from=R7 seq=6418 part=0 JINGLE node=R7 state=loaded notes=156 ticks=624 inst=drums crc=1362 saved=0 next_part=2 bpm=123 build=0dcab55f
+NET reply from=R7 seq=6418 done parts=1
+>> NET R3 JINGLE STATUS
+NET sent seq=6419 target=R3 text=JINGLE STATUS
+NET reply from=R3 seq=6419 part=0 JINGLE node=R3 state=loaded notes=156 ticks=624 inst=drums crc=1362 saved=0 next_part=2 bpm=123 build=0dcab55f
+NET reply from=R3 seq=6419 done parts=1

@@ -85,7 +85,8 @@ carries it. A new `JINGLE LOAD 0 ...` replaces the stored voice in memory, and `
 
 The strip on the board's light pin (when the build has one; `light=1` in the boot line) pulses with the notes. The
 colour follows the register, so the room's grouping shows: red for the bass (C3 and below), through green, to blue
-at C6, then paler to white by C7; a drum hit is a short white flash. A note flashes at full brightness and falls to
+at C6, then paler to white by C7; a drum hit is a short flash in its drum's colour (kick magenta, snare yellow,
+hat cyan, open hat teal, crash white, tom orange), as long as the drum sounds. A note flashes at full brightness and falls to
 the hold level over the fall time (defaults 55 % and 1.2 s), so a long note stays lit and a short one is a pulse; a
 rest or the gap between notes is almost dark, and an idle node glows warm as in the echo modes. The nodes flash
 together because they sound together.

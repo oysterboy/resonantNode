@@ -13,6 +13,10 @@ A voice is text, so the radio carries it as an ordinary command line: notes sepa
 it (4 at the start). `e5:4 e5 e5:8 r:4 g5` is a legal voice. Every voice of a piece has the same total ticks, so
 the nodes end together.
 
+`@<name>` sets the voice's instrument (Instruments.h; it takes no time, the last one wins), and `k s h o c t` are drum
+hits (kick, snare, closed hat, open hat, crash, tom) with ticks like a note: a hit sounds once at its start, its ticks
+are the time to the next token. A hit is stored as a note code 1..6 in the midi byte, below every pitch.
+
 Pure: no Arduino, no radio, no output device; host-tested in test/test_jingle_score.
 Owns: the notes of one voice, and which note sounds at a given time.
 Does not: make a sound (JingleApp sets the tone), send or receive (NodeNet), choose which node plays which voice
@@ -21,10 +25,45 @@ Does not: make a sound (JingleApp sets the tone), send or receive (NodeNet), cho
 namespace jingle {
 
 constexpr size_t kMaxNotes = 320;
-// The amp and its small speaker: about 104 Hz (G#2) up to 2.6 kHz (E7) is what a node can render as a note.
-constexpr uint8_t kMinMidi = 44;
+// C2 (65 Hz) to E7 (2.6 kHz). The small speaker carries a sine only from about 140 Hz (R12 by ear, 2026-12-15,
+// bench/sessions/2026-12-11-room-reach/notes.md), but an instrument with overtones is heard lower: the ear takes the
+// fundamental from them. The host folds each voice to its instrument's floor (tools/jingle/score.py).
+constexpr uint8_t kMinMidi = 36;
 constexpr uint8_t kMaxMidi = 100;
 constexpr uint16_t kMaxNoteTicks = 256;
+
+// Drum hits in a note's midi byte: 0 is the rest, every pitch is kMinMidi or above.
+enum DrumCode : uint8_t {
+    kDrumNone = 0,
+    kDrumKick = 1,
+    kDrumSnare = 2,
+    kDrumHat = 3,
+    kDrumOpenHat = 4,
+    kDrumCrash = 5,
+    kDrumTom = 6,
+};
+constexpr uint8_t kDrumCount = 7;  // codes 1..6
+inline bool isDrum(uint8_t midi) {
+    return midi >= kDrumKick && midi < kDrumCount;
+}
+
+// The instrument of a voice (Instruments.h holds what each sounds like). The id is stored and checksummed.
+constexpr uint8_t kInstrumentCount = 11;
+inline const char* instrumentName(uint8_t id) {
+    static const char* const kNames[kInstrumentCount] = {"sine", "flute", "organ", "string", "brass", "reed",
+                                                         "bass", "pluck", "bell",  "timp",   "drums"};
+    return id < kInstrumentCount ? kNames[id] : "sine";
+}
+inline bool parseInstrument(const char* text, size_t len, uint8_t& id) {
+    for (uint8_t i = 0; i < kInstrumentCount; ++i) {
+        const char* name = instrumentName(i);
+        if (strlen(name) == len && strncmp(name, text, len) == 0) {
+            id = i;
+            return true;
+        }
+    }
+    return false;
+}
 
 struct Note {
     uint8_t midi = 0;  // 0 = rest
@@ -43,11 +82,22 @@ inline uint32_t midiToHz(uint8_t midi) {
     return static_cast<uint32_t>(top / static_cast<float>(1u << shift) + 0.5f);
 }
 
-// One token's pitch (`c4`, `f#3`, `bb5`, `r`): the MIDI number, 0 for a rest; false when it is not a pitch.
+// One token's pitch (`c4`, `f#3`, `bb5`, `r`, or a drum `k s h o c t`): the MIDI number, 0 for a rest, a DrumCode
+// for a hit; false when it is none of these.
 inline bool parsePitch(const char* text, size_t len, uint8_t& midi) {
-    if (len == 1 && (text[0] == 'r' || text[0] == 'R')) {
-        midi = 0;
-        return true;
+    if (len == 1) {
+        static const char kDrums[] = "kshoct";  // in DrumCode order from 1
+        const char c = (text[0] >= 'A' && text[0] <= 'Z') ? static_cast<char>(text[0] - 'A' + 'a') : text[0];
+        if (c == 'r') {
+            midi = 0;
+            return true;
+        }
+        const char* at = strchr(kDrums, c);
+        if (c != '\0' && at != nullptr) {
+            midi = static_cast<uint8_t>(kDrumKick + (at - kDrums));
+            return true;
+        }
+        return false;
     }
     if (len < 2 || len > 3) {
         return false;
@@ -86,6 +136,7 @@ public:
         _count = 0;
         _totalTicks = 0;
         _lastTicks = 4;
+        _instrument = 0;
     }
 
     // Appends the notes of `text`. All or nothing: a bad token or a full score leaves the score as it was.
@@ -96,6 +147,7 @@ public:
         const size_t countBefore = _count;
         const uint32_t ticksBefore = _totalTicks;
         const uint16_t lastBefore = _lastTicks;
+        const uint8_t instrumentBefore = _instrument;
         const char* p = text;
         while (*p != '\0') {
             while (*p == ' ') {
@@ -112,6 +164,7 @@ public:
                 _count = countBefore;
                 _totalTicks = ticksBefore;
                 _lastTicks = lastBefore;
+                _instrument = instrumentBefore;
                 return false;
             }
             p = end;
@@ -143,7 +196,8 @@ public:
         for (size_t i = 0; i < len / kBytesPerNote; ++i) {
             const uint8_t midi = in[i * kBytesPerNote];
             const uint16_t ticks = static_cast<uint16_t>(in[i * kBytesPerNote + 1] | (in[i * kBytesPerNote + 2] << 8));
-            if ((midi != 0 && (midi < kMinMidi || midi > kMaxMidi)) || ticks == 0 || ticks > kMaxNoteTicks) {
+            if ((midi != 0 && !isDrum(midi) && (midi < kMinMidi || midi > kMaxMidi)) || ticks == 0 ||
+                ticks > kMaxNoteTicks) {
                 clear();
                 return false;
             }
@@ -159,11 +213,24 @@ public:
     size_t size() const { return _count; }
     uint32_t totalTicks() const { return _totalTicks; }
     const Note& at(size_t i) const { return _notes[i]; }
+    uint8_t instrument() const { return _instrument; }
+    // Stored apart from the notes (its own NVS key), so a voice saved before instruments existed still loads.
+    bool setInstrument(uint8_t id) {
+        if (id >= kInstrumentCount) {
+            return false;
+        }
+        _instrument = id;
+        return true;
+    }
 
-    // 16 bits of FNV-1a over the notes: the sender compares it with the voice it meant to send (JINGLE STATUS),
-    // since a broadcast part can be lost.
+    // 16 bits of FNV-1a over the instrument and the notes: the sender compares it with the voice it meant to send
+    // (JINGLE STATUS), since a broadcast part can be lost. The plain sine is left out, so a voice without `@` keeps
+    // the checksum it had before instruments existed.
     uint16_t checksum() const {
         uint32_t h = 2166136261u;
+        if (_instrument != 0) {
+            h = (h ^ _instrument) * 16777619u;
+        }
         for (size_t i = 0; i < _count; ++i) {
             h = (h ^ _notes[i].midi) * 16777619u;
             h = (h ^ (_notes[i].ticks & 0xFF)) * 16777619u;
@@ -174,6 +241,9 @@ public:
 
 private:
     bool appendToken(const char* token, size_t len) {
+        if (token[0] == '@') {
+            return parseInstrument(token + 1, len - 1, _instrument);
+        }
         size_t pitchLen = len;
         uint32_t ticks = _lastTicks;
         const char* colon = static_cast<const char*>(memchr(token, ':', len));
@@ -210,6 +280,7 @@ private:
     size_t _count = 0;
     uint32_t _totalTicks = 0;
     uint16_t _lastTicks = 4;
+    uint8_t _instrument = 0;
 };
 
 // The clock of one voice. start() fixes when tick 0 is (in the future, so every node can start on the same beat);
@@ -227,6 +298,9 @@ public:
         _running = score.size() > 0 && tickUs > 0;
         _sounding = false;
         _midi = 0;
+        _noteSerial = 0;
+        _noteSoundingMs = 0;
+        _lastIndex = static_cast<size_t>(-1);
     }
     void stop() {
         _running = false;
@@ -239,6 +313,11 @@ public:
     bool waiting(uint32_t nowMs) const { return _running && static_cast<int32_t>(nowMs - _startMs) < 0; }
     bool sounding() const { return _sounding; }
     uint8_t midi() const { return _midi; }
+    // Counts the notes begun since start(): a new value means a new note even when the pitch repeats (a drum hit, a
+    // plucked string restarting).
+    uint32_t noteSerial() const { return _noteSerial; }
+    // How long the current note sounds, in ms (its length less the closing gap).
+    uint32_t noteSoundingMs() const { return _noteSoundingMs; }
     uint32_t tickMs() const { return _tickUs / 1000; }
 
     // The end of the voice, in ms after start (what JINGLE STATUS reports as the song's length).
@@ -267,8 +346,13 @@ public:
         const uint32_t noteStartMs = ticksToMs(_noteStartTick);
         const uint32_t noteEndMs = ticksToMs(_noteStartTick + note.ticks);
         const uint32_t into = static_cast<uint32_t>(elapsed) - noteStartMs;
+        if (_index != _lastIndex) {
+            _lastIndex = _index;
+            ++_noteSerial;
+        }
         _midi = note.midi;
-        _sounding = note.midi != 0 && into < soundingMs(noteEndMs - noteStartMs);
+        _noteSoundingMs = soundingMs(noteEndMs - noteStartMs);
+        _sounding = note.midi != 0 && into < _noteSoundingMs;
         return true;
     }
 
@@ -296,6 +380,9 @@ private:
     bool _running = false;
     bool _sounding = false;
     uint8_t _midi = 0;
+    uint32_t _noteSerial = 0;
+    uint32_t _noteSoundingMs = 0;
+    size_t _lastIndex = static_cast<size_t>(-1);
 };
 
 }  // namespace jingle

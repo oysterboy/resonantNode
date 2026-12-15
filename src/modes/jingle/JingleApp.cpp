@@ -28,6 +28,8 @@ constexpr uint32_t kMaxTestToneMs = 5000;
 constexpr uint32_t kMinTestToneHz = 30;
 constexpr const char* kNvsNamespace = "jingle";  // not the Node's "params": a board keeps its Node saves
 constexpr const char* kNvsKey = "voice";
+constexpr const char* kNvsInstrumentKey = "inst";  // apart from the notes: a voice saved before instruments loads
+constexpr const char* kNvsLightKey = "light";
 
 // The value of `key` as a whole number among the tokens of `args`; false when the key is absent or not a number.
 bool numberArg(const char* args, const char* key, uint32_t& out) {
@@ -41,7 +43,7 @@ JingleApp::JingleApp()
     : _i2sPort(runtime::kDefaultAudioI2SSckPin, runtime::kDefaultAudioI2SWsPin, runtime::kDefaultAudioI2SDataPin,
                static_cast<int>(runtime::kDefaultAudioI2SSampleRateHz),
                static_cast<int>(runtime::kDefaultAudioI2SBitsPerSample), runtime::kDefaultAudioI2SDataOutPin),
-      _toneOutput(_i2sPort) {}
+      _synth(_i2sPort) {}
 
 void JingleApp::begin() {
     printBuildIdentity(serialOut(), "jingle");
@@ -49,23 +51,28 @@ void JingleApp::begin() {
     _nodeName = me != nullptr ? me->name : "unknown";
     // The port is installed only so the amp's clocks run; the mic is never read, so the RX queue overflows harmlessly.
     _i2sPort.begin();
-    _toneOutput.begin();
+    const bool drums = _synth.begin();
     const bool netUp = _net.begin();
     _netGateway.begin();
     const bool lightUp = LIGHT_PIN >= 0 && _light.begin(LIGHT_PIN, LIGHT_PIXELS, LIGHT_MAX_MA);
     loadStoredVoice();
+    loadStoredLight();
     serialOut().print("JINGLE boot node=");
     serialOut().print(_nodeName);
     serialOut().print(" stored_notes=");
     serialOut().print(static_cast<unsigned long>(_savedValid ? _score.size() : 0));
+    serialOut().print(" inst=");
+    serialOut().print(jingle::instrumentName(_score.instrument()));
+    serialOut().print(" drums=");
+    serialOut().print(drums ? 1 : 0);
     serialOut().print(" light=");
     serialOut().print(lightUp ? 1 : 0);
     serialOut().print(" net_started=");
     serialOut().print(netUp ? 1 : 0);
     serialOut().print(" channel=");
     serialOut().println(NET_CHANNEL);
-    serialOut().println(
-        "JINGLE CMD: LOAD <part> <notes> / SAVE / FORGET / GO [in=ms] [bpm=n] / STOP / STATUS / TONE <hz> [ms]");
+    serialOut().println("JINGLE CMD: LOAD <part> <notes> / SAVE / FORGET / GO [in=ms] [bpm=n] / STOP / STATUS / TONE "
+                        "<hz> [ms] / LIGHT [hold= decay= rest= idle=] [save]");
 }
 
 void JingleApp::update() {
@@ -121,7 +128,7 @@ void JingleApp::handleLine(const char* line) {
     } else if (equalsIgnoreCase(line, "STATUS")) {
         printStatus();
     } else {
-        serialOut().println("JINGLE ERR unknown_command (JINGLE LOAD / GO / STOP / STATUS / TONE, OTA)");
+        serialOut().println("JINGLE ERR unknown_command (JINGLE LOAD / GO / STOP / STATUS / TONE / LIGHT, OTA)");
     }
 }
 
@@ -141,8 +148,10 @@ void JingleApp::handleJingle(const char* line) {
         printStatus();
     } else if (startsWithWordIgnoreCase(args, "TONE")) {
         handleTone(text_parse::rest(args, "TONE"));
+    } else if (startsWithWordIgnoreCase(args, "LIGHT")) {
+        handleLight(text_parse::rest(args, "LIGHT"));
     } else {
-        serialOut().println("JINGLE ERR unknown_command (LOAD / SAVE / FORGET / GO / STOP / STATUS / TONE)");
+        serialOut().println("JINGLE ERR unknown_command (LOAD / SAVE / FORGET / GO / STOP / STATUS / TONE / LIGHT)");
     }
 }
 
@@ -190,6 +199,8 @@ void JingleApp::handleLoad(const char* args) {
     serialOut().print(static_cast<unsigned long>(_score.size()));
     serialOut().print(" ticks=");
     serialOut().print(_score.totalTicks());
+    serialOut().print(" inst=");
+    serialOut().print(jingle::instrumentName(_score.instrument()));
     serialOut().print(" crc=");
     serialOut().println(_score.checksum(), HEX);
 }
@@ -242,8 +253,7 @@ void JingleApp::handleTone(const char* args) {
         return;
     }
     stopPlaying(nullptr);
-    _toneOutput.setToneHz(hz);
-    _toneOutput.toneOn();
+    _synth.noteOn(hz, 0);  // the plain sine: the test measures the speaker, not an instrument
     _toneOn = true;
     _testTone = true;
     _testToneOffMs = timebase::nowMs() + ms;
@@ -258,10 +268,8 @@ void JingleApp::stopPlaying(const char* why) {
     const bool was = _player.running() || _testTone;
     _player.stop();
     _testTone = false;
-    if (_toneOn) {
-        _toneOutput.toneOff();
-        _toneOn = false;
-    }
+    _synth.stopAll();
+    _toneOn = false;
     _toneMidi = 0;
     if (why != nullptr) {
         serialOut().print("JINGLE ");
@@ -270,12 +278,12 @@ void JingleApp::stopPlaying(const char* why) {
     }
 }
 
-// Once per pass: bring the tone to what the voice's clock says. A tone change only lands on the writer task's 8 ms
-// blocks, far below a note's length.
+// Once per pass: bring the sound to what the voice's clock says. Each note the Player begins starts once (its own
+// envelope, or its drum clip); a change lands on the synth's next 8 ms block, far below a note's length.
 void JingleApp::applyOutput(uint32_t now) {
     if (_testTone) {
         if (static_cast<int32_t>(now - _testToneOffMs) >= 0) {
-            _toneOutput.toneOff();
+            _synth.noteOff();
             _toneOn = false;
             _testTone = false;
         }
@@ -287,22 +295,22 @@ void JingleApp::applyOutput(uint32_t now) {
     const bool running = _player.update(now);
     const bool sounding = running && _player.sounding();
     if (sounding) {
-        if (!_toneOn || _player.midi() != _toneMidi) {
-            if (_player.midi() != _toneMidi || !_toneOn) {
-                _noteOnMs = now;
-            }
-            if (_player.midi() != _toneMidi) {
-                ++_noteCount;
-            }
-            _toneOutput.setToneHz(jingle::midiToHz(_player.midi()));
+        if (!_toneOn || _player.noteSerial() != _noteSerial) {
+            _noteSerial = _player.noteSerial();
+            _noteOnMs = now;
+            ++_noteCount;
             _toneMidi = _player.midi();
-            if (!_toneOn) {
-                _toneOutput.toneOn();
-                _toneOn = true;
+            if (jingle::isDrum(_toneMidi)) {
+                _synth.drum(_toneMidi);
+            } else {
+                _synth.noteOn(jingle::midiToHz(_toneMidi), _score.instrument());
             }
+            _toneOn = true;
         }
     } else if (_toneOn) {
-        _toneOutput.toneOff();
+        if (!jingle::isDrum(_toneMidi)) {
+            _synth.noteOff();
+        }
         _toneOn = false;
         _toneMidi = 0;
     }
@@ -342,6 +350,8 @@ void JingleApp::printStatus() {
     serialOut().print(static_cast<unsigned long>(_score.size()));
     serialOut().print(" ticks=");
     serialOut().print(_score.totalTicks());
+    serialOut().print(" inst=");
+    serialOut().print(jingle::instrumentName(_score.instrument()));
     serialOut().print(" crc=");
     serialOut().print(_score.checksum(), HEX);
     serialOut().print(" saved=");
@@ -404,7 +414,8 @@ void JingleApp::saveVoice() {
     uint8_t bytes[jingle::kMaxNotes * jingle::Score::kBytesPerNote];
     const size_t n = _score.toBytes(bytes, sizeof(bytes));
     Preferences prefs;
-    const bool ok = n > 0 && prefs.begin(kNvsNamespace, false) && prefs.putBytes(kNvsKey, bytes, n) == n;
+    const bool ok = n > 0 && prefs.begin(kNvsNamespace, false) && prefs.putBytes(kNvsKey, bytes, n) == n &&
+        prefs.putUChar(kNvsInstrumentKey, _score.instrument()) == 1;
     prefs.end();
     if (!ok) {
         serialOut().println("JINGLE ERR save_failed (NVS)");
@@ -422,6 +433,7 @@ void JingleApp::forgetVoice() {
     Preferences prefs;
     if (prefs.begin(kNvsNamespace, false)) {
         prefs.remove(kNvsKey);
+        prefs.remove(kNvsInstrumentKey);
     }
     prefs.end();
     _savedValid = false;
@@ -436,8 +448,9 @@ void JingleApp::loadStoredVoice() {
     }
     uint8_t bytes[jingle::kMaxNotes * jingle::Score::kBytesPerNote];
     const size_t len = prefs.isKey(kNvsKey) ? prefs.getBytes(kNvsKey, bytes, sizeof(bytes)) : 0;
+    const uint8_t instrument = prefs.isKey(kNvsInstrumentKey) ? prefs.getUChar(kNvsInstrumentKey, 0) : 0;
     prefs.end();
-    if (len > 0 && _score.fromBytes(bytes, len)) {
+    if (len > 0 && _score.fromBytes(bytes, len) && _score.setInstrument(instrument)) {
         _nextPart = 0;
         _savedValid = true;
         _savedCrc = _score.checksum();
@@ -453,6 +466,77 @@ void JingleApp::updateLight(uint32_t now) {
     }
     _lightLastMs = now;
     const bool playing = _player.running() && !_player.waiting(now);
-    const jingle::LightHsb c = jingle::lightFrame(playing, _toneOn && !_testTone, _toneMidi, now - _noteOnMs);
+    const jingle::LightHsb c =
+        jingle::lightFrame(playing, _toneOn && !_testTone, _toneMidi, now - _noteOnMs, _lightSettings);
     _light.showHsb(c.hueDeg, c.sat, c.bright);
+}
+
+// JINGLE LIGHT [hold=0..100] [decay=20..5000] [rest=0..100] [idle=0..100] [save]: the light's levels, kept in the
+// "jingle" namespace with the voice (not the Node's params, which PARAM RESET in any mode would clear).
+void JingleApp::handleLight(const char* args) {
+    jingle::LightSettings next = _lightSettings;
+    uint32_t v = 0;
+    bool ok = true;
+    if (strstr(args, "hold=") != nullptr) {
+        ok = ok && numberArg(args, "hold=", v) && v <= 100;
+        next.holdPct = static_cast<uint8_t>(v);
+    }
+    if (strstr(args, "decay=") != nullptr) {
+        ok = ok && numberArg(args, "decay=", v) && v >= 20 && v <= 5000;
+        next.decayMs = static_cast<uint16_t>(v);
+    }
+    if (strstr(args, "rest=") != nullptr) {
+        ok = ok && numberArg(args, "rest=", v) && v <= 100;
+        next.restPct = static_cast<uint8_t>(v);
+    }
+    if (strstr(args, "idle=") != nullptr) {
+        ok = ok && numberArg(args, "idle=", v) && v <= 100;
+        next.idlePct = static_cast<uint8_t>(v);
+    }
+    if (!ok) {
+        serialOut().println("JINGLE ERR light_args (hold=0..100 decay=20..5000 rest=0..100 idle=0..100 [save])");
+        return;
+    }
+    _lightSettings = next;
+    if (strstr(args, "save") != nullptr) {
+        if (_player.running() || _testTone) {
+            serialOut().println("JINGLE ERR save_busy (JINGLE STOP first)");
+            return;
+        }
+        const uint8_t bytes[5] = {_lightSettings.holdPct, static_cast<uint8_t>(_lightSettings.decayMs & 0xFF),
+                                  static_cast<uint8_t>(_lightSettings.decayMs >> 8), _lightSettings.restPct,
+                                  _lightSettings.idlePct};
+        Preferences prefs;
+        _lightSaved = prefs.begin(kNvsNamespace, false) && prefs.putBytes(kNvsLightKey, bytes, sizeof(bytes)) == 5;
+        prefs.end();
+    }
+    serialOut().print("JINGLE light hold=");
+    serialOut().print(_lightSettings.holdPct);
+    serialOut().print(" decay=");
+    serialOut().print(_lightSettings.decayMs);
+    serialOut().print(" rest=");
+    serialOut().print(_lightSettings.restPct);
+    serialOut().print(" idle=");
+    serialOut().print(_lightSettings.idlePct);
+    serialOut().print(" saved=");
+    serialOut().println(_lightSaved ? 1 : 0);
+}
+
+// At boot: stored light levels, if any and in range; otherwise the build's defaults.
+void JingleApp::loadStoredLight() {
+    Preferences prefs;
+    if (!prefs.begin(kNvsNamespace, false)) {
+        return;
+    }
+    uint8_t bytes[5] = {};
+    const size_t len = prefs.isKey(kNvsLightKey) ? prefs.getBytes(kNvsLightKey, bytes, sizeof(bytes)) : 0;
+    prefs.end();
+    const uint16_t decay = static_cast<uint16_t>(bytes[1] | (bytes[2] << 8));
+    if (len == 5 && bytes[0] <= 100 && decay >= 20 && decay <= 5000 && bytes[3] <= 100 && bytes[4] <= 100) {
+        _lightSettings.holdPct = bytes[0];
+        _lightSettings.decayMs = decay;
+        _lightSettings.restPct = bytes[3];
+        _lightSettings.idlePct = bytes[4];
+        _lightSaved = true;
+    }
 }

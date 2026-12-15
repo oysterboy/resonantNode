@@ -1,6 +1,7 @@
 /*
-Host test for the jingle mode's light (modes/jingle/JingleLight.h): a colour per pitch class, a pulse per note, a
-dim rest and the idle glow. Runs in native-test-behavior.
+Host test for the jingle mode's light (modes/jingle/JingleLight.h): a colour per register, a white flash per drum hit,
+a slow fall to the hold level for a long note, a dim rest and the idle glow, and the settings JINGLE LIGHT changes.
+Runs in native-test-behavior.
 */
 #include <unity.h>
 
@@ -10,47 +11,58 @@ void setUp() {}
 void tearDown() {}
 
 using jingle::lightFrame;
+using jingle::LightSettings;
 
 void test_idle_is_the_warm_glow() {
     const jingle::LightHsb f = lightFrame(false, false, 0, 0);
     TEST_ASSERT_EQUAL_FLOAT(jingle::light::kIdleHue, f.hueDeg);
-    TEST_ASSERT_EQUAL_FLOAT(jingle::light::kIdleBright, f.bright);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, LightSettings().idlePct / 100.0f, f.bright);
 }
 
-void test_each_pitch_class_has_its_hue_in_every_octave() {
-    TEST_ASSERT_EQUAL_FLOAT(0.0f, jingle::hueOfMidi(60));    // c4 red
-    TEST_ASSERT_EQUAL_FLOAT(0.0f, jingle::hueOfMidi(72));    // c5 the same
-    TEST_ASSERT_EQUAL_FLOAT(210.0f, jingle::hueOfMidi(67));  // g4
-    TEST_ASSERT_EQUAL_FLOAT(330.0f, jingle::hueOfMidi(71));  // b4
+void test_the_colour_rises_with_the_register() {
+    TEST_ASSERT_EQUAL_FLOAT(0.0f, lightFrame(true, true, 40, 0).hueDeg);   // bass: red
+    TEST_ASSERT_EQUAL_FLOAT(0.0f, lightFrame(true, true, 48, 0).hueDeg);
+    TEST_ASSERT_EQUAL_FLOAT(120.0f, lightFrame(true, true, 66, 0).hueDeg);  // the middle: green
+    TEST_ASSERT_EQUAL_FLOAT(240.0f, lightFrame(true, true, 84, 0).hueDeg);  // the top of the tune: blue
+    TEST_ASSERT_TRUE(lightFrame(true, true, 60, 0).hueDeg < lightFrame(true, true, 72, 0).hueDeg);
+    TEST_ASSERT_EQUAL_FLOAT(1.0f, lightFrame(true, true, 84, 0).sat);
+    TEST_ASSERT_TRUE(lightFrame(true, true, 90, 0).sat < 1.0f);
+    TEST_ASSERT_EQUAL_FLOAT(0.0f, lightFrame(true, true, 96, 0).sat);  // white above
 }
 
-void test_a_note_flashes_then_settles() {
+void test_a_drum_hit_is_a_short_white_flash() {
+    const jingle::LightHsb hit = lightFrame(true, true, jingle::kDrumSnare, 0);
+    TEST_ASSERT_EQUAL_FLOAT(0.0f, hit.sat);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 1.0f, hit.bright);
+    TEST_ASSERT_TRUE(lightFrame(true, true, jingle::kDrumSnare, 300).bright < 0.05f);
+}
+
+void test_a_long_note_stays_lit_and_a_short_hold_can_be_set() {
     const float at0 = lightFrame(true, true, 64, 0).bright;
-    const float at100 = lightFrame(true, true, 64, 100).bright;
-    const float at2000 = lightFrame(true, true, 64, 2000).bright;
+    const float at1000 = lightFrame(true, true, 64, 1000).bright;
+    const float at8000 = lightFrame(true, true, 64, 8000).bright;
     TEST_ASSERT_FLOAT_WITHIN(0.001f, 1.0f, at0);
-    TEST_ASSERT_TRUE(at100 < at0 && at100 > at2000);
-    TEST_ASSERT_FLOAT_WITHIN(0.01f, jingle::light::kHoldBright, at2000);
+    TEST_ASSERT_TRUE(at1000 > 0.7f);  // a second into a long note it is still clearly bright
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, LightSettings().holdPct / 100.0f, at8000);
+    LightSettings quick;
+    quick.holdPct = 20;
+    quick.decayMs = 100;
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.2f, lightFrame(true, true, 64, 2000, quick).bright);
 }
 
 void test_a_rest_or_a_note_gap_is_dark_next_to_a_note() {
     const jingle::LightHsb rest = lightFrame(true, false, 0, 0);
-    TEST_ASSERT_EQUAL_FLOAT(jingle::light::kRestBright, rest.bright);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, LightSettings().restPct / 100.0f, rest.bright);
     TEST_ASSERT_TRUE(rest.bright < lightFrame(false, false, 0, 0).bright);
-    TEST_ASSERT_TRUE(rest.bright < jingle::light::kHoldBright);
-}
-
-void test_the_colour_follows_the_pitch() {
-    TEST_ASSERT_EQUAL_FLOAT(120.0f, lightFrame(true, true, 64, 0).hueDeg);  // e
-    TEST_ASSERT_EQUAL_FLOAT(150.0f, lightFrame(true, true, 65, 0).hueDeg);  // f
+    TEST_ASSERT_TRUE(rest.bright < LightSettings().holdPct / 100.0f);
 }
 
 int main() {
     UNITY_BEGIN();
     RUN_TEST(test_idle_is_the_warm_glow);
-    RUN_TEST(test_each_pitch_class_has_its_hue_in_every_octave);
-    RUN_TEST(test_a_note_flashes_then_settles);
+    RUN_TEST(test_the_colour_rises_with_the_register);
+    RUN_TEST(test_a_drum_hit_is_a_short_white_flash);
+    RUN_TEST(test_a_long_note_stays_lit_and_a_short_hold_can_be_set);
     RUN_TEST(test_a_rest_or_a_note_gap_is_dark_next_to_a_note);
-    RUN_TEST(test_the_colour_follows_the_pitch);
     return UNITY_END();
 }

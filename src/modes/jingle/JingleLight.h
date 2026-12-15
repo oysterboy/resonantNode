@@ -3,17 +3,20 @@
 #include <math.h>
 #include <stdint.h>
 
+#include "Score.h"
+
 /*
 JingleLight: what the node's light shows while a piece plays.
 
-Each note lights the strip in the colour of its pitch class (the twelve semitones round the colour wheel, C red,
-G green-cyan, so the harmony shows as colours that go together) at full brightness, falling to a lower level while
-the note lasts; a rest or the gap closing a note is dim, so every note is a visible pulse. Idle (nothing loaded or
-waiting for the start) is the warm steady glow of the echo shell, so a room of nodes looks alive before the song.
-The 12 nodes light on the same beat because they sound on it.
+The colour follows how high a note is, so the room's grouping by register shows: red for the bass, through green, to
+blue at the top of the tune, and paler toward white above that (the owner's choice, 2026-12-15). A drum hit flashes
+white. Each note flashes at full brightness and falls to a hold level over `decayMs`, so a long note stays visibly
+lit and a short one is a pulse; a rest or the gap closing a note is dim. Idle (nothing loaded or waiting for the
+start) is the warm steady glow of the echo shell. The levels are settings (JINGLE LIGHT), not params: the mode keeps
+off the Node's param store (docs/decisions/2026-12-15-jingle-light-settings.md).
 
 Pure, header-only; host-tested in test/test_jingle_light.
-Owns: the colour of one frame from the player's state.
+Owns: the colour of one frame from the player's state and the light settings.
 Does not: know bytes, currents or the cap (src/hal/PixelStrip), or when notes start (Player).
 */
 namespace jingle {
@@ -24,39 +27,68 @@ struct LightHsb {
     float bright = 0.0f;
 };
 
+// The levels the room can set (JINGLE LIGHT), in percent and ms; the defaults are the build's.
+struct LightSettings {
+    uint8_t holdPct = 55;      // where a held note settles
+    uint16_t decayMs = 1200;   // from the flash to the hold level
+    uint8_t restPct = 4;       // between notes: dark enough that the next one is a pulse
+    uint8_t idlePct = 15;      // before and after the piece
+};
+
 namespace light {
 constexpr float kIdleHue = 35.0f;
 constexpr float kIdleSat = 0.7f;
-constexpr float kIdleBright = 0.15f;
-constexpr float kRestBright = 0.04f;    // between notes: dark enough that the next one is a pulse
-constexpr float kHoldBright = 0.35f;    // where a long note settles
-constexpr float kDecayMs = 250.0f;      // from full to the hold level
+// The register's colour: red at kLowMidi and below, blue at kHighMidi, then white by kWhiteMidi. C3..C6 is where
+// the pieces' voices live; spread over the whole range they would all come out green.
+constexpr uint8_t kLowMidi = 48;    // c3
+constexpr uint8_t kHighMidi = 84;   // c6
+constexpr uint8_t kWhiteMidi = 96;  // c7
+constexpr float kHighHue = 240.0f;
+constexpr float kDrumSat = 0.0f;
 }  // namespace light
 
-inline float hueOfMidi(uint8_t midi) {
-    return static_cast<float>((midi % 12) * 30);
+// Hue and saturation of a pitch by its register.
+inline void registerColour(uint8_t midi, float& hueDeg, float& sat) {
+    if (midi <= light::kLowMidi) {
+        hueDeg = 0.0f;
+        sat = 1.0f;
+        return;
+    }
+    if (midi <= light::kHighMidi) {
+        hueDeg = light::kHighHue * static_cast<float>(midi - light::kLowMidi) /
+            static_cast<float>(light::kHighMidi - light::kLowMidi);
+        sat = 1.0f;
+        return;
+    }
+    hueDeg = light::kHighHue;
+    const float over =
+        static_cast<float>(midi - light::kHighMidi) / static_cast<float>(light::kWhiteMidi - light::kHighMidi);
+    sat = over >= 1.0f ? 0.0f : 1.0f - over;
 }
 
-// `playing`: a voice is running (after its start). `sounding`: the player says a tone is on, of pitch `midi`, since
-// `noteAgeMs` ms.
-inline LightHsb lightFrame(bool playing, bool sounding, uint8_t midi, uint32_t noteAgeMs) {
+// `playing`: a voice is running (after its start). `sounding`: a note or hit of `midi` (a pitch or a DrumCode) is on,
+// since `noteAgeMs` ms.
+inline LightHsb lightFrame(bool playing, bool sounding, uint8_t midi, uint32_t noteAgeMs,
+                           const LightSettings& s = LightSettings()) {
     LightHsb f;
-    if (!playing) {
+    if (!playing || !sounding) {
         f.hueDeg = light::kIdleHue;
         f.sat = light::kIdleSat;
-        f.bright = light::kIdleBright;
+        f.bright = static_cast<float>(playing ? s.restPct : s.idlePct) / 100.0f;
         return f;
     }
-    f.sat = 1.0f;
-    if (!sounding) {
-        f.hueDeg = light::kIdleHue;
-        f.sat = light::kIdleSat;
-        f.bright = light::kRestBright;
+    const float hold = static_cast<float>(s.holdPct) / 100.0f;
+    const float decay = s.decayMs > 0 ? static_cast<float>(s.decayMs) : 1.0f;
+    if (isDrum(midi)) {
+        // A hit is short: a white flash that falls fast, whatever the hold.
+        f.hueDeg = 0.0f;
+        f.sat = light::kDrumSat;
+        f.bright = expf(-static_cast<float>(noteAgeMs) / 60.0f);
         return f;
     }
-    f.hueDeg = hueOfMidi(midi);
-    const float fall = expf(-static_cast<float>(noteAgeMs) / light::kDecayMs);
-    f.bright = light::kHoldBright + (1.0f - light::kHoldBright) * fall;
+    registerColour(midi, f.hueDeg, f.sat);
+    const float fall = expf(-static_cast<float>(noteAgeMs) / decay);
+    f.bright = hold + (1.0f - hold) * fall;
     return f;
 }
 

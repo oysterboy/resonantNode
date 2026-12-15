@@ -4,11 +4,11 @@
 
 #include "../../app/SerialLine.h"
 #include "../../hal/AudioSourceI2S.h"
-#include "../../hal/I2sToneOutput.h"
 #include "../../hal/PixelStrip.h"
 #include "../../net/NetGateway.h"
 #include "../../net/NodeNet.h"
 #include "JingleLight.h"
+#include "JingleSynth.h"
 #include "Score.h"
 
 /*
@@ -26,11 +26,14 @@ Commands, by USB or by radio (net/RemoteCommandPolicy.h allows JINGLE):
   JINGLE STOP                  silence at once
   JINGLE STATUS                state, notes, ticks, crc (the sender checks that every part arrived)
   JINGLE TONE <hz> [ms]        one test tone (30-7900 Hz, default 500 ms)
+  JINGLE LIGHT [hold= decay= rest= idle=] [save]   the light's levels (JingleLight.h); no arguments: show them
   NET PING, OTA                as on the other modes
 
-The light (the strip on LIGHT_PIN, when the build has one) pulses in the colour of each note (JingleLight.h).
+A voice has an instrument (`@name` in its text, Instruments.h) and may hold drum hits; JingleSynth renders both.
+The light (the strip on LIGHT_PIN, when the build has one) pulses in the colour of each note's register
+(JingleLight.h).
 
-Owns: the I2S port and the tone writer, the voice and its stored copy, its clock, the light, the radio's receive side.
+Owns: the I2S port and the synth, the voice and its stored copy, its clock, the light, the radio's receive side.
 Does not: listen (no detection, no mic reads), decide who plays which voice (tools/jingle/jingle.py), keep params
 (the Node's NVS store "params" stays untouched, as in the echo modes: the voice has its own namespace).
 */
@@ -56,6 +59,8 @@ private:
     void handleLoad(const char* args);
     void handleGo(const char* args);
     void handleTone(const char* args);
+    void handleLight(const char* args);
+    void loadStoredLight();
     void saveVoice();
     void forgetVoice();
     void loadStoredVoice();
@@ -69,7 +74,7 @@ private:
     static const char* stateName(State s);
 
     AudioSourceI2S _i2sPort;
-    I2sToneOutput _toneOutput;
+    JingleSynth _synth;
     NodeNet _net;
     NetGateway _netGateway{_net};
     serial_line::LineReader<serial_line::kCommandLineMax> _usbLine;
@@ -81,8 +86,9 @@ private:
     uint32_t _bpm = 0;       // of the last GO
     uint32_t _startMs = 0;   // when the last GO's first beat falls
     uint32_t _noteCount = 0;  // notes played since the GO
-    bool _toneOn = false;
-    uint8_t _toneMidi = 0;
+    bool _toneOn = false;      // a note or a hit is sounding (what the light shows)
+    uint8_t _toneMidi = 0;     // its pitch or DrumCode
+    uint32_t _noteSerial = 0;  // the Player's note counter when the sounding note began
     bool _testTone = false;
     // The voice kept in NVS: its checksum, valid once a save or a boot load has read it.
     bool _savedValid = false;
@@ -91,4 +97,6 @@ private:
     uint32_t _lightLastMs = 0;
     uint32_t _noteOnMs = 0;  // when the sounding note began, for the light
     uint32_t _testToneOffMs = 0;
+    jingle::LightSettings _lightSettings;
+    bool _lightSaved = false;
 };

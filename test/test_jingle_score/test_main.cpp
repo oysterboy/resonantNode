@@ -6,6 +6,7 @@ says which note sounds when. Runs in native-test-behavior.
 
 #include <stdint.h>
 
+#include "../../src/modes/jingle/Instruments.h"
 #include "../../src/modes/jingle/Score.h"
 
 void setUp() {}
@@ -31,15 +32,15 @@ void test_pitches_are_equal_temperament() {
     TEST_ASSERT_TRUE(jingle::parsePitch("r", 1, midi));
     TEST_ASSERT_EQUAL_UINT8(0, midi);
     TEST_ASSERT_EQUAL_UINT32(1047, jingle::midiToHz(84));  // c6
-    TEST_ASSERT_EQUAL_UINT32(104, jingle::midiToHz(jingle::kMinMidi));
+    TEST_ASSERT_EQUAL_UINT32(65, jingle::midiToHz(jingle::kMinMidi));  // c2
 }
 
 void test_pitches_outside_the_speaker_or_malformed_are_refused() {
     uint8_t midi = 0;
-    TEST_ASSERT_FALSE(jingle::parsePitch("c2", 2, midi));   // 65 Hz: below what the amp renders
+    TEST_ASSERT_FALSE(jingle::parsePitch("b1", 2, midi));   // below kMinMidi (c2)
     TEST_ASSERT_FALSE(jingle::parsePitch("c8", 2, midi));   // above kMaxMidi
     TEST_ASSERT_FALSE(jingle::parsePitch("h4", 2, midi));
-    TEST_ASSERT_FALSE(jingle::parsePitch("c", 1, midi));
+    TEST_ASSERT_FALSE(jingle::parsePitch("x", 1, midi));  // ("c" alone is the crash cymbal)
     TEST_ASSERT_FALSE(jingle::parsePitch("c#", 2, midi));
     TEST_ASSERT_FALSE(jingle::parsePitch("c44", 3, midi));
     TEST_ASSERT_FALSE(jingle::parsePitch("rr", 2, midi));
@@ -230,6 +231,124 @@ void test_damaged_stored_bytes_are_refused_whole() {
     TEST_ASSERT_EQUAL_UINT32(0, s.totalTicks());
 }
 
+void test_drum_hits_are_codes_below_every_pitch() {
+    Score s;
+    TEST_ASSERT_TRUE(s.append("k:4 h:2 h s:4 o c t r g2"));
+    TEST_ASSERT_EQUAL_size_t(9, s.size());
+    TEST_ASSERT_EQUAL_UINT8(jingle::kDrumKick, s.at(0).midi);
+    TEST_ASSERT_EQUAL_UINT8(jingle::kDrumHat, s.at(1).midi);
+    TEST_ASSERT_EQUAL_UINT16(2, s.at(2).ticks);
+    TEST_ASSERT_EQUAL_UINT8(jingle::kDrumSnare, s.at(3).midi);
+    TEST_ASSERT_EQUAL_UINT8(jingle::kDrumOpenHat, s.at(4).midi);
+    TEST_ASSERT_EQUAL_UINT8(jingle::kDrumCrash, s.at(5).midi);
+    TEST_ASSERT_EQUAL_UINT8(jingle::kDrumTom, s.at(6).midi);
+    TEST_ASSERT_EQUAL_UINT8(0, s.at(7).midi);
+    TEST_ASSERT_EQUAL_UINT8(43, s.at(8).midi);
+    TEST_ASSERT_TRUE(jingle::isDrum(s.at(0).midi));
+    TEST_ASSERT_FALSE(jingle::isDrum(0));
+    TEST_ASSERT_FALSE(jingle::isDrum(jingle::kMinMidi));
+    TEST_ASSERT_TRUE(jingle::kDrumCount <= jingle::kMinMidi);
+    TEST_ASSERT_FALSE(s.append("x"));
+}
+
+void test_the_instrument_token_sets_the_voice_and_takes_no_time() {
+    Score s;
+    TEST_ASSERT_TRUE(s.append("@brass c4:4 e4"));
+    TEST_ASSERT_EQUAL_UINT8(4, s.instrument());
+    TEST_ASSERT_EQUAL_STRING("brass", jingle::instrumentName(s.instrument()));
+    TEST_ASSERT_EQUAL_size_t(2, s.size());
+    TEST_ASSERT_EQUAL_UINT32(8, s.totalTicks());
+    TEST_ASSERT_FALSE(s.append("@trumpet c4"));  // unknown: the part is refused whole
+    TEST_ASSERT_EQUAL_UINT8(4, s.instrument());
+    TEST_ASSERT_EQUAL_size_t(2, s.size());
+    s.clear();
+    TEST_ASSERT_EQUAL_UINT8(0, s.instrument());
+}
+
+void test_a_sine_voice_keeps_its_checksum_and_an_instrument_changes_it() {
+    Score plain;
+    Score sine;
+    Score brass;
+    TEST_ASSERT_TRUE(plain.append("e5 e5 e5:8"));
+    TEST_ASSERT_TRUE(sine.append("@sine e5 e5 e5:8"));
+    TEST_ASSERT_TRUE(brass.append("@brass e5 e5 e5:8"));
+    TEST_ASSERT_EQUAL_HEX16(0xB428, plain.checksum());  // what R12 reported for this voice on 2026-12-15
+    TEST_ASSERT_EQUAL_HEX16(plain.checksum(), sine.checksum());
+    TEST_ASSERT_NOT_EQUAL(plain.checksum(), brass.checksum());
+}
+
+void test_stored_bytes_keep_drum_hits() {
+    Score s;
+    TEST_ASSERT_TRUE(s.append("k:4 c2 s:2 r"));
+    uint8_t bytes[32];
+    const size_t n = s.toBytes(bytes, sizeof(bytes));
+    Score back;
+    TEST_ASSERT_TRUE(back.fromBytes(bytes, n));
+    TEST_ASSERT_EQUAL_HEX16(s.checksum(), back.checksum());
+    TEST_ASSERT_EQUAL_UINT8(jingle::kDrumKick, back.at(0).midi);
+}
+
+void test_the_player_counts_every_note_even_a_repeat() {
+    Score s;
+    TEST_ASSERT_TRUE(s.append("h:4 h h r"));
+    Player p;
+    p.start(s, 1000, 125000);  // 120 bpm: a tick 125 ms, a quarter 500 ms
+    p.update(1000);
+    TEST_ASSERT_EQUAL_UINT32(1, p.noteSerial());
+    TEST_ASSERT_EQUAL_UINT32(460, p.noteSoundingMs());  // 500 less the 40 ms gap
+    p.update(1200);
+    TEST_ASSERT_EQUAL_UINT32(1, p.noteSerial());
+    p.update(1500);
+    TEST_ASSERT_EQUAL_UINT32(2, p.noteSerial());
+    TEST_ASSERT_EQUAL_UINT8(jingle::kDrumHat, p.midi());
+    p.update(2000);
+    TEST_ASSERT_EQUAL_UINT32(3, p.noteSerial());
+}
+
+void test_overtones_stay_below_nyquist_and_never_peak_above_a_sine() {
+    TEST_ASSERT_EQUAL_size_t(jingle::kMaxHarmonics, jingle::harmonicsBelowNyquist(65, 16000));
+    TEST_ASSERT_EQUAL_size_t(3, jingle::harmonicsBelowNyquist(2000, 16000));  // 7200 / 2000
+    TEST_ASSERT_EQUAL_size_t(1, jingle::harmonicsBelowNyquist(5000, 16000));
+    for (uint8_t id = 0; id < jingle::kInstrumentCount; ++id) {
+        const jingle::InstrumentShape& shape = jingle::instrumentShape(id);
+        for (size_t used = 1; used <= jingle::kMaxHarmonics; ++used) {
+            float sum = 0.0f;
+            for (size_t k = 0; k < used; ++k) {
+                sum += shape.harmonic[k];
+            }
+            if (sum > 0.0f) {
+                TEST_ASSERT_FLOAT_WITHIN(0.0001f, 1.0f, sum * jingle::harmonicNorm(shape, used));
+            }
+        }
+    }
+}
+
+void test_envelopes_rise_and_plucked_notes_die_away() {
+    const jingle::InstrumentShape& organ = jingle::instrumentShape(2);
+    const jingle::InstrumentShape& pluck = jingle::instrumentShape(7);
+    const jingle::InstrumentShape& string = jingle::instrumentShape(3);
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 1.0f, jingle::envelopeAt(organ, 2000));
+    TEST_ASSERT_TRUE(jingle::envelopeAt(string, 10) < jingle::envelopeAt(string, 30));
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 1.0f, jingle::envelopeAt(pluck, pluck.attackMs));
+    TEST_ASSERT_TRUE(jingle::envelopeAt(pluck, 2000) < 0.01f);
+}
+
+void test_drum_clips_are_bounded_and_not_silent() {
+    static int16_t buf[16000];
+    for (uint8_t code = jingle::kDrumKick; code < jingle::kDrumCount; ++code) {
+        const size_t n = jingle::renderDrum(code, buf, 16000, 16000);
+        TEST_ASSERT_EQUAL_size_t(jingle::drumLengthMs(code) * 16, n);
+        int32_t peak = 0;
+        for (size_t i = 0; i < n; ++i) {
+            const int32_t a = buf[i] < 0 ? -buf[i] : buf[i];
+            peak = a > peak ? a : peak;
+        }
+        TEST_ASSERT_TRUE(peak > 3000);
+        TEST_ASSERT_TRUE(peak <= 32200);
+    }
+    TEST_ASSERT_EQUAL_size_t(10, jingle::renderDrum(jingle::kDrumCrash, buf, 10, 16000));  // capped by the buffer
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(test_pitches_are_equal_temperament);
@@ -248,5 +367,13 @@ int main() {
     RUN_TEST(test_an_empty_score_does_not_run);
     RUN_TEST(test_a_voice_survives_its_bytes);
     RUN_TEST(test_damaged_stored_bytes_are_refused_whole);
+    RUN_TEST(test_drum_hits_are_codes_below_every_pitch);
+    RUN_TEST(test_the_instrument_token_sets_the_voice_and_takes_no_time);
+    RUN_TEST(test_a_sine_voice_keeps_its_checksum_and_an_instrument_changes_it);
+    RUN_TEST(test_stored_bytes_keep_drum_hits);
+    RUN_TEST(test_the_player_counts_every_note_even_a_repeat);
+    RUN_TEST(test_overtones_stay_below_nyquist_and_never_peak_above_a_sine);
+    RUN_TEST(test_envelopes_rise_and_plucked_notes_die_away);
+    RUN_TEST(test_drum_clips_are_bounded_and_not_silent);
     return UNITY_END();
 }

@@ -2,13 +2,16 @@
 
 Every node plays one voice of a piece; together they are the polyphony. The score goes to the nodes by radio as
 text, and one broadcast starts them all on the same beat. Built as a side project: everything lives in this folder,
-`tools/jingle/` and `test/test_jingle_score/`, plus one env block in `platformio.ini` and one word in
-`src/net/RemoteCommandPolicy.h`. Nothing here touches detection, behavior or the Node's params.
+`tools/jingle/` and `test/test_jingle_*/`, plus one env block in `platformio.ini`, one word in
+`src/net/RemoteCommandPolicy.h` and two decision files (`docs/decisions/2026-12-15-jingle-*`). Nothing here touches
+detection, behavior, the Node's sound path or its params.
 
 ## How it works
 
-- **A voice is text** (`Score.h`): `e5:4 e5 e5:8 r:4 g5`, pitch and length in sixteenths (4 = a quarter, a note
-  without `:n` lasts like the one before). One note is about 5 bytes, so a voice is one to six radio frames.
+- **A voice is text** (`Score.h`): `@brass e5:4 e5 e5:8 r:4 g5`, pitch and length in sixteenths (4 = a quarter, a
+  note without `:n` lasts like the one before). `@name` picks the instrument; `k s h o c t` are drum hits (kick,
+  snare, closed hat, open hat, crash, tom) with ticks like a note. One note is about 5 bytes, so a voice is one to
+  six radio frames.
 - **Load, check, start.** `jingle.py` sends `JINGLE LOAD <part> <notes>` to each node by name, asks every node for
   `JINGLE STATUS`, compares the node's `crc=` with its own, resends what did not arrive, and only then sends
   `NET * JINGLE GO in=3000 bpm=130`.
@@ -16,11 +19,15 @@ text, and one broadcast starts them all on the same beat. Built as a side projec
   (`SeqFilter` drops the repeats) and starts `in` ms later, so the nodes differ by the radio's delivery jitter,
   a few ms, and then only by crystal drift (10 ppm: under 1 ms over a minute). Ticks are counted from the start in
   integer microseconds, so no rounding adds up over a song.
-- **One tone per node.** `SoundOutput` and the tone writer play one sine at a time; the room is the chord. A tone
-  starts and stops on the writer task's 8 ms blocks, small next to a note, and a short gap closes every note so a
-  repeated pitch is heard twice.
-- **Range.** G#2 to E7 (about 104 Hz to 2.6 kHz): what the small speaker renders. Notes outside it are refused by
-  the node and folded into range by the MIDI reader.
+- **One note per node, plus drums.** `JingleSynth`, the mode's own writer on the I2S port (the Node's tone writer is
+  not touched), plays one note at a time with drum hits mixed over it; the room is the chord. A change lands on the
+  writer's 8 ms blocks, small next to a note, and a short gap closes every note so a repeated pitch is heard twice.
+- **Instruments** (`Instruments.h`): `sine flute organ string brass reed bass pluck bell timp drums`, each a few
+  overtones over the fundamental and an envelope (pluck, bell and timp die away). Overtones near the sample rate's
+  limit are dropped, so a high note thins toward a sine. Drum hits are clips computed at boot (about 45 kB).
+- **Range.** C2 to E7 (65 Hz to 2.6 kHz). The small speaker carries a sine only from about 140 Hz, clearly from
+  180 Hz (measured below); an instrument with overtones is heard lower, because the ear takes the fundamental from
+  them. The host tools fold each voice to its instrument's floor (sine and flute C#3, bell C4, the rest C2).
 
 ## Build and flash
 
@@ -51,13 +58,14 @@ Bells the tune hops from node to node a bar at a time (voices 1 to 4).
 tempo from the file, notes quantized to sixteenths (a triplet feel is lost). Percussion is skipped.
 
 Node commands, by USB or radio: `JINGLE LOAD <part> <notes>`, `JINGLE SAVE`, `JINGLE FORGET`,
-`JINGLE GO [in=ms] [bpm=n]`, `JINGLE STOP`, `JINGLE STATUS`, `JINGLE TONE <hz> [ms]` (a test tone). A lost part is detected (parts must arrive in order) and
-the status `crc=` shows what a node really holds.
+`JINGLE GO [in=ms] [bpm=n]`, `JINGLE STOP`, `JINGLE STATUS`, `JINGLE TONE <30..7900 Hz> [ms]` (a plain sine test
+tone), `JINGLE LIGHT ...` (below). A lost part is detected (parts must arrive in order) and the status `crc=` (which
+covers the instrument) and `inst=` show what a node really holds.
 
 ## Saved on the node
 
 `play` ends by sending `JINGLE SAVE` (turn it off with `--no-save`), and each node then keeps its voice in its own NVS
-namespace `jingle` (the Node's `params` and its saved values are not touched). After a reboot or a power cycle the
+namespace `jingle`, the instrument under its own key (the Node's `params` and its saved values are not touched). After a reboot or a power cycle the
 node boots with the voice loaded (`JINGLE boot ... stored_notes=N`; `JINGLE STATUS` shows `saved=1`), so the room
 can replay without loading: `python tools/jingle/jingle.py go --port COM8 --bpm 130`. The tempo is not stored; GO
 carries it. A new `JINGLE LOAD 0 ...` replaces the stored voice in memory, and `JINGLE SAVE` replaces the stored copy;
@@ -65,11 +73,17 @@ carries it. A new `JINGLE LOAD 0 ...` replaces the stored voice in memory, and `
 
 ## The light
 
-The strip on the board's light pin (when the build has one; `light=1` in the boot line) pulses with the notes:
-each note in the colour of its pitch class (C red, E green, G blue-green ..., the same colour in every octave) at full
-brightness, settling to a third while it is held; a rest or the gap between notes is almost dark, and an idle node
-glows warm as in the echo modes. The nodes flash together because they sound together. Colours and levels are
-constants in `JingleLight.h` (host-tested in `test/test_jingle_light`).
+The strip on the board's light pin (when the build has one; `light=1` in the boot line) pulses with the notes. The
+colour follows the register, so the room's grouping shows: red for the bass (C3 and below), through green, to blue
+at C6, then paler to white by C7; a drum hit is a short white flash. A note flashes at full brightness and falls to
+the hold level over the fall time (defaults 55 % and 1.2 s), so a long note stays lit and a short one is a pulse; a
+rest or the gap between notes is almost dark, and an idle node glows warm as in the echo modes. The nodes flash
+together because they sound together.
+
+`JINGLE LIGHT hold=0..100 decay=20..5000 rest=0..100 idle=0..100 [save]` sets the levels (percent, ms) without an
+update, by radio to one node or `*`; `save` keeps them over a reboot (NVS `jingle`, key `light`, not the Node's
+params: docs/decisions/2026-12-15-jingle-light-settings.md). Colours and the register span are constants in
+`JingleLight.h` (host-tested in `test/test_jingle_light`).
 
 ## Planned
 

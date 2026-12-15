@@ -228,3 +228,7 @@ Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radi
   (`swlanes.py`, lanes 8.0 8.1 6.0 4.1 4.0 3.0 3.1 5.0 9.0 9.1 11.0 D.0). Ticks on R12, timpani on R10, low strings R9
   R11, the rest as before. Loaded 0.9 s apart: all 29 parts first time, R12 too. Saved and started on all twelve
   (`starwars_b_go.log`).
+- Low-tone test on R12 (jingle image with JINGLE TONE down to 30 Hz, built from c864b32f plus that change, OTA 35 s):
+  120, 100, 90, 80, 70, 60, 50, 40, 30 Hz 2 s each: owner "nada". Then 140, 160, 200, 250, 300 Hz: owner "faint",
+  "there", "good" while they played (`r12_lowtone_run1.log`, `r12_lowtone_run2.log`). The speaker's floor is about
+  140-160 Hz, above the score's 104 Hz.

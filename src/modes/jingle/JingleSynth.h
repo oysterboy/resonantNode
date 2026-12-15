@@ -39,6 +39,9 @@ public:
     // Silence now: the note and any hit (a short release, no click).
     void stopAll();
 
+    // The output level, 0..100 % of the build's tone amplitude; takes effect from the next block.
+    void setVolume(uint8_t pct) { _volume = static_cast<float>(pct > 100 ? 100 : pct) / 100.0f; }
+
     bool drumsReady() const { return _drumsReady; }
 
 private:
@@ -50,6 +53,7 @@ private:
     TaskHandle_t _task = nullptr;
     uint32_t _sampleRateHz = 16000;
     bool _drumsReady = false;
+    volatile float _volume = 1.0f;  // written by the app's loop, read by the task once per block
 
     // Handoff, caller -> task, under _mux. Each request carries a serial so the task sees a repeat as new.
     portMUX_TYPE _mux = portMUX_INITIALIZER_UNLOCKED;

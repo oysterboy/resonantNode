@@ -68,7 +68,8 @@ fast pace on 2026-12-15).
 
 Node commands, by USB or radio: `JINGLE LOAD <part> <notes>`, `JINGLE SAVE`, `JINGLE FORGET`,
 `JINGLE GO [in=ms] [bpm=n]`, `JINGLE STOP`, `JINGLE STATUS`, `JINGLE TONE <30..7900 Hz> [ms]` (a plain sine test
-tone), `JINGLE LIGHT ...` (below). A lost part is detected (parts must arrive in order) and the status `crc=` (which
+tone), `JINGLE LIGHT ...` (below), `JINGLE VOL [0..100] [save]` (the output level in % of the build's tone
+amplitude; it takes effect while playing, `save` keeps it in the `jingle` namespace, key `vol`). A lost part is detected (parts must arrive in order) and the status `crc=` (which
 covers the instrument) and `inst=` show what a node really holds.
 
 ## Saved on the node

@@ -30,6 +30,7 @@ constexpr const char* kNvsNamespace = "jingle";  // not the Node's "params": a b
 constexpr const char* kNvsKey = "voice";
 constexpr const char* kNvsInstrumentKey = "inst";  // apart from the notes: a voice saved before instruments loads
 constexpr const char* kNvsLightKey = "light";
+constexpr const char* kNvsVolumeKey = "vol";
 
 // The value of `key` as a whole number among the tokens of `args`; false when the key is absent or not a number.
 bool numberArg(const char* args, const char* key, uint32_t& out) {
@@ -72,7 +73,7 @@ void JingleApp::begin() {
     serialOut().print(" channel=");
     serialOut().println(NET_CHANNEL);
     serialOut().println("JINGLE CMD: LOAD <part> <notes> / SAVE / FORGET / GO [in=ms] [bpm=n] / STOP / STATUS / TONE "
-                        "<hz> [ms] / LIGHT [hold= decay= rest= idle=] [save]");
+                        "<hz> [ms] / LIGHT [hold= decay= rest= idle=] [save] / VOL [0..100] [save]");
 }
 
 void JingleApp::update() {
@@ -150,8 +151,11 @@ void JingleApp::handleJingle(const char* line) {
         handleTone(text_parse::rest(args, "TONE"));
     } else if (startsWithWordIgnoreCase(args, "LIGHT")) {
         handleLight(text_parse::rest(args, "LIGHT"));
+    } else if (startsWithWordIgnoreCase(args, "VOL")) {
+        handleVolume(text_parse::rest(args, "VOL"));
     } else {
-        serialOut().println("JINGLE ERR unknown_command (LOAD / SAVE / FORGET / GO / STOP / STATUS / TONE / LIGHT)");
+        serialOut().println(
+            "JINGLE ERR unknown_command (LOAD / SAVE / FORGET / GO / STOP / STATUS / TONE / LIGHT / VOL)");
     }
 }
 
@@ -539,4 +543,44 @@ void JingleApp::loadStoredLight() {
         _lightSettings.idlePct = bytes[4];
         _lightSaved = true;
     }
+    if (prefs.begin(kNvsNamespace, true)) {
+        const bool stored = prefs.isKey(kNvsVolumeKey);
+        const uint8_t vol = stored ? prefs.getUChar(kNvsVolumeKey, 100) : 100;
+        prefs.end();
+        if (stored && vol <= 100) {
+            _volumePct = vol;
+            _volumeSaved = true;
+        }
+    }
+    _synth.setVolume(_volumePct);
+}
+
+// JINGLE VOL [0..100] [save]: the output level, kept in the "jingle" namespace like the light's levels. Changing it
+// while playing is fine (the synth reads it once per block); saving waits for STOP like the other saves.
+void JingleApp::handleVolume(const char* args) {
+    while (*args == ' ') {
+        ++args;
+    }
+    if (*args >= '0' && *args <= '9') {
+        const unsigned long v = strtoul(args, nullptr, 10);
+        if (v > 100) {
+            serialOut().println("JINGLE ERR vol_range (0..100 [save])");
+            return;
+        }
+        _volumePct = static_cast<uint8_t>(v);
+        _synth.setVolume(_volumePct);
+    }
+    if (strstr(args, "save") != nullptr) {
+        if (_player.running() || _testTone) {
+            serialOut().println("JINGLE ERR save_busy (JINGLE STOP first)");
+            return;
+        }
+        Preferences prefs;
+        _volumeSaved = prefs.begin(kNvsNamespace, false) && prefs.putUChar(kNvsVolumeKey, _volumePct) == 1;
+        prefs.end();
+    }
+    serialOut().print("JINGLE vol=");
+    serialOut().print(_volumePct);
+    serialOut().print(" saved=");
+    serialOut().println(_volumeSaved ? 1 : 0);
 }

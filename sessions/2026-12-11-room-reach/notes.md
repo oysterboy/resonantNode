@@ -453,3 +453,13 @@ At 3000 Hz "duration_too_short" fell from 492 to 106 lines: stitching joins the 
 fail strength or amp; the four weak pairs stay weak (R6>R11 0/8, R11>R10 0/8; R8>R6 now 8/8, R10>R12 5/8).
 No gain overall: keep debounce 20 / gap 20. Radio: 20 command failures, all at the run's end (4000 Hz) despite
 radio_log 0 first.
+
+## Night 2026-12-16 22:01-00:25: redo of the runs with gaps (redo_compare_2026-12-16.txt)
+
+Most redos have all 26 one-step directions now; still short: max500-b 3000 Hz (5), nograin-max500-b 4000 Hz (8),
+onset1600-release1000 3500 Hz (0, radio). The redos ran by night, the originals by day.
+- Values from few directions were flattering: release1000 at 4000 Hz 100 % on 6 directions -> 88 % on 17.
+- With full data B (550 + amp 1200) stays best at 3000 Hz (88 % against 68-80 % for the max-500 variants) and level
+  with onset 1600 at 4000 Hz (98 %; B reaches farther, 81 / 62 % at 2 / 3+ steps against 74 / 46 %).
+- 450 control at 4000 Hz: 72 % one step (26 directions).
+- Listen-only mode tested 00:26 (15 s at 3000 Hz, all muted): 0 detections on every node.

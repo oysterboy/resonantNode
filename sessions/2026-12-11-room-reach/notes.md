@@ -432,6 +432,6 @@ Intermediate goal (owner): near 100 % of neighbours at any pitch; farther nodes 
 - Review of the earlier sessions (2026-12-16 evening): the amp 1200 and threshold runs ran 16:34-19:41, one pass
   each, so the settings are confounded with the evening hours; "the daytime room" (above) is not shown either: day
   runs had nodes left unmuted, and no day noise floor was measured. amp 1200 and max 550 were never run in loud
-  noise (false alarms: 2025-10-15-ampthr1500-noise found music let through when the amp limit went down, older
+  noise (false alarms: 2026-10-15-ampthr1500-noise found music let through when the amp limit went down, older
   detector).
 

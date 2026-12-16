@@ -262,3 +262,65 @@ Remote-controlled calls (2026-12-14, B rc4, the others muted): `RB CALL` by radi
   (`night_dryrun*/`): about 25 s per caller at 2 calls; front and back halves hear among themselves, few links across
   the middle. Then the owner held the test: all twelve back to jingle 859a3a06 (`jingle_back_ota.log`, R12 on the
   third try). R1 had lost its saves after the hip-hop (voice and volume): reloaded (`r1_reload.log`).
+
+## Night listening test 2026-12-15/16: who hears whom per pitch
+
+Node image rc3 (38b6853f) on R2-R12, R1 left on jingle (three radio OTAs rolled back even after a fresh power-up;
+suspect R1's power). `scripts/nightreach.py`: all nodes on one pitch (range pinned), one caller at a time, 8 x RB CALL,
+the others muted, `heard.valid` per listener; 11 pitches 500-6000 Hz, passes in rising, falling and shuffled order.
+Folders: `night_2026-12-15/` (stopped by the owner), `night_2026-12-15b/` (main run), `night_2026-12-16-grainreasons/`
+(3000/3500 Hz with the refuse reasons of listeners within two steps), `night_2026-12-16-rise/` (the rise call
+`pretryout_trill-taper-rise`, range pitch..pitch+750, reasons on). Radio dropouts 19:42-21:30 and 23:58 (no node
+rebooted; outside traffic suspected). Self-test of all eleven at 23:20: `selftest_night_2026-12-15.log`.
+Owner: speaker and mic both face up (ceiling) on every node, the mic the highest point. Target (owner): reliable at
+one step (about 1.9 m), clearly 0 beyond one or two steps.
+
+Interim results (before the reasons runs; the morning report follows), share of the 8 calls detected:
+
+| Pitch | 1 step | 2 steps | 3+ steps |
+|---|---|---|---|
+| 750 Hz | 90 % | 74 % | 69 % |
+| 2500 Hz | 64 % | 40 % | 24 % |
+| 3000 Hz | 66 % | 20 % | 6 % |
+| 3500 Hz | 74 % | 52 % | 36 % |
+| 4000 Hz | 68 % | 56 % | 25 % |
+
+- 3000 Hz has the right falloff. Grain round with reasons (front callers R2-R6): one step 81 of 82 calls; two steps
+  refused almost only on `failed=amp`. Tone level per pair steady within ±2 %: one step about 1600-2150, two steps
+  about 1450 (the limit `detection.amp_medium` is 1500); R3->R7 (two steps, same column) about 2330.
+- One-way pairs: a per-node lean (heard more than it hears, per pitch) predicts their direction in 72-100 % per pitch.
+  The lean changes with pitch: unit speaker / mic / case resonances. Directions flip between sessions (2026-12-11 vs
+  tonight) when a node's output changes.
+- R7: self-test tone 836184 on 2026-12-11 (the loudest) and 331385 tonight, -8 dB; weakest caller at almost every pitch.
+  R5 -2.6 dB. The others within ±2 dB.
+
+### For the next day (filtered 2026-12-16 with the owner)
+
+Still a good idea:
+
+1. Check R7's speaker (-8 dB since 2026-12-11): by ear next to another node, the speaker wire and cable, the voltage
+   at the node. The likeliest single hardware fault.
+2. R1's power: another supply or cable, or flash by USB. Until then it stays on jingle and is missing from the tests.
+3. R5's speaker (-2.6 dB), with R7.
+4. A short self-test of all nodes at the start of each session (about 2 min), so a drifting speaker shows first.
+5. Level each node's volume from its self-test value: pairs get symmetric without moving anything. A settings
+   decision.
+6. The pitch for the one-step target: 3000 Hz has the right falloff; decide after the morning report (back nodes,
+   rise call, reasons). A settings decision.
+7. Detection as its own tuning pass: the tone-level limit (`detection.amp_medium` 1500) sits at the one-/two-step
+   line; tonight's reasons are the basis. Not as a side change.
+8. The OTA speed-up on main (approved): last network that worked first, overlapped updates, retry on the node.
+9. Another radio channel for the nodes if the evening dropouts come back (on main).
+
+Dropped or changed:
+
+- Turning nodes (R7, R12, R5) or "speakers beam one way": wrong, all face the ceiling. Instead hardware (1, 3) and
+  levelling (5).
+- Moving nodes because of one-way pairs: these come almost entirely from the node's own loudness and hearing at
+  that pitch, not from its position.
+- The dead pairs R4-R12, R5-R12: no fault, 6.6-8.3 m apart; right for the target.
+
+Open:
+
+- 1500-2000 Hz: neighbours worse than farther nodes. Does not matter for the target; in the report only.
+- Moving or raising nodes: only if one step is still not reliable at the chosen pitch after 1 and 5.

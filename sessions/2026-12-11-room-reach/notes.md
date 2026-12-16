@@ -285,7 +285,7 @@ Interim results (before the reasons runs; the morning report follows), share of 
 | 3500 Hz | 74 % | 52 % | 36 % |
 | 4000 Hz | 68 % | 56 % | 25 % |
 
-- 3000 Hz has the right falloff. Grain round with reasons (front callers R2-R6): one step 81 of 82 calls; two steps
+- 3000 Hz has the right falloff. Grain round with reasons (front callers R2-R6): one step 81 of 82 calls (interim count, front callers only; the whole round: 65 % at 3000 Hz, `night_report_2026-12-16.txt`); two steps
   refused almost only on `failed=amp`. Tone level per pair steady within ±2 %: one step about 1600-2150, two steps
   about 1450 (the limit `detection.amp_medium` is 1500); R3->R7 (two steps, same column) about 2330.
 - One-way pairs: a per-node lean (heard more than it hears, per pitch) predicts their direction in 72-100 % per pitch.
@@ -312,7 +312,7 @@ Full tables: `night_report_2026-12-16.txt` (`scripts/nightreport.py`), level fit
 | rise 3000 Hz | 72 % | 53 % | 27 % |
 | rise 3500 Hz | 69 % | 60 % | 49 % |
 
-- Stable over the night: the one-step rate per pass moved by at most 6 points at 2500-6000 Hz.
+- Stable over the night: the one-step rate per pass moved by at most 7 points at 2500-6000 Hz.
 - Grain 3000 Hz is the only setting near the target shape (two steps 11 %, three 6 %), but one step is only 62 %:
   8 of 32 one-step directions never heard (R3>R8, R7>R8, R7>R6, R7>R11, R6>R11, R11>R10, R10>R12, R12>R10).
 - The rise call hears about 10 points more at one step and reaches much farther (two steps 53-65 %): wrong for the
@@ -427,4 +427,11 @@ Intermediate goal (owner): near 100 % of neighbours at any pitch; farther nodes 
 - Radio: every run degraded towards its end (3500 / 4000 Hz, played last): a listener whose log-off failed kept
   mirroring by radio, and the traffic took the next commands down. nightreach.py now sets node.radio_log 0 on all
   before each matrix and retries the log-off.
+- Max length 550 checked in the data: calls of 501-550 ms come out valid like the shorter ones (max550 run: 69
+  valid, release1000 run: 350 valid of 356). Bin track for the shape: 120 + 550 + 20 + 1 = 691 of 1024 ms.
+- Review of the earlier sessions (2026-12-16 evening): the amp 1200 and threshold runs ran 16:34-19:41, one pass
+  each, so the settings are confounded with the evening hours; "the daytime room" (above) is not shown either: day
+  runs had nodes left unmuted, and no day noise floor was measured. amp 1200 and max 550 were never run in loud
+  noise (false alarms: 2025-10-15-ampthr1500-noise found music let through when the amp limit went down, older
+  detector).
 

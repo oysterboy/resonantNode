@@ -335,6 +335,12 @@ Full tables: `night_report_2026-12-16.txt` (`scripts/nightreport.py`), level fit
   amp, length, contrast checked 2000-6000 Hz); only length at 3500 Hz (min 300 ms keeps all one-step calls, 23 % of
   two-step ones). The max length 450 ms refuses echo-stretched neighbour calls at every pitch.
 
+- Gap fill as a distance sign (checked 2026-12-16 on call-sized refused occurrences): the echo fills the grain
+  call's 15 ms gaps already at one step (above release 78 % of the call at 3500 Hz, longest unbroken stretch 78 ms
+  against 25 ms pulses); at two steps less, not more (73 %, 44 ms), because the level is lower. The echo dominates
+  from one step on: a check on the call's start would have only the first ~5 ms of each pulse (the ceiling path's
+  delay) and about 3 dB more separation than level. Not pursued.
+
 What follows for tomorrow:
 
 - R7 first (speaker, wire, supply): it alone kills three of the eight dead one-step directions at 3000 Hz.

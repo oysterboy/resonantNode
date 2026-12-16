@@ -379,3 +379,30 @@ Open:
 
 - 1500-2000 Hz: neighbours worse than farther nodes. Does not matter for the target; in the report only.
 - Moving or raising nodes: only if one step is still not reliable at the chosen pitch after 1 and 5.
+
+## Day runs 2026-12-16: max length 500, grain vs no grain, same-day control
+
+`scripts/nightreach.py` as in the night, R2-R12 (R1 on jingle), reasons at every pitch, one pass per round. Max length
+`detection.scalar_max_duration_ms` 500 instead of 450 (every call refused as too long in the night was 451-471 ms;
+RB plan_check prints "fail" at 500, needing 620 ms of history against 576, but that sum is the conservative one: the
+start-anchored contrast and amp windows need 520). No grain: `output.broadband_level 0`. Folders
+`day_2026-12-16-*`, tables `day_report_2026-12-16.txt`. Heard, 1 / 2 / 3+ steps:
+
+| Pitch | control: grain, 450 | grain, 500 (09:08) | grain, 500 (10:39) | no grain, 500 (09:5x) | no grain, 500 (11:3x) |
+|---|---|---|---|---|---|
+| 2000 Hz | - | - | 79 / 78 / 74 % | - | 73 / 62 / 60 % |
+| 2500 Hz | 70 / 48 / 32 % | 65 / 54 / 34 % | 75 / 49 / 25 % | 82 / 66 / 36 % | 85 / 76 / 44 % |
+| 3000 Hz | 71 / 28 / 10 % | 72 / 28 / 9 % | 68 / 16 / 10 % | 75 / 35 / 11 % | partial (8 of 32) |
+| 3500 Hz | 82 / 53 / 40 % | 93 / 66 / 39 % | 89 / 66 / 32 % | 93 / 62 / 49 % | 92 / 67 / 58 % |
+| 4000 Hz | partial (18 of 32) | 88 / 55 / 33 % | 79 / 54 / 35 % | 85 / 64 / 42 % | partial (18 of 32) |
+
+- Max 500 removes the too-long refusals (control at 3500 / 4000 Hz: 23 / 37 at one step; at 500: 0-3, 24 once).
+  At 3500 Hz it lifts one step from 82 % to 89-93 %, and two steps from 53 % to 66 % with it. At 3000 Hz no call
+  was too long: no effect, as expected.
+- Day vs night: two steps at 3000 Hz is 16-28 % in the day (control included) against 11 % in the night: the
+  daytime room, not the setting.
+- No grain: neighbours a little better at 2500 Hz, the reach beyond one step larger at 3500 / 4000 Hz (3+ steps
+  49-58 % against 32-39 %). The grain helps the one-step target.
+- Radio worse in the day: R12 missed its caller turn four times, some nodes stayed unmuted for one matrix (calls
+  off, they may have answered). The restore after the control left R2, R5, R6, R7 unconfirmed; a second restore
+  muted all (13:19).

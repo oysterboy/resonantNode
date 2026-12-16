@@ -1,0 +1,294 @@
+
+## day_2026-12-16-grain-max500: share of calls heard, by steps
+pitch   1 step            2 steps           3+ steps
+ 2500    65% (0 in  5/22)   54% (0 in  7/21)   34% (0 in 16/30)
+ 3000    72% (0 in  7/29)   28% (0 in 14/24)    9% (0 in 38/45)
+ 3500    93% (0 in  2/32)   66% (0 in  7/26)   39% (0 in 29/52)
+ 4000    88% (0 in  1/32)   55% (0 in 10/26)   33% (0 in 27/52)
+
+## 1-step pairs, both directions (heard/called), per pitch
+ 2500  R2>R5 100% R5>R2 88% | R5>R3 88% R3>R5 100% | R5>R4 88% R4>R5 75% | R3>R4 100% R4>R3 88% | R3>R8 12% R8>R3 62% | R11>R9 100% R9>R11  0% | R11>R10  0% R10>R11 50% | R9>R10  0% R10>R9 100%
+ 3000  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8  0% R8>R3 38% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8  0% | R8>R6 100% R6>R8 75% | R7>R6  0% R6>R7 100% | R7>R11  0% R11>R7 88% | R6>R11  0% R11>R6 88% | R11>R9  0% R9>R11 100% | R11>R10  0% R10>R11 100% | R9>R10 100% R10>R9 100%
+ 3500  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8 100% R8>R3 100% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8 62% | R8>R6 100% R6>R8 100% | R7>R6  0% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11 100% R11>R6 100% | R11>R9 100% R9>R11 100% | R11>R10 100% R10>R11 100% | R9>R10 100% R10>R9 100% | R9>R12 100% R12>R9 100% | R10>R12 100% R12>R10 100%
+ 4000  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 75% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8 100% R8>R3 88% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8 12% | R8>R6 100% R6>R8 100% | R7>R6 38% R6>R7 100% | R7>R11  0% R11>R7 50% | R6>R11 50% R11>R6 100% | R11>R9 100% R9>R11 100% | R11>R10 88% R10>R11 100% | R9>R10 100% R10>R9 100% | R9>R12 100% R12>R9 100% | R10>R12 100% R12>R10 100%
+
+## day_2026-12-16-grain-max500: 1-step hit rate per pass (drift over the night)
+ 2500   65
+ 3000   72
+ 3500   93
+ 4000   88
+
+## day_2026-12-16-grain-max500: what the detector logged, per pitch and steps
+(verdicts are whole calls; reject lines are fragments, several per call)
+ 2500 1   duration_too_short 200  valid 114  fail amp 52  strength_too_low 17  coverage_too_low 8  duration_too_long 3  fail contrast 1
+ 2500 2   duration_too_short 157  valid 51  fail amp 22  strength_too_low 9  coverage_too_low 1  duration_too_long 1
+ 3000 1   duration_too_short 293  valid 152  fail amp 33  longest_island_too_short 7
+ 3000 2   duration_too_short 92  valid 34  strength_too_low 21  fail amp 16  coverage_too_low 3
+ 3500 1   valid 248  duration_too_short 177  fail amp 12  coverage_too_low 8
+ 3500 2   duration_too_short 127  valid 96  strength_too_low 17  coverage_too_low 16  fail amp 7
+ 4000 1   valid 230  duration_too_short 151  fail amp 24  strength_too_low 8  coverage_too_low 8  duration_too_long 2
+ 4000 2   duration_too_short 113  valid 93  fail amp 22  coverage_too_low 4
+
+## day_2026-12-16-grain-max500: carrier amp (limit 1500), median per pitch and steps
+ 2500 1   pairs 20  median  1768  range  1268- 4315  pairs below 1500: 6
+ 2500 2   pairs  8  median  1866  range  1350- 2786  pairs below 1500: 2
+ 3000 1   pairs 22  median  1853  range  1034- 4602  pairs below 1500: 4
+ 3000 2   pairs  6  median  1690  range  1132- 5042  pairs below 1500: 2
+ 3500 1   pairs 31  median  1828  range  1320- 3444  pairs below 1500: 1
+ 3500 2   pairs 13  median  1614  range  1192- 2032  pairs below 1500: 1
+ 4000 1   pairs 31  median  1918  range  1420- 3432  pairs below 1500: 4
+ 4000 2   pairs 13  median  1761  range  1304- 2828  pairs below 1500: 2
+
+## day_2026-12-16-grain-max500: per-node level fit from carrier amp (dB vs the average node)
+residual spread 1.8 dB over 144 pair-pitch cells (only calls that reached inspection)
+node  as caller (speaker)  as listener (mic)
+R1       -  (  0 cells)         -  (  0 cells)
+R2     +1.5 (  8 cells)       +1.1 (  8 cells)
+R3     +0.4 ( 18 cells)       +1.0 ( 15 cells)
+R4     +2.0 ( 15 cells)       -0.2 ( 13 cells)
+R5     +0.2 ( 15 cells)       +0.6 ( 15 cells)
+R6     -0.3 ( 15 cells)       -0.2 ( 15 cells)
+R7     -2.2 (  4 cells)       -0.6 ( 17 cells)
+R8     -0.1 ( 17 cells)       -0.8 ( 19 cells)
+R9     -0.3 ( 13 cells)       +0.1 ( 10 cells)
+R10    -0.3 ( 14 cells)       +0.3 ( 11 cells)
+R11    -0.5 ( 19 cells)       -0.5 ( 15 cells)
+R12    -0.5 (  6 cells)       -0.8 (  6 cells)
+
+## day_2026-12-16-nograin-max500: share of calls heard, by steps
+pitch   1 step            2 steps           3+ steps
+ 2500    82% (0 in  2/20)   66% (0 in  3/17)   36% (0 in 14/24)
+ 3000    75% (0 in  6/28)   35% (0 in 15/24)   11% (0 in 37/44)
+ 3500    93% (0 in  1/32)   62% (0 in  8/26)   49% (0 in 24/52)
+ 4000    85% (0 in  2/32)   64% (0 in  8/26)   42% (0 in 24/52)
+
+## 1-step pairs, both directions (heard/called), per pitch
+ 2500  R2>R5 100% R5>R2 88% | R5>R3 88% R3>R5 100% | R5>R4 88% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8 12% R8>R3 75% | R11>R9 100% R9>R11 100% | R11>R10  0% R10>R11 100% | R9>R10 100% R10>R9 100%
+ 3000  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8  0% R8>R3 50% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8  0% | R8>R6 100% R6>R8 100% | R7>R6  0% R6>R7 100% | R7>R11  0% R11>R7 50% | R6>R11  0% R11>R6 100% | R11>R9 100% R9>R11 100% | R11>R10  0% R10>R11 100% | R9>R10 100% R10>R9 100%
+ 3500  R2>R5 100% R5>R2 12% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 62% | R3>R8 100% R8>R3 100% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8 100% | R8>R6 100% R6>R8 100% | R7>R6  0% R6>R7 100% | R7>R11 100% R11>R7 100% | R6>R11 100% R11>R6 100% | R11>R9 100% R9>R11 100% | R11>R10 100% R10>R11 100% | R9>R10 100% R10>R9 100% | R9>R12 100% R12>R9 100% | R10>R12 100% R12>R10 100%
+ 4000  R2>R5 12% R5>R2 50% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 12% | R3>R4 100% R4>R3  0% | R3>R8 100% R8>R3 100% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8 75% | R8>R6 100% R6>R8 100% | R7>R6 100% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11 100% R11>R6 100% | R11>R9 100% R9>R11 62% | R11>R10 100% R10>R11 100% | R9>R10 100% R10>R9 100% | R9>R12 100% R12>R9 100% | R10>R12 100% R12>R10 100%
+
+## day_2026-12-16-nograin-max500: 1-step hit rate per pass (drift over the night)
+ 2500   82
+ 3000   75
+ 3500   93
+ 4000   85
+
+## day_2026-12-16-nograin-max500: what the detector logged, per pitch and steps
+(verdicts are whole calls; reject lines are fragments, several per call)
+ 2500 1   valid 123  duration_too_short 72  fail amp 18  coverage_too_low 8
+ 2500 2   duration_too_short 63  valid 49  fail amp 16
+ 3000 1   duration_too_short 322  valid 190  fail amp 22  strength_too_low 8  coverage_too_low 4  longest_island_too_short 2
+ 3000 2   duration_too_short 94  valid 40  fail amp 20  strength_too_low 17  longest_island_too_short 13  coverage_too_low 5
+ 3500 1   valid 237  duration_too_short 155  duration_too_long 10
+ 3500 2   duration_too_short 96  valid 83  fail amp 28  strength_too_low 16  duration_too_long 8  coverage_too_low 1
+ 4000 1   valid 242  duration_too_short 209  duration_too_long 38  fail amp 17  strength_too_low 8
+ 4000 2   duration_too_short 153  valid 124  fail amp 18  strength_too_low 14
+
+## day_2026-12-16-nograin-max500: carrier amp (limit 1500), median per pitch and steps
+ 2500 1   pairs 18  median  1747  range  1231- 2709  pairs below 1500: 3
+ 2500 2   pairs  8  median  1629  range  1380- 2358  pairs below 1500: 2
+ 3000 1   pairs 24  median  1928  range  1092- 2832  pairs below 1500: 3
+ 3000 2   pairs  8  median  1681  range  1034- 2262  pairs below 1500: 3
+ 3500 1   pairs 31  median  1918  range  1590- 3114  pairs below 1500: 0
+ 3500 2   pairs 13  median  1920  range  1312- 2378  pairs below 1500: 4
+ 4000 1   pairs 29  median  1940  range  1499- 3149  pairs below 1500: 1
+ 4000 2   pairs 13  median  1960  range  1283- 2665  pairs below 1500: 2
+
+## day_2026-12-16-nograin-max500: per-node level fit from carrier amp (dB vs the average node)
+residual spread 1.6 dB over 142 pair-pitch cells (only calls that reached inspection)
+node  as caller (speaker)  as listener (mic)
+R1       -  (  0 cells)         -  (  0 cells)
+R2     +0.1 (  6 cells)       +0.8 (  6 cells)
+R3     +0.5 ( 20 cells)       +0.2 ( 15 cells)
+R4     +1.4 ( 13 cells)       +0.3 ( 14 cells)
+R5     -0.0 ( 14 cells)       +0.2 ( 11 cells)
+R6     -0.4 ( 15 cells)       -0.2 ( 15 cells)
+R7     -0.7 (  4 cells)       -0.4 ( 18 cells)
+R8     -0.0 ( 17 cells)       -1.0 ( 20 cells)
+R9     -0.2 ( 14 cells)       +0.7 ( 10 cells)
+R10    +0.0 ( 14 cells)       +0.4 ( 11 cells)
+R11    -0.3 ( 19 cells)       -0.5 ( 16 cells)
+R12    -0.4 (  6 cells)       -0.6 (  6 cells)
+
+## day_2026-12-16-grain-max500-b: share of calls heard, by steps
+pitch   1 step            2 steps           3+ steps
+ 2000    79% (0 in  2/21)   78% (0 in  0/18)   74% (0 in  5/28)
+ 2500    75% (0 in  6/32)   49% (0 in 12/26)   25% (0 in 32/52)
+ 3000    68% (0 in  9/28)   16% (0 in 17/24)   10% (0 in 38/43)
+ 3500    89% (0 in  3/32)   66% (0 in  6/26)   32% (0 in 34/52)
+ 4000    79% (0 in  4/28)   54% (0 in  8/24)   35% (0 in 21/44)
+
+## 1-step pairs, both directions (heard/called), per pitch
+ 2000  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5  0% | R3>R4  0% R4>R3 75% | R3>R8 12% R8>R3 100% | R11>R9 100% R9>R11 100% | R11>R10 100% R10>R11 100% | R9>R10 100% R10>R9 100%
+ 2500  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8 100% R8>R3 100% | R4>R8 88% R8>R4 100% | R8>R7 100% R7>R8  0% | R8>R6 100% R6>R8 25% | R7>R6  0% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11 100% R11>R6 50% | R11>R9 100% R9>R11  0% | R11>R10  0% R10>R11 75% | R9>R10  0% R10>R9 100% | R9>R12 75% R12>R9 100% | R10>R12 100% R12>R10 100%
+ 3000  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8  0% R8>R3 100% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8  0% | R8>R6 100% R6>R8  0% | R7>R6  0% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11  0% R11>R6  0% | R11>R9  0% R9>R11 100% | R11>R10  0% R10>R11 100% | R9>R10 100% R10>R9 100%
+ 3500  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 62% | R3>R8 100% R8>R3 100% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8  0% | R8>R6 100% R6>R8 100% | R7>R6  0% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11 100% R11>R6 100% | R11>R9 100% R9>R11 100% | R11>R10 100% R10>R11 100% | R9>R10 100% R10>R9 100% | R9>R12 100% R12>R9 100% | R10>R12 100% R12>R10 88%
+ 4000  R2>R5  0% R5>R2  0% | R5>R3 100% R3>R5 25% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8 100% R8>R3 75% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8  0% | R8>R6 100% R6>R8 100% | R7>R6 62% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11 50% R11>R6 100% | R11>R9 100% R9>R11 100% | R11>R10 100% R10>R11 100% | R9>R10 100% R10>R9 100%
+
+## day_2026-12-16-grain-max500-b: 1-step hit rate per pass (drift over the night)
+ 2000   79
+ 2500   75
+ 3000   68
+ 3500   89
+ 4000   79
+
+## day_2026-12-16-grain-max500-b: what the detector logged, per pitch and steps
+(verdicts are whole calls; reject lines are fragments, several per call)
+ 2000 1   duration_too_short 329  valid 244  duration_too_long 60  fail amp 45  coverage_too_low 23  strength_too_low 21
+ 2000 2   duration_too_short 125  valid 118  coverage_too_low 29  fail amp 26  strength_too_low 17  duration_too_long 17
+ 2500 1   duration_too_short 258  valid 201  fail amp 39  strength_too_low 10  coverage_too_low 4
+ 2500 2   duration_too_short 156  valid 68  fail amp 27  strength_too_low 16  coverage_too_low 16
+ 3000 1   duration_too_short 284  valid 148  fail amp 39  coverage_too_low 5  longest_island_too_short 1
+ 3000 2   duration_too_short 153  strength_too_low 32  fail amp 26  valid 25
+ 3500 1   valid 242  duration_too_short 174  fail amp 18  duration_too_long 3
+ 3500 2   duration_too_short 133  valid 94  fail amp 19  strength_too_low 17  coverage_too_low 15
+ 4000 1   valid 215  duration_too_short 193  fail amp 52  duration_too_long 24  coverage_too_low 6
+ 4000 2   duration_too_short 148  valid 124  fail amp 17
+
+## day_2026-12-16-grain-max500-b: carrier amp (limit 1500), median per pitch and steps
+ 2000 1   pairs 18  median  1920  range  1250- 3630  pairs below 1500: 3
+ 2000 2   pairs  9  median  1877  range  1456- 2308  pairs below 1500: 1
+ 2500 1   pairs 29  median  1800  range  1349- 2460  pairs below 1500: 5
+ 2500 2   pairs 12  median  1733  range  1254- 2802  pairs below 1500: 3
+ 3000 1   pairs 23  median  1758  range  1055- 2516  pairs below 1500: 4
+ 3000 2   pairs  7  median  1445  range  1184- 1798  pairs below 1500: 4
+ 3500 1   pairs 31  median  1843  range  1332- 3488  pairs below 1500: 2
+ 3500 2   pairs 14  median  1610  range  1351- 2142  pairs below 1500: 4
+ 4000 1   pairs 26  median  1704  range  1308- 3264  pairs below 1500: 4
+ 4000 2   pairs 11  median  1634  range  1302- 2624  pairs below 1500: 3
+
+## day_2026-12-16-grain-max500-b: per-node level fit from carrier amp (dB vs the average node)
+residual spread 1.6 dB over 178 pair-pitch cells (only calls that reached inspection)
+node  as caller (speaker)  as listener (mic)
+R1       -  (  0 cells)         -  (  0 cells)
+R2     -0.2 (  9 cells)       +1.1 (  9 cells)
+R3     +0.3 ( 23 cells)       +0.5 ( 20 cells)
+R4     +0.8 ( 18 cells)       -0.3 ( 18 cells)
+R5     +0.5 ( 18 cells)       +0.7 ( 17 cells)
+R6     +0.2 ( 20 cells)       -0.1 ( 19 cells)
+R7     -2.1 (  4 cells)       -0.4 ( 22 cells)
+R8     +0.6 ( 23 cells)       -0.5 ( 23 cells)
+R9     +0.1 ( 16 cells)       -0.0 ( 12 cells)
+R10    +0.8 ( 17 cells)       +0.1 ( 14 cells)
+R11    -0.1 ( 24 cells)       -0.7 ( 18 cells)
+R12    -1.1 (  6 cells)       -0.5 (  6 cells)
+
+## day_2026-12-16-nograin-max500-b: share of calls heard, by steps
+pitch   1 step            2 steps           3+ steps
+ 2000    73% (0 in  7/32)   62% (0 in  6/26)   60% (0 in 17/52)
+ 2500    85% (0 in  3/32)   76% (0 in  5/26)   44% (0 in 25/52)
+ 3000    58% (0 in  2/ 8)   39% (0 in  4/11)    1% (0 in 10/11)
+ 3500    92% (0 in  2/30)   67% (0 in  6/24)   58% (0 in 18/45)
+ 4000    67% (0 in  3/18)   68% (0 in  6/20)   50% (0 in  9/28)
+
+## 1-step pairs, both directions (heard/called), per pitch
+ 2000  R2>R5 100% R5>R2  0% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5  0% | R3>R4 100% R4>R3 100% | R3>R8 100% R8>R3 88% | R4>R8  0% R8>R4 50% | R8>R7 100% R7>R8  0% | R8>R6 100% R6>R8 100% | R7>R6  0% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11 100% R11>R6 100% | R11>R9 100% R9>R11 12% | R11>R10 100% R10>R11 100% | R9>R10 100% R10>R9 88% | R9>R12  0% R12>R9 100% | R10>R12 100% R12>R10 100%
+ 2500  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8 100% R8>R3 100% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8  0% | R8>R6 100% R6>R8 12% | R7>R6 100% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11 100% R11>R6 100% | R11>R9 100% R9>R11 100% | R11>R10  0% R10>R11 100% | R9>R10 62% R10>R9 100% | R9>R12 50% R12>R9 100% | R10>R12 100% R12>R10 100%
+ 3000  R3>R4 100% R4>R3 88% | R3>R8  0% R8>R3 38%
+ 3500  R2>R5 50% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3  0% | R3>R8 100% R8>R3 100% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8 100% | R8>R6 100% R6>R8 100% | R7>R6  0% R6>R7 100% | R7>R11 100% R11>R7 100% | R6>R11 100% R11>R6 100% | R11>R9 100% R9>R11 100% | R11>R10 100% R10>R11 100% | R9>R10 100% R10>R9 100%
+ 4000  R2>R5  0% R5>R2 25% | R5>R3  0% R3>R5 75% | R5>R4 88% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8 100% R8>R3 62% | R4>R8 100% R8>R4 25% | R8>R7 38% R7>R8  0% | R8>R6 100% R6>R8 100% | R7>R6 100% R6>R7 100%
+
+## day_2026-12-16-nograin-max500-b: 1-step hit rate per pass (drift over the night)
+ 2000   73
+ 2500   85
+ 3000   58
+ 3500   92
+ 4000   67
+
+## day_2026-12-16-nograin-max500-b: what the detector logged, per pitch and steps
+(verdicts are whole calls; reject lines are fragments, several per call)
+ 2000 1   duration_too_short 402  valid 331  duration_too_long 115  fail amp 38  strength_too_low 32  coverage_too_low 11
+ 2000 2   duration_too_short 215  valid 145  duration_too_long 71  fail amp 37
+ 2500 1   valid 369  duration_too_short 290  fail amp 47  strength_too_low 8
+ 2500 2   duration_too_short 200  valid 149  fail amp 26  coverage_too_low 25  strength_too_low 2
+ 3000 1   duration_too_short 83  valid 54  fail amp 15  strength_too_low 2
+ 3000 2   duration_too_short 60  valid 31  coverage_too_low 6
+ 3500 1   valid 220  duration_too_short 154  duration_too_long 12  fail amp 3
+ 3500 2   duration_too_short 125  valid 80  strength_too_low 22  fail amp 15  longest_island_too_short 2
+ 4000 1   valid 134  duration_too_short 95  duration_too_long 37  fail amp 30
+ 4000 2   valid 107  duration_too_short 99
+
+## day_2026-12-16-nograin-max500-b: carrier amp (limit 1500), median per pitch and steps
+ 2000 1   pairs 27  median  1888  range  1273- 4081  pairs below 1500: 4
+ 2000 2   pairs 12  median  1650  range  1402- 2528  pairs below 1500: 3
+ 2500 1   pairs 31  median  1768  range  1360- 2724  pairs below 1500: 3
+ 2500 2   pairs 14  median  1593  range  1348- 2480  pairs below 1500: 2
+ 3000 1   pairs 11  median  1959  range  1175- 2582  pairs below 1500: 2
+ 3000 2   pairs  4  median  1691  range  1676- 1991  pairs below 1500: 0
+ 3500 1   pairs 28  median  1949  range  1350- 3288  pairs below 1500: 1
+ 3500 2   pairs 11  median  1860  range  1354- 2303  pairs below 1500: 2
+ 4000 1   pairs 16  median  1830  range  1402- 3444  pairs below 1500: 2
+ 4000 2   pairs  8  median  2098  range  1625- 2560  pairs below 1500: 0
+
+## day_2026-12-16-nograin-max500-b: per-node level fit from carrier amp (dB vs the average node)
+residual spread 1.7 dB over 161 pair-pitch cells (only calls that reached inspection)
+node  as caller (speaker)  as listener (mic)
+R1       -  (  0 cells)         -  (  0 cells)
+R2     +0.5 (  8 cells)       +0.9 (  6 cells)
+R3     +0.3 ( 23 cells)       +0.1 ( 17 cells)
+R4     +1.2 ( 16 cells)       -0.1 ( 16 cells)
+R5     +0.4 ( 14 cells)       -0.0 ( 16 cells)
+R6     -0.0 ( 22 cells)       +0.3 ( 18 cells)
+R7     -1.8 (  8 cells)       -0.0 ( 21 cells)
+R8     +0.1 ( 22 cells)       -0.3 ( 23 cells)
+R9     -1.2 ( 13 cells)       +0.6 (  9 cells)
+R10    +1.0 ( 13 cells)       -0.3 ( 12 cells)
+R11    +0.1 ( 16 cells)       -0.3 ( 16 cells)
+R12    -0.6 (  6 cells)       -0.8 (  7 cells)
+
+## day_2026-12-16-grain-max450-control: share of calls heard, by steps
+pitch   1 step            2 steps           3+ steps
+ 2500    70% (0 in  7/32)   48% (0 in 11/26)   32% (0 in 34/52)
+ 3000    71% (0 in  8/32)   28% (0 in 15/25)   10% (0 in 45/51)
+ 3500    82% (0 in  3/32)   53% (0 in 12/26)   40% (0 in 27/52)
+ 4000    60% (0 in  4/18)   61% (0 in  5/20)   46% (0 in 10/27)
+
+## 1-step pairs, both directions (heard/called), per pitch
+ 2500  R2>R5 100% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8 50% R8>R3 100% | R4>R8  0% R8>R4 100% | R8>R7 100% R7>R8  0% | R8>R6 100% R6>R8  0% | R7>R6 88% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11 100% R11>R6  0% | R11>R9 100% R9>R11  0% | R11>R10  0% R10>R11 25% | R9>R10 75% R10>R9 100% | R9>R12 12% R12>R9 100% | R10>R12 100% R12>R10 100%
+ 3000  R2>R5 12% R5>R2 100% | R5>R3 100% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8  0% R8>R3 100% | R4>R8 100% R8>R4 100% | R8>R7 100% R7>R8  0% | R8>R6  0% R6>R8 100% | R7>R6  0% R6>R7 100% | R7>R11  0% R11>R7 100% | R6>R11 100% R11>R6 75% | R11>R9 100% R9>R11 100% | R11>R10  0% R10>R11 88% | R9>R10 100% R10>R9 100% | R9>R12 100% R12>R9 100% | R10>R12  0% R12>R10  0%
+ 3500  R2>R5 88% R5>R2 100% | R5>R3 38% R3>R5 100% | R5>R4 100% R4>R5 100% | R3>R4 100% R4>R3 12% | R3>R8 100% R8>R3 100% | R4>R8  0% R8>R4 100% | R8>R7 100% R7>R8 100% | R8>R6 100% R6>R8 88% | R7>R6  0% R6>R7 100% | R7>R11 100% R11>R7 100% | R6>R11 100% R11>R6 100% | R11>R9 100% R9>R11 100% | R11>R10 100% R10>R11 88% | R9>R10 100% R10>R9 88% | R9>R12 100% R12>R9 38% | R10>R12 88% R12>R10  0%
+ 4000  R2>R5 12% R5>R2 75% | R5>R3  0% R3>R5  0% | R5>R4 75% R4>R5 100% | R3>R4 100% R4>R3 100% | R3>R8 12% R8>R3 50% | R4>R8  0% R8>R4 100% | R8>R7 50% R7>R8  0% | R8>R6 100% R6>R8 100% | R7>R6 100% R6>R7 100%
+
+## day_2026-12-16-grain-max450-control: 1-step hit rate per pass (drift over the night)
+ 2500   70
+ 3000   71
+ 3500   82
+ 4000   60
+
+## day_2026-12-16-grain-max450-control: what the detector logged, per pitch and steps
+(verdicts are whole calls; reject lines are fragments, several per call)
+ 2500 1   duration_too_short 286  valid 223  fail amp 58  duration_too_long 32  strength_too_low 15
+ 2500 2   duration_too_short 145  valid 79  fail amp 33  strength_too_low 14  longest_island_too_short 7  duration_too_long 6
+ 3000 1   duration_too_short 352  valid 180  fail amp 29  strength_too_low 12  longest_island_too_short 8
+ 3000 2   duration_too_short 162  valid 34  fail amp 30  coverage_too_low 27  strength_too_low 12
+ 3500 1   valid 205  duration_too_short 134  duration_too_long 23  fail amp 11  coverage_too_low 10
+ 3500 2   duration_too_short 137  valid 71  fail amp 19  duration_too_long 9  strength_too_low 8  longest_island_too_short 8  coverage_too_low 4
+ 4000 1   duration_too_short 123  valid 96  fail amp 42  duration_too_long 37  strength_too_low 10
+ 4000 2   duration_too_short 97  valid 74  duration_too_long 29  fail amp 4
+
+## day_2026-12-16-grain-max450-control: carrier amp (limit 1500), median per pitch and steps
+ 2500 1   pairs 30  median  1761  range  1234- 2580  pairs below 1500: 7
+ 2500 2   pairs 13  median  1634  range  1228- 2023  pairs below 1500: 5
+ 3000 1   pairs 27  median  1852  range  1268- 2694  pairs below 1500: 4
+ 3000 2   pairs  8  median  1572  range  1017- 1798  pairs below 1500: 4
+ 3500 1   pairs 30  median  1981  range  1378- 2764  pairs below 1500: 2
+ 3500 2   pairs 12  median  1747  range  1328- 2166  pairs below 1500: 3
+ 4000 1   pairs 16  median  1753  range  1265- 3504  pairs below 1500: 3
+ 4000 2   pairs  9  median  1978  range  1498- 2421  pairs below 1500: 1
+
+## day_2026-12-16-grain-max450-control: per-node level fit from carrier amp (dB vs the average node)
+residual spread 1.4 dB over 143 pair-pitch cells (only calls that reached inspection)
+node  as caller (speaker)  as listener (mic)
+R1       -  (  0 cells)         -  (  0 cells)
+R2     -0.4 (  5 cells)       +1.0 (  8 cells)
+R3     +0.1 ( 19 cells)       +0.6 ( 12 cells)
+R4     +2.0 ( 11 cells)       +0.3 ( 16 cells)
+R5     +0.5 ( 14 cells)       +0.7 ( 15 cells)
+R6     +0.6 ( 18 cells)       +0.1 ( 15 cells)
+R7     -1.5 (  7 cells)       -0.2 ( 17 cells)
+R8     -0.2 ( 23 cells)       -0.7 ( 16 cells)
+R9     +0.4 ( 13 cells)       +0.5 (  9 cells)
+R10    -0.1 ( 12 cells)       -0.9 ( 10 cells)
+R11    -1.0 ( 13 cells)       -0.9 ( 17 cells)
+R12    -0.5 (  8 cells)       -0.5 (  8 cells)

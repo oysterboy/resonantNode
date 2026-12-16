@@ -42,6 +42,7 @@ ap.add_argument("--reasons", default="", help="pitches (Hz, comma-separated) whe
 ap.add_argument("--reasons-m", type=float, default=3.4, help="listeners closer than this (m, layout.txt) log reasons: 3.4 = one and two steps")
 ap.add_argument("--extra", default="", help="path=value,...: set on every node before each matrix (a call variant)")
 ap.add_argument("--skip", default="", help="nodes left out as caller and listener (comma-separated); they stay as they are, muted after a restore")
+ap.add_argument("--listen", type=int, default=0, help="seconds: no caller; every node muted, count what it detects on its own (room noise floor, false alarms) per pitch window")
 ap.add_argument("--start-at", default="", help="HH:MM: wait until then")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
@@ -281,6 +282,21 @@ def matrix(pas, pitch):
     return time.time() - t0
 
 
+def listen(pas, pitch):
+    """No caller: all muted at the pitch; each node's valid count over --listen s is what the room alone triggers."""
+    usable = prepare(pitch)
+    log("LISTEN pass=%d pitch=%d nodes=%s for %d s" % (pas, pitch, ",".join(usable), a.listen))
+    t0 = time.time()
+    before = counters(usable)
+    pump(a.listen)
+    after = counters(usable)
+    row = {b: ([after[b][0] - before[b][0]] if b in before and b in after else None) for b in usable}
+    rec = {"t": now(), "pass": pas, "pitch": pitch, "listen_s": a.listen, "row": row}
+    open(os.path.join(a.out, "listen.jsonl"), "a", encoding="utf-8").write(json.dumps(rec) + "\n")
+    log("LISTEN done @%d: %s" % (pitch, " ".join("%s=%s" % (b, v[0] if v else "-") for b, v in row.items())))
+    return time.time() - t0
+
+
 def until_ts(hhmm):
     if not hhmm:
         return None
@@ -320,7 +336,7 @@ try:
         for pitch in order:
             if stop_ts and time.time() + est > stop_ts:
                 raise StopIteration
-            took = matrix(pas, pitch)
+            took = listen(pas, pitch) if a.listen else matrix(pas, pitch)
             est = max(est, took * 1.1)
 except (StopIteration, KeyboardInterrupt):
     log("stop")

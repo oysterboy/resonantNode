@@ -1,0 +1,8 @@
+day_2026-12-16-grain-max450-control 4000 -
+day_2026-12-16-grain-max500 2500,3000 detection.scalar_max_duration_ms=500
+day_2026-12-16-grain-max500-b 2000,3000,4000 detection.scalar_max_duration_ms=500
+day_2026-12-16-nograin-max500 2500,3000 detection.scalar_max_duration_ms=500,output.broadband_level=0
+day_2026-12-16-nograin-max500-b 3000,4000 detection.scalar_max_duration_ms=500,output.broadband_level=0
+day_2026-12-16-onset1600 3500,4000 detection.scalar_max_duration_ms=550,detection.amp_medium=1200,detection.scalar_onset_threshold=1600
+day_2026-12-16-release1000 3500,4000 detection.scalar_max_duration_ms=550,detection.amp_medium=1200,detection.scalar_release_threshold=1000
+day_2026-12-16-onset1600-release1000 3500,4000 detection.scalar_max_duration_ms=550,detection.amp_medium=1200,detection.scalar_release_threshold=1000,detection.scalar_onset_threshold=1600

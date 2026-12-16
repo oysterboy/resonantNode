@@ -435,3 +435,21 @@ Intermediate goal (owner): near 100 % of neighbours at any pitch; farther nodes 
   noise (false alarms: 2026-10-15-ampthr1500-noise found music let through when the amp limit went down, older
   detector).
 
+
+## 2026-12-16 evening: stitching (debounce 30 + max gap 30, max 545, amp 1200, grain), R7 out
+
+Max gap alone cannot exceed the release debounce (an occurrence closes after debounce ms below release), so the
+run raised both to 30 ms; max length 545 keeps 545 + 30 within the 576 ms history.
+
+| Pitch | base 550+amp1200 (day) 1 / 2 / 3+ steps | stitch 30 (night) |
+|---|---|---|
+| 2000 | 100 / 97 / 75 % | 97 / 85 / 72 % (extra 577) |
+| 2500 | 100 / 88 / 41 % | 97 / 74 / 47 % |
+| 3000 | 88 / 41 / 9 % | 86 / 42 / 6 % |
+| 3500 | 95 / 98 / 56 % | 100 / 91 / 76 % (17 directions) |
+| 4000 | 89 / 72 / 61 % (9 dirs); redo 98 / 81 / 62 % (22 dirs) | radio failures, 5 directions only |
+
+At 3000 Hz "duration_too_short" fell from 492 to 106 lines: stitching joins the scraps, but the joined calls then
+fail strength or amp; the four weak pairs stay weak (R6>R11 0/8, R11>R10 0/8; R8>R6 now 8/8, R10>R12 5/8).
+No gain overall: keep debounce 20 / gap 20. Radio: 20 command failures, all at the run's end (4000 Hz) despite
+radio_log 0 first.

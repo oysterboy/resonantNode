@@ -294,6 +294,48 @@ Interim results (before the reasons runs; the morning report follows), share of 
 - R7: self-test tone 836184 on 2026-12-11 (the loudest) and 331385 tonight, -8 dB; weakest caller at almost every pitch.
   R5 -2.6 dB. The others within ±2 dB.
 
+### Morning report (2026-12-16, whole night)
+
+Steps = hops between neighbours in layout.txt (R2-R3, same column, 3.3 m, is two steps). Detected calls capped at the
+calls played: at 500-1500 Hz listeners counted more detections than calls (room noise), so those pitches say little.
+Full tables: `night_report_2026-12-16.txt` (`scripts/nightreport.py`), level fit `peakfit_2026-12-16.txt`
+(`scripts/peakfit.py`).
+
+| Call, pitch | 1 step | 2 steps | 3+ steps |
+|---|---|---|---|
+| grain 2500 Hz | 64 % | 41 % | 22 % |
+| grain 3000 Hz | 62 % | 11 % | 6 % |
+| grain 3500 Hz | 74 % | 45 % | 34 % |
+| grain 4000 Hz | 68 % | 43 % | 26 % |
+| grain 6000 Hz | 64 % | 55 % | 44 % |
+| rise 2500 Hz | 71 % | 65 % | 31 % |
+| rise 3000 Hz | 72 % | 53 % | 27 % |
+| rise 3500 Hz | 69 % | 60 % | 49 % |
+
+- Stable over the night: the one-step rate per pass moved by at most 6 points at 2500-6000 Hz.
+- Grain 3000 Hz is the only setting near the target shape (two steps 11 %, three 6 %), but one step is only 62 %:
+  8 of 32 one-step directions never heard (R3>R8, R7>R8, R7>R6, R7>R11, R6>R11, R11>R10, R10>R12, R12>R10).
+- The rise call hears about 10 points more at one step and reaches much farther (two steps 53-65 %): wrong for the
+  target. 2026-12-12's "rise better" holds for neighbours only.
+- Why calls are refused, per pitch and step: at one step mostly fragments (`duration_too_short`, pieces of 3-9 ms when
+  the level only touches the onset 2000), then `failed=amp` on whole calls; at two steps the same plus
+  `strength_too_low`. Carrier amp at 3000 Hz: one step median 1844 (6 of 25 pairs below the limit 1500), two steps 1459.
+- Per-node level fit from the loudest level each listener logged while a caller played (silent pairs included):
+  **R7's speaker is 4-7 dB below the others at every pitch**, grain and rise; every other speaker and mic within
+  about ±3 dB (R2's mic hears 2-3 dB more). After the node terms only 1.0-1.4 dB per pair is left: no position in the
+  room is shadowed.
+- Level falls only about 2.6 dB from one step to two (3000 Hz: 4340 vs 3240, peak level): the room is reverberant,
+  distance alone separates neighbours from the next ring by little. With the amp limit in the middle of that narrow
+  band, a node difference of 2 dB turns a pair into 100 % one way and 0 % the other: that is the odd asymmetry.
+
+What follows for tomorrow:
+
+- R7 first (speaker, wire, supply): it alone kills three of the eight dead one-step directions at 3000 Hz.
+- Moving nodes is a weak lever: no shadowed spots, and doubling the distance costs only about 3 dB. Spacing the rows
+  wider would add little; levelling volumes (item 5) and the detection pass (item 7) act on the real cause.
+- The detection pass has the numbers it needs: one-step calls arrive at amp 1600-2150 and level about 4300, two-step
+  calls at amp about 1450 and level about 3200. A limit between those works only once the node spread is levelled.
+
 ### For the next day (filtered 2026-12-16 with the owner)
 
 Still a good idea:

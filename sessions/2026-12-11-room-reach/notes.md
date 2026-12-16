@@ -328,6 +328,13 @@ Full tables: `night_report_2026-12-16.txt` (`scripts/nightreport.py`), level fit
   distance alone separates neighbours from the next ring by little. With the amp limit in the middle of that narrow
   band, a node difference of 2 dB turns a pair into 100 % one way and 0 % the other: that is the odd asymmetry.
 
+- Ceiling (owner): about 3 m over R1, R2, R5, R3, R4, about 2 m over the rest. A dominant ceiling bounce would make
+  the low-ceiling back louder and flatter; it is the opposite: neighbours at the back hear 1-3 dB less than at the
+  front at every pitch, and level falls little with distance in both parts (front 2-step data only R2-R3). So no
+  single bounce: the whole room's echo. No detection value separates one from two steps at every pitch (strength,
+  amp, length, contrast checked 2000-6000 Hz); only length at 3500 Hz (min 300 ms keeps all one-step calls, 23 % of
+  two-step ones). The max length 450 ms refuses echo-stretched neighbour calls at every pitch.
+
 What follows for tomorrow:
 
 - R7 first (speaker, wire, supply): it alone kills three of the eight dead one-step directions at 3000 Hz.

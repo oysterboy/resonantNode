@@ -406,3 +406,25 @@ start-anchored contrast and amp windows need 520). No grain: `output.broadband_l
 - Radio worse in the day: R12 missed its caller turn four times, some nodes stayed unmuted for one matrix (calls
   off, they may have answered). The restore after the control left R2, R5, R6, R7 unconfirmed; a second restore
   muted all (13:19).
+
+### Neighbours first (owner, 2026-12-16 afternoon): amp, then the thresholds
+
+Intermediate goal (owner): near 100 % of neighbours at any pitch; farther nodes heard too is acceptable. R7 left out
+(`--skip R7`, new in nightreach.py). Comparison `day_compare_2026-12-16.txt` (`scripts/cmpruns.py`, R7 out).
+
+| Pitch | 550 ms + amp 1200 | + onset 1600 | + release 1000 | + both |
+|---|---|---|---|---|
+| 2000 Hz | 100 / 97 / 75 % | 98 / 97 / 73 % | 88 / 90 / 73 % | 65 / 62 / 70 % |
+| 2500 Hz | 100 / 88 / 41 % | 100 / 93 / 39 % | 89 / 81 / 39 % | 84 / 69 / 27 % |
+| 3000 Hz | 88 / 41 / 9 % | 84 / 44 / 11 % | 78 / 39 / 11 % | 85 / 44 / 12 % |
+| 3500 Hz | 95 / 98 / 56 % | 95 / 95 / 57 % | 84 / 91 / 61 % | 80 / 89 / 56 % |
+
+- Max 550 + amp_medium 1200 is the best setting: neighbours 88-100 %, no added noise detections at 3000-3500 Hz.
+- Onset 1600: no gain, more scraps. Release 1000: fewer scraps, but the calls take in the echo tail (valid length
+  median 375 -> 460 ms) and come out too long or fail amp. Both: worse. The thresholds stay at 2000 / 1500.
+- Left at 3000 Hz: R6>R11, R8>R6, R11>R10, R10>R12 at 0/8, level 2800-4000 but the call arrives in scraps
+  (`duration_too_short`, `longest_island_too_short`, `strength_too_low`).
+- Radio: every run degraded towards its end (3500 / 4000 Hz, played last): a listener whose log-off failed kept
+  mirroring by radio, and the traffic took the next commands down. nightreach.py now sets node.radio_log 0 on all
+  before each matrix and retries the log-off.
+

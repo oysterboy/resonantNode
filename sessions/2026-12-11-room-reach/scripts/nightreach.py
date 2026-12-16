@@ -41,6 +41,7 @@ ap.add_argument("--span", type=int, default=0, help="Hz above the pitch for the 
 ap.add_argument("--reasons", default="", help="pitches (Hz, comma-separated) where listeners near the caller log why they refuse")
 ap.add_argument("--reasons-m", type=float, default=3.4, help="listeners closer than this (m, layout.txt) log reasons: 3.4 = one and two steps")
 ap.add_argument("--extra", default="", help="path=value,...: set on every node before each matrix (a call variant)")
+ap.add_argument("--skip", default="", help="nodes left out as caller and listener (comma-separated); they stay as they are, muted after a restore")
 ap.add_argument("--start-at", default="", help="HH:MM: wait until then")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
@@ -205,11 +206,16 @@ def prepare(pitch):
         if n in last_uptime and 0 <= up < last_uptime[n]:
             log("REBOOT %s uptime %d after %d" % (n, up, last_uptime[n]))
         last_uptime[n] = up
+        if n in a.skip.split(","):
+            log("SKIP %s (--skip)" % n)
+            continue
         if build != NODE_BUILD or role == "jingle":
             log("SKIP %s build=%s role=%s" % (n, build, role))
             continue
         usable.append(n)
-    for path, value in (("output.silent", 1), ("behavior.call_enabled", 0), ("behavior.band_range_low_hz", 250),
+    # radio_log 0 first: a listener whose log-off failed keeps mirroring its console by radio, the traffic makes the
+    # next commands fail too, and the run degrades towards its end (2026-12-16: R12, then R11, then most nodes)
+    for path, value in (("node.radio_log", 0), ("output.silent", 1), ("behavior.call_enabled", 0), ("behavior.band_range_low_hz", 250),
                         ("behavior.band_range_high_hz", pitch + a.span), ("behavior.band_range_low_hz", pitch)) + extra:
         bad = set_all(usable, path, value)
         for n in bad:
@@ -249,7 +255,7 @@ def matrix(pas, pitch):
         pump(1.5)
         tag[0] = ""
         for b in near:
-            if not set_one(b, "node.radio_log", 0):
+            if not set_one(b, "node.radio_log", 0, tries=10):
                 log("LOGOFFFAIL %s" % b)
             ask(b, "RB log minimal", 1.5)
         if not set_one(caller, "output.silent", 1):

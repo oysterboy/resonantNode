@@ -37,15 +37,57 @@ ap.add_argument("--n", type=int, default=8)
 ap.add_argument("--gap", type=float, default=3.0)
 ap.add_argument("--until", default="", help="HH:MM: no matrix starts that would end after this")
 ap.add_argument("--passes", type=int, default=99)
+ap.add_argument("--span", type=int, default=0, help="Hz above the pitch for the range top (a rise needs its steps: 750 for four)")
+ap.add_argument("--reasons", default="", help="pitches (Hz, comma-separated) where listeners near the caller log why they refuse")
+ap.add_argument("--reasons-m", type=float, default=3.4, help="listeners closer than this (m, layout.txt) log reasons: 3.4 = one and two steps")
+ap.add_argument("--extra", default="", help="path=value,...: set on every node before each matrix (a call variant)")
 ap.add_argument("--start-at", default="", help="HH:MM: wait until then")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 pitches = [int(p) for p in a.pitches.split(",")]
+extra = tuple(tuple(kv.split("=", 1)) for kv in a.extra.split(",") if kv)
 
 s = serial.Serial()
 s.port, s.baudrate, s.timeout = a.port, 115200, 0.1
 s.dtr = s.rts = False
 s.open()
+reasons_pitches = {int(p) for p in a.reasons.split(",") if p}
+A_M, B_M = 0.95, 1.645  # layout.txt: column and row step (nearest pairs 1.9 m)
+POS = {"R2": (0, 0), "R1": (2, 0), "R5": (1, 1), "R3": (0, 2), "R4": (2, 2), "R8": (1, 3),
+       "R7": (0, 4), "R6": (2, 4), "R11": (1, 5), "R9": (0, 6), "R10": (2, 6), "R12": (1, 7)}
+
+
+def dist_m(x, y):
+    return ((POS[x][0] - POS[y][0]) ** 2 * A_M ** 2 + (POS[x][1] - POS[y][1]) ** 2 * B_M ** 2) ** 0.5
+
+
+reasons = open(os.path.join(a.out, "reasons.log"), "a", encoding="utf-8")
+tag = [""]  # "pitch caller" while reasons are logged, else ""
+
+
+def rd():
+    """Read what the gateway has; mirrored node log lines go to reasons.log while a caller plays."""
+    b = s.read(65536)
+    if b and tag[0]:
+        for ln in b.decode(errors="replace").splitlines():
+            if "NET log from=" in ln:
+                reasons.write("%s %s %s\n" % (now(), tag[0], ln.split("NET log from=", 1)[1].strip()))
+        reasons.flush()
+    return b
+
+
+def drain():
+    end = time.time() + 0.05
+    while time.time() < end:
+        rd()
+
+
+def pump(sec):
+    end = time.time() + sec
+    while time.time() < end:
+        rd()
+
+
 events = open(os.path.join(a.out, "events.log"), "a", encoding="utf-8")
 mats = open(os.path.join(a.out, "matrices.jsonl"), "a", encoding="utf-8")
 
@@ -62,22 +104,22 @@ def log(t):
 
 
 def send(line, wait):
-    s.reset_input_buffer()
+    drain()
     s.write((line + "\n").encode())
     end, buf = time.time() + wait, b""
     while time.time() < end:
-        buf += s.read(65536)
+        buf += rd()
     return buf.decode(errors="replace")
 
 
 def ask(node, line, timeout):
     """Send `line` to one node; return its reply text as soon as the gateway reports the reply done."""
-    s.reset_input_buffer()
+    drain()
     s.write(("NET %s %s\n" % (node, line)).encode())
     end, buf = time.time() + timeout, b""
     pat = re.compile(r"reply from=%s seq=\d+ done parts" % node)
     while time.time() < end:
-        buf += s.read(65536)
+        buf += rd()
         if pat.search(buf.decode(errors="replace")):
             break
     return replies(buf.decode(errors="replace")).get(node, "")
@@ -168,7 +210,7 @@ def prepare(pitch):
             continue
         usable.append(n)
     for path, value in (("output.silent", 1), ("behavior.call_enabled", 0), ("behavior.band_range_low_hz", 250),
-                        ("behavior.band_range_high_hz", pitch), ("behavior.band_range_low_hz", pitch)):
+                        ("behavior.band_range_high_hz", pitch + a.span), ("behavior.band_range_low_hz", pitch)) + extra:
         bad = set_all(usable, path, value)
         for n in bad:
             log("SETFAIL %s %s=%s, left out" % (n, path, value))
@@ -191,13 +233,25 @@ def matrix(pas, pitch):
         if not set_one(caller, "output.silent", 0):
             log("UNMUTEFAIL %s" % caller)
             continue
+        near = []
+        if pitch in reasons_pitches:
+            near = [b for b in usable if b != caller and dist_m(caller, b) < a.reasons_m]
+            for b in near:
+                ask(b, "RB log full", 1.5)
+                ask(b, "PARAM SET node.radio_log 10", 1.5)
+            tag[0] = "%d %s" % (pitch, caller)
         time.sleep(0.8)
         queued = 0
         for _ in range(a.n):
             t1 = time.time()
             queued += "queued" in ask(caller, "RB CALL", 1.5)
-            time.sleep(max(0.0, a.gap - (time.time() - t1)))
-        time.sleep(1.5)
+            pump(max(0.0, a.gap - (time.time() - t1)))
+        pump(1.5)
+        tag[0] = ""
+        for b in near:
+            if not set_one(b, "node.radio_log", 0):
+                log("LOGOFFFAIL %s" % b)
+            ask(b, "RB log minimal", 1.5)
         if not set_one(caller, "output.silent", 1):
             log("MUTEFAIL %s: it stays unmuted but idle calls are off" % caller)
         after = counters(usable)

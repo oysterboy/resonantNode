@@ -511,3 +511,11 @@ stays as it is through the whole morning run.
 - 3000 Hz (listeners log reasons by radio) had the most failures again (8 of the run's 11).
 - Unexplained: R8 sent ~15 k log frames between 11:35 and 15:45 while the room was idle (gateway rx 15 k);
   radio_log was 0 when asked at 16:25.
+
+## Gateway moved from R1 to R8 (owner, 2026-12-17 ~16:20)
+
+At R1 the gateway was ~8-11.5 m from R10-R12, the nodes that dropped first. Near R8 every node is within ~6 m.
+- Quiet pings: 177/180.
+- Same run as the diagnosis up to 3000 Hz (setting A, 2000 then 3000 Hz with reasons, day_2026-12-17-radiodiag-gwR8):
+  0 failures, every caller 8/8 queued, no node absent; at R1 the same stretch had R12 gone after 2000 Hz and 8
+  failures at 3000 Hz. One run only; the next long runs confirm it. Gateway stays near R8.

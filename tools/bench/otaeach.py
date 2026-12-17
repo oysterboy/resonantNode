@@ -47,6 +47,7 @@ ap.add_argument("--nodes", required=True, help="comma-separated, e.g. R1,R2,R3")
 ap.add_argument("--url", required=True, help="the image url otaserve prints, e.g. http://<pc>:8070/node.bin")
 ap.add_argument("--build", help="the build the new image reports; default: any build other than the Node's own")
 ap.add_argument("--timeout", type=float, default=200, help="seconds per Node (default 200)")
+ap.add_argument("--mute", action="store_true", help="mute each Node once it runs the new image")
 ap.add_argument("--no-overlap", dest="overlap", action="store_false",
                 help="wait for each Node to run its new image before the next (default: next once its image is sent)")
 a = ap.parse_args()
@@ -79,6 +80,18 @@ def ping(node):
     time.sleep(1.5)
     m = re.search(r"node=%s .*?build=(\S+).*?uptime_s=(\d+)" % node, s.read(65536).decode(errors="replace"))
     return (m.group(1), int(m.group(2))) if m else None
+
+
+def mute(node):
+    """A Node boots unmuted (output.silent is not stored): mute it once it runs the new image."""
+    for _ in range(5):
+        s.reset_input_buffer()
+        s.write(("NET %s PARAM SET output.silent 1\n" % node).encode())
+        time.sleep(1.5)
+        if re.search(r"from=%s .*status=ok" % node, s.read(65536).decode(errors="replace")):
+            print("%-4s muted" % node, flush=True)
+            return
+    print("%-4s MUTE FAILED" % node, flush=True)
 
 
 def server_done():
@@ -147,14 +160,21 @@ for node in a.nodes.split(","):
         continue
     if not report(node, before, now, t0, result, buf):
         failed.append(node)
+    elif a.mute:
+        mute(node)
 for node, before, t0, buf in pending:
     now = None
-    while time.time() - t0 < a.timeout:
+    # Its own deadline: with many Nodes in a round the first one's --timeout from its command has long run out by
+    # here (2026-12-17: all eleven reported NOT updated while every one ran the new build).
+    deadline = max(t0 + a.timeout, time.time() + 60)
+    while time.time() < deadline:
         now = ping(node)
         if updated(before, now, time.time() - t0):
             break
         time.sleep(2)
     if not report(node, before, now, t0, None, buf):
         failed.append(node)
+    elif a.mute:
+        mute(node)
 s.close()
 print("not updated: " + ",".join(failed) if failed else "all updated; check again after 60 s of uptime (rollback)")

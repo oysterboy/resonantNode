@@ -535,3 +535,22 @@ At R1 the gateway was ~8-11.5 m from R10-R12, the nodes that dropped first. Near
   - the call stays within 10 dB of its peak 368 ms on its own mic, 440-576 ms at the listeners: the room stretches it
     by 100-200 ms.
   - the tail falls ~9 dB per 100 ms at the listeners at 3000 Hz (RT60 ~0.65 s), 9-15 dB at 2000 Hz.
+
+## Room capture rerun, night 2026-12-17/18 (room_2026-12-17c)
+
+The capture again with the corrected timing (wait 0.9 s, hold 2.6 s), at 2000, 3000 and 3500 Hz. Callers R2-R6 and R8-R11;
+left out: R1 (jingle), R7, and R12 (still rc3). Clips of every caller's first call at the caller and at R3, R8 and R11.
+Gateway E0 moved by the owner to the room centre (R6/R7/R8) at ~23:25. 486 traces, 99 clips, 0 failures, 23:29-00:20.
+The report is in room_2026-12-17c/room_report.txt.
+
+- The level at the pitch over the floor at listeners: 1 step 65 / 65 / 67.5 dB (2000 / 3000 / 3500 Hz), 3+ steps
+  61.5 / 59 / 62.5 dB: 4-6 dB from one step to three and more. The ranges overlap: the weakest 1-step pair
+  (57 dB at 2000 Hz) is below the median 3+ pair, the loudest 3+ pair (68 dB) above the 1-step median. Level alone
+  does not separate one step from far in this room (the reach goal of 2026-12-16).
+- Own mic: 84-90 dB over the floor; R5 at 2000 Hz only 76 (the others 83-90), at 3000/3500 Hz normal.
+- Time within 10 dB of the peak: 368 ms at the own mic, 430-500 ms at listeners at every distance. Tail to floor+6 dB
+  420-530 ms, falling ~10 dB per 100 ms (RT60 ~0.6 s; own mic 0.47 s). No pitch is drier than another.
+- 3500 Hz arrives 2-4 dB louder than 2000/3000 Hz at every distance.
+- room_2026-12-17b: the first try of the same run, stopped at 23:22. From ~23:12 R11, then nearly every node, stopped
+  answering. A reboot of R11 and moving the gateway did not help; resetting the gateway (RTS on COM14) brought all 12
+  back. R11 had rebooted unmuted and called on its own, so that data is not used.

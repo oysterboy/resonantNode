@@ -684,6 +684,7 @@ void Node::update() {
         const uint32_t sampleRateHz =
             _audioSource.sampleRateHz() > 0 ? _audioSource.sampleRateHz() : runtime::kDefaultAudioI2SSampleRateHz;
         const uint32_t blockStartUs = micros();
+        captureBlock(block.samples, block.sampleCount);  // the raw mic, own call included (RB TRACE, RB CLIP)
         for (uint16_t i = 0; i < block.sampleCount; ++i) {
             const uint64_t sampleTimeUs64 =
                 block.approxStartUs64 + timebase::sampleOffsetUs(static_cast<uint32_t>(i), sampleRateHz);

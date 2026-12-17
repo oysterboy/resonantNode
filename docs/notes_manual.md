@@ -88,6 +88,8 @@ RB STATUS                       state, profile, output.* status, silent=
 RB PROFILE [name=...]           show or switch the detection profile (TonalPulseScalar | AmpExperimental)
 RB CALL                         play the node's network signal now (a kick for multi-node runs)
 RB log off|minimal|full         serial log level
+RB TRACE on hz=N|hold|get|off   level per 8 ms of the raw mic, broadband and at N Hz (room capture, below)
+RB CLIP arm ms=N|status|get|free  the next N ms of the raw mic as mu-law, read back as base64 (room capture)
 RB summary | RB stop | RB rebase [force]
 PARAM LIST|GET|SET|DUMP         every registered knob (see below)
 PARAM SAVE|LOAD|RESET           persistence to NVS
@@ -354,6 +356,21 @@ Every board on USB prints the others' lines as `NET log from=E1 <line>` (lines s
 is cut at 233 characters). Lossy by design: no repeats, nothing resent. `NET STATUS` / `NET PING` add `log=`,
 `log_sent=`, `log_dropped=`. For boards on a power-only charger: `NET * PARAM SET node.radio_log 5`, and the board
 view with `--radio`. What reaches the log is what the board prints: `RB log full` prints each verdict.
+
+### Room capture by radio (2026-12-17)
+
+For a map of the room's echo with nobody at the boards: both tap the raw mic before detection, so a node's own
+call is captured too, and both hold memory on the heap only while on.
+
+- `RB TRACE on hz=3000` starts a ring of the last 2 s (`windows=` up to 375, 8 ms each): per window the level
+  broadband and at the tone (a Goertzel ~125 Hz wide), as 2 x dB re one LSB of the 24-bit sample. `RB TRACE hold
+  [ms=1500]` freezes the last ms: sent as `NET * RB TRACE hold`, every node freezes the same moment. `RB TRACE get`
+  answers `RBT bb <first> <hex>` and `RBT tone <first> <hex>` lines (one byte per window). `RB TRACE off` frees it.
+- `RB CLIP arm ms=1200` records the next 1200 ms (at most 2000) as G.711 mu-law, one byte per sample;
+  `RB CLIP status` shows `len=` / `peak=` (16-bit scale, near 32767 = clipped); `RB CLIP get off=0 len=1440` answers
+  `RBC <offset> <base64>` lines, about 2 s per 1440 bytes by radio; `RB CLIP free` frees it.
+
+The bench side: `bench/sessions/2026-12-11-room-reach/scripts/roomcap.py` (calls, traces, clips into WAV files).
 
 ### Startup quiet gate
 

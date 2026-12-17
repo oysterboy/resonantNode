@@ -40,6 +40,8 @@ const Node::Command Node::kCommands[] = {
     {"RB rebase", Command::Match::Word, &Node::handleRebaseCommand},
     {"RB log", Command::Match::Word, &Node::handleLogCommand},
     {"RB CALL", Command::Match::Exact, &Node::handleCallCommand},
+    {"RB TRACE", Command::Match::Word, &Node::handleTraceCommand},
+    {"RB CLIP", Command::Match::Word, &Node::handleClipCommand},
     {"RB summary", Command::Match::Exact, &Node::handleSummaryCommand},
     {"RB stop", Command::Match::Exact, &Node::handleSummaryCommand},
 };
@@ -91,6 +93,8 @@ void Node::printHelp(const char* line) {
     serialOut().println("RB CMD: RB rebase force");
     serialOut().println("RB CMD: RB CALL (play the node's network signal now; a kick for multi-node runs)");
     serialOut().println("RB CMD: RB log off|minimal|full");
+    serialOut().println("RB CMD: RB TRACE on hz=<tone> | hold [ms=<ms>] | get | off (level per 8 ms, by radio)");
+    serialOut().println("RB CMD: RB CLIP arm ms=<ms> | status | get off=<byte> len=<bytes> | free (mu-law clip)");
     serialOut().println("RB CMD: RB summary");
     serialOut().println("RB CMD: RB stop");
     serialOut().println("RB CMD: PARAM LIST");

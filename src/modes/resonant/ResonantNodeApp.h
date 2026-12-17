@@ -14,6 +14,7 @@
 #include "../../hal/I2sToneOutput.h"
 #endif
 #include "../../audio/AudioSignal.h"
+#include "../../audio/RoomCapture.h"
 #include "../../detection/features/FreqBandStream.h"
 #include "../../output/ChirpOutput.h"
 #include "../../app/SerialLine.h"
@@ -103,6 +104,10 @@ private:
     void handleCallCommand(const char* line);
     void handleSummaryCommand(const char* line);
     void handleLogCommand(const char* line);
+    // Room capture by radio (ResonantNodeCapture.cpp, audio/RoomCapture.h): RB TRACE, RB CLIP.
+    void handleTraceCommand(const char* line);
+    void handleClipCommand(const char* line);
+    void captureBlock(const int32_t* samples, uint16_t count);
     void printRbStatus(const char* line);
     void printEvents(const char* line);
     void noteEventMoves(unsigned long now);
@@ -238,6 +243,11 @@ private:
         uint32_t blockUsMax = 0;
     };
     AudioCost _audioCost;
+    // Room capture: on the heap only while on (RB TRACE on / RB CLIP arm), static RAM is full.
+    room_capture::LevelTrace _trace;
+    uint8_t* _traceMem = nullptr;
+    room_capture::ClipRecorder _clip;
+    uint8_t* _clipMem = nullptr;
     RbLogMode _rbLogMode = RbLogMode::Minimal;
     detection::DetectionProfileKind _profileKind = detection::DetectionProfileKind::TonalPulseScalar;
     BehaviorGateConfig _activeBehaviorProfile = {};  // the behavior.* params bind into it

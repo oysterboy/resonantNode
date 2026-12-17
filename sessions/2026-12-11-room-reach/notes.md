@@ -478,7 +478,9 @@ stays as it is through the whole morning run.
   2500, 81-83 / 32-35 / 10-11 % at 3000, 100 / 99-100 / 59-64 % at 3500; A 41-84 % at one step. Both rounds of
   each agree. B by day is close to B on 2026-12-16 (3000: 81-83 against 88 %; 3500: 100 against 95 %): the day
   traffic costs no visible detections.
-- Noise (bench_audio.wav x4 from the lab PC, 10:52-11:21): A 0 false detections at all four pitches; B 1-3 per node
-  in 150 s at 2000 Hz (seven nodes), 0-2 at 2500. B at 3000 / 3500 has no data: the nodes stopped answering by
-  radio (at 3500 only R3). Pings at 11:25: all twelve answer, uptime ~40 h, so no reboots, not power: radio.
+- "Noise" round (10:52-11:24): bench_audio.wav played on the lab PC, but no speaker is in the tryout room (owner,
+  2026-12-17): it was a second quiet round. A 0 detections; B 1-3 per node in 150 s at 2000 Hz (seven nodes), 0-2
+  at 2500, from the room itself (the 08:18 quiet B round had 0). B at 3000 / 3500 has no data: the nodes stopped
+  answering by radio. Pings at 11:25: all twelve answer, uptime ~40 h, so no reboots, not power: radio. False
+  alarms under music or speech remain untested for B.
 - Radio dropouts grew through the morning (R12 from 08:56, R11 from 09:58, five nodes by 11:12).

@@ -295,8 +295,12 @@ The boards pull a new image over WiFi (decisions/2026-10-28-ota-firmware-pull-ov
    Over the travelling router (RUT955) update the Nodes one at a time: `NET *` makes them all join at the same moment,
    and in the tryout room 11 of 12 then failed with `OTA wifi not_joined` / `result=wifi_timeout`; one at a time all 12
    updated, about 38 s each (2026-12-12). `python tools/bench/otaeach.py <port> --nodes R1,R2,... --url
-   http://<pc>:8070/node.bin` does that, waiting for each Node's new build in `NET PING` (token from the secrets file).
-4. Each board prints `OTA start`, `OTA wifi network=<n>/<count>`, `OTA wifi ip=`, `OTA progress pct=`,
+   http://<pc>:8070/node.bin` does that (token from the secrets file): since 2026-12-17 it starts the next Node as soon
+   as otaserve has sent the previous one its image whole (`GET /done`), so the joins stay one at a time and the
+   reboots overlap, and checks every Node's new build in `NET PING` at the end; `--no-overlap` waits for each.
+4. A board tries first the network that delivered its last image (from the image after 2026-12-17; NVS `ota`/`net`),
+   and a download that breaks after the server answered up to three times there (`OTA download retry=<n>`).
+   Each board prints `OTA start`, `OTA wifi network=<n>/<count>`, `OTA wifi ip=`, `OTA progress pct=`,
    `OTA result=ok rebooting`, boots the new image (`OTA pending_verify confirm_after_ms=20000 reboot_deadline_ms=60000` at boot), and after 20 s of uptime,
    from its mode's loop, `OTA confirmed partition=app0|app1`. A new image that crashes, resets, or has not confirmed
    by 60 s of uptime (a hang: the deadline restarts it) falls back to its previous image (`src/app/FirmwareOta.h`).

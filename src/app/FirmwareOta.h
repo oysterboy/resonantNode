@@ -6,8 +6,10 @@
 FirmwareOta (FWOTA; decisions/2026-10-28-ota-firmware-pull-over-http.md)
 
 A board pulls a new firmware image over WiFi: `OTA url=http://<host>:<port>/<file>.bin token=<t>` tries the
-networks named in include/wifi_secrets.h (local, git-ignored; WIFI_SSID / WIFI_PASSWORD, then WIFI_MORE_NETWORKS) in
-that order until one is joined and the download from the url works over it, streams the image into the
+networks named in include/wifi_secrets.h (local, git-ignored; WIFI_SSID / WIFI_PASSWORD, then WIFI_MORE_NETWORKS),
+starting with the one that delivered the last image (NVS "ota"/"net"), until one is joined and the download from the
+url works over it (a download that breaks after the server answered is tried up to three times there), streams the
+image into the
 other app slot (the default partition table has two, app0 / app1), and reboots into it. The running image is
 untouched until the new one is written and checked, so a failed or interrupted download leaves the board on its old
 firmware. WiFi is joined without auto-reconnect and without writing the credentials to NVS (review 12.0 M1,

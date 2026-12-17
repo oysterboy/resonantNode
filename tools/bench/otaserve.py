@@ -18,7 +18,8 @@ gateway's are served: a plain D-AMP image sent by `NET * OTA` would drive GPIO 3
 board at once. --allow-any-board serves another env anyway (a D-AMP or lr1 board on the bench, one at a time).
 
 Windows asks once whether Python may accept connections on the private network; allow it.
-Each request is logged (which board fetched what), Ctrl+C stops the server. The images hold the WiFi password in
+Each request is logged (which board fetched what), Ctrl+C stops the server. `GET /done` answers how many images
+went out whole (otaeach.py overlaps the boards on it). The images hold the WiFi password in
 plain text: stop the server once the boards have updated.
 """
 import argparse
@@ -93,7 +94,30 @@ for f in sorted(os.listdir(serve_dir)):
         print("NET * " + cmd)
     print(cmd)
 
-handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=serve_dir)
+class Handler(http.server.SimpleHTTPRequestHandler):
+    """Serves the folder; GET /done answers how many images went out whole, so otaeach.py can start the next board
+    once the previous one has its image (its WiFi join is over) instead of after its reboot and confirm."""
+
+    done = 0
+
+    def do_GET(self):
+        if self.path == "/done":
+            body = str(Handler.done).encode()
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
+        if self.path.endswith(".bin"):
+            Handler.done += 1  # copyfile returned: the whole file was written to the socket
+
+    def log_message(self, fmt, *args):
+        if self.path != "/done":
+            super().log_message(fmt, *args)
+
+
+handler = functools.partial(Handler, directory=serve_dir)
 server = http.server.ThreadingHTTPServer((host, a.port), handler)
 print("serving %s on %s:%d (Ctrl+C to stop; stop it once the boards have updated)" % (serve_dir, host, a.port),
       flush=True)

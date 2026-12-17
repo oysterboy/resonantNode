@@ -5,6 +5,7 @@
 #include <Arduino.h>
 #include <HTTPClient.h>
 #include <HTTPUpdate.h>
+#include <Preferences.h>
 #include <WiFi.h>
 #include <esp_ota_ops.h>
 #include <esp_timer.h>
@@ -31,6 +32,10 @@ constexpr unsigned long kWifiRetryMs = 5000UL;
 constexpr unsigned long kWifiLeaveTimeoutMs = 1000UL;
 constexpr size_t kUrlCapacity = 160;
 constexpr size_t kTokenCapacity = 65;
+// A download that broke after the connection was made is tried again on the same network before the next: at the
+// room's edge (R7, rssi -77, 2026-12-15) and on R8 (2026-12-17) the first try failed and a second one worked.
+constexpr int kDownloadTries = 3;
+constexpr unsigned long kDownloadRetryMs = 1000UL;
 bool gConfirmChecked = false;
 esp_timer_handle_t gDeadlineTimer = nullptr;
 
@@ -144,8 +149,32 @@ bool joinNetwork(const Network& network) {
     return true;
 }
 
+// The network that last delivered an image is tried first: in the tryout room network 1 is absent and cost its
+// whole join timeout on every board (ota speed-up, owner 2026-12-15). One byte in NVS, written only when it changes.
+size_t lastGoodNetwork() {
+    Preferences prefs;
+    size_t index = 0;
+    if (prefs.begin("ota", true)) {
+        index = prefs.getUChar("net", 0);
+        prefs.end();
+    }
+    return index < kNetworkCount ? index : 0;
+}
+
+void rememberNetwork(size_t index) {
+    if (index == lastGoodNetwork()) {
+        return;
+    }
+    Preferences prefs;
+    if (prefs.begin("ota", false)) {
+        prefs.putUChar("net", static_cast<uint8_t>(index));
+        prefs.end();
+    }
+}
+
 // Downloads the image into the other app slot over the joined network. Prints progress and, on a failure, why.
-Result pullImage(const char* url, Print& out) {
+// `connected` says whether the server answered at all (no: the PC is on another network, try the next one).
+Result pullImage(const char* url, Print& out, bool& connected) {
     int lastTenth = -1;
     httpUpdate.onProgress([&out, &lastTenth](int done, int total) {
         loop_watchdog::feed();  // the download blocks the loop for seconds
@@ -165,6 +194,7 @@ Result pullImage(const char* url, Print& out) {
     if (result == HTTP_UPDATE_OK) {
         return Result::Ok;
     }
+    connected = httpUpdate.getLastError() != HTTPC_ERROR_CONNECTION_REFUSED;
     out.print("OTA download error=");
     out.print(httpUpdate.getLastError());
     out.print(" detail=");
@@ -230,7 +260,9 @@ Result runCommand(const char* line, Print& out) {
     WiFi.setAutoReconnect(false);
     WiFi.mode(WIFI_STA);
     Result failure = Result::WifiTimeout;
-    for (size_t i = 0; i < kNetworkCount; ++i) {
+    const size_t first = lastGoodNetwork();
+    for (size_t k = 0; k < kNetworkCount; ++k) {
+        const size_t i = (first + k) % kNetworkCount;
         out.print("OTA wifi network=");
         out.print(static_cast<unsigned>(i + 1));
         out.print("/");
@@ -245,8 +277,17 @@ Result runCommand(const char* line, Print& out) {
         out.println(WiFi.RSSI());
         // A joined network is not yet the right one: with two known networks in range, the PC is on one of them. A
         // failed download therefore moves on to the next network.
-        failure = pullImage(url, out);
+        bool connected = true;
+        failure = pullImage(url, out, connected);
+        for (int attempt = 1; failure == Result::DownloadFailed && connected && attempt < kDownloadTries; ++attempt) {
+            out.print("OTA download retry=");
+            out.println(attempt);
+            delay(kDownloadRetryMs);
+            loop_watchdog::feed();
+            failure = pullImage(url, out, connected);
+        }
         if (failure == Result::Ok) {
+            rememberNetwork(i);
             out.println("OTA result=ok rebooting (the new image confirms itself after 20 s)");
             out.flush();
             delay(300);

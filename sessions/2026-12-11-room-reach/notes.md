@@ -463,3 +463,9 @@ onset1600-release1000 3500 Hz (0, radio). The redos ran by night, the originals 
   with onset 1600 at 4000 Hz (98 %; B reaches farther, 81 / 62 % at 2 / 3+ steps against 74 / 46 %).
 - 450 control at 4000 Hz: 72 % one step (26 directions).
 - Listen-only mode tested 00:26 (15 s at 3000 Hz, all muted): 0 detections on every node.
+
+## Room conditions (owner, 2026-12-17)
+
+No heater in the room, and it does not warm up during the day: temperature and heater are not variables here. The
+known day-night difference is traffic noise coming in through the transom window (Oberlicht). Today's quiet and noise
+counts (from 08:00) measure that day floor; the A-B-A-B rounds show whether it costs detections.

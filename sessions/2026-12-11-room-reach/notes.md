@@ -498,3 +498,16 @@ stays as it is through the whole morning run.
 - gwsend.py opened the port with DTR and reset the gateway each time (fixed); nightreach.py never did.
 - nightreach.py now logs per matrix the gateway's counters (rx, queue_full, ...) and every node that mirrored log
   lines unasked ("RADIO ... stray_log"): the next run shows which of the two it is.
+
+## Radio diagnosis run 2026-12-17 15:45-16:19 (setting A, reasons at 3000 Hz, day_2026-12-17-radiodiag-A)
+
+- Gateway: queue_full 0, tx_failed 0, outbox_full 0 all run. Not the bottleneck.
+- Unasked log lines during the run: few (R8 = 29 the most, between 3000 and 3500). Not the flood.
+- Nodes: no reboot, queue_full 0, tx_failed +0 everywhere (radio_counters_2026-12-17-b.txt against -a).
+- Pattern: R12 stopped answering right after R11 had called (15:53), R11 right after R10 (16:00); both came back by
+  themselves by 16:10 and called at 3500 Hz without a failure. While "absent" they kept receiving frames (rx rose
+  like everyone's) but ran fewer commands (R11 / R12 +100 against 134-168): the gateway's command broadcasts (three
+  repeats a few ms apart, no MAC retry) did not reach them, the unicast replies with retries did.
+- 3000 Hz (listeners log reasons by radio) had the most failures again (8 of the run's 11).
+- Unexplained: R8 sent ~15 k log frames between 11:35 and 15:45 while the room was idle (gateway rx 15 k);
+  radio_log was 0 when asked at 16:25.

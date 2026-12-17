@@ -468,4 +468,5 @@ onset1600-release1000 3500 Hz (0, radio). The redos ran by night, the originals 
 
 No heater in the room, and it does not warm up during the day: temperature and heater are not variables here. The
 known day-night difference is traffic noise coming in through the transom window (Oberlicht). Today's quiet and noise
-counts (from 08:00) measure that day floor; the A-B-A-B rounds show whether it costs detections.
+counts (from 08:00) measure that day floor; the A-B-A-B rounds show whether it costs detections. The transom
+stays as it is through the whole morning run.

@@ -519,3 +519,19 @@ At R1 the gateway was ~8-11.5 m from R10-R12, the nodes that dropped first. Near
 - Same run as the diagnosis up to 3000 Hz (setting A, 2000 then 3000 Hz with reasons, day_2026-12-17-radiodiag-gwR8):
   0 failures, every caller 8/8 queued, no node absent; at R1 the same stretch had R12 gone after 2000 Hz and 8
   failures at 3000 Hz. One run only; the next long runs confirm it. Gateway stays near R8.
+
+## Evening 2026-12-17: new image, room capture, 3000 Hz matrix
+
+- Image 7fb8bb77 (rc3 + RB TRACE / RB CLIP) on R2-R11 by OTA, 35-63 s each; R12 got the command but never fetched,
+  was unreachable ~6 min (uptime unbroken, so no reboot), came back on rc3. R1 stays on jingle.
+- Matrix 3000 Hz on the new image (setting A, reasons at 3000): one step 68 / 24 / 7 %, the same as the gateway-at-R8
+  run on rc3 (68 / 18 / 5 %): normal operation unchanged. No radio failure.
+- Room capture (room_2026-12-17, roomcap.py, R1 / R7 / R12 out), 2000 and 3000 Hz, two calls per caller, clips of
+  every caller's own first call and of it at R8 (34 WAV, R6's own 2000 Hz clip half lost by radio). The trace hold
+  came late: the call had begun before the first window, so the call starts are cut (fixed: hold 0.9 s after the
+  reply, 2.6 s held). What the traces show anyway (room_report_2026-12-17.txt, medians):
+  - level at the pitch over the floor: own 72-84 dB, 1 step 52-58, 2 steps 53-57, 3+ steps 48-54: from one step to
+    three or more only ~4 dB at 3000 Hz, ~4.5 dB at 2000 Hz.
+  - the call stays within 10 dB of its peak 368 ms on its own mic, 440-576 ms at the listeners: the room stretches it
+    by 100-200 ms.
+  - the tail falls ~9 dB per 100 ms at the listeners at 3000 Hz (RT60 ~0.65 s), 9-15 dB at 2000 Hz.

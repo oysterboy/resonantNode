@@ -484,3 +484,17 @@ stays as it is through the whole morning run.
   answering by radio. Pings at 11:25: all twelve answer, uptime ~40 h, so no reboots, not power: radio. False
   alarms under music or speech remain untested for B.
 - Radio dropouts grew through the morning (R12 from 08:56, R11 from 09:58, five nodes by 11:12).
+
+## Radio dropouts, first look (2026-12-17 11:30)
+
+- Quiet radio: 12 x 15 single pings from the gateway, 180/180 answered, 0.09 s each. Links are fine, R10-R12 too.
+- Node counters after ~40 h (radio_counters_2026-12-17.txt): queue_full 0, outbox_full 0, tx_failed 4-39 on
+  28-58 k frames; log frames are about half of every node's sends (12-39 k). R11 / R12 receive ~10 % fewer frames
+  than R3 / R9.
+- Replay of one caller round (R8, 8 calls) with five listeners mirroring full logs (radio_log 10): 103/105 pings
+  between the calls, every log-off at the first try. The load of one round alone does not break it.
+- Failures cluster after the reasons pitch (A rounds at 3000 Hz, where A rejects more and the listeners log more)
+  and grow through a run; restore always gets through (PARAM LOAD turns every radio_log off).
+- gwsend.py opened the port with DTR and reset the gateway each time (fixed); nightreach.py never did.
+- nightreach.py now logs per matrix the gateway's counters (rx, queue_full, ...) and every node that mirrored log
+  lines unasked ("RADIO ... stray_log"): the next run shows which of the two it is.

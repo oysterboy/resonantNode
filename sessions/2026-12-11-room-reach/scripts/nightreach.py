@@ -65,17 +65,31 @@ def dist_m(x, y):
 
 reasons = open(os.path.join(a.out, "reasons.log"), "a", encoding="utf-8")
 tag = [""]  # "pitch caller" while reasons are logged, else ""
+stray = {}  # node -> mirrored log lines seen while no reasons were asked for (a node whose radio_log stayed on)
 
 
 def rd():
     """Read what the gateway has; mirrored node log lines go to reasons.log while a caller plays."""
     b = s.read(65536)
-    if b and tag[0]:
+    if b and b"NET log from=" in b:
         for ln in b.decode(errors="replace").splitlines():
             if "NET log from=" in ln:
-                reasons.write("%s %s %s\n" % (now(), tag[0], ln.split("NET log from=", 1)[1].strip()))
+                rest = ln.split("NET log from=", 1)[1].strip()
+                if tag[0]:
+                    reasons.write("%s %s %s\n" % (now(), tag[0], rest))
+                else:
+                    stray[rest.split(" ", 1)[0]] = stray.get(rest.split(" ", 1)[0], 0) + 1
         reasons.flush()
     return b
+
+
+def radio_check(where):
+    """Logs the gateway's own counters and the nodes that mirrored log lines unasked since the last check: the two
+    suspects for the dropouts late in a run (2026-12-17: links clean when quiet, 180/180 pings)."""
+    g = re.search(r"rx=\d+ rejected=\d+ queue_full=\d+ tx=\d+ tx_failed=\d+ outbox_full=\d+", send("NET STATUS", 0.6))
+    log("RADIO %s gateway %s stray_log %s" % (where, g.group(0) if g else "?",
+                                            " ".join("%s=%d" % kv for kv in sorted(stray.items())) or "-"))
+    stray.clear()
 
 
 def drain():
@@ -197,6 +211,7 @@ last_uptime = {}
 
 def prepare(pitch):
     """Ping, find the usable nodes, put every one on mute / idle off / the pitch. -> usable nodes."""
+    radio_check("before %d" % pitch)
     p = ping()
     usable = []
     for n in NODES:
@@ -308,6 +323,7 @@ def until_ts(hhmm):
 
 
 def restore():
+    radio_check("end")
     log("RESTORE: PARAM LOAD, then mute")
     for n in NODES:
         for _ in range(3):

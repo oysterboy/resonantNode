@@ -1,0 +1,56 @@
+2026-12-17 11:08:13 PASS 0 order [2000, 2500, 3000, 3500]
+2026-12-17 11:08:23 ABSENT R1 (no ping)
+2026-12-17 11:08:23 SKIP R7 (--skip)
+2026-12-17 11:08:23 ABSENT R10 (no ping)
+2026-12-17 11:08:23 ABSENT R11 (no ping)
+2026-12-17 11:08:23 ABSENT R12 (no ping)
+2026-12-17 11:09:07 LISTEN pass=0 pitch=2000 nodes=R2,R3,R4,R5,R6,R8,R9 for 150 s
+2026-12-17 11:12:05 LISTEN done @2000: R2=1 R3=2 R4=1 R5=1 R6=2 R8=2 R9=3
+2026-12-17 11:12:17 ABSENT R1 (no ping)
+2026-12-17 11:12:17 ABSENT R5 (no ping)
+2026-12-17 11:12:17 SKIP R7 (--skip)
+2026-12-17 11:12:17 ABSENT R10 (no ping)
+2026-12-17 11:12:17 ABSENT R11 (no ping)
+2026-12-17 11:12:17 ABSENT R12 (no ping)
+2026-12-17 11:12:53 SETFAIL R2 behavior.band_range_low_hz=250, left out
+2026-12-17 11:13:13 SETFAIL R4 behavior.band_range_high_hz=2500, left out
+2026-12-17 11:13:32 LISTEN pass=0 pitch=2500 nodes=R3,R6,R8,R9 for 150 s
+2026-12-17 11:16:16 LISTEN done @2500: R3=1 R6=1 R8=0 R9=2
+2026-12-17 11:16:33 ABSENT R1 (no ping)
+2026-12-17 11:16:33 ABSENT R5 (no ping)
+2026-12-17 11:16:33 ABSENT R7 (no ping)
+2026-12-17 11:16:33 ABSENT R10 (no ping)
+2026-12-17 11:16:33 ABSENT R11 (no ping)
+2026-12-17 11:16:33 ABSENT R12 (no ping)
+2026-12-17 11:16:48 SETFAIL R4 node.radio_log=0, left out
+2026-12-17 11:17:05 SETFAIL R6 behavior.call_enabled=0, left out
+2026-12-17 11:17:30 SETFAIL R2 behavior.band_range_high_hz=3000, left out
+2026-12-17 11:17:30 SETFAIL R9 behavior.band_range_high_hz=3000, left out
+2026-12-17 11:17:40 LISTEN pass=0 pitch=3000 nodes=R3,R8 for 150 s
+2026-12-17 11:20:31 LISTEN done @3000: R3=1 R8=-
+2026-12-17 11:20:51 ABSENT R1 (no ping)
+2026-12-17 11:20:51 ABSENT R4 (no ping)
+2026-12-17 11:20:51 ABSENT R5 (no ping)
+2026-12-17 11:20:51 ABSENT R6 (no ping)
+2026-12-17 11:20:51 ABSENT R7 (no ping)
+2026-12-17 11:20:51 ABSENT R8 (no ping)
+2026-12-17 11:20:51 ABSENT R10 (no ping)
+2026-12-17 11:20:51 ABSENT R11 (no ping)
+2026-12-17 11:20:51 ABSENT R12 (no ping)
+2026-12-17 11:21:02 SETFAIL R2 node.radio_log=0, left out
+2026-12-17 11:21:33 SETFAIL R9 detection.scalar_max_duration_ms=550, left out
+2026-12-17 11:21:36 LISTEN pass=0 pitch=3500 nodes=R3 for 150 s
+2026-12-17 11:24:10 LISTEN done @3500: R3=0
+2026-12-17 11:24:10 RESTORE: PARAM LOAD, then mute
+2026-12-17 11:24:44 restored R1 muted=False ping_silent=False
+2026-12-17 11:24:46 restored R2 muted=True ping_silent=True
+2026-12-17 11:24:48 restored R3 muted=True ping_silent=True
+2026-12-17 11:24:50 restored R4 muted=True ping_silent=True
+2026-12-17 11:24:52 restored R5 muted=True ping_silent=True
+2026-12-17 11:24:54 restored R6 muted=True ping_silent=True
+2026-12-17 11:24:55 restored R7 muted=True ping_silent=True
+2026-12-17 11:24:57 restored R8 muted=True ping_silent=True
+2026-12-17 11:24:59 restored R9 muted=True ping_silent=True
+2026-12-17 11:25:01 restored R10 muted=True ping_silent=True
+2026-12-17 11:25:03 restored R11 muted=True ping_silent=True
+2026-12-17 11:25:05 restored R12 muted=True ping_silent=True

@@ -470,3 +470,15 @@ No heater in the room, and it does not warm up during the day: temperature and h
 known day-night difference is traffic noise coming in through the transom window (Oberlicht). Today's quiet and noise
 counts (from 08:00) measure that day floor; the A-B-A-B rounds show whether it costs detections. The transom
 stays as it is through the whole morning run.
+
+## Day 2026-12-17 08:00-11:25: quiet, A-B-A-B, noise (A = stored 450 / amp 1500, B = 550 / amp 1200), R7 out
+
+- Quiet (08:00-08:29, rush hour, transom as always): 0 detections on every node at 2000-3500 Hz, A and B.
+- A-B-A-B (day_abab_2026-12-17.txt), 1 / 2 / 3+ steps: B 94-97 / 96 / 67-69 % at 2000, 100 / 78-81 / 42-45 % at
+  2500, 81-83 / 32-35 / 10-11 % at 3000, 100 / 99-100 / 59-64 % at 3500; A 41-84 % at one step. Both rounds of
+  each agree. B by day is close to B on 2026-12-16 (3000: 81-83 against 88 %; 3500: 100 against 95 %): the day
+  traffic costs no visible detections.
+- Noise (bench_audio.wav x4 from the lab PC, 10:52-11:21): A 0 false detections at all four pitches; B 1-3 per node
+  in 150 s at 2000 Hz (seven nodes), 0-2 at 2500. B at 3000 / 3500 has no data: the nodes stopped answering by
+  radio (at 3500 only R3). Pings at 11:25: all twelve answer, uptime ~40 h, so no reboots, not power: radio.
+- Radio dropouts grew through the morning (R12 from 08:56, R11 from 09:58, five nodes by 11:12).

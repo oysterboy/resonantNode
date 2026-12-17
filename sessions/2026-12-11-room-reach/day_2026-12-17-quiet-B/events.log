@@ -1,0 +1,30 @@
+2026-12-17 08:14:26 PASS 0 order [2000, 2500, 3000, 3500]
+2026-12-17 08:14:30 SKIP R1 build=859a3a06 role=jingle
+2026-12-17 08:14:30 SKIP R7 (--skip)
+2026-12-17 08:14:56 LISTEN pass=0 pitch=2000 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11,R12 for 150 s
+2026-12-17 08:18:01 LISTEN done @2000: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-17 08:18:04 SKIP R1 build=859a3a06 role=jingle
+2026-12-17 08:18:04 SKIP R7 (--skip)
+2026-12-17 08:18:30 LISTEN pass=0 pitch=2500 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11,R12 for 150 s
+2026-12-17 08:21:35 LISTEN done @2500: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-17 08:21:39 SKIP R1 build=859a3a06 role=jingle
+2026-12-17 08:21:39 SKIP R7 (--skip)
+2026-12-17 08:22:04 LISTEN pass=0 pitch=3000 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11,R12 for 150 s
+2026-12-17 08:25:09 LISTEN done @3000: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-17 08:25:13 SKIP R1 build=859a3a06 role=jingle
+2026-12-17 08:25:13 SKIP R7 (--skip)
+2026-12-17 08:25:38 LISTEN pass=0 pitch=3500 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11,R12 for 150 s
+2026-12-17 08:28:44 LISTEN done @3500: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-17 08:28:44 RESTORE: PARAM LOAD, then mute
+2026-12-17 08:28:47 restored R1 muted=False ping_silent=False
+2026-12-17 08:28:49 restored R2 muted=True ping_silent=True
+2026-12-17 08:28:51 restored R3 muted=True ping_silent=True
+2026-12-17 08:28:53 restored R4 muted=True ping_silent=True
+2026-12-17 08:28:54 restored R5 muted=True ping_silent=True
+2026-12-17 08:28:56 restored R6 muted=True ping_silent=True
+2026-12-17 08:28:58 restored R7 muted=True ping_silent=True
+2026-12-17 08:29:00 restored R8 muted=True ping_silent=True
+2026-12-17 08:29:02 restored R9 muted=True ping_silent=True
+2026-12-17 08:29:04 restored R10 muted=True ping_silent=True
+2026-12-17 08:29:05 restored R11 muted=True ping_silent=True
+2026-12-17 08:29:07 restored R12 muted=True ping_silent=True

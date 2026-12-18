@@ -349,7 +349,8 @@ const char* ScalarTransientDetector::lastTransientRejectReasonName() const {
 }
 
 // Main detector update.
-void IRAM_ATTR ScalarTransientDetector::update(const AudioSamplePacket& audioSamplePacket, float signalMagnitude) {
+void IRAM_ATTR ScalarTransientDetector::update(const AudioSamplePacket& audioSamplePacket, float signalMagnitude,
+                                               unsigned long peakBinHz) {
     const uint64_t nowUs = audioSamplePacket.timeUs64;
     _gate.onsetDetected = false;
     _gate.onsetStrength = 0.0f;
@@ -358,7 +359,7 @@ void IRAM_ATTR ScalarTransientDetector::update(const AudioSamplePacket& audioSam
     _gate.transientStrength = 0.0f;
     _accepted.releaseMs = 0;
 
-    const bool aboveAttackThreshold = signalMagnitude > _config.onsetDetectionThreshold;
+    const bool aboveAttackThreshold = signalMagnitude > detection::onsetThresholdAt(_config, peakBinHz);
     const bool aboveReleaseThreshold = signalMagnitude > _config.onsetReleaseThreshold;
     const unsigned long cooldownAfterOnsetUs = _config.cooldownAfterOnsetMs * 1000UL;
     const bool onsetCooldownElapsed = elapsedUs(nowUs, _gate.lastOnsetUs) >= cooldownAfterOnsetUs;

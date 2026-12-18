@@ -16,7 +16,7 @@ line-policy.md).
 */
 namespace param {
 
-// detection.scalar_*: the 13 numeric and bool fields of ScalarTransientConfig
+// detection.scalar_*: the numeric and bool fields of ScalarTransientConfig
 // (the Node's production profile is TonalPulseScalar, decisions/2026-10-14-
 // node-ships-tonalpulsescalar.md). Strengths are Strength16 values, times ms.
 inline void describeParams(ParamRegistry& registry, detection::ScalarTransientConfig& sc) {
@@ -44,6 +44,20 @@ inline void describeParams(ParamRegistry& registry, detection::ScalarTransientCo
                        "detection.scalar_min_longest_island_ms", &sc.minLongestIslandMs, 0U, 5000U);
     registry.addUInt32(ParamId::Detection_ScalarMaxGapMs, ModuleId::Detection, "detection.scalar_max_gap_ms",
                        &sc.maxGapMs, 0U, 5000U);
+    // A listener's own onset per pitch, 0 = not set (decisions/2026-12-18-onset-per-pitch.md); the paths name the
+    // points of ScalarTransientConfig::kOnsetPitchLowHz / kOnsetPitchStepHz.
+    static_assert(detection::ScalarTransientConfig::kOnsetPitchPoints == 4 &&
+                      detection::ScalarTransientConfig::kOnsetPitchLowHz == 2000 &&
+                      detection::ScalarTransientConfig::kOnsetPitchStepHz == 500,
+                  "the onset_<hz> paths name the table's points");
+    registry.addFloat(ParamId::Detection_ScalarOnset2000, ModuleId::Detection, "detection.scalar_onset_2000",
+                      &sc.onsetAtPitch[0], 0.0f, 200000.0f);
+    registry.addFloat(ParamId::Detection_ScalarOnset2500, ModuleId::Detection, "detection.scalar_onset_2500",
+                      &sc.onsetAtPitch[1], 0.0f, 200000.0f);
+    registry.addFloat(ParamId::Detection_ScalarOnset3000, ModuleId::Detection, "detection.scalar_onset_3000",
+                      &sc.onsetAtPitch[2], 0.0f, 200000.0f);
+    registry.addFloat(ParamId::Detection_ScalarOnset3500, ModuleId::Detection, "detection.scalar_onset_3500",
+                      &sc.onsetAtPitch[3], 0.0f, 200000.0f);
 }
 
 }  // namespace param

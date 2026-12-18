@@ -75,10 +75,15 @@ public:
     // What the latest inspection measured, per module (InspectionFacts.h); its occurrenceId ties it to a verdict.
     const InspectionFacts& lastInspectionFacts() const { return _lastInspectionFacts; }
     // The loudest detector input since the last call, then reset: the Node's RB level line, so a call that opened
-    // no candidate still shows how loud it arrived against the onset threshold.
-    float takeInputPeak() {
+    // no candidate still shows how loud it arrived against the onset threshold. peakHz gets the strongest band bin
+    // at that peak (0 outside band mode): the onset per pitch is calibrated from it.
+    float takeInputPeak(unsigned long* peakHz = nullptr) {
         const float peak = _inputPeak;
+        if (peakHz != nullptr) {
+            *peakHz = _inputPeakHz;
+        }
         _inputPeak = 0.0f;
+        _inputPeakHz = 0;
         return peak;
     }
     const ScalarTransientConfig& scalarTransientConfig() const { return _scalarTransientConfig; }
@@ -125,6 +130,7 @@ private:
     ActiveDetectionDiagnostics _diagnostics;
     InspectionFacts _lastInspectionFacts = {};
     float _inputPeak = 0.0f;
+    unsigned long _inputPeakHz = 0;
 
     RingQueue<OccurrenceVerdict, kResultQueueCapacity> _verdictQueue;
     bool _verdictQueueEnabled = true;

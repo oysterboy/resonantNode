@@ -1015,7 +1015,8 @@ void Node::processDetectionFrame(const AudioSamplePacket& audioSamplePacket, uns
     // shows whether it arrived too quiet or loud but without an onset.
     if (timing::elapsedSince(now, _rbLevelLastMs, 1000UL)) {
         _rbLevelLastMs = now;
-        const float peak = _detection.takeInputPeak();
+        unsigned long peakHz = 0;
+        const float peak = _detection.takeInputPeak(&peakHz);
         if (rbShouldLogDetail()) {
             const auto& sc = _detection.scalarTransientConfig();
             serialOut().print("RB level peak=");
@@ -1023,7 +1024,12 @@ void Node::processDetectionFrame(const AudioSamplePacket& audioSamplePacket, uns
             serialOut().print(" onset=");
             serialOut().print(static_cast<unsigned long>(sc.onsetDetectionThreshold + 0.5f));
             serialOut().print(" release=");
-            serialOut().println(static_cast<unsigned long>(sc.onsetReleaseThreshold + 0.5f));
+            serialOut().print(static_cast<unsigned long>(sc.onsetReleaseThreshold + 0.5f));
+            // After release so older log parsers still match: the peak's bin and the onset in force there.
+            serialOut().print(" hz=");
+            serialOut().print(peakHz);
+            serialOut().print(" onset_at=");
+            serialOut().println(static_cast<unsigned long>(detection::onsetThresholdAt(sc, peakHz) + 0.5f));
         }
     }
 

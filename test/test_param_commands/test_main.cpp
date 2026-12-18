@@ -73,8 +73,8 @@ void tearDown() {}
 void test_bindings_register_every_field_once() {
     param::ParamRegistry r = makeRegistry();
     TEST_ASSERT_EQUAL_UINT32(
-        12 + 25,
-        r.count());  // detection 12 + behavior 25 (the old rest triggers and scalar_min_strength retired 2026-11-06;
+        16 + 25,
+        r.count());  // detection 16 (scalar_onset_2000..3500 added 2026-12-18) + behavior 25 (the old rest triggers and scalar_min_strength retired 2026-11-06;
     // base_step_hz, listen_widen_bins, drift_step_hz added 2026-12-08, BEH-010; answer_reach_hz BEH-011, hold_off_pct BEH-012)
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_onset_threshold"));
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_max_gap_ms"));
@@ -82,6 +82,24 @@ void test_bindings_register_every_field_once() {
     TEST_ASSERT_NULL(r.find("detection.scalar_observed_stream"));  // the profile's, not a param
     TEST_ASSERT_EQUAL_STRING("detection", r.groupName(r.find("detection.scalar_cooldown_ms")->group));
     TEST_ASSERT_EQUAL_STRING("behavior", r.groupName(r.find("behavior.call_enabled")->group));
+}
+
+// decisions/2026-12-18-onset-per-pitch.md: a straight line between the set points, the nearest outside, the shared
+// onset when none is set or there is no bin.
+void test_onset_per_pitch_interpolates_between_set_points() {
+    param::ParamRegistry r = makeRegistry();
+    scalar.onsetDetectionThreshold = 2000.0f;
+    TEST_ASSERT_EQUAL_FLOAT(2000.0f, detection::onsetThresholdAt(scalar, 2750));
+    run(r, "PARAM SET detection.scalar_onset_2500 3000");
+    run(r, "PARAM SET detection.scalar_onset_3500 5000");
+    TEST_ASSERT_EQUAL_FLOAT(3000.0f, detection::onsetThresholdAt(scalar, 2000));  // below: nearest set point
+    TEST_ASSERT_EQUAL_FLOAT(3000.0f, detection::onsetThresholdAt(scalar, 2500));
+    TEST_ASSERT_EQUAL_FLOAT(3500.0f, detection::onsetThresholdAt(scalar, 2750));  // 3000 is not set: 2500..3500
+    TEST_ASSERT_EQUAL_FLOAT(5000.0f, detection::onsetThresholdAt(scalar, 3750));  // above: nearest set point
+    TEST_ASSERT_EQUAL_FLOAT(2000.0f, detection::onsetThresholdAt(scalar, 0));  // no band: the shared onset
+    run(r, "PARAM SET detection.scalar_onset_3000 4800");
+    TEST_ASSERT_EQUAL_FLOAT(3900.0f, detection::onsetThresholdAt(scalar, 2750));
+    TEST_ASSERT_EQUAL_FLOAT(4900.0f, detection::onsetThresholdAt(scalar, 3250));
 }
 
 void test_set_writes_the_field_and_names_the_group() {
@@ -159,6 +177,7 @@ void test_save_and_load_need_a_store() {
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_bindings_register_every_field_once);
+    RUN_TEST(test_onset_per_pitch_interpolates_between_set_points);
     RUN_TEST(test_set_writes_the_field_and_names_the_group);
     RUN_TEST(test_refused_set_changes_nothing);
     RUN_TEST(test_reset_without_a_store_restores_the_defaults);

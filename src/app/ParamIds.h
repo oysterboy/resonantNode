@@ -261,6 +261,11 @@ enum class ParamId : uint16_t {
     Behavior_DriftStepHz,
     Behavior_AnswerReachHz,
     Behavior_HoldOffPct,
+    // A listener's own onset per pitch (ScalarTransientConfig::onsetAtPitch, 2000-3500 Hz). Appended.
+    Detection_ScalarOnset2000,
+    Detection_ScalarOnset2500,
+    Detection_ScalarOnset3000,
+    Detection_ScalarOnset3500,
 };
 
 }  // namespace param

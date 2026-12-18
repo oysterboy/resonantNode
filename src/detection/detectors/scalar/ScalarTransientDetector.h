@@ -66,7 +66,9 @@ public:
     void resetState();
     void resetAcceptedOccurrenceSummary();
     void resetSelectedRejectSummary();
-    void update(const AudioSamplePacket& audioSamplePacket, float signalLevel);
+    // peakBinHz: the strongest band bin of the input (0 outside band mode); it picks the onset from
+    // ScalarTransientConfig::onsetAtPitch (onsetThresholdAt()).
+    void update(const AudioSamplePacket& audioSamplePacket, float signalLevel, unsigned long peakBinHz = 0);
     // The input had a gap (the Node starves detection while it sounds): drop the open candidate without a reject,
     // and open the next one only after the signal has been below release. Summaries, counts and the frozen report
     // stay. Found in the 2026-10-29 review: with max duration 450 the own ring-down, still above release when

@@ -467,7 +467,8 @@ already plays each caller and collects every node's trace. What is missing is th
   (`ResonantNodeApp.cpp`), local millis, and name the two fields in notes_manual.md's line list. No behavior or
   detection change. Built for `esp32dev-lr2` (the Node on every board), host tests and CI green first, then OTA to
   R2-R12 with `otaserve.py` and `otaeach.py`, `otaserve.py` stopped after (the image holds the WiFi password).
-- Run: `roomcap.py` per variant (L, S4, S4-flat) at 2750 Hz, with each listener's verdict lines logged by radio.
+- Run: `bench:sessions/2026-12-18-short-call/scripts/onsetlag.py` (written 2026-12-18, not run), built on
+  `roomcap.py`: per variant (L, S4, S4-flat) at 2750 Hz, with each listener's verdict lines logged by radio.
   Per call and listener: the hold's `t=` maps the listener's millis onto the caller's; the caller's own trace gives
   the call's first window (8 ms resolution); the listener's `start_ms` gives its onset crossing. Out: the onset lag
   per listener and distance, its spread over calls, for each variant.

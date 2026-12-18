@@ -452,7 +452,8 @@ done
 2750 Hz repeats tonight's ptest_2026-12-18-B2750 (between calibrated pitches), 3000 Hz is a calibrated pitch. Six
 matrices, about 10 callers x 8 calls x 3 s each, about 25-30 minutes. `--reasons` logs why near listeners refuse
 (the amp or strength check falling short on a short call would show here). Each `matrices.jsonl` goes straight into
-`tools/sim/firefly.py --matrix` with `--train-ms 165` (or 375 for L).
+`tools/sim/firefly.py --matrix` with `--train-ms 165` (or 375 for L). Written as
+`bench:sessions/2026-12-18-short-call/scripts/shortreach.sh` (2026-12-18, not run).
 
 ### Part 2: onset lag, needs one print added, by OTA
 
@@ -461,7 +462,8 @@ The data path exists: `RB TRACE` keeps every node's raw mic level per 8 ms (own 
 already plays each caller and collects every node's trace. What is missing is the listener's own onset time: the
 `RB verdict` line prints strength and duration but not `primaryStartMs`.
 
-- Firmware: print `start_ms=` (`primaryStartMs`) and `heard_ms=` (`primaryHeardAtMs`) on the `RB verdict` line
+- Firmware (written 2026-12-18 on claude/festive-knuth-9iswiv, not on the boards): `start_ms=` (`primaryStartMs`)
+  and `heard_ms=` (`primaryHeardAtMs`) on the `RB verdict` line
   (`ResonantNodeApp.cpp`), local millis, and name the two fields in notes_manual.md's line list. No behavior or
   detection change. Built for `esp32dev-lr2` (the Node on every board), host tests and CI green first, then OTA to
   R2-R12 with `otaserve.py` and `otaeach.py`, `otaserve.py` stopped after (the image holds the WiFi password).

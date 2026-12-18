@@ -738,6 +738,9 @@ window (rows `<window>@<Hz>`); windows shifted by less than 250 Hz (`2500-3500,2
 the radio log (`node.radio_log`):
 
 ```text
+RB verdict=<type> ... valid= strength= duration_ms= start_ms= heard_ms= profile=
+                                     a verdict; start_ms / heard_ms: the onset crossing and the release, this node's
+                                     millis (placed against a caller's call with RB TRACE hold's t=)
 RB reject reason=<why> duration_ms= strength= matched_mean= coverage_ms= island_ms= gap_ms= new=N
                                      the detector refused a candidate (too short / long, weak, coverage, island, gap)
 RB inspect id=<occ> <check>=<found>/<needed>:<value> ... rising= bins_hz=LOW-HIGH

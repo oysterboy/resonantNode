@@ -41,6 +41,7 @@ ap.add_argument("--span", type=int, default=0, help="Hz above the pitch for the 
 ap.add_argument("--reasons", default="", help="pitches (Hz, comma-separated) where listeners near the caller log why they refuse")
 ap.add_argument("--reasons-m", type=float, default=3.4, help="listeners closer than this (m, layout.txt) log reasons: 3.4 = one and two steps")
 ap.add_argument("--extra", default="", help="path=value,...: set on every node before each matrix (a call variant)")
+ap.add_argument("--extra-node", default="", help="JSON file {node: {path: value}}: set per node after --extra (a per-listener threshold)")
 ap.add_argument("--skip", default="", help="nodes left out as caller and listener (comma-separated); they stay as they are, muted after a restore")
 ap.add_argument("--listen", type=int, default=0, help="seconds: no caller; every node muted, count what it detects on its own (room noise floor, false alarms) per pitch window")
 ap.add_argument("--start-at", default="", help="HH:MM: wait until then")
@@ -48,6 +49,7 @@ a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 pitches = [int(p) for p in a.pitches.split(",")]
 extra = tuple(tuple(kv.split("=", 1)) for kv in a.extra.split(",") if kv)
+extra_node = json.load(open(a.extra_node, encoding="utf-8")) if a.extra_node else {}
 
 s = serial.Serial()
 s.port, s.baudrate, s.timeout = a.port, 115200, 0.1
@@ -237,6 +239,12 @@ def prepare(pitch):
         for n in bad:
             log("SETFAIL %s %s=%s, left out" % (n, path, value))
             usable.remove(n)
+    for n in list(usable):
+        for path, value in extra_node.get(n, {}).items():
+            if not set_one(n, path, value):
+                log("SETFAIL %s %s=%s, left out" % (n, path, value))
+                usable.remove(n)
+                break
     return usable
 
 

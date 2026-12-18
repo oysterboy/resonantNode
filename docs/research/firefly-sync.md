@@ -285,7 +285,8 @@ What this adds to "What the model says":
    the random wake for the arc or the join wake for a quick unison. Three values replace the answer machinery and
    the level automaton's rest: K, D and the wake rule. The ending is a fade by drift, and the clock spread (+-2 %)
    is what makes it a fade.
-7. Open: the line; whether the 30 s mark should hold for a sync chain (the grid's longest is at 29.6 s); the idle
+7. Open: the line; whether the 30 s mark should hold for a sync chain (the grid's longest is at 29.6 s; answered
+   2026-12-18: no, "Targets" below); the idle
    timing; and, as before, the train's start in the verdict and a unison chord on the bench.
 
 ## Checked in the code and the lab data (2026-12-18)
@@ -370,3 +371,25 @@ What follows:
 9. The strip's two bridges (R6 / R8 / R11) decide whether the back joins. Placement, the bridge nodes' onsets, or a
    wake that lasts until the far end has answered are the levers; none is modelled yet. Which pitch the room plays at
    changes the graph (B3000 reaches unison less often than B2750).
+
+## Targets
+
+Owner 2026-12-18: "No, firefly gets its own targets. Let's see what happens." The answer automaton's settling mark
+("every chain ends within 30 s", decisions/2026-10-31-chains-end-replaces-time-to-quiet.md) does not apply to the
+sync behavior. No target is set yet: they come from watching it run. The 30 s columns in the tables above are kept
+as a reference count, not as pass or fail. A chorus that never ends (the relay with a short dark) is still a
+finding, whatever the target becomes.
+
+## Relation to the models considered before
+
+The excited clock is new in this note, but it has two relatives in field-activity-response.md:
+
+- **Excitability (integrate and fire)**, in "Considered and set aside" (2026-10-29): a charge raised by heard
+  events, an answer when it crosses a threshold, the threshold raised by every own answer. It was discussed, not
+  built (fieldramp.py has the shipped, ramp and level variants only). It is still an answer model: a heard event
+  charges, the crossing answers, and nothing runs between events. The excited clock is a self-sustained oscillator
+  that runs between heard trains, and hearing shifts its phase. It shares the Mirollo-Strogatz charge curve, not
+  the threshold adaptation.
+- **The level automaton** (BEH-008), the "excitable-medium family" in that note: excitation from what is heard,
+  decay in silence, a rest after the peak. The excited clock borrows its decay (K periods without a heard train)
+  and its rest (the dark D), and drops the answer probability.

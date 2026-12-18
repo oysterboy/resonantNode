@@ -189,5 +189,11 @@ void Node::printNetStatus() {
     serialOut().print(" log_sent=");
     serialOut().print(_netGateway.logSent());
     serialOut().print(" log_dropped=");
-    serialOut().println(_netGateway.logDropped());
+    serialOut().print(_netGateway.logDropped());
+    serialOut().print(" channel=");
+    serialOut().print(_net.radioChannel());
+    serialOut().print(" heap=");
+    serialOut().print(ESP.getFreeHeap());
+    serialOut().print(" heap_min=");
+    serialOut().println(ESP.getMinFreeHeap());
 }

@@ -66,8 +66,14 @@ bool NodeNet::begin() {
     if (gRxQueue == nullptr || _outbox == nullptr) {
         return false;
     }
+    // The radio's state from code alone, not from flash: the gateway E0 stopped receiving on 2026-12-17 with its
+    // counters sane and only a reset brought it back (bench/sessions/2026-12-11-room-reach/notes.md, "Gateway hang
+    // code read"). No stored WiFi config, no reconnect of its own, no modem sleep between frames.
+    WiFi.persistent(false);
     WiFi.mode(WIFI_STA);
+    WiFi.setAutoReconnect(false);
     WiFi.disconnect();
+    esp_wifi_set_ps(WIFI_PS_NONE);
     // A fixed channel without an access point.
     esp_wifi_set_promiscuous(true);
     esp_wifi_set_channel(NET_CHANNEL, WIFI_SECOND_CHAN_NONE);
@@ -96,9 +102,19 @@ void NodeNet::flush(unsigned long maxMs) {
 
 void NodeNet::restoreChannel() {
     WiFi.disconnect();
+    esp_wifi_set_ps(WIFI_PS_NONE);  // as begin(): the OTA join may have left modem sleep on
     esp_wifi_set_promiscuous(true);
     esp_wifi_set_channel(NET_CHANNEL, WIFI_SECOND_CHAN_NONE);
     esp_wifi_set_promiscuous(false);
+}
+
+uint8_t NodeNet::radioChannel() const {
+    uint8_t primary = 0;
+    wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
+    if (esp_wifi_get_channel(&primary, &second) != ESP_OK) {
+        return 0;
+    }
+    return primary;
 }
 
 bool NodeNet::ensurePeer(const uint8_t mac[6]) {

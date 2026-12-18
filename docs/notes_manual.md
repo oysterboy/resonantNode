@@ -347,6 +347,10 @@ own update; it prints `NET reply from=...` and the boards' `NET log from=...` li
 others and plays nothing, so every board with a mic and an amp can play in any mode. Its first flash needs the
 BOOT button held (a CH340 board without auto-reset: `esptool ... --connect-attempts 80` with BOOT down); after that
 the update goes over WiFi like the others'. A new board prints `GATEWAY efuse_mac=0x...` for its roster line.
+Its `NET STATUS` (and a Node's) ends with `channel=` (1 unless an OTA join left it elsewhere), `heap=` / `heap_min=`
+and, on the gateway, `reset=` (why it last started). When 5 commands in a row bring back no frame at all for 30 s,
+the gateway prints `GATEWAY radio_stall ... restart` and restarts itself: the 2026-12-17 hang, when only a reset
+brought replies back (since 2026-12-18; a run to nodes that are all off trips it too, harmlessly).
 
 `boardview.py --boards E0=COMx --radio E1,E2,E3,E4,E5 --poll "RB STATUS"` shows every board through it.
 

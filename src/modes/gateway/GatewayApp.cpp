@@ -1,6 +1,7 @@
 #include "GatewayApp.h"
 
 #include <Arduino.h>
+#include <esp_system.h>
 #include <string.h>
 
 #include "../../app/BuildInfo.h"
@@ -30,6 +31,28 @@ void printCommandText(const char* text) {
     serialOut().println(after != nullptr ? after : "");
 }
 
+// Why the chip last started, as esp_reset_reason() names it: a radio-stall restart reads "sw".
+const char* resetReasonName() {
+    switch (esp_reset_reason()) {
+        case ESP_RST_POWERON:
+            return "poweron";
+        case ESP_RST_EXT:
+            return "ext";
+        case ESP_RST_SW:
+            return "sw";
+        case ESP_RST_PANIC:
+            return "panic";
+        case ESP_RST_INT_WDT:
+        case ESP_RST_TASK_WDT:
+        case ESP_RST_WDT:
+            return "wdt";
+        case ESP_RST_BROWNOUT:
+            return "brownout";
+        default:
+            return "other";
+    }
+}
+
 }  // namespace
 
 void GatewayApp::begin() {
@@ -49,14 +72,44 @@ void GatewayApp::begin() {
     serialOut().print(" net_started=");
     serialOut().print(up ? 1 : 0);
     serialOut().print(" channel=");
-    serialOut().println(NET_CHANNEL);
+    serialOut().print(NET_CHANNEL);
+    serialOut().print(" reset=");
+    serialOut().println(resetReasonName());
     serialOut().println("GATEWAY CMD: NET <name|*> <command> / NET PING / NET STATUS / OTA url=... token=... / HELP");
 }
 
 void GatewayApp::update() {
     pollUsb();
     pollNet();
+    checkRadioStall(timebase::nowMs());
     ota::confirmRunningImage(serialOut(), _net.started());
+}
+
+// The 2026-12-17 hang: commands still went out, nothing came back, and only a reset of the gateway helped
+// (bench/sessions/2026-12-11-room-reach/notes.md, "Gateway hang code read"). A restart is that reset without the PC.
+// kStallCommands commands with not one frame heard for kStallMs: a run to absent nodes alone does not trip it, since
+// the nodes' mirrored log and the other nodes' replies arrive between commands in any normal run.
+void GatewayApp::checkRadioStall(unsigned long nowMs) {
+    if (!_net.started()) {
+        return;
+    }
+    const uint32_t rx = _net.stats().rxFrames;
+    if (rx != _stallRxSeen) {
+        _stallRxSeen = rx;
+        _stallSinceMs = nowMs;
+        _stallCommands = 0;
+        return;
+    }
+    if (_stallCommands >= kStallCommands && nowMs - _stallSinceMs >= kStallMs) {
+        serialOut().print("GATEWAY radio_stall commands=");
+        serialOut().print(_stallCommands);
+        serialOut().print(" quiet_s=");
+        serialOut().print((nowMs - _stallSinceMs) / 1000UL);
+        serialOut().println(" restart");
+        serialOut().flush();
+        delay(50);
+        ESP.restart();
+    }
 }
 
 void GatewayApp::pollUsb() {
@@ -129,6 +182,10 @@ void GatewayApp::handleNetCommand(const char* line) {
         return;
     }
     const uint16_t seq = _net.sendCommand(target, text);
+    if (_stallCommands == 0) {
+        _stallSinceMs = timebase::nowMs();  // the quiet counts from the first unanswered command, not from boot
+    }
+    ++_stallCommands;
     if (seq == 0) {
         serialOut().println("NET ERR outbox_full (nothing sent)");
         return;
@@ -174,7 +231,15 @@ void GatewayApp::printNetStatus() {
     serialOut().print(" tx_failed=");
     serialOut().print(st.txFailed);
     serialOut().print(" outbox_full=");
-    serialOut().println(st.txOutboxFull);
+    serialOut().print(st.txOutboxFull);
+    serialOut().print(" channel=");
+    serialOut().print(_net.radioChannel());
+    serialOut().print(" heap=");
+    serialOut().print(ESP.getFreeHeap());
+    serialOut().print(" heap_min=");
+    serialOut().print(ESP.getMinFreeHeap());
+    serialOut().print(" reset=");
+    serialOut().println(resetReasonName());
 }
 
 void GatewayApp::printHelp() {

@@ -59,6 +59,8 @@ public:
     // WiFi join), so a NET * OTA reaches the other nodes and their replies reach the gateway.
     void flush(unsigned long maxMs);
     bool started() const { return _started; }
+    // The radio's channel now (0 when it cannot be read): NET_CHANNEL unless an OTA join left it elsewhere.
+    uint8_t radioChannel() const;
 
     // Queues a command line to `target` ("*" or a node name), kCommandRepeats
     // broadcasts. Returns its seq, or 0 when the outbox took none of them (seq is never 0).

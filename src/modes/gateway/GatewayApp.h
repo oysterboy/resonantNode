@@ -30,9 +30,16 @@ private:
     void handleOtaCommand(const char* line);
     void printNetStatus();
     void printHelp();
+    void checkRadioStall(unsigned long nowMs);
+
+    static constexpr uint32_t kStallCommands = 5;
+    static constexpr unsigned long kStallMs = 30000;
 
     NodeNet _net;
     NetGateway _gateway{_net};
     const char* _nodeName = "unknown";
+    uint32_t _stallRxSeen = 0;
+    uint32_t _stallCommands = 0;
+    unsigned long _stallSinceMs = 0;
     serial_line::LineReader<serial_line::kCommandLineMax> _usbLine;
 };

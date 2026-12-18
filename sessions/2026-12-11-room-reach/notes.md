@@ -626,3 +626,11 @@ measured, R1 is on jingle) and R10 overlap.
   detections (B: 8-13). Of the 3+ hearings, 3 of 4 pairs are listener R2 (R6, R8, R11 -> R2: its onset is low because
   R5 is its only measured neighbour) and one is R11 -> R4. Without R2 as listener, 3+ steps are about 3 %.
 - The thresholds were set only during the runs (PARAM LOAD after each matrix); nothing is stored on the nodes.
+
+### R1 back to the Node image failed; second calibration with R12 (2026-12-18 14:15-14:50)
+
+- R1 (jingle 859a3a06) fetched the Node image whole twice (5ec485b4, then 3cbcfe83) and was back on jingle each time,
+  rebooted ~25 s after the start: the new image crashed at boot and the bootloader rolled back. Not the 784 ms
+  history (3cbcfe83 does the same); R2-R12 came back from jingle the same way on 2026-12-15/16. Needs USB (COM3) to read the crash.
+- cal2_2026-12-18-B (R7 left out, R12 in): thresholds within 5 % of the first calibration on R3-R11 (cal2_thr.json).
+  R2 rose from 2520 to 5581: in the first run R5 -> R2 had weak calls (p10 2800), now 6202. R12: 4059.

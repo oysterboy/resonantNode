@@ -397,3 +397,90 @@ The excited clock is new in this note, but it has two relatives in field-activit
 - **The level automaton** (BEH-008), the "excitable-medium family" in that note: excitation from what is heard,
   decay in silence, a rest after the peak. The excited clock borrows its decay (K periods without a heard train)
   and its rest (the dark D), and drops the answer probability.
+
+## Bench check plan: the short call in the tryout room (2026-12-18, not run)
+
+Owner 2026-12-18: "plan the bench check for the short call; bench check in the tryout room, OTA only". The model
+rests on a call of about 165 ms; two things about it are unmeasured in the room. Nothing below has run. Every step
+touches the owner's bench and waits for the owner's go (CLAUDE.md, "The owner's bench").
+
+### What it answers
+
+1. **Reach.** Does a 165 ms call still reach the neighbours with the onset per listener? The onsets were calibrated
+   on the 375 ms grain15 call. The onset is a level threshold, so it should carry over, but `strength`, coverage and
+   the amp check sum over the call and may fall short on a shorter one. Bar: neighbours (one step) about as often as
+   with the long call in the same session, two steps and beyond no more often.
+2. **Onset lag.** How far does the listener's `primaryStartMs` fall behind the call's first sound, and how much does
+   that vary per listener, per distance and from call to call? The model compensates `now - primaryStartMs`; a
+   fixed offset only shifts where the room locks, the spread is what loosens it.
+3. **Optional, a chord.** Two neighbours calling 0-200 ms apart: one valid verdict at a third node, as E003 found for
+   the old rise call?
+
+### The call
+
+The stored call (`pretryout_tryout_chirp_rc1.preset`): `output.hop_trill_pulses 10`, `output.hop_pulse_ms 25`,
+`output.trill_pulse_end_ms 15`, `output.hop_trill_gap_ms 15`, `output.hop_steps 1`: ten tapering pulses (25 down to
+15 ms) with 15 ms gaps, then one 25 ms step, about 375 ms. Variants, all live params (nothing saved):
+
+| Name | Change | Length |
+|---|---|---|
+| L (reference) | none | ~375 ms |
+| S4 | `output.hop_trill_pulses 4` | ~165 ms (pulses 25, 22, 18, 15 ms, four gaps, one step) |
+| S4-flat | S4 and `output.trill_swell_pulses 0` | ~165 ms, no swell: the first pulse at full level |
+
+S4-flat tells whether the swell (the first pulses rising from half level) delays or scatters the onset crossing.
+`detection.scalar_min_duration_ms` is 70, under both short variants.
+
+### Part 1: reach, on the firmware the boards run (6f4775c7)
+
+`nightreach.py` already does this: it mutes every node, pins the band to one pitch, lets each caller play `--n` RB
+CALLs, reads every listener's heard counters by radio, writes `matrices.jsonl` and ends with `PARAM LOAD` and mute
+on every node. The call variant goes in `--extra`, the onset per listener in `--extra-node pitchcal_thr.json` (as in
+the ptest runs), preset B's two values in `--extra` too. One session, interleaved so the day and the room are the
+same for all three:
+
+```text
+B="detection.scalar_max_duration_ms=550,detection.amp_medium=1200"
+for p in 2750 3000; do
+  nightreach.py COM14 --skip R1,R7 --reference $p --pitches $p --reasons $p --passes 1 \
+      --extra-node pitchcal_thr.json --extra $B --out short_<date>-L-$p
+  ... --extra $B,output.hop_trill_pulses=4 --out short_<date>-S4-$p
+  ... --extra $B,output.hop_trill_pulses=4,output.trill_swell_pulses=0 --out short_<date>-S4flat-$p
+done
+```
+
+2750 Hz repeats tonight's ptest_2026-12-18-B2750 (between calibrated pitches), 3000 Hz is a calibrated pitch. Six
+matrices, about 10 callers x 8 calls x 3 s each, about 25-30 minutes. `--reasons` logs why near listeners refuse
+(the amp or strength check falling short on a short call would show here). Each `matrices.jsonl` goes straight into
+`tools/sim/firefly.py --matrix` with `--train-ms 165` (or 375 for L).
+
+### Part 2: onset lag, needs one print added, by OTA
+
+The data path exists: `RB TRACE` keeps every node's raw mic level per 8 ms (own call included), and one broadcast
+`NET * RB TRACE hold` freezes every node at the same moment, printing that node's `millis()` (`t=`). `roomcap.py`
+already plays each caller and collects every node's trace. What is missing is the listener's own onset time: the
+`RB verdict` line prints strength and duration but not `primaryStartMs`.
+
+- Firmware: print `start_ms=` (`primaryStartMs`) and `heard_ms=` (`primaryHeardAtMs`) on the `RB verdict` line
+  (`ResonantNodeApp.cpp`), local millis, and name the two fields in notes_manual.md's line list. No behavior or
+  detection change. Built for `esp32dev-lr2` (the Node on every board), host tests and CI green first, then OTA to
+  R2-R12 with `otaserve.py` and `otaeach.py`, `otaserve.py` stopped after (the image holds the WiFi password).
+- Run: `roomcap.py` per variant (L, S4, S4-flat) at 2750 Hz, with each listener's verdict lines logged by radio.
+  Per call and listener: the hold's `t=` maps the listener's millis onto the caller's; the caller's own trace gives
+  the call's first window (8 ms resolution); the listener's `start_ms` gives its onset crossing. Out: the onset lag
+  per listener and distance, its spread over calls, for each variant.
+- Bar: none yet ("firefly gets its own targets"). What goes into the model is the measured spread, as an onset
+  jitter on each heard train.
+
+### Part 3 (optional): a chord of short calls
+
+Two neighbours of one listener (R3 and R4 for R5, say) told to call by two radio commands; the traces give the
+actual offset between their first windows, the listener's verdict lines give one verdict, two or none. Needs a small
+script (two `NET <node> RB CALL` in a row, then the hold); not written.
+
+### After the check
+
+- Restore: `nightreach.py` and `roomcap.py` end with `PARAM LOAD` and mute; check `PARAM load stored=` on a node
+  before the next run (CLAUDE.md, "Stored params").
+- The S4 and S4-flat matrices into the model on the room (free-running and the excited clock); the onset spread as
+  jitter in the model; the results into this note and a session folder on `bench`.

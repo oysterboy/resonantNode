@@ -1086,6 +1086,12 @@ void Node::processDetectionFrame(const AudioSamplePacket& audioSamplePacket, uns
             serialOut().print(static_cast<unsigned long>(verdict.primaryStrength + 0.5f));
             serialOut().print(" duration_ms=");
             serialOut().print(verdict.primaryDurationMs);
+            // The onset crossing and the release in this node's millis: with a trace hold's t= (RB TRACE) they place
+            // the heard train against the caller's own call, for the onset lag of the firefly-sync bench check.
+            serialOut().print(" start_ms=");
+            serialOut().print(verdict.primaryStartMs);
+            serialOut().print(" heard_ms=");
+            serialOut().print(verdict.primaryHeardAtMs);
             serialOut().print(" profile=");
             serialOut().println(profileName());
             printInspectionFacts(verdict.occurrenceId);

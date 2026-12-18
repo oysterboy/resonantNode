@@ -501,3 +501,35 @@ played.
   (approximated by scaling the recording, so partly an artefact).
 
 For the room run: S4flat is the short call to watch; S4 shows the swell's cost. Both are in `shortreach.sh`.
+
+## Where it would live (open until after the room run)
+
+Owner 2026-12-18: the choice below is made after the room run; kept here until then.
+
+- **Detection:** unchanged. The heard train's start is already in `OccurrenceVerdict::primaryStartMs`, which
+  Behavior may read (myspec.md 6.1).
+- **Behavior:** everything new: the clock, the phase advance on a heard train, the back-dating, "runs only while
+  excited", the dark. Timing decisions are Behavior's (myspec.md 6.1).
+- **Node / SoundOutput:** nothing new. Behavior requests a call as today; the Node composes it, SoundOutput plays it
+  (decisions/2026-10-23-soundoutput-executes-node-composes.md).
+- **The short call:** no code, `output.*` params only (`output.hop_trill_pulses 4`, `output.trill_swell_pulses 0`).
+
+The open choice:
+
+- **(a) A mode inside `ResonantBehavior`**, switched by a param: fewer new parts, but a running clock and the level
+  automaton's answers are different rule sets, and the class is already large.
+- **(b) A class beside it** (`FireflyBehavior`, say) with the same interface to the Node, chosen by a param: cleaner,
+  with work at the Node's seam. Leaning: (b). To be filed as a `docs/decisions/` file when chosen.
+
+Params, if built: new `behavior.*` params in `src/behavior/BehaviorParams.h` (ids in `src/app/ParamIds.h`, code
+defaults in `BehaviorProfile.h` with the clock off). From the model about seven: on / off (or the behavior's choice),
+period, clock spread, coupling, K, dark time, wake rule. Full lag compensation and the charge curve's concavity
+would stay constants (the model needs the first at 1; the second is not a musical value). Kept as they are: the
+refractory (`behavior.after_own_no_answer_ms`), the own-call deafness (`behavior.after_own_deaf_ms`,
+`behavior.after_own_tail_ms`), the idle call (`behavior.call_after_silence_ms`).
+
+Presets: `tools/bench/presets/<name>.preset` as usual (layer 4, live, `nodepreset.py`): the short call's two
+`output.*` values and the clock's params. Nothing of this goes into myspec.md (no defaults, no knob lists).
+
+The `start_ms=` / `heard_ms=` print (270dfdc) is for the test, and is also what watching the sync in the room
+would use later: kept unless the owner wants it out.

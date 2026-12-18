@@ -688,3 +688,46 @@ alone? Tested on the calibration runs already made (pcal_ at 2000-3500, cal2_, c
 - Conclusion: the layout-free version is possible at 3000-3500 Hz if a node is told its neighbour count, at about
   90 % of neighbours instead of 100 %. Below 3000 the room's ranking is too mixed. Fully autonomous (not even k)
   does not work here.
+
+## Onset per pitch: calibration at four pitches, test between them (2026-12-18 20:07-22:10, pcal_/ptest_2026-12-18-*)
+
+Firmware 14a4c3d4 (detection.scalar_onset_2000..3500, decisions/2026-12-18-onset-per-pitch.md) on R2-R12 by OTA.
+Calibration B, 2 passes per pitch, R7 left out (pitchcal_thr.json):
+
+| onset | 2000 | 2500 | 3000 | 3500 |
+|---|---|---|---|---|
+| R2 | 5502 | 5562 | 4668 | 5836 |
+| R3 | 6686 | 5004 | 3969 | 5150 |
+| R4 | 5284 | 3889 | 3511 | 4278 |
+| R5 | 6169 | 5306 | 3634 | 5258 |
+| R6 | 6131 | 4351 | 3087 | 5047 |
+| R8 | 3272 | 3429 | 2896 | 4809 |
+| R9 | 4184 | 4715 | 3244 | 5306 |
+| R10 | 3312 | 3392 | 3191 | 4563 |
+| R11 | 3659 | 3868 | 3793 | 3870 |
+| R12 | 3317 | 3411 | 2700 | 4055 |
+
+| heard 1 / 2 / 3+ steps | shared onset (calibration run) | table, A | table, B |
+|---|---|---|---|
+| 2000 | 98/94/74, extra 1940 | | |
+| 2250 (between points) | | 88/56/24, extra 8 | 90/61/21, extra 12 |
+| 2500 | 100/79/41, extra 51 | | |
+| 2750 (between points) | | 83/44/5, extra 0 | 85/55/7, extra 8 |
+| 3000 | 84/38/10, extra 15 | | |
+| 3500 | 100/94/53, extra 40 | | |
+
+- Between the points the line does not hold for every pair. Neighbours lost (under 6 of 8): 2750 R2->R5, R5->R3,
+  R9->R11, R11->R10 (R5->R4 in A); 2250 R4->R3, R9->R11, R10->R12 (A), R5->R2 (B). R9->R11 at both midpoints in
+  both presets. Each of these passed at the calibration pitches (threshold at most 0.9 x the quietest neighbour
+  there), so its level dips between two points below the line: a resonance of speaker, mic or room.
+- The far side drops a lot (2750: 5-7 % at 3+, the shared onset would be ~25 % between 2500 and 3000), neighbours
+  83-90 %.
+- 2000 Hz with the shared onset: 1940 extra detections, every listener; at 2000 the nodes hear something besides the
+  calls (not checked yet).
+- B slightly ahead of A in both midpoints (2-5 points of neighbours).
+- Next candidate: a point per listener bin (every 250 Hz, the bank's spacing) so no listener bin is interpolated.
+
+Radio fix 6f4775c7 (channel / heap in NET STATUS, radio state from code, gateway self-restart on a stall): gateway E0
+by its own OTA at 22:12 (confirmed, channel 1, heap 201980, reset=sw), R2-R12 by otaeach 22:14-22:19 (ota_6f4775c7.log,
+all muted, channel 1, heap_min ~96 KB). R7 rebooted once more about a minute after its update (uptime 54 s at 22:21),
+on the new build.

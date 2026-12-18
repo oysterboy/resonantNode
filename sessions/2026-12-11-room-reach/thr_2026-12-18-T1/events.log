@@ -1,0 +1,31 @@
+2026-12-18 13:14:42 PASS 0 order [3500]
+2026-12-18 13:14:43 RADIO before 3500 gateway rx=30981 rejected=0 queue_full=0 tx=11073 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 13:14:46 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 13:14:46 SKIP R7 (--skip)
+2026-12-18 13:14:46 SKIP R12 (--skip)
+2026-12-18 13:15:19 MATRIX pass=0 pitch=3500 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11
+2026-12-18 13:15:35 WINDOWS @3500 R2=3250-3750 R3=3250-3750 R4=3250-3750 R5=3250-3750 R6=3250-3750 R8=3250-3750 R9=3250-3750 R10=3250-3750 R11=3250-3750
+2026-12-18 13:16:21 R2 @3500 queued 8/8: R3=0 R4=2 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 13:17:08 R3 @3500 queued 8/8: R2=8 R4=8 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 13:17:56 R4 @3500 queued 7/8: R2=7 R3=7 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 13:18:44 R5 @3500 queued 8/8: R2=8 R3=0 R4=0 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 13:19:31 R6 @3500 queued 8/8: R2=8 R3=0 R4=0 R5=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 13:20:21 R8 @3500 queued 8/8: R2=8 R3=0 R4=0 R5=0 R6=0 R9=0 R10=0 R11=0
+2026-12-18 13:21:06 R9 @3500 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R10=0 R11=8
+2026-12-18 13:21:52 R10 @3500 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=0 R11=0
+2026-12-18 13:22:40 R11 @3500 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=0 R10=8
+2026-12-18 13:22:40 MATRIX done pass=0 pitch=3500 in 441 s
+2026-12-18 13:22:41 RADIO end gateway rx=33829 rejected=0 queue_full=0 tx=12078 tx_failed=0 outbox_full=0 stray_log R10=4 R11=5 R2=4 R3=6 R4=9 R5=8 R6=8 R8=10 R9=4
+2026-12-18 13:22:41 RESTORE: PARAM LOAD, then mute
+2026-12-18 13:22:44 restored R1 muted=False ping_silent=False
+2026-12-18 13:22:46 restored R2 muted=True ping_silent=True
+2026-12-18 13:22:48 restored R3 muted=True ping_silent=True
+2026-12-18 13:22:49 restored R4 muted=True ping_silent=True
+2026-12-18 13:22:51 restored R5 muted=True ping_silent=True
+2026-12-18 13:22:53 restored R6 muted=True ping_silent=True
+2026-12-18 13:22:55 restored R7 muted=True ping_silent=True
+2026-12-18 13:22:57 restored R8 muted=True ping_silent=True
+2026-12-18 13:22:59 restored R9 muted=True ping_silent=True
+2026-12-18 13:23:00 restored R10 muted=True ping_silent=True
+2026-12-18 13:23:02 restored R11 muted=True ping_silent=True
+2026-12-18 13:23:04 restored R12 muted=True ping_silent=True

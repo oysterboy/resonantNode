@@ -607,3 +607,22 @@ and R12 left out. The plan check allows 664 ms with the presets' 20 ms debounce,
 - At 3500 Hz the neighbours are already at ~100 %; the problem is the far side: 60-66 % at 3+ steps. At 3000 Hz
   91-95 % / 10-13 %. Excluding the far nodes, not reaching the neighbours, is the open part, and the max duration is not
   the knob for it. Next candidate: a threshold per listener (room capture: 3+ at 6-19 %).
+
+## Per-listener onset threshold at 3500 Hz, 2026-12-18 12:45-14:15 (cal_/thr_/thr2_2026-12-18-*)
+
+Owner ok 2026-12-18 ("ja" to the per-node threshold). Calibration: B at 3500 Hz, 2 passes, every listener logging
+`RB level peak=` (--reasons-m 20). scripts/calthr.py takes per pair the loudest 16 seconds (one per call) and sets each
+listener's onset midway between its quietest neighbour (p10) and its loudest 3+ call (p90), at most 0.9 x the
+quietest neighbour (cal_thr.json; 2520-5644, shared 2000). 7 of 9 listeners separate cleanly; R2 (only neighbour R5
+measured, R1 is on jingle) and R10 overlap.
+
+| heard 1 / 2 / 3+ steps, 3500 Hz | B | per-listener |
+|---|---|---|
+| first try, release raised at the same ratio (thr_) | 99/92/67, 100/94/65 | 22/13/6, 23/12/6 |
+| onset only, release stays 1500 (thr2_) | 100/94/69, 100/94/68 | **100/50/12, 100/50/12** |
+
+- Raising release too cut every call at the trill dips into 4-15 ms pieces (531 duration_too_short): keep release shared.
+- Onset only: neighbours 100 % in both rounds, 2 steps 50 %, 3+ steps 12 %, identical pairs in both rounds, 0 extra
+  detections (B: 8-13). Of the 3+ hearings, 3 of 4 pairs are listener R2 (R6, R8, R11 -> R2: its onset is low because
+  R5 is its only measured neighbour) and one is R11 -> R4. Without R2 as listener, 3+ steps are about 3 %.
+- The thresholds were set only during the runs (PARAM LOAD after each matrix); nothing is stored on the nodes.

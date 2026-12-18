@@ -36,10 +36,12 @@ struct ScalarTransientConfig {
     // A listener's own onset per pitch, at kOnsetPitchLowHz + i * kOnsetPitchStepHz; 0 = not set. How loud a
     // neighbour's call arrives depends on the pitch differently on each node (the 3000 / 3500 Hz ratio ran from 0.39
     // to 0.97 in the tryout room), so one onset per node holds for one pitch only
-    // (decisions/2026-12-18-onset-per-pitch.md). onsetThresholdAt() reads it.
+    // (decisions/2026-12-18-onset-per-pitch.md). A point per 250 Hz detector bin: between 500 Hz points, a straight
+    // line missed resonance dips that dropped single neighbours (bench/sessions/2026-12-11-room-reach, ptest runs
+    // 2026-12-18). onsetThresholdAt() reads it.
     static constexpr unsigned long kOnsetPitchLowHz = 2000;
-    static constexpr unsigned long kOnsetPitchStepHz = 500;
-    static constexpr unsigned kOnsetPitchPoints = 4;
+    static constexpr unsigned long kOnsetPitchStepHz = 250;
+    static constexpr unsigned kOnsetPitchPoints = 7;
     float onsetAtPitch[kOnsetPitchPoints] = {};
 };
 

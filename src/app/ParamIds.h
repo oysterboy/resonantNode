@@ -266,6 +266,10 @@ enum class ParamId : uint16_t {
     Detection_ScalarOnset2500,
     Detection_ScalarOnset3000,
     Detection_ScalarOnset3500,
+    // The points between, when the table went to 250 Hz steps. Appended, so stored values keep their ids.
+    Detection_ScalarOnset2250,
+    Detection_ScalarOnset2750,
+    Detection_ScalarOnset3250,
 };
 
 }  // namespace param

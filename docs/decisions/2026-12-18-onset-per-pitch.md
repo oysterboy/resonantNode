@@ -5,8 +5,8 @@ Date: 2026-12-18
 
 ## Decision
 
-Each Node may hold its own onset at four pitches, `detection.scalar_onset_2000`, `_2500`, `_3000` and `_3500`
-(0 = not set). The detector takes the onset for the strongest band bin of its input: a straight line between the two
+Each Node may hold its own onset at seven pitches, one per 250 Hz detector bin from 2000 to 3500 Hz,
+`detection.scalar_onset_2000`, `_2250`, ... `_3500` (0 = not set). The detector takes the onset for the strongest band bin of its input: a straight line between the two
 nearest set points, the nearest set point outside them, `detection.scalar_onset_threshold` when none is set or there
 is no band bin. Release stays shared. The values come from a calibration per pitch in the room, not from the code.
 
@@ -21,7 +21,7 @@ is no band bin. Release stays shared. The values come from a calibration per pit
   (same notes, "Calibration at 3000 Hz"). The stored range plays 1850-3150 Hz.
 - Release per listener was tried and cut every call at the trill dips into 4-15 ms pieces: it stays shared.
 
-## Open
-
-- Whether the line between two points holds: speaker and microphone resonances can sit between them. Checked by a
-  test at a pitch halfway between two calibrated ones.
+- Points 500 Hz apart (the first version, same day) were tested halfway between them, at 2250 and 2750 Hz: 10-17 % of
+  neighbours were lost, each time a few pairs that passed at both calibrated pitches (R9 to R11 at both midpoints).
+  Their level dips between two points, below the line. The detector bins are 250 Hz apart, so a point per bin leaves
+  nothing to interpolate for a tone on a bin (owner 2026-12-18: "Yes" to seven points).

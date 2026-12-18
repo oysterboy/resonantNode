@@ -73,8 +73,8 @@ void tearDown() {}
 void test_bindings_register_every_field_once() {
     param::ParamRegistry r = makeRegistry();
     TEST_ASSERT_EQUAL_UINT32(
-        16 + 25,
-        r.count());  // detection 16 (scalar_onset_2000..3500 added 2026-12-18) + behavior 25 (the old rest triggers and scalar_min_strength retired 2026-11-06;
+        19 + 25,
+        r.count());  // detection 19 (scalar_onset_2000..3500, seven points, added 2026-12-18) + behavior 25 (the old rest triggers and scalar_min_strength retired 2026-11-06;
     // base_step_hz, listen_widen_bins, drift_step_hz added 2026-12-08, BEH-010; answer_reach_hz BEH-011, hold_off_pct BEH-012)
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_onset_threshold"));
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_max_gap_ms"));
@@ -100,6 +100,9 @@ void test_onset_per_pitch_interpolates_between_set_points() {
     run(r, "PARAM SET detection.scalar_onset_3000 4800");
     TEST_ASSERT_EQUAL_FLOAT(3900.0f, detection::onsetThresholdAt(scalar, 2750));
     TEST_ASSERT_EQUAL_FLOAT(4900.0f, detection::onsetThresholdAt(scalar, 3250));
+    run(r, "PARAM SET detection.scalar_onset_2750 3200");  // a dip between 2500 and 3000 is its own point
+    TEST_ASSERT_EQUAL_FLOAT(3200.0f, detection::onsetThresholdAt(scalar, 2750));
+    TEST_ASSERT_EQUAL_FLOAT(3100.0f, detection::onsetThresholdAt(scalar, 2625));
 }
 
 void test_set_writes_the_field_and_names_the_group() {

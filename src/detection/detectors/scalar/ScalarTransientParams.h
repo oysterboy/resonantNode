@@ -46,18 +46,24 @@ inline void describeParams(ParamRegistry& registry, detection::ScalarTransientCo
                        &sc.maxGapMs, 0U, 5000U);
     // A listener's own onset per pitch, 0 = not set (decisions/2026-12-18-onset-per-pitch.md); the paths name the
     // points of ScalarTransientConfig::kOnsetPitchLowHz / kOnsetPitchStepHz.
-    static_assert(detection::ScalarTransientConfig::kOnsetPitchPoints == 4 &&
+    static_assert(detection::ScalarTransientConfig::kOnsetPitchPoints == 7 &&
                       detection::ScalarTransientConfig::kOnsetPitchLowHz == 2000 &&
-                      detection::ScalarTransientConfig::kOnsetPitchStepHz == 500,
+                      detection::ScalarTransientConfig::kOnsetPitchStepHz == 250,
                   "the onset_<hz> paths name the table's points");
     registry.addFloat(ParamId::Detection_ScalarOnset2000, ModuleId::Detection, "detection.scalar_onset_2000",
                       &sc.onsetAtPitch[0], 0.0f, 200000.0f);
-    registry.addFloat(ParamId::Detection_ScalarOnset2500, ModuleId::Detection, "detection.scalar_onset_2500",
+    registry.addFloat(ParamId::Detection_ScalarOnset2250, ModuleId::Detection, "detection.scalar_onset_2250",
                       &sc.onsetAtPitch[1], 0.0f, 200000.0f);
-    registry.addFloat(ParamId::Detection_ScalarOnset3000, ModuleId::Detection, "detection.scalar_onset_3000",
+    registry.addFloat(ParamId::Detection_ScalarOnset2500, ModuleId::Detection, "detection.scalar_onset_2500",
                       &sc.onsetAtPitch[2], 0.0f, 200000.0f);
-    registry.addFloat(ParamId::Detection_ScalarOnset3500, ModuleId::Detection, "detection.scalar_onset_3500",
+    registry.addFloat(ParamId::Detection_ScalarOnset2750, ModuleId::Detection, "detection.scalar_onset_2750",
                       &sc.onsetAtPitch[3], 0.0f, 200000.0f);
+    registry.addFloat(ParamId::Detection_ScalarOnset3000, ModuleId::Detection, "detection.scalar_onset_3000",
+                      &sc.onsetAtPitch[4], 0.0f, 200000.0f);
+    registry.addFloat(ParamId::Detection_ScalarOnset3250, ModuleId::Detection, "detection.scalar_onset_3250",
+                      &sc.onsetAtPitch[5], 0.0f, 200000.0f);
+    registry.addFloat(ParamId::Detection_ScalarOnset3500, ModuleId::Detection, "detection.scalar_onset_3500",
+                      &sc.onsetAtPitch[6], 0.0f, 200000.0f);
 }
 
 }  // namespace param

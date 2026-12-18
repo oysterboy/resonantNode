@@ -199,7 +199,7 @@ table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-par
 | `node.radio_log` | console lines per second mirrored to the radio, 0 off | lines/s | yes |
 
 `detection.*` is tuning, a pass of its own: `scalar_onset_threshold` and `scalar_release_threshold` (a sound starts
-above, ends below), `scalar_onset_2000` / `_2500` / `_3000` / `_3500` (a node's own onset at that pitch, a straight
+above, ends below), `scalar_onset_2000` / `_2250` / ... / `_3500` (a node's own onset at that pitch, one per 250 Hz bin, a straight
 line between the set ones, 0 = not set, the shared onset when none is; calibrated in the room,
 decisions/2026-12-18-onset-per-pitch.md; `RB level` prints `hz=` and `onset_at=`), `scalar_cooldown_ms`, `scalar_min_duration_ms` / `scalar_max_duration_ms` (allowed length, 0 =
 no limit), `scalar_release_debounce_ms`, `scalar_max_gap_ms`, `scalar_min_release_coverage_ms` and

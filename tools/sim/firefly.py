@@ -24,6 +24,7 @@ The coupling rule (one heard verdict, start s of the occurrence, lag L = now - s
     python tools/sim/firefly.py --layout line --lag-comp 0      # neighbour-only line, no lag compensation
     python tools/sim/firefly.py --burst 6 --dark-ms 8000        # P. carolinus: bursts of 6 beats, then dark
     python tools/sim/firefly.py --sweep lag                     # one table over lag compensation and layouts
+    python tools/sim/firefly.py --excited 3 --rest-ms 15000 --train-ms 165 --trace 3   # the excited clock
 
 Prints: the rounds (emissions closer than 40 % of a period form one), their spread in ms and how many nodes they hold,
 in the run's second half; the time until the field first stays locked (every active node in one round within
@@ -74,6 +75,11 @@ class Node:
         self.rest_until = -1
         self.rest_from = -1
         self.beats = 0
+        # the excited clock (--excited K): the clock runs only until awake_until; a heard train sets it K periods on
+        self.awake_until = -1
+        self.awake_from = -1
+        self.was_awake = False
+        self.next_idle = self.idle_after(0)
         self.pulses = 0
         self.lost_deaf = 0
         self.lost_long = 0
@@ -97,7 +103,42 @@ class Node:
                 return True
         return False
 
+    def idle_after(self, now):
+        return now + self.rng.uniform(self.cfg.idle_min_ms, self.cfg.idle_max_ms)
+
+    def awake(self, now):
+        return now < self.awake_until
+
+    def wake(self, now, phi):
+        cfg = self.cfg
+        self.awake_from = now
+        self.awake_until = now + cfg.excited * self.period
+        if cfg.max_awake_ms:
+            self.awake_until = min(self.awake_until, now + cfg.max_awake_ms)
+        self.phi = phi
+        self.was_awake = True
+
+    def step_excited(self, now, field):
+        cfg = self.cfg
+        if not self.awake(now):
+            if self.was_awake:           # falls asleep: the dark, then the idle timer
+                self.was_awake = False
+                self.rest_until = now + cfg.rest_ms
+                self.next_idle = self.idle_after(now)
+            if cfg.idle_min_ms and now >= self.next_idle and now >= self.rest_until:
+                self.wake(now, 1.0)      # the idle call: this node's clock starts with a call
+            else:
+                return
+        self.phi += STEP_MS / self.period
+        if self.phi >= 1.0:
+            self.phi = 0.0
+            self.emits.append(now)
+            field.emit(now, self)
+
     def step(self, now, field):
+        if self.cfg.excited:
+            self.step_excited(now, field)
+            return
         if now < self.rest_until:
             return
         self.phi += STEP_MS / self.period
@@ -141,7 +182,7 @@ class Node:
             if end_a - start > cfg.max_occ_ms:
                 self.lost_long += 1
                 continue
-            if now < self.rest_until:
+            if now < self.rest_until and not cfg.excited:
                 # P. carolinus: a node in the dark joins a burst it hears, once the minimum dark is over
                 if not (cfg.wake and now >= self.rest_from + cfg.wake_after_ms):
                     continue
@@ -156,6 +197,21 @@ class Node:
             src = min((t[2] for t in audible), key=lambda s: dist(self.pos, nodes[s].pos))
             if nodes[src].group != self.group:
                 self.lost_group += 1
+                continue
+            if cfg.excited:
+                self.next_idle = max(self.next_idle, self.idle_after(now))   # a heard train holds the idle call off
+                if not self.awake(now):
+                    if now < self.rest_until:
+                        continue         # the dark after a chorus: heard, ignored
+                    # woken: join the heard train's beat, or start at a random phase
+                    phi = (now - start) / self.period if cfg.wake_phase == "join" else self.rng.random()
+                    self.wake(now, phi)
+                    continue
+                self.pulse(now, start)
+                ext = now + cfg.excited * self.period
+                if cfg.max_awake_ms:
+                    ext = min(ext, self.awake_from + cfg.max_awake_ms)
+                self.awake_until = max(self.awake_until, ext)
                 continue
             self.pulse(now, start)
 
@@ -307,6 +363,61 @@ def analyse(nodes, end, cfg, quiet=False):
     return res
 
 
+def chain_stats(nodes, cfg):
+    """Excited clock: the chains (a 3 s silence ends one, nodegroup.py) and how each one ends."""
+    events = sorted((t, n.idx) for n in nodes for t in n.emits)
+    if not events:
+        return None
+    gap = 0.4 * cfg.period_ms
+    chains = rounds_of(events, 3000)
+    out = []
+    for c in chains:
+        who = {i for _, i in c}
+        rds = rounds_of(c, gap)
+        locked = [len({i for _, i in r}) == len(who) and r[-1][0] - r[0][0] <= cfg.lock_ms for r in rds]
+        tail = 0
+        for ok in reversed(locked):
+            if not ok:
+                break
+            tail += 1
+        out.append({"len": (c[-1][0] - c[0][0]) / 1000, "calls": len(c), "nodes": len(who), "rounds": len(rds),
+                    "unison": any(locked), "tail": tail,
+                    "first": rds[1][-1][0] - rds[1][0][0] if len(rds) > 1 else 0,
+                    "rounds_detail": rds})
+    return out
+
+
+def chain_summary(cs, minutes):
+    multi = [c for c in cs if c["nodes"] >= 2]
+    return {
+        "chains": len(cs), "multi": len(multi),
+        "longest": max(c["len"] for c in cs), "ended30": sum(1 for c in cs if c["len"] <= 30),
+        "len_med": statistics.median(c["len"] for c in multi) if multi else float("nan"),
+        "nodes_med": statistics.median(c["nodes"] for c in multi) if multi else float("nan"),
+        "unison": 100.0 * sum(1 for c in multi if c["unison"]) / len(multi) if multi else float("nan"),
+        "tail_med": statistics.median(c["tail"] for c in multi) if multi else float("nan"),
+        "first_med": statistics.median(c["first"] for c in multi) if multi else float("nan"),
+        "per_hour": 60.0 * len(multi) / minutes,
+    }
+
+
+def report_excited(nodes, cfg, trace):
+    cs = chain_stats(nodes, cfg)
+    if not cs:
+        print("  no emissions")
+        return
+    m = chain_summary(cs, cfg.minutes)
+    print("  chains %d (with 2+ nodes %d, %.0f per hour), longest %.1f s, ended within 30 s %d of %d" % (
+        m["chains"], m["multi"], m["per_hour"], m["longest"], m["ended30"], m["chains"]))
+    print("  chains of 2+ nodes: length median %.1f s, nodes median %.0f, reach unison (every node of the chain "
+          "within %d ms) %.0f %%, locked rounds at the end median %.0f, second round's spread median %.0f ms" % (
+              m["len_med"], m["nodes_med"], cfg.lock_ms, m["unison"], m["tail_med"], m["first_med"]))
+    if trace:
+        for c in [c for c in cs if c["nodes"] >= 2][:trace]:
+            print("  chain: %.1f s, %d nodes, rounds (size / spread ms): %s" % (c["len"], c["nodes"], " ".join(
+                "%d/%d" % (len({i for _, i in r}), r[-1][0] - r[0][0]) for r in c["rounds_detail"])))
+
+
 def report(res, cfg):
     lock = ", ".join("never" if l is None else "%.0f s" % l for l in res["lock"])
     if "r" in res:
@@ -381,6 +492,27 @@ def sweep(cfg):
                 print("| %s | %d | %d | %.1f | %d of %d | %.0f | %.0f |" % (
                     layout, j, sum(c[0] for c in ch), max(c[1] for c in ch), sum(c[2] for c in ch),
                     sum(c[0] for c in ch), statistics.median(c[3] for c in ch), statistics.median(c[4] for c in ch)))
+    elif cfg.sweep == "excited":
+        print("| layout | K periods | dark s | wake | chains of 2+ per hour | longest s | ended in 30 s | "
+              "length median s | nodes median | reach unison % | locked rounds at the end |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|")
+        for layout in ("all", "grid", "line"):
+            for k in (2, 3, 4):
+                for rest in (5000, 10000, 15000):
+                    ms = []
+                    for sd in (1, 2, 3):
+                        c = argparse.Namespace(**{**vars(cfg), "layout": layout, "excited": k, "rest_ms": rest})
+                        nodes, _ = run(c, sd)
+                        ms.append((chain_summary(chain_stats(nodes, c), c.minutes), chain_stats(nodes, c)))
+                    allc = [x for _, cs in ms for x in cs]
+                    multi = [x for x in allc if x["nodes"] >= 2]
+                    print("| %s | %d | %d | %s | %.0f | %.1f | %d of %d | %.1f | %.0f | %.0f | %.0f |" % (
+                        layout, k, rest // 1000, cfg.wake_phase, statistics.mean(m["per_hour"] for m, _ in ms),
+                        max(x["len"] for x in allc), sum(1 for x in allc if x["len"] <= 30), len(allc),
+                        statistics.median(x["len"] for x in multi) if multi else float("nan"),
+                        statistics.median(x["nodes"] for x in multi) if multi else float("nan"),
+                        100.0 * sum(1 for x in multi if x["unison"]) / len(multi) if multi else float("nan"),
+                        statistics.median(x["tail"] for x in multi) if multi else float("nan")))
     elif cfg.sweep == "groups":
         print("| layout | groups | r | round spread ms | full rounds % | locked per group | lost to other pitch per min |")
         print("|---|---|---|---|---|---|---|")
@@ -418,7 +550,16 @@ def main():
     ap.add_argument("--dark-jitter-ms", type=float, default=1000)
     ap.add_argument("--wake", action="store_true", help="a resting node joins a burst it hears after --wake-after-ms")
     ap.add_argument("--wake-after-ms", type=float, default=4000, help="the minimum dark before a heard train wakes")
-    ap.add_argument("--sweep", choices=["lag", "spread", "train", "burst", "groups"])
+    ap.add_argument("--excited", type=float, default=0,
+                    help="the excited clock: it runs only for this many periods after the last heard train (0 = off)")
+    ap.add_argument("--wake-phase", choices=["join", "random"], default="join",
+                    help="excited: a woken node joins the heard beat, or starts at a random phase")
+    ap.add_argument("--rest-ms", type=float, default=5000, help="excited: the dark after the clock stops")
+    ap.add_argument("--max-awake-ms", type=float, default=0, help="excited: longest awake stretch (0 = no cap)")
+    ap.add_argument("--idle-min-ms", type=float, default=15000, help="excited: idle call after this much sleep...")
+    ap.add_argument("--idle-max-ms", type=float, default=25000, help="...up to this much")
+    ap.add_argument("--trace", type=int, default=0, help="excited: print the first N chains round by round")
+    ap.add_argument("--sweep", choices=["lag", "spread", "train", "burst", "groups", "excited"])
     cfg = ap.parse_args()
     if cfg.sweep:
         sweep(cfg)
@@ -426,6 +567,9 @@ def main():
     print("firefly (nodes %d, %s, period %.0f ms +- %.0f %%, eps %.2f, b %.1f, lag comp %.1f, call %d ms, seed %d)" % (
         cfg.nodes, cfg.layout, cfg.period_ms, 100 * cfg.spread, cfg.eps, cfg.b, cfg.lag_comp, cfg.train_ms, cfg.seed))
     nodes, end = run(cfg, cfg.seed)
+    if cfg.excited:
+        report_excited(nodes, cfg, cfg.trace)
+        return
     analyse(nodes, end, cfg)
 
 

@@ -218,5 +218,72 @@ one unless the bursts are already in step.
 4. The ending is open. The answer machinery (wait, jitter, idle call) can go, but something must still end the
    chorus for the whole field. Next idea to model: the clock runs only while it is excited (heard a train within the
    last few periods, the level automaton's decay), so a locked chorus that the burst counter stops cannot restart
-   itself.
+   itself. -> modelled below, "The excited clock".
 5. Whether a unison chord within ~200 ms reads as one valid verdict on the bench is still unmeasured (polyphony.md).
+
+## The excited clock (desk model, 2026-12-18)
+
+The owner asked to model the ending above with a 165 ms call. The rule (`--excited K`):
+
+```text
+asleep   the clock stands; after 15-25 s asleep (and no train heard) the node makes an idle call and its clock
+         starts with that call
+woken    a valid train heard while asleep starts the clock: at the heard train's beat (join) or at a random
+         phase (random)
+awake    the clock runs and couples as before; every heard train keeps it running K periods past that train;
+         its own calls do not
+falls    the clock stops K periods after the last heard train; the node is dark for D (heard trains ignored),
+asleep   then asleep again
+```
+
+The ending comes from the deafness that limited the tightness above: nodes in unison cannot hear each other, so
+nothing keeps them excited, and K periods after the last train each one heard, the chorus stops. Sync ends itself.
+
+`python tools/sim/firefly.py --sweep excited --train-ms 165 --lock-ms 300 [--wake-phase random]`; twelve nodes, ten
+minutes, three seeds, period 2 s +- 2 %, eps 0.15. A chain ends after a 3 s silence; "unison" is a round that holds
+every node of the chain within 300 ms. Selected rows (the full sweep has K 2-4 and dark 5, 10, 15 s):
+
+| Layout | K | Dark D | Wake | Ended within 30 s | Longest | Length median | Reach unison |
+|---|---|---|---|---|---|---|---|
+| all | 3 | 5 s | join | 0 of 3 | 585 s | - | - |
+| all | 3 | 10 s | join | 67 of 67 | 12.0 s | 12.0 s | 100 % |
+| all | 3 | 15 s | random | 45 of 50 | 50.1 s | 15.7 s | 100 % |
+| grid | 2 | 15 s | join | 75 of 75 | 13.9 s | 7.7 s | 24 % |
+| grid | 3 | 5 s | join | 1 of 4 | 584 s | 570 s | - |
+| grid | 3 | 15 s | join | 62 of 62 | 29.6 s | 13.6 s | 89 % |
+| grid | 3 | 15 s | random | 47 of 50 | 41.4 s | 18.9 s | 100 % |
+| grid | 4 | 15 s | join | 20 of 23 | 551 s | 19.2 s | 100 % |
+| line | 2 | 15 s | join | 68 of 68 | 29.3 s | 10.2 s | 0 % |
+| line | 3 | 15 s | join | 52 of 57 | 42.8 s | 16.0 s | 18 % |
+| line | 4 | 15 s | join | 21 of 31 | 294 s | 22.4 s | 71 % |
+
+- **The dark must outlast the awake tail.** With D (5 s) shorter than K periods (6 s at K 3), the chorus relays: a
+  subgroup falls asleep, rests, and is woken by nodes still running, and the chain never ends (584 s, the whole
+  run). With D at 10-15 s the room and the grid end every chain, or nearly every one. The rule: D clearly longer
+  than K x T. That is the level automaton's slow attack, fast release, in clock terms.
+- **K trades ending against unison.** K 2 ends every chain but rarely reaches unison on the grid (24 %): the clocks
+  stop before they converge. K 3 reaches unison in 89-100 % and still ends (grid, D 15 s: longest 29.6 s, at the
+  edge of the 30 s mark). K 4 brings back the relay on the grid and the line.
+- **The arc.** A grid chain with the random wake (seed 1), rounds as nodes / spread: 11 / 1765 ms, 6 / 255,
+  12 / 95, 12 / 145, 11 / 210, then 2, 2, 2 and silence: scattered calls, convergence in two beats, three beats of
+  unison, then the chorus falls apart. With the join wake the scattered start is skipped (3 / 80, 10 / 140,
+  12 / 200, 12 / 260, 5, 3, 2): unison from the second beat. The unison drifts wider each beat (95 -> 145 -> 210 ms)
+  because deaf nodes no longer correct their +-2 % clocks, and the drift is what ends it: nodes drop out one by one,
+  a fade-out, not a cut. The owner's "conversation that leads to chorus, then scatter" (field-activity-response.md,
+  "Direction") appears without a rule written for it, provided the wake is random.
+- **The join wake gives the field instant unison**; the random wake gives the arc but runs longer (median 18.9
+  against 13.6 s on the grid) and lets a few chains pass 30 s (47 of 50).
+- **The line does not settle.** On a line of neighbour-only hearers the wake ripples from node to node; unison
+  across all twelve is rare (0-18 % at K 2-3) and chains pass 30 s at K 3. If the room's hearing is closer to a line
+  than to a grid, the excited clock alone is not enough there.
+- **Chains per hour** came out at 100-170: that is the idle call (15-25 s after falling asleep, on every node), not
+  the clock. The idle timing is its own value, as decisions/2026-10-31-chains-end-replaces-time-to-quiet.md says.
+
+What this adds to "What the model says":
+
+6. With a 165 ms call, the excited clock ends the chorus on the grid and the room: K 3 periods, a dark of 15 s,
+   the random wake for the arc or the join wake for a quick unison. Three values replace the answer machinery and
+   the level automaton's rest: K, D and the wake rule. The ending is a fade by drift, and the clock spread (+-2 %)
+   is what makes it a fade.
+7. Open: the line; whether the 30 s mark should hold for a sync chain (the grid's longest is at 29.6 s); the idle
+   timing; and, as before, the train's start in the verdict and a unison chord on the bench.

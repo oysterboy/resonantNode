@@ -26,7 +26,7 @@ import time
 import serial
 
 NODES = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12"]
-NODE_BUILDS = ("38b6853f", "7fb8bb77", "3cbcfe83", "5ec485b4")  # rc3, + room capture, + OTA speed-up, + history 784 ms
+NODE_BUILDS = ("38b6853f", "7fb8bb77", "3cbcfe83", "5ec485b4", "14a4c3d4")  # rc3, + room capture, + OTA speed-up, + history 784 ms
 
 ap = argparse.ArgumentParser()
 ap.add_argument("port")

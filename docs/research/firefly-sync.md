@@ -486,3 +486,18 @@ script (two `NET <node> RB CALL` in a row, then the hold); not written.
   before the next run (CLAUDE.md, "Stored params").
 - The S4 and S4-flat matrices into the model on the room (free-running and the excited clock); the onset spread as
   jitter in the model; the results into this note and a session folder on `bench`.
+
+### Replay estimate before the room run (2026-12-18)
+
+`bench:sessions/2026-12-18-short-call/notes.md` ("Replay estimate", `scripts/shortreplay.py`): the room capture's
+recordings of the stored call at R3, R8 and R11 (2000, 3000, 3500 Hz) through the host replay with the room's
+detection values and onsets, as recorded and cut to four pulses. Not the room: one night's recordings, cut, not
+played.
+
+- The stored call in the replay agrees with the boards (3000 Hz: 8 of 9 neighbours, nothing beyond).
+- **S4 with the swell loses about half the neighbours** at 3000 and 3500 Hz (4 and 5 of 9): with four pulses, three
+  are in the swell (0.5, 0.67, 0.83 of full level), so little of the call stands above the listener's onset.
+- **S4flat (no swell) keeps them** (9, 7 and 7 of 9 at 2000, 3000, 3500 Hz) and may reach a little farther
+  (approximated by scaling the recording, so partly an artefact).
+
+For the room run: S4flat is the short call to watch; S4 shows the swell's cost. Both are in `shortreach.sh`.

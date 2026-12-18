@@ -554,3 +554,25 @@ The report is in room_2026-12-17c/room_report.txt.
 - room_2026-12-17b: the first try of the same run, stopped at 23:22. From ~23:12 R11, then nearly every node, stopped
   answering. A reboot of R11 and moving the gateway did not help; resetting the gateway (RTS on COM14) brought all 12
   back. R11 had rebooted unmuted and called on its own, so that data is not used.
+
+### What separates neighbours from far nodes (scripts/roomsep.py, 2026-12-18)
+
+Question (owner): how do neighbours get heard 100 %, and nodes further away excluded? Tested on room_2026-12-17c,
+listener traces only, "keep every 1-step pair" as the bar:
+
+| feature | lets through at 2 steps / 3+ steps (2000, 3000, 3500 Hz) |
+|---|---|
+| level, one threshold for all nodes | 100/97 %, 100/76 %, 81/49 % |
+| level, one threshold per listener | 53/38 %, 50/19 %, 50/6 % (peak level) |
+| level minus the caller's own-mic level | 94/85 %, 94/43 %, 75/40 % |
+| onset steepness, first 80 ms vs peak, front vs late | 85-100 % everywhere: no use |
+
+- A pair's level repeats: two calls of the same pair differ by a median 0.5-1 dB at 3000/3500 Hz (2 dB at 2000).
+  Pairs differ from each other by sd 3-4 dB, A->B vs B->A by 2-3.5 dB. The overlap is fixed per pair, not noise.
+- The biggest single cause is the listener: with a threshold per listener, 3+ steps drop to 6-19 % at 3000/3500 Hz.
+  That threshold was fitted on these same 2-4 neighbours per listener, so the real figure is worse; it needs a
+  second run to check.
+- The room smears the onset: 8 ms windows show no sharper start at 1 step than at 4.
+- Duration above a fixed level grows as the caller comes closer: above floor+50 dB at 3000 Hz, 508 / 496 / 464 ms
+  (1 / 2 / 3+ steps), over 550 ms for 23 / 9 / 0 %. A max-duration gate therefore rejects neighbours first and far
+  nodes never. That fits the day result that B (max 550) beats A (450) at one step.

@@ -152,4 +152,9 @@ broadband-localizable-call.md  a call people can place: broadband energy beside 
                                detection climb, what the band bank, contrast and amp
                                inspectors see of it, where it can go (exploring;
                                step 24.1.x, 2026-11-17)
+firefly-sync.md                sync after Strogatz's fireflies: a phase oscillator per
+                               node that advances its clock on a heard train (concave
+                               phase response, absorption, lag compensation, burst and
+                               rest) instead of answering; on the neighbour-only hearing
+                               and pitch per verdict (idea, 2026-12-18)
 ```

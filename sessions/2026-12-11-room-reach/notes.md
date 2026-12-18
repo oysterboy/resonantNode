@@ -667,3 +667,24 @@ factor per pitch does not carry one calibration to another pitch. R9 (60 % of 3+
 - At 3000 the per-listener onset takes the far side from 9 % to 2 % for 3 points of neighbours; A loses 10 more.
 - Best measured so far: 3500 Hz with per-listener onset (A 100/50-55/2, B 100/50/12). The stored range (1850-3150)
   would need a calibration per pitch. Nothing stored; waiting for the owner.
+
+## Research: a threshold without the layout (2026-12-18, scripts/ranktest.py, scripts/rankfit.py)
+
+Question (owner): the calibration needs a central PC that knows the positions; could a node find its own threshold
+alone? Tested on the calibration runs already made (pcal_ at 2000-3500, cal2_, cal3_), in-sample, no sound.
+
+- **rank-k** (a node knows only how many neighbours it has, k): threshold between its k-th and (k+1)-th loudest
+  caller. Neighbours among the k loudest: 58 % at 2000, 69 % at 2500, 77-85 % at 3000, 73-77 % at 3500. Heard
+  1 / 2 / 3+ steps: 81-90 / 39-57 / 2-22 % (layout rule on the same calls: 100 / 50-61 / 6-42 %). It separates the
+  far side as well as the layout rule, from 3000 up better, and loses 10-20 % of neighbours.
+- **gap** (knows nothing; the widest level step among its 5 loudest callers): no clear step exists (largest
+  gaps 1-5 dB, picked k anywhere from 1 to 5): neighbours 62-81 %. Not usable.
+- **caller-corrected rank** (take each caller's average loudness out first, from the levels all nodes heard; no
+  layout needed): 0-4 more right of 26, little gain. Caller loudness spreads only +-2 dB with R7 out.
+- Who breaks the ranking, again and again: R5 (the middle of the front diamond) ranks below 2-step callers at R2,
+  R3 and R4; R9 below others at R10 and R12; R11 above neighbours at R3 and R4 (3 steps); R6 at R10 and R12. Not
+  the caller's loudness (corrected above): the path, i.e. position, reflections, or "steps" not matching metres in the
+  diamond rows.
+- Conclusion: the layout-free version is possible at 3000-3500 Hz if a node is told its neighbour count, at about
+  90 % of neighbours instead of 100 %. Below 3000 the room's ranking is too mixed. Fully autonomous (not even k)
+  does not work here.

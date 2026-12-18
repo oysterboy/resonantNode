@@ -587,3 +587,23 @@ reset fixed it at once; moving the gateway and rebooting R11 did not. The aftern
 an early stage of the same thing. Proposed: live channel and heap in NET STATUS; WiFi.persistent(false),
 setAutoReconnect(false) and power save off in NodeNet::begin(); a radio restart command, triggered automatically
 when named commands get no replies; until then roomcap.py pulses RTS after 3 failed asks in a row.
+
+## Max duration 550 vs 660 on the 784 ms history, 2026-12-18 11:20-12:30 (maxdur_2026-12-18-*)
+
+Image 5ec485b4 (feature history 784 ms) on R2-R12 by one otaeach round (R2-R11 in 4.5 min, R12 at the first try this
+time). Chain scripts/maxdur_2026-12-18.sh: quiet listen with C, then B-C-B-C at 3000/3500 Hz, amp 1200 in both, R7
+and R12 left out. The plan check allows 664 ms with the presets' 20 ms debounce, so C = 660. 0 radio failures (gateway reset before).
+
+| heard 1 / 2 / 3+ steps | B1 (550) | C1 (660) | B2 (550) | C2 (660) |
+|---|---|---|---|---|
+| 3000 Hz | 91/43/10 | 91/34/12 | 95/38/13 | 91/41/12 |
+| 3500 Hz | 100/94/60 | 100/94/60 | 98/92/66 | 100/94/64 |
+
+- No difference between 550 and 660. At 3500 Hz no listener refused a call as too long (reasons: 149-180
+  duration_too_short, i.e. trill fragments, 3-6 strength_too_low). The room-trace estimate (calls longer than 550 ms
+  above a fixed level) does not carry over to the detector: its onset/release thresholds and the trill dips cut the
+  call into shorter pieces. The max-duration explanation of B beating A is not confirmed; B also lowers amp (1200 vs 1500).
+- Quiet listen with 660: 0 detections on every node at both pitches.
+- At 3500 Hz the neighbours are already at ~100 %; the problem is the far side: 60-66 % at 3+ steps. At 3000 Hz
+  91-95 % / 10-13 %. Excluding the far nodes, not reaching the neighbours, is the open part, and the max duration is not
+  the knob for it. Next candidate: a threshold per listener (room capture: 3+ at 6-19 %).

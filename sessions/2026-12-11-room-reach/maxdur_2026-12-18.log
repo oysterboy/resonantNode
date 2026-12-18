@@ -1,0 +1,217 @@
+start 11:20:00
+2026-12-18 11:20:00 PASS 0 order [3000, 3500]
+2026-12-18 11:20:01 RADIO before 3000 gateway rx=0 rejected=0 queue_full=0 tx=0 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 11:20:04 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 11:20:04 SKIP R7 (--skip)
+2026-12-18 11:20:04 SKIP R12 (--skip)
+2026-12-18 11:20:29 LISTEN pass=0 pitch=3000 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11 for 150 s
+2026-12-18 11:23:31 LISTEN done @3000: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 11:23:32 RADIO before 3500 gateway rx=312 rejected=0 queue_full=0 tx=81 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 11:23:35 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 11:23:35 SKIP R7 (--skip)
+2026-12-18 11:23:35 SKIP R12 (--skip)
+2026-12-18 11:24:00 LISTEN pass=0 pitch=3500 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11 for 150 s
+2026-12-18 11:27:02 LISTEN done @3500: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 11:27:03 RADIO end gateway rx=624 rejected=0 queue_full=0 tx=162 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 11:27:03 RESTORE: PARAM LOAD, then mute
+2026-12-18 11:27:06 restored R1 muted=False ping_silent=False
+2026-12-18 11:27:08 restored R2 muted=True ping_silent=True
+2026-12-18 11:27:10 restored R3 muted=True ping_silent=True
+2026-12-18 11:27:12 restored R4 muted=True ping_silent=True
+2026-12-18 11:27:14 restored R5 muted=True ping_silent=True
+2026-12-18 11:27:15 restored R6 muted=True ping_silent=True
+2026-12-18 11:27:17 restored R7 muted=True ping_silent=True
+2026-12-18 11:27:19 restored R8 muted=True ping_silent=True
+2026-12-18 11:27:21 restored R9 muted=True ping_silent=True
+2026-12-18 11:27:23 restored R10 muted=True ping_silent=True
+2026-12-18 11:27:25 restored R11 muted=True ping_silent=True
+2026-12-18 11:27:26 restored R12 muted=True ping_silent=True
+2026-12-18 11:27:27 PASS 0 order [3000, 3500]
+2026-12-18 11:27:27 RADIO before 3000 gateway rx=748 rejected=0 queue_full=0 tx=303 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 11:27:31 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 11:27:31 SKIP R7 (--skip)
+2026-12-18 11:27:31 SKIP R12 (--skip)
+2026-12-18 11:27:56 MATRIX pass=0 pitch=3000 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11
+2026-12-18 11:28:12 WINDOWS @3000 R2=2750-3250 R3=2750-3250 R4=2750-3250 R5=2750-3250 R6=2750-3250 R8=2750-3250 R9=2750-3250 R10=2750-3250 R11=2750-3250
+2026-12-18 11:28:55 R2 @3000 queued 8/8: R3=0 R4=7 R5=8 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 11:29:38 R3 @3000 queued 8/8: R2=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=0 R11=8
+2026-12-18 11:30:21 R4 @3000 queued 8/8: R2=8 R3=8 R5=8 R6=0 R8=8 R9=0 R10=0 R11=0
+2026-12-18 11:31:07 R5 @3000 queued 8/8: R2=8 R3=8 R4=8 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 11:31:51 R6 @3000 queued 8/8: R2=0 R3=0 R4=8 R5=0 R8=8 R9=0 R10=0 R11=8
+2026-12-18 11:32:34 R8 @3000 queued 8/8: R2=14 R3=8 R4=8 R5=16 R6=0 R9=8 R10=0 R11=0
+2026-12-18 11:33:18 R9 @3000 queued 8/8: R2=0 R3=3 R4=0 R5=0 R6=0 R8=0 R10=8 R11=8
+2026-12-18 11:34:01 R10 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=0 R9=8 R11=8
+2026-12-18 11:34:44 R11 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=0 R9=8 R10=0
+2026-12-18 11:34:44 MATRIX done pass=0 pitch=3000 in 408 s
+2026-12-18 11:34:45 RADIO before 3500 gateway rx=1872 rejected=0 queue_full=0 tx=876 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 11:34:48 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 11:34:48 SKIP R7 (--skip)
+2026-12-18 11:34:48 SKIP R12 (--skip)
+2026-12-18 11:35:14 MATRIX pass=0 pitch=3500 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11
+2026-12-18 11:35:30 WINDOWS @3500 R2=3250-3750 R3=3250-3750 R4=3250-3750 R5=3250-3750 R6=3250-3750 R8=3250-3750 R9=3250-3750 R10=3250-3750 R11=3250-3750
+2026-12-18 11:36:15 R2 @3500 queued 8/8: R3=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=8 R11=0
+2026-12-18 11:37:03 R3 @3500 queued 8/8: R2=8 R4=8 R5=8 R6=8 R8=16 R9=0 R10=8 R11=8
+2026-12-18 11:37:51 R4 @3500 queued 8/8: R2=8 R3=8 R5=8 R6=8 R8=8 R9=8 R10=8 R11=8
+2026-12-18 11:38:39 R5 @3500 queued 8/8: R2=8 R3=8 R4=8 R6=5 R8=16 R9=0 R10=4 R11=8
+2026-12-18 11:39:26 R6 @3500 queued 8/8: R2=8 R3=8 R4=8 R5=8 R8=8 R9=8 R10=8 R11=8
+2026-12-18 11:40:15 R8 @3500 queued 8/8: R2=8 R3=8 R4=8 R5=8 R6=8 R9=0 R10=8 R11=8
+2026-12-18 11:41:01 R9 @3500 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=8 R10=8 R11=8
+2026-12-18 11:41:47 R10 @3500 queued 8/8: R2=0 R3=8 R4=8 R5=0 R6=8 R8=6 R9=8 R11=8
+2026-12-18 11:42:35 R11 @3500 queued 8/8: R2=8 R3=5 R4=8 R5=0 R6=8 R8=0 R9=8 R10=8
+2026-12-18 11:42:35 MATRIX done pass=0 pitch=3500 in 441 s
+2026-12-18 11:42:36 RADIO end gateway rx=4724 rejected=0 queue_full=0 tx=1830 tx_failed=0 outbox_full=0 stray_log R10=3 R11=7 R2=4 R3=6 R4=10 R5=8 R6=7 R8=11 R9=3
+2026-12-18 11:42:36 RESTORE: PARAM LOAD, then mute
+2026-12-18 11:42:39 restored R1 muted=False ping_silent=False
+2026-12-18 11:42:41 restored R2 muted=True ping_silent=True
+2026-12-18 11:42:43 restored R3 muted=True ping_silent=True
+2026-12-18 11:42:45 restored R4 muted=True ping_silent=True
+2026-12-18 11:42:46 restored R5 muted=True ping_silent=True
+2026-12-18 11:42:48 restored R6 muted=True ping_silent=True
+2026-12-18 11:42:50 restored R7 muted=True ping_silent=True
+2026-12-18 11:42:52 restored R8 muted=True ping_silent=True
+2026-12-18 11:42:54 restored R9 muted=True ping_silent=True
+2026-12-18 11:42:56 restored R10 muted=True ping_silent=True
+2026-12-18 11:42:57 restored R11 muted=True ping_silent=True
+2026-12-18 11:42:59 restored R12 muted=True ping_silent=True
+2026-12-18 11:42:59 PASS 0 order [3000, 3500]
+2026-12-18 11:43:00 RADIO before 3000 gateway rx=4848 rejected=0 queue_full=0 tx=1971 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 11:43:03 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 11:43:03 SKIP R7 (--skip)
+2026-12-18 11:43:03 SKIP R12 (--skip)
+2026-12-18 11:43:29 MATRIX pass=0 pitch=3000 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11
+2026-12-18 11:43:45 WINDOWS @3000 R2=2750-3250 R3=2750-3250 R4=2750-3250 R5=2750-3250 R6=2750-3250 R8=2750-3250 R9=2750-3250 R10=2750-3250 R11=2750-3250
+2026-12-18 11:44:28 R2 @3000 queued 8/8: R3=0 R4=2 R5=8 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 11:45:11 R3 @3000 queued 8/8: R2=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=0 R11=8
+2026-12-18 11:45:55 R4 @3000 queued 8/8: R2=1 R3=8 R5=8 R6=0 R8=8 R9=0 R10=0 R11=0
+2026-12-18 11:46:38 R5 @3000 queued 8/8: R2=8 R3=8 R4=8 R6=2 R8=0 R9=0 R10=0 R11=0
+2026-12-18 11:47:22 R6 @3000 queued 8/8: R2=0 R3=0 R4=8 R5=0 R8=8 R9=0 R10=0 R11=8
+2026-12-18 11:48:05 R8 @3000 queued 8/8: R2=11 R3=8 R4=8 R5=12 R6=0 R9=8 R10=0 R11=0
+2026-12-18 11:48:48 R9 @3000 queued 8/8: R2=0 R3=7 R4=0 R5=0 R6=0 R8=0 R10=8 R11=8
+2026-12-18 11:49:32 R10 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=0 R9=8 R11=8
+2026-12-18 11:50:15 R11 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=0 R9=8 R10=0
+2026-12-18 11:50:15 MATRIX done pass=0 pitch=3000 in 407 s
+2026-12-18 11:50:16 RADIO before 3500 gateway rx=5968 rejected=0 queue_full=0 tx=2538 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 11:50:19 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 11:50:19 SKIP R7 (--skip)
+2026-12-18 11:50:19 SKIP R12 (--skip)
+2026-12-18 11:50:45 MATRIX pass=0 pitch=3500 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11
+2026-12-18 11:51:01 WINDOWS @3500 R2=3250-3750 R3=3250-3750 R4=3250-3750 R5=3250-3750 R6=3250-3750 R8=3250-3750 R9=3250-3750 R10=3250-3750 R11=3250-3750
+2026-12-18 11:51:46 R2 @3500 queued 8/8: R3=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=8 R11=0
+2026-12-18 11:52:34 R3 @3500 queued 8/8: R2=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=8 R11=8
+2026-12-18 11:53:28 R4 @3500 queued 8/8: R2=8 R3=8 R5=8 R6=8 R8=8 R9=8 R10=8 R11=8
+2026-12-18 11:54:16 R5 @3500 queued 8/8: R2=8 R3=8 R4=8 R6=8 R8=16 R9=0 R10=2 R11=8
+2026-12-18 11:55:04 R6 @3500 queued 8/8: R2=8 R3=8 R4=8 R5=8 R8=8 R9=8 R10=8 R11=8
+2026-12-18 11:55:52 R8 @3500 queued 8/8: R2=8 R3=8 R4=8 R5=8 R6=8 R9=1 R10=8 R11=8
+2026-12-18 11:56:37 R9 @3500 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=8 R10=8 R11=8
+2026-12-18 11:57:24 R10 @3500 queued 8/8: R2=0 R3=8 R4=8 R5=0 R6=8 R8=8 R9=8 R11=8
+2026-12-18 11:58:12 R11 @3500 queued 8/8: R2=8 R3=4 R4=4 R5=0 R6=8 R8=0 R9=8 R10=8
+2026-12-18 11:58:12 MATRIX done pass=0 pitch=3500 in 447 s
+2026-12-18 11:58:13 RADIO end gateway rx=8809 rejected=0 queue_full=0 tx=3498 tx_failed=0 outbox_full=0 stray_log R10=4 R11=5 R2=5 R3=7 R4=8 R5=6 R6=8 R8=8 R9=4
+2026-12-18 11:58:13 RESTORE: PARAM LOAD, then mute
+2026-12-18 11:58:16 restored R1 muted=False ping_silent=False
+2026-12-18 11:58:18 restored R2 muted=True ping_silent=True
+2026-12-18 11:58:20 restored R3 muted=True ping_silent=True
+2026-12-18 11:58:22 restored R4 muted=True ping_silent=True
+2026-12-18 11:58:23 restored R5 muted=True ping_silent=True
+2026-12-18 11:58:28 restored R6 muted=True ping_silent=True
+2026-12-18 11:58:30 restored R7 muted=True ping_silent=True
+2026-12-18 11:58:32 restored R8 muted=True ping_silent=True
+2026-12-18 11:58:34 restored R9 muted=True ping_silent=True
+2026-12-18 11:58:35 restored R10 muted=True ping_silent=True
+2026-12-18 11:58:37 restored R11 muted=True ping_silent=True
+2026-12-18 11:58:39 restored R12 muted=True ping_silent=True
+2026-12-18 11:58:39 PASS 0 order [3000, 3500]
+2026-12-18 11:58:40 RADIO before 3000 gateway rx=8933 rejected=0 queue_full=0 tx=3642 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 11:58:43 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 11:58:43 SKIP R7 (--skip)
+2026-12-18 11:58:43 SKIP R12 (--skip)
+2026-12-18 11:59:09 MATRIX pass=0 pitch=3000 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11
+2026-12-18 11:59:24 WINDOWS @3000 R2=2750-3250 R3=2750-3250 R4=2750-3250 R5=2750-3250 R6=2750-3250 R8=2750-3250 R9=2750-3250 R10=2750-3250 R11=2750-3250
+2026-12-18 12:00:08 R2 @3000 queued 8/8: R3=0 R4=8 R5=8 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 12:00:51 R3 @3000 queued 8/8: R2=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=0 R11=8
+2026-12-18 12:01:34 R4 @3000 queued 8/8: R2=0 R3=8 R5=8 R6=0 R8=8 R9=0 R10=0 R11=0
+2026-12-18 12:02:18 R5 @3000 queued 8/8: R2=8 R3=8 R4=8 R6=8 R8=0 R9=0 R10=0 R11=0
+2026-12-18 12:03:01 R6 @3000 queued 8/8: R2=0 R3=0 R4=8 R5=0 R8=8 R9=0 R10=0 R11=8
+2026-12-18 12:03:44 R8 @3000 queued 8/8: R2=8 R3=8 R4=8 R5=16 R6=8 R9=8 R10=0 R11=0
+2026-12-18 12:04:28 R9 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=0 R8=3 R10=8 R11=8
+2026-12-18 12:05:11 R10 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=0 R9=8 R11=8
+2026-12-18 12:05:54 R11 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=0 R9=8 R10=0
+2026-12-18 12:05:54 MATRIX done pass=0 pitch=3000 in 406 s
+2026-12-18 12:05:55 RADIO before 3500 gateway rx=10053 rejected=0 queue_full=0 tx=4209 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 12:05:58 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 12:05:58 SKIP R7 (--skip)
+2026-12-18 12:05:58 SKIP R12 (--skip)
+2026-12-18 12:06:24 MATRIX pass=0 pitch=3500 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11
+2026-12-18 12:06:40 WINDOWS @3500 R2=3250-3750 R3=3250-3750 R4=3250-3750 R5=3250-3750 R6=3250-3750 R8=3250-3750 R9=3250-3750 R10=3250-3750 R11=3250-3750
+2026-12-18 12:07:29 R2 @3500 queued 8/8: R3=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=8 R11=0
+2026-12-18 12:08:17 R3 @3500 queued 8/8: R2=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=8 R11=8
+2026-12-18 12:09:06 R4 @3500 queued 7/8: R2=7 R3=7 R5=7 R6=7 R8=7 R9=7 R10=7 R11=7
+2026-12-18 12:09:54 R5 @3500 queued 8/8: R2=8 R3=8 R4=8 R6=8 R8=8 R9=0 R10=8 R11=8
+2026-12-18 12:10:42 R6 @3500 queued 8/8: R2=8 R3=8 R4=8 R5=8 R8=8 R9=8 R10=8 R11=8
+2026-12-18 12:11:31 R8 @3500 queued 8/8: R2=8 R3=8 R4=8 R5=8 R6=8 R9=8 R10=8 R11=8
+2026-12-18 12:12:16 R9 @3500 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=16 R10=8 R11=8
+2026-12-18 12:13:03 R10 @3500 queued 8/8: R2=0 R3=8 R4=8 R5=0 R6=8 R8=8 R9=8 R11=8
+2026-12-18 12:13:51 R11 @3500 queued 8/8: R2=8 R3=6 R4=8 R5=0 R6=8 R8=0 R9=8 R10=8
+2026-12-18 12:13:51 MATRIX done pass=0 pitch=3500 in 447 s
+2026-12-18 12:13:52 RADIO end gateway rx=12835 rejected=0 queue_full=0 tx=5166 tx_failed=0 outbox_full=0 stray_log R10=5 R11=7 R2=4 R3=9 R4=8 R5=4 R6=8 R8=9 R9=3
+2026-12-18 12:13:52 RESTORE: PARAM LOAD, then mute
+2026-12-18 12:13:55 restored R1 muted=False ping_silent=False
+2026-12-18 12:13:57 restored R2 muted=True ping_silent=True
+2026-12-18 12:13:59 restored R3 muted=True ping_silent=True
+2026-12-18 12:14:05 restored R4 muted=True ping_silent=True
+2026-12-18 12:14:07 restored R5 muted=True ping_silent=True
+2026-12-18 12:14:08 restored R6 muted=True ping_silent=True
+2026-12-18 12:14:10 restored R7 muted=True ping_silent=True
+2026-12-18 12:14:12 restored R8 muted=True ping_silent=True
+2026-12-18 12:14:14 restored R9 muted=True ping_silent=True
+2026-12-18 12:14:16 restored R10 muted=True ping_silent=True
+2026-12-18 12:14:18 restored R11 muted=True ping_silent=True
+2026-12-18 12:14:19 restored R12 muted=True ping_silent=True
+2026-12-18 12:14:20 PASS 0 order [3000, 3500]
+2026-12-18 12:14:20 RADIO before 3000 gateway rx=12959 rejected=0 queue_full=0 tx=5310 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 12:14:23 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 12:14:23 SKIP R7 (--skip)
+2026-12-18 12:14:23 SKIP R12 (--skip)
+2026-12-18 12:14:49 MATRIX pass=0 pitch=3000 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11
+2026-12-18 12:15:05 WINDOWS @3000 R2=2750-3250 R3=2750-3250 R4=2750-3250 R5=2750-3250 R6=2750-3250 R8=2750-3250 R9=2750-3250 R10=2750-3250 R11=2750-3250
+2026-12-18 12:15:49 R2 @3000 queued 8/8: R3=0 R4=8 R5=8 R6=0 R8=0 R9=0 R10=0 R11=0
+2026-12-18 12:16:32 R3 @3000 queued 8/8: R2=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=0 R11=8
+2026-12-18 12:17:15 R4 @3000 queued 8/8: R2=5 R3=8 R5=8 R6=0 R8=8 R9=0 R10=0 R11=0
+2026-12-18 12:17:59 R5 @3000 queued 8/8: R2=8 R3=8 R4=8 R6=8 R8=0 R9=0 R10=0 R11=0
+2026-12-18 12:18:42 R6 @3000 queued 8/8: R2=0 R3=0 R4=8 R5=0 R8=8 R9=0 R10=0 R11=8
+2026-12-18 12:19:26 R8 @3000 queued 8/8: R2=9 R3=8 R4=8 R5=8 R6=0 R9=8 R10=0 R11=0
+2026-12-18 12:20:09 R9 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=0 R8=0 R10=8 R11=8
+2026-12-18 12:20:52 R10 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=0 R9=8 R11=8
+2026-12-18 12:21:36 R11 @3000 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=0 R9=8 R10=0
+2026-12-18 12:21:36 MATRIX done pass=0 pitch=3000 in 406 s
+2026-12-18 12:21:36 RADIO before 3500 gateway rx=14082 rejected=0 queue_full=0 tx=5880 tx_failed=0 outbox_full=0 stray_log -
+2026-12-18 12:21:40 SKIP R1 build=859a3a06 role=jingle
+2026-12-18 12:21:40 SKIP R7 (--skip)
+2026-12-18 12:21:40 SKIP R12 (--skip)
+2026-12-18 12:22:05 MATRIX pass=0 pitch=3500 nodes=R2,R3,R4,R5,R6,R8,R9,R10,R11
+2026-12-18 12:22:21 WINDOWS @3500 R2=3250-3750 R3=3250-3750 R4=3250-3750 R5=3250-3750 R6=3250-3750 R8=3250-3750 R9=3250-3750 R10=3250-3750 R11=3250-3750
+2026-12-18 12:23:06 R2 @3500 queued 8/8: R3=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=8 R11=0
+2026-12-18 12:23:54 R3 @3500 queued 8/8: R2=8 R4=8 R5=8 R6=8 R8=8 R9=0 R10=8 R11=8
+2026-12-18 12:24:42 R4 @3500 queued 8/8: R2=8 R3=8 R5=8 R6=8 R8=8 R9=8 R10=8 R11=8
+2026-12-18 12:25:29 R5 @3500 queued 8/8: R2=8 R3=8 R4=8 R6=8 R8=8 R9=0 R10=5 R11=8
+2026-12-18 12:26:17 R6 @3500 queued 8/8: R2=8 R3=8 R4=8 R5=14 R8=8 R9=8 R10=8 R11=8
+2026-12-18 12:27:06 R8 @3500 queued 8/8: R2=8 R3=8 R4=8 R5=8 R6=8 R9=8 R10=8 R11=8
+2026-12-18 12:27:51 R9 @3500 queued 8/8: R2=0 R3=0 R4=0 R5=0 R6=8 R8=16 R10=8 R11=8
+2026-12-18 12:28:38 R10 @3500 queued 8/8: R2=0 R3=8 R4=8 R5=0 R6=8 R8=8 R9=8 R11=8
+2026-12-18 12:29:26 R11 @3500 queued 8/8: R2=8 R3=0 R4=8 R5=0 R6=8 R8=0 R9=8 R10=8
+2026-12-18 12:29:26 MATRIX done pass=0 pitch=3500 in 441 s
+2026-12-18 12:29:27 RADIO end gateway rx=16928 rejected=0 queue_full=0 tx=6831 tx_failed=0 outbox_full=0 stray_log R10=6 R11=6 R2=4 R3=8 R4=8 R5=7 R6=8 R8=8 R9=3
+2026-12-18 12:29:27 RESTORE: PARAM LOAD, then mute
+2026-12-18 12:29:30 restored R1 muted=False ping_silent=False
+2026-12-18 12:29:32 restored R2 muted=True ping_silent=True
+2026-12-18 12:29:34 restored R3 muted=True ping_silent=True
+2026-12-18 12:29:35 restored R4 muted=True ping_silent=True
+2026-12-18 12:29:37 restored R5 muted=True ping_silent=True
+2026-12-18 12:29:39 restored R6 muted=True ping_silent=True
+2026-12-18 12:29:41 restored R7 muted=True ping_silent=True
+2026-12-18 12:29:43 restored R8 muted=True ping_silent=True
+2026-12-18 12:29:45 restored R9 muted=True ping_silent=True
+2026-12-18 12:29:46 restored R10 muted=True ping_silent=True
+2026-12-18 12:29:48 restored R11 muted=True ping_silent=True
+2026-12-18 12:29:50 restored R12 muted=True ping_silent=True
+done 12:29:50

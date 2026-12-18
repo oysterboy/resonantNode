@@ -16,7 +16,7 @@ S4="output.hop_trill_pulses=4"
 FLAT="output.hop_trill_pulses=4,output.trill_swell_pulses=0"
 D=$(date +%F)
 run() { $PY -u $RR/scripts/nightreach.py "$PORT" --skip R1,R7 --reference "$1" --pitches "$1" --reasons "$1" \
-          --passes 1 --extra-node $RR/pitchcal_thr.json "${@:2}" < /dev/null; }
+          --passes 1 --extra-node $RR/${THR:-pitchcal_thr.json} "${@:2}" < /dev/null; }
 echo "start $(date +%T)"
 for p in 2750 3000; do
   run $p --extra "$B" --out short_$D-L-$p

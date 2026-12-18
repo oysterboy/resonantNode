@@ -576,3 +576,14 @@ listener traces only, "keep every 1-step pair" as the bar:
 - Duration above a fixed level grows as the caller comes closer: above floor+50 dB at 3000 Hz, 508 / 496 / 464 ms
   (1 / 2 / 3+ steps), over 550 ms for 23 / 9 / 0 %. A max-duration gate therefore rejects neighbours first and far
   nodes never. That fits the day result that B (max 550) beats A (450) at one step.
+
+### Gateway hang 2026-12-17 23:12-23:27: code read (2026-12-18)
+
+No bug in our net code fits. rx is counted when poll() takes a frame from the 32-slot queue and the only drop there is
+queue_full (0, and current, since rx rose by 3), so the frames never reached the gateway's receive callback.
+SeqFilter (commands only, one commander per node), the reply joiner, counters, peer tables and the serial gate are all ruled out.
+Best fit: the gateway's radio state itself (channel or WiFi driver) degraded, the weakest link (R11) first, then most nodes. A
+reset fixed it at once; moving the gateway and rebooting R11 did not. The afternoon "far nodes lose broadcasts" may be
+an early stage of the same thing. Proposed: live channel and heap in NET STATUS; WiFi.persistent(false),
+setAutoReconnect(false) and power save off in NodeNet::begin(); a radio restart command, triggered automatically
+when named commands get no replies; until then roomcap.py pulses RTS after 3 failed asks in a row.

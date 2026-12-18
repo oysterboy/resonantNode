@@ -634,3 +634,19 @@ measured, R1 is on jingle) and R10 overlap.
   history (3cbcfe83 does the same); R2-R12 came back from jingle the same way on 2026-12-15/16. Needs USB (COM3) to read the crash.
 - cal2_2026-12-18-B (R7 left out, R12 in): thresholds within 5 % of the first calibration on R3-R11 (cal2_thr.json).
   R2 rose from 2520 to 5581: in the first run R5 -> R2 had weak calls (p10 2800), now 6202. R12: 4059.
+
+### Before storing: the 3500 Hz thresholds at 3000 Hz and on A (2026-12-18 16:55-17:53, thr3_2026-12-18-*)
+
+Owner ok 2026-12-18 ("Yes" to testing before storing). cal2_thr_onset.json (onset only, release 1500), R7 left out.
+
+| heard 1 / 2 / 3+ steps, per-listener onset | round 1 | round 2 |
+|---|---|---|
+| B at 3000 Hz | 39/6/0 | 38/6/0 |
+| A at 3000 Hz | 38/6/0 | 39/6/0 |
+| A at 3500 Hz | 100/50/2, extra 8 | 100/55/2, extra 12 |
+| B at 3500 Hz (thr2_, R12 left out) | 100/50/12 | 100/50/12 |
+
+- Thresholds calibrated at 3500 Hz are far too strict at 3000: a listener's level depends on the pitch, so one onset per
+  node holds for one pitch, not for the stored range (1850-3150). Not stored.
+- At 3500 A beats B on the far side (2 % vs 12 % at 3+), with 8-12 extra detections (B with thresholds: 0).
+- Next: calibration at 3000 Hz (cal3_2026-12-18-B3000), then A and B with it (thr4_).

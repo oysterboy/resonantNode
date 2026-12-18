@@ -731,3 +731,20 @@ Radio fix 6f4775c7 (channel / heap in NET STATUS, radio state from code, gateway
 by its own OTA at 22:12 (confirmed, channel 1, heap 201980, reset=sw), R2-R12 by otaeach 22:14-22:19 (ota_6f4775c7.log,
 all muted, channel 1, heap_min ~96 KB). R7 rebooted once more about a minute after its update (uptime 54 s at 22:21),
 on the new build.
+
+### Does a calibration repeat? (2026-12-18 23:50, no sound: existing runs compared, scripts/calrepeat.py)
+
+Owner 2026-12-18: repeat the measurements, to see whether the calibration is real or an artefact of time or noise
+(passing cars). Three pairs of runs at the same pitch already existed, hours apart:
+
+- Per pair, the median call level: 3000 Hz 18:00 vs 21:00, 91 % of 90 pairs within 1 dB, 99 % within 2 dB; 3500 Hz
+  13:30 vs 16:30, 100 % within 1 dB; 3500 Hz 16:30 vs 21:20, 80 % within 1 dB, 94 % within 2 dB (largest +3.2 dB,
+  R3 -> R12, not a neighbour pair). Neighbour pairs: 92-100 % within 1 dB, all within 2 dB. The levels repeat.
+- The thresholds jumped twice (R9 at 3000 Hz 2091 vs 3244, R2 at 3500 Hz 2520 vs 5581): both times one pair had a
+  few weak calls in one run (cal3: R12 -> R9 only 15 calls, three at 2951 / 2324 / 501 among 5100s). calthr.py takes
+  the 2nd quietest call of the quietest neighbour pair (p10 of 16), so one disturbed call sets the threshold. Calls of
+  one pair are otherwise within about 1 % of each other.
+- With the pair median instead of p10 (same rule otherwise) the thresholds of the five runs agree within -7..+13 %
+  (R3 at 3500 Hz the widest), R9 3312 / 3256, R2 5748 / 5733 / 5933.
+- Next: calthr with the median and a flag for a pair with under 16 calls or a spread over 2 dB; the three new points
+  (2250 / 2750 / 3250) measured a second time after the seven-point test.

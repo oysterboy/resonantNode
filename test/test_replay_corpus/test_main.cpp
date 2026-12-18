@@ -363,9 +363,9 @@ void test_shipped_hop_train_fits_the_scalar_detector() {
 // The check names what the replay shows: a 30 ms gap is over max gap (the wet_g30
 // fixture is not heard), and a short train is under the minimum duration.
 // The shipped profile's durations against its inspection plan and
-// the 576 ms history (detection/InspectionPlanContract.h; the Node prints RB
+// the history (detection/InspectionPlanContract.h; the Node prints RB
 // plan_check). The history fits (450 + 10 + 0 + 100 = 560 ms; max duration 450,
-// decisions/2026-10-29-max-duration-450-for-chords.md; the history is 576 with it). With the 70 ms minimum
+// decisions/2026-10-29-max-duration-450-for-chords.md; the 784 ms history leaves room up to 674). With the 70 ms minimum
 // (decisions/2026-11-05-short-glide-signal.md) a minimum-duration occurrence is released at 70 + 10 = 80 ms, 20 ms
 // before its 0..+100 ms window ends: the soft check flags it, and the runtime waits for the window (DET-017), so
 // the verdict is not judged on a short window (the glide passed 15 / 15 on the board).
@@ -374,7 +374,7 @@ void test_shipped_plan_fits_the_history_and_the_window() {
     const detection::InspectionPlanCheck c =
         detection::checkInspectionPlan(profile.scalarTransient, profile.inspectionPlan);
     TEST_ASSERT_EQUAL_UINT32(560, c.historyNeededMs);
-    TEST_ASSERT_EQUAL_UINT32(576, c.historySpanMs);
+    TEST_ASSERT_EQUAL_UINT32(784, c.historySpanMs);
     TEST_ASSERT_TRUE(c.hardOk());
     TEST_ASSERT_EQUAL_UINT32(20, c.earlyWindowMs);
     TEST_ASSERT_FALSE(c.softOk());

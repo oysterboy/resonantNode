@@ -22,10 +22,12 @@ dropped at the door, costing neither RAM nor accumulation work. Producers
 which ones are worth keeping, based on what will actually be read back.
 */
 #ifndef FEATURE_HISTORY_BINS
-// 576 ms: the inspection windows of the longest occurrence (max duration 450 + debounce 10 + the 100 ms windows =
-// 560; decisions/2026-10-29-max-duration-450-for-chords.md) and 16 ms; RB plan_check flags a plan that outgrows it.
-// Each ms costs 72 bytes (three streams), taken from the Analyzer's RAW block.
-#define FEATURE_HISTORY_BINS 576
+// 784 ms, chosen 2026-12-18: room for a max duration up to 674 ms (+ debounce 10 + the 100 ms windows). The tryout
+// room stretches a neighbour's call to 600-680 ms above a fixed level at 3000/3500 Hz, and a max-duration gate under
+// that rejects neighbours first (bench/sessions/2026-12-11-room-reach/notes.md, "What separates neighbours").
+// RB plan_check flags a plan that outgrows it. Each ms costs 72 bytes (three streams), taken from the Analyzer's RAW
+// block.
+#define FEATURE_HISTORY_BINS 784
 #endif
 // The bin length in ms and the stream slots, per build: the Node keeps 1 ms x 3 slots; the echo
 // modes size theirs to what their one or two inspectors read (the heap holds their audio rings; at the Node's size the
@@ -43,7 +45,7 @@ public:
     // the inspection look-back: 256 bins x kBinDurationMs covered the old
     // 240 ms maximum (AmpExperimental) plus windowPreMs = 10. Since
     // 2026-10-16 TonalPulseScalar accepts 300 ms (5-step hop trains), 450 since
-    // 2026-10-29 (chords), so 576 is the default (FEATURE_HISTORY_BINS above). Shrinking this silently degrades
+    // 2026-10-29 (chords); FEATURE_HISTORY_BINS above holds the default and its reason. Shrinking this silently degrades
     // long occurrences to HistoryWindowIncomplete. Still a build override
     // (-D FEATURE_HISTORY_BINS=...) for experiments.
     static constexpr size_t kBinsPerStream = FEATURE_HISTORY_BINS;

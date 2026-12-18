@@ -35,9 +35,13 @@ behavior; use its main findings re fireflies; no code, just the applicable conce
    core forms and grows, and the most deviant individuals keep drifting at its edges. Near the threshold the sync is
    partial and flickers.
 5. **Local coupling makes waves.** When each individual sees only its neighbours, order spreads as patches and
-   travelling waves before it becomes global unison, if it gets there at all. The Smoky Mountains species *Photinus
-   carolinus* shows a second layer. It flashes in synchronous bursts of several flashes, then the whole swarm goes
-   dark for several seconds, and the next burst starts together again.
+   travelling waves before it becomes global unison, if it gets there at all.
+
+From the firefly literature, not from *Sync* as far as this note knows (Copeland and Moiseff's studies, and Lynn
+Faust's observations in the Great Smoky Mountains; attribution corrected 2026-12-18, to be revisited if the owner
+finds it in the book): the Smoky Mountains species *Photinus carolinus* shows a second layer. It flashes in
+synchronous bursts of several flashes, then the whole swarm goes dark for several seconds, and the next burst starts
+together again.
 
 ## Why the detection now makes this applicable
 

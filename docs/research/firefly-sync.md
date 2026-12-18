@@ -50,8 +50,8 @@ behavior; use its main findings re fireflies; no code, just the applicable conce
   glide plus scatter (decisions/2026-11-05-short-glide-signal.md) already is that.
 - **Train start time.** The inspected occurrence carries `startMs` and `durationMs`
   (`src/detection/inspection/InspectorTypes.h`). A listener can therefore know when the neighbour's train started,
-  not only when its own verdict arrived. That makes the *malaccae* solution possible. Not checked: whether the
-  verdict Behavior receives passes these fields on.
+  not only when its own verdict arrived. That makes the *malaccae* solution possible. Checked 2026-12-18: the
+  verdict carries it ("Checked in the code" below).
 
 ## The concept: from answering to advancing
 
@@ -287,3 +287,37 @@ What this adds to "What the model says":
    is what makes it a fade.
 7. Open: the line; whether the 30 s mark should hold for a sync chain (the grid's longest is at 29.6 s); the idle
    timing; and, as before, the train's start in the verdict and a unison chord on the bench.
+
+## Checked in the code and the lab data (2026-12-18)
+
+**The verdict carries the heard train's start.** `makeVerdict` (`src/detection/inspection/VerdictProjection.cpp`)
+copies the occurrence's `startMs` into `OccurrenceVerdict::primaryStartMs`, next to `primaryHeardAtMs` (the release)
+and `primaryDurationMs`, and Behavior receives the whole verdict (`ResonantBehavior::handleOccurrenceVerdict`). Today
+Behavior reads the start only as a fallback. What the start is:
+
+- the sample time of the onset crossing: the first audio packet whose level passes the listener's onset
+  (`ScalarTransientDetector::updateOnsetStage`; the occurrence's start from the packet's `timeMs` in
+  `ScalarTransientOccurrence.cpp`);
+- on the same clock as Behavior's `now` (`src/app/TimeBase.h`: sample ms and `nowMs()` are one axis), so
+  `now - primaryStartMs` is the lag the model compensates, with no conversion;
+- for a chord, the first voice's onset, because overlapping trains merge into one occurrence. For sync that is the
+  right beat to join.
+
+Not known: how far the onset crossing falls behind the call's first sound. It depends on the call's rise (the
+grain15 call starts from a taper) and on each listener's own onset value, so it differs per listener and per
+distance. A fixed offset only shifts where the room locks. What matters is how much it varies, and nothing has
+measured that yet: the gap between the sender's emit line and the listener's `onset_at=` (RB level) over many
+calls would.
+
+**A near-unison chord reads as one valid train, with a short call.** Lab E003, phase 2 (step 14, host chord mix and
+one bench cell, the hop train of that time): offsets of 0-30 ms passed 228 / 240 pairs and 98 / 108 trios; every
+pair with 6 dB or more between the voices passed; one occurrence per chord at every offset. With the limit at 450
+ms (decisions/2026-10-29-max-duration-450-for-chords.md), two voices up to 220 ms apart read as one valid train and
+from 230 ms as two. A 165 ms sync call, whose locked spread in the model is 150-225 ms, therefore falls inside what
+the detector accepts as one train. Today's 375 ms call does not: two voices more than 75 ms apart make a sound
+longer than 450 ms, which is dropped, as in the model. Two limits: E003 measured the rise call with the shape check,
+not a trill-only call without it, and in a locked chorus the voices are deaf to each other anyway. The chord matters
+for listeners outside the chorus (a node being woken, a node in another group).
+
+Still open: the room's hearing graph (a line, a grid, or between them), which decides whether the excited clock
+settles; the 2026-12-11 room-reach session has the matrix, but it is not in this repo.

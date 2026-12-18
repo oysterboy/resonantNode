@@ -1,14 +1,15 @@
 # Firefly sync: a Node that advances its clock when it hears a neighbour, instead of answering
 
 ```text
-Status:  idea (2026-12-18)
+Status:  exploring (2026-12-18: desk model run)
 Lab:     bench/sessions/2026-12-11-room-reach (neighbours heard 100 %, three or more steps 2-12 % with the onset
-         per listener); docs/lab/experiments/E003_simultaneous_answers.md (chords); nothing measured for this note
+         per listener); docs/lab/experiments/E003_simultaneous_answers.md (chords); tools/sim/firefly.py (desk model,
+         nothing measured)
 ```
 
 Research only (owner 2026-12-18, reading Strogatz's *Sync*: "given we have more discerning detection now, model a sync
 behavior; use its main findings re fireflies; no code, just the applicable concept"). The code as it stands is
-6f4775c. Nothing here is a step, a roadmap item or a decision. Nothing below has been simulated or measured.
+6f4775c. Nothing here is a step, a roadmap item or a decision. The desk model below is a model; nothing is measured.
 
 ## What the fireflies teach (Strogatz, *Sync*, chapters 1-2)
 
@@ -82,7 +83,8 @@ A firefly reacts within a few percent of its period. A Node reaches its verdict 
 complete, after a train of up to about 450 ms (decisions/2026-10-29-max-duration-450-for-chords.md). If it emitted
 as soon as the threshold is crossed, it would land half a second behind. On a line of neighbour-only hearers that
 settles as a travelling wave, not unison. Compensating from the heard train's start removes the lag, as *malaccae*
-does. Compensating partly sets the wave's speed. Either result is usable musically, and the choice is one value.
+does. Compensating partly was expected to set the wave's speed; the desk model below found incoherence instead, and
+only full compensation syncs today's call.
 
 ### Burst and rest
 
@@ -114,3 +116,107 @@ chorus is locked. Its +1 per own emission still works as a beat counter.
   on the room's hearing graph should show unison against waves first.
 - **Coupling against period spread** decides whether the room locks fully or flickers near the threshold. That is
   an aesthetic choice, like the random against the one-bin scatter in field-activity-response.md.
+
+## Desk model (tools/sim/firefly.py, 2026-12-18)
+
+The owner asked for a desk run before any firmware, and added (2026-12-18): "consider: simplify the detector and / or
+parts of the previous behavior if that helps". The model is its own script, not a variant of fieldramp.py: the
+answer model and the clock share little.
+
+What it takes from the Node: a 375 ms call (the stored grain15 call); deafness for the own call plus 60 ms; heard
+trains that overlap at a listener merge into one occurrence, valid only up to 450 ms
+(`detection.scalar_max_duration_ms`); the verdict 20 ms after the occurrence ends, so the lag from the heard train's
+start is about 400 ms. Hearing by distance in steps: 1 step 98 %, 2 steps 50 % (a guess), 3+ steps 7 %. Twelve nodes
+on a 3 x 4 grid, on a line, or all hearing all. Period 2 s, eps 0.15, concavity b 3, refractory 400 ms after the
+call, period spread +-2 % unless a table says otherwise. Ten minutes per run, three seeds per cell, the median per
+cell. r is Kuramoto's order parameter over the second half (1 = unison; about 0.3 for twelve incoherent nodes);
+round spread is how far apart one beat's calls land, printed only where r >= 0.8.
+
+```text
+python tools/sim/firefly.py --sweep lag                  # the tables below; --layout and --train-ms apply
+python tools/sim/firefly.py --sweep train [--layout line]
+python tools/sim/firefly.py --sweep spread
+python tools/sim/firefly.py --sweep groups
+python tools/sim/firefly.py --sweep burst --burst 6 [--train-ms 165] [--wake]
+```
+
+### Lag compensation: only full compensation syncs today's call
+
+| Layout | Lag comp | r, 375 ms call | Locked (seeds), 375 ms | r, 165 ms call | Locked (seeds, median), 165 ms |
+|---|---|---|---|---|---|
+| all | 0 | 0.33 | 0/3 | 0.96 | 3/3, 16 s |
+| all | 0.5 | 0.38 | 1/3 | 0.91 | 3/3, 5 s |
+| all | 1 | 0.94 | 2/3 | 0.99 | 3/3, 5 s |
+| grid | 0 | 0.21 | 0/3 | 0.53 | 1/3 |
+| grid | 0.5 | 0.21 | 0/3 | 0.79 | 3/3, 10 s |
+| grid | 1 | 0.40 | 2/3 | 0.98 | 3/3, 7 s |
+| line | 0 | 0.29 | 0/3 | 0.45 | 0/3 |
+| line | 0.5 | 0.28 | 0/3 | 0.64 | 2/3 |
+| line | 1 | 0.88 | 3/3 | 0.93 | 3/3, 25 s |
+
+- The lag is a fifth of the period with today's call, and an uncompensated pulse that late never syncs, in any
+  layout: the delayed-excitation trap the note predicted. Back-dating the pulse to the heard train's start
+  (*malaccae*) is required, not optional.
+- No travelling wave appeared: partial compensation gives incoherence (r ~ 0.3), not a ripple; the slope on the line
+  stays at 6-26 ms per step. The "wave as an aesthetic option" in the note is not supported by the model.
+
+### The call length is the lever (the owner's "simplify the detector")
+
+| Call | Max occurrence | r (grid) | Round spread (grid) | Locked (grid) | r (line) | Round spread (line) |
+|---|---|---|---|---|---|---|
+| 375 ms | 450 ms | 0.40 | - | 2/3, 212 s | 0.88 | 485 ms |
+| 375 ms | no limit | 0.93 | 440 ms | 3/3, 44 s | 0.90 | 500 ms |
+| 165 ms | 450 ms | 0.98 | 225 ms | 3/3, 7 s | 0.93 | 270 ms |
+| 80 ms | 450 ms | 0.99 | 150 ms | 3/3, 7 s | 0.92 | 185 ms |
+
+- **The deafness sets the floor.** Two nodes within one call plus the 60 ms tail of each other cannot hear each
+  other, so nothing pulls them closer: the round spread settles at about call + 60 ms (440 for 375, 225 for 165, 150
+  for 80). With today's call the room's unison is a smear of about half a second, not a flash.
+- **The 450 ms limit hurts a long call.** With 375 ms calls, two neighbours more than 75 ms apart merge into an
+  occurrence over 450 ms, which is rejected: the near-locked state loses its correcting pulses (202 rejected per
+  minute on the grid). Lifting the limit takes the grid from 2/3 locked in 212 s to 3/3 in 44 s.
+- **A short call removes both problems at once**: a 165 ms call locks the grid in about 7 s at r 0.98. That was the
+  hop train's length before the trill (fieldramp.py's TRAIN_MS). So the simplification the model points to is a
+  short sync call (or the detector accepting a chord), not a change to the detector's facts.
+
+### Period spread against coupling
+
+On the grid, with identical clocks (spread 0) and eps 0.15-0.3, the field reaches exact unison (r 1.00, spread 0 ms;
+one seed of three at eps 0.3 stays at r 0.84). At +-2 % it needs eps 0.3 (r 0.76); at +-5 % and +-10 % nothing locks
+(r 0.23-0.32) at any eps tried. The ESP32 clocks are near identical, so the spread would be a deliberate value: the
+Winfree-Kuramoto threshold sits between 2 and 5 % for this hearing graph and call.
+
+### Pitch groups
+
+Two groups (node i in group i % 2), coupled only within a group, with the other group's trains still merging into
+occurrences at the detector: on the grid both groups lock in every seed (r 0.79, against 0.40 with one group); all
+hearing all, r falls to 0.42 (the other group's trains collide with every pulse). Halving the density helps the
+grid more than the crosstalk hurts it.
+
+### Burst and rest: not solved
+
+Bursts of 6 beats, then 8 s dark plus a jitter, need the bursts themselves to line up, or someone is always calling
+and the chain never ends (the 30 s settling mark, decisions/2026-10-31-chains-end-replaces-time-to-quiet.md):
+
+- With today's call, the longest chain ran 513-600 s in every layout.
+- With a 165 ms call and no dark jitter: all hearing all, 93 of 93 chains ended (longest 14 s); grid 78 of 79. Any
+  jitter (1-3 s) or the line layout brings back chains of several minutes.
+- "Wake on hearing" (a node in the dark joins a burst it hears after 4 s, *P. carolinus*) makes it worse: nodes wake
+  each other in turn and the field never falls silent.
+
+The reason: a free-running clock excites itself. The level automaton ends every chain because an answer needs a
+stimulus. A sync node keeps calling with or without one. The arc needs a field-wide end, and no per-node count gives
+one unless the bursts are already in step.
+
+### What the model says, in short
+
+1. Lag compensation from the heard train's start is required. Check first whether the verdict that reaches Behavior
+   carries the occurrence's start.
+2. A short sync call (about 165 ms, or shorter) is the simplification that helps most: lock in seconds, a tight
+   unison, no chord rejected. Today's 375 ms call gives a half-second smear and slow, fragile locking.
+3. The clocks should stay within about +-2 % of each other, coupling eps about 0.15-0.3.
+4. The ending is open. The answer machinery (wait, jitter, idle call) can go, but something must still end the
+   chorus for the whole field. Next idea to model: the clock runs only while it is excited (heard a train within the
+   last few periods, the level automaton's decay), so a locked chorus that the burst counter stops cannot restart
+   itself.
+5. Whether a unison chord within ~200 ms reads as one valid verdict on the bench is still unmeasured (polyphony.md).

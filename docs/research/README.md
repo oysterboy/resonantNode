@@ -156,5 +156,6 @@ firefly-sync.md                sync after Strogatz's fireflies: a phase oscillat
                                node that advances its clock on a heard train (concave
                                phase response, absorption, lag compensation, burst and
                                rest) instead of answering; on the neighbour-only hearing
-                               and pitch per verdict (idea, 2026-12-18)
+                               and pitch per verdict; desk model tools/sim/firefly.py
+                               (exploring, 2026-12-18)
 ```

@@ -650,3 +650,20 @@ Owner ok 2026-12-18 ("Yes" to testing before storing). cal2_thr_onset.json (onse
   node holds for one pitch, not for the stored range (1850-3150). Not stored.
 - At 3500 A beats B on the far side (2 % vs 12 % at 3+), with 8-12 extra detections (B with thresholds: 0).
 - Next: calibration at 3000 Hz (cal3_2026-12-18-B3000), then A and B with it (thr4_).
+
+### Calibration at 3000 Hz and the test with it (2026-12-18 17:55-18:33, cal3_/thr4_2026-12-18-*)
+
+cal3_thr.json (B, 2 passes, R7 left out). Onset per listener at 3000 vs 3500 Hz: R2 4389/5581, R3 4165/4553, R4
+3478/4532, R5 3498/5635, R6 3184/4739, R8 2981/4837, R9 2091/5431, R10 3187/4700, R11 3950/4084, R12 2787/4059.
+The ratio runs from 0.39 (R9) to 0.97 (R11): each listener's level changes with the pitch in its own way, so a shared
+factor per pitch does not carry one calibration to another pitch. R9 (60 % of 3+ calls over it) and R12 (17 %) overlap.
+
+| heard 1 / 2 / 3+ steps at 3000 Hz | |
+|---|---|
+| B shared onset (the calibration run, 2 passes) | 88/35/9, extra 3 |
+| B + per-listener onset (3000 calibration) | 85/26/2, extra 0 |
+| A + per-listener onset (3000 calibration) | 75/25/3, extra 0 |
+
+- At 3000 the per-listener onset takes the far side from 9 % to 2 % for 3 points of neighbours; A loses 10 more.
+- Best measured so far: 3500 Hz with per-listener onset (A 100/50-55/2, B 100/50/12). The stored range (1850-3150)
+  would need a calibration per pitch. Nothing stored; waiting for the owner.

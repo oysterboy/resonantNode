@@ -320,4 +320,53 @@ not a trill-only call without it, and in a locked chorus the voices are deaf to 
 for listeners outside the chorus (a node being woken, a node in another group).
 
 Still open: the room's hearing graph (a line, a grid, or between them), which decides whether the excited clock
-settles; the 2026-12-11 room-reach session has the matrix, but it is not in this repo.
+settles. -> modelled below, "On the room's measured hearing".
+
+## On the room's measured hearing (desk model, 2026-12-18)
+
+The room is neither the model's grid nor its line. `bench/sessions/2026-12-11-room-reach/layout.txt`: a strip of
+eight rows front to back, two columns with a middle node between the pairs, neighbours about 1.9 m apart. The
+model now reads a measured matrix (`--matrix <matrices.jsonl>`: heard counts per caller and listener, several
+passes averaged, extra detections capped at heard). Two matrices from the same evening, both preset B with the
+onset per listener, ten nodes (R1 was not on the Node image, R7 was left out):
+
+- `ptest_2026-12-18-B2750` (2750 Hz, between two calibrated pitches);
+- `thr4_2026-12-18-B3000` (3000 Hz, the onset calibrated at 3000).
+
+The B2750 graph: the front (R2, R3, R4, R5, R8) and the back (R9, R10, R12) are joined only through R6, R8 and R11
+(R3->R11, R8->R10, R9->R6, R11->R6 / R8 / R9), and several pairs hear one way only (R2->R5 0 / 8, R5->R2 7 / 8).
+Each node hears two to five others.
+
+`python tools/sim/firefly.py --matrix bench/sessions/2026-12-11-room-reach/<run>/matrices.jsonl ...`; the same
+values as above (period 2 s +- 2 %, eps 0.15).
+
+**Free-running sync works on the room.** With a 165 ms call: r 0.96 (B2750) and 0.90 (B3000), locked after 11 and
+16 s, round spread about 300 ms. With today's 375 ms call: r 0.86 and 0.75, a loose lock. The room syncs better than
+the model's line, because each node hears more than its two neighbours.
+
+**The excited clock ends the chains; full unison is brief.** K 3, dark 15 s, 165 ms call, unison counted within
+400 ms (the room's locked spread is about 300 ms, so the 300 ms window used above is too strict here):
+
+| Matrix | Wake | Ended within 30 s | Longest | Length median | Every node within 400 ms in one round |
+|---|---|---|---|---|---|
+| B2750 | join | 22 of 22 | 22.8 s | 12.6 s | 45 % |
+| B2750 | random | 15 of 17 | 35.0 s | 21.0 s | 53 % |
+| B3000 | join | 23 of 23 | 19.9 s | 13.7 s | 13 % |
+| B3000 | random | 15 of 17 | 40.1 s | 18.7 s | 24 % |
+
+A B2750 chain with the random wake, rounds as nodes / spread: 10 / 10585 ms (scattered), 4 / 725, 7 / 595, 6 / 75,
+10 / 125, 10 / 180, then 5, 1, 1. The arc is there. More often the swell peaks at eight or nine of ten (B3000 join:
+3 / 685, 8 / 690, 9 / 340, 5 / 265, 9 / 85, 10 / 155, 6, 1): the wake travels along the strip, and by the time the
+far end joins, the clocks at the near end run out. The full sweep (K 2-4, dark 5-15 s) repeats the earlier pattern:
+a dark of 5 s relays without end at K 3-4; K 2 ends every chain but almost never reaches unison (0-7 %); K 4 reaches
+unison more often (62-91 %) but lets chains run for minutes.
+
+What follows:
+
+8. On the room as measured, the clock with a 165 ms call syncs (free-running) and the excited clock ends every chain
+   with the join wake (K 3, dark 15 s: longest 20-23 s). The whole room in unison is a moment in about half the
+   chains or fewer; the usual peak is most of the room. The random wake gives the fuller arc and runs past 30 s in
+   2 of 17 chains.
+9. The strip's two bridges (R6 / R8 / R11) decide whether the back joins. Placement, the bridge nodes' onsets, or a
+   wake that lasts until the far end has answered are the levers; none is modelled yet. Which pitch the room plays at
+   changes the graph (B3000 reaches unison less often than B2750).

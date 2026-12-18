@@ -25,6 +25,8 @@ The coupling rule (one heard verdict, start s of the occurrence, lag L = now - s
     python tools/sim/firefly.py --burst 6 --dark-ms 8000        # P. carolinus: bursts of 6 beats, then dark
     python tools/sim/firefly.py --sweep lag                     # one table over lag compensation and layouts
     python tools/sim/firefly.py --excited 3 --rest-ms 15000 --train-ms 165 --trace 3   # the excited clock
+    python tools/sim/firefly.py --matrix bench/sessions/2026-12-11-room-reach/ptest_2026-12-18-B2750/matrices.jsonl \
+        --excited 3 --rest-ms 15000 --train-ms 165 --lock-ms 400                         # on the measured room
 
 Prints: the rounds (emissions closer than 40 % of a period form one), their spread in ms and how many nodes they hold,
 in the run's second half; the time until the field first stays locked (every active node in one round within
@@ -33,6 +35,7 @@ in the run's second half; the time until the field first stays locked (every act
 """
 import argparse
 import bisect
+import json
 import math
 import random
 import statistics
@@ -52,6 +55,24 @@ def hear_prob(d, two_step):
     if d <= 3.0:
         return two_step + (0.07 - two_step) * (d - 2.0)
     return 0.07
+
+
+def load_matrix(path):
+    """A measured hearing matrix: a matrices.jsonl of the room-reach runs (one line per caller: heard counts of n per
+    listener). Returns the node names and p[src][dst] = heard / n, capped at 1 (extra detections count as heard);
+    several passes are averaged."""
+    acc = {}
+    for line in open(path):
+        line = line.strip()
+        if not line:
+            continue
+        m = json.loads(line)
+        src, n = m["caller"], m["n"]
+        for dst, (heard, _amp) in m["row"].items():
+            acc.setdefault((src, dst), []).append(min(1.0, heard / n))
+    names = sorted({a for a, _ in acc} | {b for _, b in acc}, key=lambda x: int(x.lstrip("R")))
+    p = [[statistics.mean(acc[(a, b)]) if (a, b) in acc else 0.0 for b in names] for a in names]
+    return names, p
 
 
 def positions(cfg):
@@ -84,6 +105,12 @@ class Node:
         self.lost_deaf = 0
         self.lost_long = 0
         self.lost_group = 0
+
+    def loudness(self, src, nodes):
+        """Sort key for the verdict's source: the nearest node, or with a measured matrix the most often heard."""
+        if self.cfg.layout == "matrix":
+            return -self.cfg.p_matrix[src][self.idx]
+        return dist(self.pos, nodes[src].pos)
 
     def charge(self, phi):
         b = self.cfg.b
@@ -186,7 +213,7 @@ class Node:
                 # P. carolinus: a node in the dark joins a burst it hears, once the minimum dark is over
                 if not (cfg.wake and now >= self.rest_from + cfg.wake_after_ms):
                     continue
-                src = min((t[2] for t in audible), key=lambda s: dist(self.pos, nodes[s].pos))
+                src = min((t[2] for t in audible), key=lambda s: self.loudness(s, nodes))
                 if nodes[src].group != self.group:
                     continue
                 self.rest_until = now
@@ -194,7 +221,7 @@ class Node:
                 self.beats = 1
                 continue
             # the verdict's pitch: the nearest (loudest) source in the occurrence
-            src = min((t[2] for t in audible), key=lambda s: dist(self.pos, nodes[s].pos))
+            src = min((t[2] for t in audible), key=lambda s: self.loudness(s, nodes))
             if nodes[src].group != self.group:
                 self.lost_group += 1
                 continue
@@ -241,8 +268,11 @@ class Field:
         self.nodes = nodes
         self.cfg = cfg
         self.rng = rng
-        self.p = [[hear_prob(dist(a.pos, b.pos), cfg.two_step) if cfg.layout != "all" else 0.98
-                   for b in nodes] for a in nodes]
+        if cfg.layout == "matrix":
+            self.p = cfg.p_matrix
+        else:
+            self.p = [[hear_prob(dist(a.pos, b.pos), cfg.two_step) if cfg.layout != "all" else 0.98
+                       for b in nodes] for a in nodes]
 
     def emit(self, now, src):
         for n in self.nodes:
@@ -496,7 +526,7 @@ def sweep(cfg):
         print("| layout | K periods | dark s | wake | chains of 2+ per hour | longest s | ended in 30 s | "
               "length median s | nodes median | reach unison % | locked rounds at the end |")
         print("|---|---|---|---|---|---|---|---|---|---|---|")
-        for layout in ("all", "grid", "line"):
+        for layout in (("matrix",) if cfg.matrix else ("all", "grid", "line")):
             for k in (2, 3, 4):
                 for rest in (5000, 10000, 15000):
                     ms = []
@@ -528,7 +558,9 @@ def sweep(cfg):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--nodes", type=int, default=12)
-    ap.add_argument("--layout", choices=["all", "grid", "line"], default="grid",
+    ap.add_argument("--matrix", help="a measured matrices.jsonl (room-reach runs): its nodes and hearing replace "
+                    "--nodes and --layout")
+    ap.add_argument("--layout", choices=["all", "grid", "line", "matrix"], default="grid",
                     help="all: everyone hears everyone (98 %%); grid / line: hearing by distance in steps")
     ap.add_argument("--cols", type=int, default=4, help="grid columns")
     ap.add_argument("--two-step", type=float, default=0.5, help="hearing at two steps (not measured)")
@@ -561,6 +593,11 @@ def main():
     ap.add_argument("--trace", type=int, default=0, help="excited: print the first N chains round by round")
     ap.add_argument("--sweep", choices=["lag", "spread", "train", "burst", "groups", "excited"])
     cfg = ap.parse_args()
+    cfg.p_matrix = None
+    if cfg.matrix:
+        names, cfg.p_matrix = load_matrix(cfg.matrix)
+        cfg.nodes, cfg.layout = len(names), "matrix"
+        print("matrix %s: %s" % (cfg.matrix, " ".join(names)))
     if cfg.sweep:
         sweep(cfg)
         return

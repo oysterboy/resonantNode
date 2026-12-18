@@ -22,11 +22,11 @@ dropped at the door, costing neither RAM nor accumulation work. Producers
 which ones are worth keeping, based on what will actually be read back.
 */
 #ifndef FEATURE_HISTORY_BINS
-// 784 ms, chosen 2026-12-18: room for a max duration up to 674 ms (+ debounce 10 + the 100 ms windows). The tryout
-// room stretches a neighbour's call to 600-680 ms above a fixed level at 3000/3500 Hz, and a max-duration gate under
-// that rejects neighbours first (bench/sessions/2026-12-11-room-reach/notes.md, "What separates neighbours").
-// RB plan_check flags a plan that outgrows it. Each ms costs 72 bytes (three streams), taken from the Analyzer's RAW
-// block.
+// 784 ms, chosen 2026-12-18: room for a max duration up to 674 ms (+ debounce 10 + the 100 ms windows; 664 with
+// the tryout presets' 20 ms debounce). The tryout room stretches a neighbour's call to 600-680 ms above a fixed level
+// at 3000/3500 Hz, and a max-duration gate under that rejects neighbours first
+// (bench/sessions/2026-12-11-room-reach/notes.md, "What separates neighbours"). RB plan_check flags a plan that
+// outgrows it. Each ms costs 72 bytes (three streams), taken from the Analyzer's RAW block.
 #define FEATURE_HISTORY_BINS 784
 #endif
 // The bin length in ms and the stream slots, per build: the Node keeps 1 ms x 3 slots; the echo

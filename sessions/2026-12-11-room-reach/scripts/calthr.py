@@ -1,10 +1,14 @@
 """Per-listener onset threshold from a calibration matrix (nightreach.py --reasons P --reasons-m 20): every listener
 logs 'RB level peak=' once a second while a caller plays. Per pair the call peaks are the per-second peaks above
-noise (> 300), the loudest 16 (one per call). Per listener: the quietest neighbour call (10th percentile of each 1-step pair, then the minimum) against
+noise (> 300), the loudest 16 (one per call). Per listener: the quietest neighbour pair (the median call of each 1-step pair, then the minimum) against
 the loudest call from 3+ steps (90th percentile). Writes {node: {detection.scalar_onset_threshold, ..._release_threshold}}
 with the threshold midway between the two, at most margin x the quietest neighbour, release at the same ratio as before (1500/2000).
+A pair's median, not its 10th percentile: calls of one pair repeat within about 1 %, but a run can catch a few cut or
+split calls (cal3, R12 -> R9: 2951 / 2324 / 501 among 5100s), and the 10th percentile let one of them set the
+threshold (notes.md, "Does a calibration repeat?"). A pair with fewer than 16 calls or its 10th percentile over 2 dB
+under its median is flagged: measure it again rather than trust it.
 Usage: calthr.py CAL_DIR OUT.json [margin=0.7]"""
-import json, re, sys, statistics as st
+import json, math, re, sys, statistics as st
 from collections import defaultdict
 sys.path.insert(0, __file__.replace("\\", "/").rsplit("/", 1)[0])
 from nightreport import steps
@@ -24,9 +28,12 @@ for k in pk:
 q = lambda v, f: sorted(v)[min(len(v) - 1, int(len(v) * f))]
 listeners = sorted({b for _, b in pk}, key=lambda x: int(x[1:]))
 res = {}
-print("listener  quietest neighbour (p10)  loudest 2-step (p90)  loudest 3+ (p90)  -> threshold  3+ calls over it")
+for (c, b), v in sorted(pk.items()):
+    if steps(c, b) == 1 and (len(v) < CALLS or 20 * math.log10(q(v, 0.5) / max(q(v, 0.1), 1)) > 2):
+        print(f"  FLAG {c}->{b}: {len(v)} calls, median {q(v, 0.5)}, p10 {q(v, 0.1)}, quietest {min(v)}")
+print("listener  quietest neighbour (median)  loudest 2-step (p90)  loudest 3+ (p90)  -> threshold  3+ calls over it")
 for b in listeners:
-    near = [q(v, 0.1) for (c, x), v in pk.items() if x == b and steps(c, b) == 1]
+    near = [q(v, 0.5) for (c, x), v in pk.items() if x == b and steps(c, b) == 1]
     two = [q(v, 0.9) for (c, x), v in pk.items() if x == b and steps(c, b) == 2]
     far_all = [p for (c, x), v in pk.items() if x == b and steps(c, b) >= 3 for p in v]
     far = [q(v, 0.9) for (c, x), v in pk.items() if x == b and steps(c, b) >= 3]

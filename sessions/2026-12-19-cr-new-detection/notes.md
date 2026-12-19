@@ -101,3 +101,7 @@ the back half). The 2750 nodes heard the busy 2500 group, so the 8 s block after
 5-57 %. Mixed 6/6 split set live by output.hop_rotation (`mixed_split_2026-12-19.log`, 22:10): 2500 R1 R2 R3 R6 R9
 R11, 2750 R4 R5 R7 R8 R10 R12, every node with a same-pitch neighbour. Logs `two_mixed`, `two_mixed_b`. Captured
 from R6 as preset tryout-g-rc6 (main).
+Three groups from tryout-g-rc6 (owner, 22:14, `three_split_2026-12-19.log`): band_range_high_hz 3000, split 4/4/4 by
+output.hop_rotation (2500 R2 R3 R6 R10, 2750 R5 R8 R9 R12, 3000 R1 R4 R7 R11). Red-green-blue is not possible live:
+the hue blends the short way round, so 0 -> 240 passes magenta. Owner looked at b (240 -> 120) and c (0 -> 120) and
+chose a, red / magenta / blue. Captured from R6 as tryout-f-rc6 (main). Logs `three_mixed`, `three_mixed_b`.

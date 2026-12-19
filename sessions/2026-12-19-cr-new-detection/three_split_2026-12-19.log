@@ -1,0 +1,603 @@
+22:13:29 three groups from tryout-g-rc6: band_range_high_hz 3000, hue 0->240, rotation {'R2': 0, 'R3': 0, 'R6': 0, 'R10': 0, 'R5': 1, 'R8': 1, 'R9': 1, 'R12': 1, 'R1': 2, 'R4': 2, 'R7': 2, 'R11': 2}
+22:13:29 > NET R1 PARAM SET output.silent 1
+22:13:29 < NET reply from=R1 seq=59746 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:29 > NET R1 PARAM SET behavior.band_range_high_hz 3000
+22:13:30 < NET reply from=R1 seq=59747 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:30 > NET R1 PARAM SET light.hue_low 0
+22:13:30 < NET reply from=R1 seq=59748 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:30 > NET R1 PARAM SET light.hue_high 240
+22:13:30 < NET reply from=R1 seq=59749 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:30 > NET R1 PARAM SET output.hop_rotation 2
+22:13:30 < NET reply from=R1 seq=59750 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=2 status=ok
+22:13:31 > NET R1 PARAM GET output.silent
+22:13:31 < NET reply from=R1 seq=59751 part=0 PARAM GET path=output.silent module=output value=1
+22:13:31 > NET R1 PARAM GET behavior.band_range_high_hz
+22:13:31 < NET reply from=R1 seq=59752 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:31 > NET R1 PARAM GET light.hue_low
+22:13:31 < NET reply from=R1 seq=59753 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:31 > NET R1 PARAM GET light.hue_high
+22:13:31 < NET reply from=R1 seq=59754 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:31 > NET R1 PARAM GET output.hop_rotation
+22:13:32 < NET reply from=R1 seq=59755 part=0 PARAM GET path=output.hop_rotation module=output value=2
+22:13:32 R1 round 1: 0 of 5 not confirmed 
+22:13:32 > NET R2 PARAM SET output.silent 1
+22:13:32 < NET reply from=R2 seq=59756 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:32 > NET R2 PARAM SET behavior.band_range_high_hz 3000
+22:13:32 < NET reply from=R2 seq=59757 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:32 > NET R2 PARAM SET light.hue_low 0
+22:13:32 < NET reply from=R2 seq=59758 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:32 > NET R2 PARAM SET light.hue_high 240
+22:13:33 < NET reply from=R2 seq=59759 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:33 > NET R2 PARAM SET output.hop_rotation 0
+22:13:33 < NET reply from=R2 seq=59760 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=0 status=ok
+22:13:33 > NET R2 PARAM GET output.silent
+22:13:33 < NET reply from=R2 seq=59761 part=0 PARAM GET path=output.silent module=output value=1
+22:13:33 > NET R2 PARAM GET behavior.band_range_high_hz
+22:13:33 < NET reply from=R2 seq=59762 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:33 > NET R2 PARAM GET light.hue_low
+22:13:34 < NET reply from=R2 seq=59763 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:34 > NET R2 PARAM GET light.hue_high
+22:13:34 < NET reply from=R2 seq=59764 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:34 > NET R2 PARAM GET output.hop_rotation
+22:13:34 < NET reply from=R2 seq=59765 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:13:34 R2 round 1: 0 of 5 not confirmed 
+22:13:34 > NET R3 PARAM SET output.silent 1
+22:13:34 < NET reply from=R3 seq=59766 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:34 > NET R3 PARAM SET behavior.band_range_high_hz 3000
+22:13:35 < NET reply from=R3 seq=59767 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:35 > NET R3 PARAM SET light.hue_low 0
+22:13:35 < NET reply from=R3 seq=59768 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:35 > NET R3 PARAM SET light.hue_high 240
+22:13:35 < NET reply from=R3 seq=59769 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:35 > NET R3 PARAM SET output.hop_rotation 0
+22:13:35 < NET reply from=R3 seq=59770 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=0 status=ok
+22:13:35 > NET R3 PARAM GET output.silent
+22:13:36 < NET reply from=R3 seq=59771 part=0 PARAM GET path=output.silent module=output value=1
+22:13:36 > NET R3 PARAM GET behavior.band_range_high_hz
+22:13:36 < NET reply from=R3 seq=59772 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:36 > NET R3 PARAM GET light.hue_low
+22:13:36 < NET reply from=R3 seq=59773 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:36 > NET R3 PARAM GET light.hue_high
+22:13:36 < NET reply from=R3 seq=59774 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:36 > NET R3 PARAM GET output.hop_rotation
+22:13:37 < NET reply from=R3 seq=59775 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:13:37 R3 round 1: 0 of 5 not confirmed 
+22:13:37 > NET R4 PARAM SET output.silent 1
+22:13:37 < NET reply from=R4 seq=59776 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:37 > NET R4 PARAM SET behavior.band_range_high_hz 3000
+22:13:37 < NET reply from=R4 seq=59777 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:37 > NET R4 PARAM SET light.hue_low 0
+22:13:37 < NET reply from=R4 seq=59778 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:37 > NET R4 PARAM SET light.hue_high 240
+22:13:38 < NET reply from=R4 seq=59779 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:38 > NET R4 PARAM SET output.hop_rotation 2
+22:13:38 < NET reply from=R4 seq=59780 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=2 status=ok
+22:13:38 > NET R4 PARAM GET output.silent
+22:13:38 < NET reply from=R4 seq=59781 part=0 PARAM GET path=output.silent module=output value=1
+22:13:38 > NET R4 PARAM GET behavior.band_range_high_hz
+22:13:38 < NET reply from=R4 seq=59782 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:38 > NET R4 PARAM GET light.hue_low
+22:13:39 < NET reply from=R4 seq=59783 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:39 > NET R4 PARAM GET light.hue_high
+22:13:39 < NET reply from=R4 seq=59784 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:39 > NET R4 PARAM GET output.hop_rotation
+22:13:39 < NET reply from=R4 seq=59785 part=0 PARAM GET path=output.hop_rotation module=output value=2
+22:13:39 R4 round 1: 0 of 5 not confirmed 
+22:13:39 > NET R5 PARAM SET output.silent 1
+22:13:39 < NET reply from=R5 seq=59786 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:39 > NET R5 PARAM SET behavior.band_range_high_hz 3000
+22:13:40 < NET reply from=R5 seq=59787 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:40 > NET R5 PARAM SET light.hue_low 0
+22:13:40 < NET reply from=R5 seq=59788 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:40 > NET R5 PARAM SET light.hue_high 240
+22:13:40 < NET reply from=R5 seq=59789 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:40 > NET R5 PARAM SET output.hop_rotation 1
+22:13:40 < NET reply from=R5 seq=59790 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=1 status=ok
+22:13:40 > NET R5 PARAM GET output.silent
+22:13:41 < NET reply from=R5 seq=59791 part=0 PARAM GET path=output.silent module=output value=1
+22:13:41 > NET R5 PARAM GET behavior.band_range_high_hz
+22:13:41 < NET reply from=R5 seq=59792 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:41 > NET R5 PARAM GET light.hue_low
+22:13:41 < NET reply from=R5 seq=59793 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:41 > NET R5 PARAM GET light.hue_high
+22:13:41 < NET reply from=R5 seq=59794 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:41 > NET R5 PARAM GET output.hop_rotation
+22:13:42 < NET reply from=R5 seq=59795 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:13:42 R5 round 1: 0 of 5 not confirmed 
+22:13:42 > NET R6 PARAM SET output.silent 1
+22:13:42 < NET reply from=R6 seq=59796 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:42 > NET R6 PARAM SET behavior.band_range_high_hz 3000
+22:13:42 < NET reply from=R6 seq=59797 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:42 > NET R6 PARAM SET light.hue_low 0
+22:13:42 < NET reply from=R6 seq=59798 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:42 > NET R6 PARAM SET light.hue_high 240
+22:13:43 < NET reply from=R6 seq=59799 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:43 > NET R6 PARAM SET output.hop_rotation 0
+22:13:43 < NET reply from=R6 seq=59800 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=0 status=ok
+22:13:43 > NET R6 PARAM GET output.silent
+22:13:43 < NET reply from=R6 seq=59801 part=0 PARAM GET path=output.silent module=output value=1
+22:13:43 > NET R6 PARAM GET behavior.band_range_high_hz
+22:13:43 < NET reply from=R6 seq=59802 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:43 > NET R6 PARAM GET light.hue_low
+22:13:44 < NET reply from=R6 seq=59803 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:44 > NET R6 PARAM GET light.hue_high
+22:13:44 < NET reply from=R6 seq=59804 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:44 > NET R6 PARAM GET output.hop_rotation
+22:13:44 < NET reply from=R6 seq=59805 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:13:44 R6 round 1: 0 of 5 not confirmed 
+22:13:44 > NET R7 PARAM SET output.silent 1
+22:13:44 < NET reply from=R7 seq=59806 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:44 > NET R7 PARAM SET behavior.band_range_high_hz 3000
+22:13:45 < NET reply from=R7 seq=59807 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:45 > NET R7 PARAM SET light.hue_low 0
+22:13:45 < NET reply from=R7 seq=59808 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:45 > NET R7 PARAM SET light.hue_high 240
+22:13:45 < NET reply from=R7 seq=59809 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:45 > NET R7 PARAM SET output.hop_rotation 2
+22:13:45 < NET reply from=R7 seq=59810 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=2 status=ok
+22:13:45 > NET R7 PARAM GET output.silent
+22:13:46 < NET reply from=R7 seq=59811 part=0 PARAM GET path=output.silent module=output value=1
+22:13:46 > NET R7 PARAM GET behavior.band_range_high_hz
+22:13:46 < NET reply from=R7 seq=59812 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:46 > NET R7 PARAM GET light.hue_low
+22:13:46 < NET reply from=R7 seq=59813 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:46 > NET R7 PARAM GET light.hue_high
+22:13:46 < NET reply from=R7 seq=59814 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:46 > NET R7 PARAM GET output.hop_rotation
+22:13:47 < NET reply from=R7 seq=59815 part=0 PARAM GET path=output.hop_rotation module=output value=2
+22:13:47 R7 round 1: 0 of 5 not confirmed 
+22:13:47 > NET R8 PARAM SET output.silent 1
+22:13:47 < NET reply from=R8 seq=59816 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:47 > NET R8 PARAM SET behavior.band_range_high_hz 3000
+22:13:47 < NET reply from=R8 seq=59817 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:47 > NET R8 PARAM SET light.hue_low 0
+22:13:47 < NET reply from=R8 seq=59818 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:47 > NET R8 PARAM SET light.hue_high 240
+22:13:48 < NET reply from=R8 seq=59819 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:48 > NET R8 PARAM SET output.hop_rotation 1
+22:13:48 < NET reply from=R8 seq=59820 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=1 status=ok
+22:13:48 > NET R8 PARAM GET output.silent
+22:13:48 < NET reply from=R8 seq=59821 part=0 PARAM GET path=output.silent module=output value=1
+22:13:48 > NET R8 PARAM GET behavior.band_range_high_hz
+22:13:48 < NET reply from=R8 seq=59822 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:48 > NET R8 PARAM GET light.hue_low
+22:13:49 < NET reply from=R8 seq=59823 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:49 > NET R8 PARAM GET light.hue_high
+22:13:49 < NET reply from=R8 seq=59824 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:49 > NET R8 PARAM GET output.hop_rotation
+22:13:49 < NET reply from=R8 seq=59825 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:13:49 R8 round 1: 0 of 5 not confirmed 
+22:13:49 > NET R9 PARAM SET output.silent 1
+22:13:49 < NET reply from=R9 seq=59826 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:49 > NET R9 PARAM SET behavior.band_range_high_hz 3000
+22:13:50 < NET reply from=R9 seq=59827 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:50 > NET R9 PARAM SET light.hue_low 0
+22:13:50 < NET reply from=R9 seq=59828 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:50 > NET R9 PARAM SET light.hue_high 240
+22:13:50 < NET reply from=R9 seq=59829 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:50 > NET R9 PARAM SET output.hop_rotation 1
+22:13:50 < NET reply from=R9 seq=59830 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=1 status=ok
+22:13:50 > NET R9 PARAM GET output.silent
+22:13:51 < NET reply from=R9 seq=59831 part=0 PARAM GET path=output.silent module=output value=1
+22:13:51 > NET R9 PARAM GET behavior.band_range_high_hz
+22:13:51 < NET reply from=R9 seq=59832 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:51 > NET R9 PARAM GET light.hue_low
+22:13:51 < NET reply from=R9 seq=59833 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:51 > NET R9 PARAM GET light.hue_high
+22:13:51 < NET reply from=R9 seq=59834 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:51 > NET R9 PARAM GET output.hop_rotation
+22:13:52 < NET reply from=R9 seq=59835 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:13:52 R9 round 1: 0 of 5 not confirmed 
+22:13:52 > NET R10 PARAM SET output.silent 1
+22:13:52 < NET reply from=R10 seq=59836 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:52 > NET R10 PARAM SET behavior.band_range_high_hz 3000
+22:13:52 < NET reply from=R10 seq=59837 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:52 > NET R10 PARAM SET light.hue_low 0
+22:13:52 < NET reply from=R10 seq=59838 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:52 > NET R10 PARAM SET light.hue_high 240
+22:13:53 < NET reply from=R10 seq=59839 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:53 > NET R10 PARAM SET output.hop_rotation 0
+22:13:53 < NET reply from=R10 seq=59840 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=0 status=ok
+22:13:53 > NET R10 PARAM GET output.silent
+22:13:53 < NET reply from=R10 seq=59841 part=0 PARAM GET path=output.silent module=output value=1
+22:13:53 > NET R10 PARAM GET behavior.band_range_high_hz
+22:13:53 < NET reply from=R10 seq=59842 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:53 > NET R10 PARAM GET light.hue_low
+22:13:54 < NET reply from=R10 seq=59843 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:54 > NET R10 PARAM GET light.hue_high
+22:13:54 < NET reply from=R10 seq=59844 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:54 > NET R10 PARAM GET output.hop_rotation
+22:13:54 < NET reply from=R10 seq=59845 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:13:54 R10 round 1: 0 of 5 not confirmed 
+22:13:54 > NET R11 PARAM SET output.silent 1
+22:13:54 < NET reply from=R11 seq=59846 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:54 > NET R11 PARAM SET behavior.band_range_high_hz 3000
+22:13:55 < NET reply from=R11 seq=59847 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:13:55 > NET R11 PARAM SET light.hue_low 0
+22:13:55 < NET reply from=R11 seq=59848 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:13:55 > NET R11 PARAM SET light.hue_high 240
+22:13:55 < NET reply from=R11 seq=59849 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:13:55 > NET R11 PARAM SET output.hop_rotation 2
+22:13:55 < NET reply from=R11 seq=59850 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=2 status=ok
+22:13:55 > NET R11 PARAM GET output.silent
+22:13:56 < NET reply from=R11 seq=59851 part=0 PARAM GET path=output.silent module=output value=1
+22:13:56 > NET R11 PARAM GET behavior.band_range_high_hz
+22:13:56 < NET reply from=R11 seq=59852 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:13:56 > NET R11 PARAM GET light.hue_low
+22:13:56 < NET reply from=R11 seq=59853 part=0 PARAM GET path=light.hue_low module=light value=0
+22:13:56 > NET R11 PARAM GET light.hue_high
+22:13:56 < NET reply from=R11 seq=59854 part=0 PARAM GET path=light.hue_high module=light value=240
+22:13:56 > NET R11 PARAM GET output.hop_rotation
+22:13:57 < NET reply from=R11 seq=59855 part=0 PARAM GET path=output.hop_rotation module=output value=2
+22:13:57 R11 round 1: 0 of 5 not confirmed 
+22:13:57 > NET R12 PARAM SET output.silent 1
+22:13:57 < NET reply from=R12 seq=59856 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:13:57 > NET R12 PARAM SET behavior.band_range_high_hz 3000
+22:14:00 > NET R12 PARAM SET behavior.band_range_high_hz 3000
+22:14:00 < NET reply from=R12 seq=59858 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=3000 status=ok
+22:14:00 > NET R12 PARAM SET light.hue_low 0
+22:14:00 < NET reply from=R12 seq=59859 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:14:01 > NET R12 PARAM SET light.hue_high 240
+22:14:01 < NET reply from=R12 seq=59860 part=0 PARAM SET path=light.hue_high module=light old=180 new=240 status=ok
+22:14:01 > NET R12 PARAM SET output.hop_rotation 1
+22:14:01 < NET reply from=R12 seq=59861 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=1 status=ok
+22:14:01 > NET R12 PARAM GET output.silent
+22:14:01 < NET reply from=R12 seq=59862 part=0 PARAM GET path=output.silent module=output value=1
+22:14:01 > NET R12 PARAM GET behavior.band_range_high_hz
+22:14:01 < NET reply from=R12 seq=59863 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=3000
+22:14:02 > NET R12 PARAM GET light.hue_low
+22:14:02 < NET reply from=R12 seq=59864 part=0 PARAM GET path=light.hue_low module=light value=0
+22:14:02 > NET R12 PARAM GET light.hue_high
+22:14:02 < NET reply from=R12 seq=59865 part=0 PARAM GET path=light.hue_high module=light value=240
+22:14:02 > NET R12 PARAM GET output.hop_rotation
+22:14:02 < NET reply from=R12 seq=59866 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:14:02 R12 round 1: 0 of 5 not confirmed 
+22:14:07 > NET R1 PARAM SET output.silent 0
+22:14:07 < NET reply from=R1 seq=59867 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:09 > NET R2 PARAM SET output.silent 0
+22:14:09 < NET reply from=R2 seq=59868 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:10 > NET R3 PARAM SET output.silent 0
+22:14:10 < NET reply from=R3 seq=59869 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:11 > NET R4 PARAM SET output.silent 0
+22:14:11 < NET reply from=R4 seq=59870 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:12 > NET R5 PARAM SET output.silent 0
+22:14:13 < NET reply from=R5 seq=59871 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:14 > NET R6 PARAM SET output.silent 0
+22:14:14 < NET reply from=R6 seq=59872 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:15 > NET R7 PARAM SET output.silent 0
+22:14:15 < NET reply from=R7 seq=59873 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:16 > NET R8 PARAM SET output.silent 0
+22:14:16 < NET reply from=R8 seq=59874 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:17 > NET R9 PARAM SET output.silent 0
+22:14:18 < NET reply from=R9 seq=59875 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:19 > NET R10 PARAM SET output.silent 0
+22:14:19 < NET reply from=R10 seq=59876 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:20 > NET R11 PARAM SET output.silent 0
+22:14:20 < NET reply from=R11 seq=59877 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:21 > NET R12 PARAM SET output.silent 0
+22:14:21 < NET reply from=R12 seq=59878 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:14:34 > NET R1 PARAM SET light.hue_low 240
+22:14:34 < NET reply from=R1 seq=59879 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:34 > NET R1 PARAM SET light.hue_high 120
+22:14:34 < NET reply from=R1 seq=59880 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:34 > NET R1 PARAM GET light.hue_low
+22:14:34 < NET reply from=R1 seq=59881 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:34 > NET R1 PARAM GET light.hue_high
+22:14:35 < NET reply from=R1 seq=59882 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:35 R1 round 1: 0 of 2 not confirmed 
+22:14:35 > NET R2 PARAM SET light.hue_low 240
+22:14:35 < NET reply from=R2 seq=59883 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:35 > NET R2 PARAM SET light.hue_high 120
+22:14:35 < NET reply from=R2 seq=59884 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:35 > NET R2 PARAM GET light.hue_low
+22:14:35 < NET reply from=R2 seq=59885 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:35 > NET R2 PARAM GET light.hue_high
+22:14:36 < NET reply from=R2 seq=59886 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:36 R2 round 1: 0 of 2 not confirmed 
+22:14:36 > NET R3 PARAM SET light.hue_low 240
+22:14:36 < NET reply from=R3 seq=59887 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:36 > NET R3 PARAM SET light.hue_high 120
+22:14:36 < NET reply from=R3 seq=59888 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:36 > NET R3 PARAM GET light.hue_low
+22:14:36 < NET reply from=R3 seq=59889 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:36 > NET R3 PARAM GET light.hue_high
+22:14:37 < NET reply from=R3 seq=59890 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:37 R3 round 1: 0 of 2 not confirmed 
+22:14:37 > NET R4 PARAM SET light.hue_low 240
+22:14:37 < NET reply from=R4 seq=59891 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:37 > NET R4 PARAM SET light.hue_high 120
+22:14:37 < NET reply from=R4 seq=59892 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:37 > NET R4 PARAM GET light.hue_low
+22:14:37 < NET reply from=R4 seq=59893 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:37 > NET R4 PARAM GET light.hue_high
+22:14:38 < NET reply from=R4 seq=59894 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:38 R4 round 1: 0 of 2 not confirmed 
+22:14:38 > NET R5 PARAM SET light.hue_low 240
+22:14:38 < NET reply from=R5 seq=59895 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:38 > NET R5 PARAM SET light.hue_high 120
+22:14:38 < NET reply from=R5 seq=59896 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:38 > NET R5 PARAM GET light.hue_low
+22:14:38 < NET reply from=R5 seq=59897 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:38 > NET R5 PARAM GET light.hue_high
+22:14:39 < NET reply from=R5 seq=59898 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:39 R5 round 1: 0 of 2 not confirmed 
+22:14:39 > NET R6 PARAM SET light.hue_low 240
+22:14:39 < NET reply from=R6 seq=59899 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:39 > NET R6 PARAM SET light.hue_high 120
+22:14:39 < NET reply from=R6 seq=59900 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:39 > NET R6 PARAM GET light.hue_low
+22:14:39 < NET reply from=R6 seq=59901 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:39 > NET R6 PARAM GET light.hue_high
+22:14:39 < NET reply from=R6 seq=59902 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:39 R6 round 1: 0 of 2 not confirmed 
+22:14:40 > NET R7 PARAM SET light.hue_low 240
+22:14:40 < NET reply from=R7 seq=59903 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:40 > NET R7 PARAM SET light.hue_high 120
+22:14:40 < NET reply from=R7 seq=59904 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:40 > NET R7 PARAM GET light.hue_low
+22:14:40 < NET reply from=R7 seq=59905 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:40 > NET R7 PARAM GET light.hue_high
+22:14:40 < NET reply from=R7 seq=59906 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:40 R7 round 1: 0 of 2 not confirmed 
+22:14:41 > NET R8 PARAM SET light.hue_low 240
+22:14:41 < NET reply from=R8 seq=59907 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:41 > NET R8 PARAM SET light.hue_high 120
+22:14:41 < NET reply from=R8 seq=59908 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:41 > NET R8 PARAM GET light.hue_low
+22:14:41 < NET reply from=R8 seq=59909 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:41 > NET R8 PARAM GET light.hue_high
+22:14:41 < NET reply from=R8 seq=59910 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:41 R8 round 1: 0 of 2 not confirmed 
+22:14:42 > NET R9 PARAM SET light.hue_low 240
+22:14:42 < NET reply from=R9 seq=59911 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:42 > NET R9 PARAM SET light.hue_high 120
+22:14:42 < NET reply from=R9 seq=59912 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:42 > NET R9 PARAM GET light.hue_low
+22:14:42 < NET reply from=R9 seq=59913 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:42 > NET R9 PARAM GET light.hue_high
+22:14:42 < NET reply from=R9 seq=59914 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:42 R9 round 1: 0 of 2 not confirmed 
+22:14:43 > NET R10 PARAM SET light.hue_low 240
+22:14:43 < NET reply from=R10 seq=59915 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:43 > NET R10 PARAM SET light.hue_high 120
+22:14:43 < NET reply from=R10 seq=59916 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:43 > NET R10 PARAM GET light.hue_low
+22:14:43 < NET reply from=R10 seq=59917 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:43 > NET R10 PARAM GET light.hue_high
+22:14:43 < NET reply from=R10 seq=59918 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:43 R10 round 1: 0 of 2 not confirmed 
+22:14:44 > NET R11 PARAM SET light.hue_low 240
+22:14:44 < NET reply from=R11 seq=59919 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:44 > NET R11 PARAM SET light.hue_high 120
+22:14:44 < NET reply from=R11 seq=59920 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:44 > NET R11 PARAM GET light.hue_low
+22:14:44 < NET reply from=R11 seq=59921 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:44 > NET R11 PARAM GET light.hue_high
+22:14:44 < NET reply from=R11 seq=59922 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:44 R11 round 1: 0 of 2 not confirmed 
+22:14:45 > NET R12 PARAM SET light.hue_low 240
+22:14:45 < NET reply from=R12 seq=59923 part=0 PARAM SET path=light.hue_low module=light old=0 new=240 status=ok
+22:14:45 > NET R12 PARAM SET light.hue_high 120
+22:14:45 < NET reply from=R12 seq=59924 part=0 PARAM SET path=light.hue_high module=light old=240 new=120 status=ok
+22:14:45 > NET R12 PARAM GET light.hue_low
+22:14:45 < NET reply from=R12 seq=59925 part=0 PARAM GET path=light.hue_low module=light value=240
+22:14:45 > NET R12 PARAM GET light.hue_high
+22:14:45 < NET reply from=R12 seq=59926 part=0 PARAM GET path=light.hue_high module=light value=120
+22:14:45 R12 round 1: 0 of 2 not confirmed 
+22:15:16 > NET R1 PARAM SET light.hue_low 0
+22:15:16 < NET reply from=R1 seq=59927 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:16 > NET R1 PARAM SET light.hue_high 120
+22:15:16 < NET reply from=R1 seq=59928 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:16 > NET R1 PARAM GET light.hue_low
+22:15:16 < NET reply from=R1 seq=59929 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:16 > NET R1 PARAM GET light.hue_high
+22:15:16 < NET reply from=R1 seq=59930 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:16 R1 round 1: 0 of 2 not confirmed 
+22:15:16 > NET R2 PARAM SET light.hue_low 0
+22:15:17 < NET reply from=R2 seq=59931 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:17 > NET R2 PARAM SET light.hue_high 120
+22:15:17 < NET reply from=R2 seq=59932 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:17 > NET R2 PARAM GET light.hue_low
+22:15:17 < NET reply from=R2 seq=59933 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:17 > NET R2 PARAM GET light.hue_high
+22:15:17 < NET reply from=R2 seq=59934 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:17 R2 round 1: 0 of 2 not confirmed 
+22:15:17 > NET R3 PARAM SET light.hue_low 0
+22:15:18 < NET reply from=R3 seq=59935 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:18 > NET R3 PARAM SET light.hue_high 120
+22:15:18 < NET reply from=R3 seq=59936 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:18 > NET R3 PARAM GET light.hue_low
+22:15:18 < NET reply from=R3 seq=59937 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:18 > NET R3 PARAM GET light.hue_high
+22:15:18 < NET reply from=R3 seq=59938 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:18 R3 round 1: 0 of 2 not confirmed 
+22:15:18 > NET R4 PARAM SET light.hue_low 0
+22:15:19 < NET reply from=R4 seq=59939 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:19 > NET R4 PARAM SET light.hue_high 120
+22:15:19 < NET reply from=R4 seq=59940 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:19 > NET R4 PARAM GET light.hue_low
+22:15:19 < NET reply from=R4 seq=59941 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:19 > NET R4 PARAM GET light.hue_high
+22:15:19 < NET reply from=R4 seq=59942 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:19 R4 round 1: 0 of 2 not confirmed 
+22:15:19 > NET R5 PARAM SET light.hue_low 0
+22:15:20 < NET reply from=R5 seq=59943 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:20 > NET R5 PARAM SET light.hue_high 120
+22:15:20 < NET reply from=R5 seq=59944 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:20 > NET R5 PARAM GET light.hue_low
+22:15:20 < NET reply from=R5 seq=59945 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:20 > NET R5 PARAM GET light.hue_high
+22:15:20 < NET reply from=R5 seq=59946 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:20 R5 round 1: 0 of 2 not confirmed 
+22:15:20 > NET R6 PARAM SET light.hue_low 0
+22:15:21 < NET reply from=R6 seq=59947 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:21 > NET R6 PARAM SET light.hue_high 120
+22:15:21 < NET reply from=R6 seq=59948 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:21 > NET R6 PARAM GET light.hue_low
+22:15:21 < NET reply from=R6 seq=59949 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:21 > NET R6 PARAM GET light.hue_high
+22:15:21 < NET reply from=R6 seq=59950 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:21 R6 round 1: 0 of 2 not confirmed 
+22:15:21 > NET R7 PARAM SET light.hue_low 0
+22:15:22 < NET reply from=R7 seq=59951 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:22 > NET R7 PARAM SET light.hue_high 120
+22:15:22 < NET reply from=R7 seq=59952 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:22 > NET R7 PARAM GET light.hue_low
+22:15:22 < NET reply from=R7 seq=59953 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:22 > NET R7 PARAM GET light.hue_high
+22:15:22 < NET reply from=R7 seq=59954 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:22 R7 round 1: 0 of 2 not confirmed 
+22:15:22 > NET R8 PARAM SET light.hue_low 0
+22:15:23 < NET reply from=R8 seq=59955 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:23 > NET R8 PARAM SET light.hue_high 120
+22:15:23 < NET reply from=R8 seq=59956 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:23 > NET R8 PARAM GET light.hue_low
+22:15:23 < NET reply from=R8 seq=59957 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:23 > NET R8 PARAM GET light.hue_high
+22:15:23 < NET reply from=R8 seq=59958 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:23 R8 round 1: 0 of 2 not confirmed 
+22:15:23 > NET R9 PARAM SET light.hue_low 0
+22:15:24 < NET reply from=R9 seq=59959 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:24 > NET R9 PARAM SET light.hue_high 120
+22:15:24 < NET reply from=R9 seq=59960 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:24 > NET R9 PARAM GET light.hue_low
+22:15:24 < NET reply from=R9 seq=59961 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:24 > NET R9 PARAM GET light.hue_high
+22:15:24 < NET reply from=R9 seq=59962 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:24 R9 round 1: 0 of 2 not confirmed 
+22:15:24 > NET R10 PARAM SET light.hue_low 0
+22:15:25 < NET reply from=R10 seq=59963 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:25 > NET R10 PARAM SET light.hue_high 120
+22:15:25 < NET reply from=R10 seq=59964 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:25 > NET R10 PARAM GET light.hue_low
+22:15:25 < NET reply from=R10 seq=59965 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:25 > NET R10 PARAM GET light.hue_high
+22:15:25 < NET reply from=R10 seq=59966 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:25 R10 round 1: 0 of 2 not confirmed 
+22:15:25 > NET R11 PARAM SET light.hue_low 0
+22:15:26 < NET reply from=R11 seq=59967 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:26 > NET R11 PARAM SET light.hue_high 120
+22:15:26 < NET reply from=R11 seq=59968 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:26 > NET R11 PARAM GET light.hue_low
+22:15:26 < NET reply from=R11 seq=59969 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:26 > NET R11 PARAM GET light.hue_high
+22:15:26 < NET reply from=R11 seq=59970 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:26 R11 round 1: 0 of 2 not confirmed 
+22:15:26 > NET R12 PARAM SET light.hue_low 0
+22:15:26 < NET reply from=R12 seq=59971 part=0 PARAM SET path=light.hue_low module=light old=240 new=0 status=ok
+22:15:27 > NET R12 PARAM SET light.hue_high 120
+22:15:27 < NET reply from=R12 seq=59972 part=0 PARAM SET path=light.hue_high module=light old=120 new=120 status=ok
+22:15:27 > NET R12 PARAM GET light.hue_low
+22:15:27 < NET reply from=R12 seq=59973 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:27 > NET R12 PARAM GET light.hue_high
+22:15:27 < NET reply from=R12 seq=59974 part=0 PARAM GET path=light.hue_high module=light value=120
+22:15:27 R12 round 1: 0 of 2 not confirmed 
+22:15:33 owner: colours a
+22:15:33 > NET R1 PARAM SET light.hue_low 0
+22:15:33 < NET reply from=R1 seq=59975 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:33 > NET R1 PARAM SET light.hue_high 240
+22:15:34 < NET reply from=R1 seq=59976 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:34 > NET R1 PARAM GET light.hue_low
+22:15:34 < NET reply from=R1 seq=59977 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:34 > NET R1 PARAM GET light.hue_high
+22:15:34 < NET reply from=R1 seq=59978 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:34 R1 round 1: 0 of 2 not confirmed 
+22:15:34 > NET R2 PARAM SET light.hue_low 0
+22:15:34 < NET reply from=R2 seq=59979 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:34 > NET R2 PARAM SET light.hue_high 240
+22:15:35 < NET reply from=R2 seq=59980 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:35 > NET R2 PARAM GET light.hue_low
+22:15:35 < NET reply from=R2 seq=59981 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:35 > NET R2 PARAM GET light.hue_high
+22:15:35 < NET reply from=R2 seq=59982 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:35 R2 round 1: 0 of 2 not confirmed 
+22:15:35 > NET R3 PARAM SET light.hue_low 0
+22:15:35 < NET reply from=R3 seq=59983 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:35 > NET R3 PARAM SET light.hue_high 240
+22:15:35 < NET reply from=R3 seq=59984 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:36 > NET R3 PARAM GET light.hue_low
+22:15:36 < NET reply from=R3 seq=59985 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:36 > NET R3 PARAM GET light.hue_high
+22:15:36 < NET reply from=R3 seq=59986 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:36 R3 round 1: 0 of 2 not confirmed 
+22:15:36 > NET R4 PARAM SET light.hue_low 0
+22:15:36 < NET reply from=R4 seq=59987 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:36 > NET R4 PARAM SET light.hue_high 240
+22:15:36 < NET reply from=R4 seq=59988 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:37 > NET R4 PARAM GET light.hue_low
+22:15:37 < NET reply from=R4 seq=59989 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:37 > NET R4 PARAM GET light.hue_high
+22:15:37 < NET reply from=R4 seq=59990 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:37 R4 round 1: 0 of 2 not confirmed 
+22:15:37 > NET R5 PARAM SET light.hue_low 0
+22:15:37 < NET reply from=R5 seq=59991 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:37 > NET R5 PARAM SET light.hue_high 240
+22:15:37 < NET reply from=R5 seq=59992 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:38 > NET R5 PARAM GET light.hue_low
+22:15:38 < NET reply from=R5 seq=59993 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:38 > NET R5 PARAM GET light.hue_high
+22:15:38 < NET reply from=R5 seq=59994 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:38 R5 round 1: 0 of 2 not confirmed 
+22:15:38 > NET R6 PARAM SET light.hue_low 0
+22:15:38 < NET reply from=R6 seq=59995 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:38 > NET R6 PARAM SET light.hue_high 240
+22:15:38 < NET reply from=R6 seq=59996 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:38 > NET R6 PARAM GET light.hue_low
+22:15:39 < NET reply from=R6 seq=59997 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:39 > NET R6 PARAM GET light.hue_high
+22:15:39 < NET reply from=R6 seq=59998 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:39 R6 round 1: 0 of 2 not confirmed 
+22:15:39 > NET R7 PARAM SET light.hue_low 0
+22:15:39 < NET reply from=R7 seq=59999 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:39 > NET R7 PARAM SET light.hue_high 240
+22:15:39 < NET reply from=R7 seq=60000 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:40 > NET R7 PARAM GET light.hue_low
+22:15:40 < NET reply from=R7 seq=60001 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:40 > NET R7 PARAM GET light.hue_high
+22:15:40 < NET reply from=R7 seq=60002 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:40 R7 round 1: 0 of 2 not confirmed 
+22:15:40 > NET R8 PARAM SET light.hue_low 0
+22:15:40 < NET reply from=R8 seq=60003 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:40 > NET R8 PARAM SET light.hue_high 240
+22:15:40 < NET reply from=R8 seq=60004 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:40 > NET R8 PARAM GET light.hue_low
+22:15:41 < NET reply from=R8 seq=60005 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:41 > NET R8 PARAM GET light.hue_high
+22:15:41 < NET reply from=R8 seq=60006 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:41 R8 round 1: 0 of 2 not confirmed 
+22:15:41 > NET R9 PARAM SET light.hue_low 0
+22:15:41 < NET reply from=R9 seq=60007 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:41 > NET R9 PARAM SET light.hue_high 240
+22:15:41 < NET reply from=R9 seq=60008 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:41 > NET R9 PARAM GET light.hue_low
+22:15:42 < NET reply from=R9 seq=60009 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:42 > NET R9 PARAM GET light.hue_high
+22:15:42 < NET reply from=R9 seq=60010 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:42 R9 round 1: 0 of 2 not confirmed 
+22:15:42 > NET R10 PARAM SET light.hue_low 0
+22:15:42 < NET reply from=R10 seq=60011 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:42 > NET R10 PARAM SET light.hue_high 240
+22:15:42 < NET reply from=R10 seq=60012 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:42 > NET R10 PARAM GET light.hue_low
+22:15:43 < NET reply from=R10 seq=60013 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:43 > NET R10 PARAM GET light.hue_high
+22:15:43 < NET reply from=R10 seq=60014 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:43 R10 round 1: 0 of 2 not confirmed 
+22:15:43 > NET R11 PARAM SET light.hue_low 0
+22:15:43 < NET reply from=R11 seq=60015 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:43 > NET R11 PARAM SET light.hue_high 240
+22:15:43 < NET reply from=R11 seq=60016 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:43 > NET R11 PARAM GET light.hue_low
+22:15:44 < NET reply from=R11 seq=60017 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:44 > NET R11 PARAM GET light.hue_high
+22:15:44 < NET reply from=R11 seq=60018 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:44 R11 round 1: 0 of 2 not confirmed 
+22:15:44 > NET R12 PARAM SET light.hue_low 0
+22:15:44 < NET reply from=R12 seq=60019 part=0 PARAM SET path=light.hue_low module=light old=0 new=0 status=ok
+22:15:44 > NET R12 PARAM SET light.hue_high 240
+22:15:44 < NET reply from=R12 seq=60020 part=0 PARAM SET path=light.hue_high module=light old=120 new=240 status=ok
+22:15:44 > NET R12 PARAM GET light.hue_low
+22:15:45 < NET reply from=R12 seq=60021 part=0 PARAM GET path=light.hue_low module=light value=0
+22:15:45 > NET R12 PARAM GET light.hue_high
+22:15:45 < NET reply from=R12 seq=60022 part=0 PARAM GET path=light.hue_high module=light value=240
+22:15:45 R12 round 1: 0 of 2 not confirmed 

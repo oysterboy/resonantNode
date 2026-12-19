@@ -108,3 +108,9 @@ chose a, red / magenta / blue. Captured from R6 as tryout-f-rc6 (main). Logs `th
 Onset tables read back live from all 12 (22:25, `onset_readback_2026-12-19.log`): every value matches pitchcal7_thr.json
 (R2-R12) and r1r7cal_thr.json (R1, R7). One file with all twelve on main: tools/bench/presets/onset-tables-2026-12-19.json.
 Log restarted as `three_mixed_c`.
+Three groups, wrap-up (22:14-22:33; logs `three_mixed` _b _c, short because of pauses for capture and read-back):
+the 3000 group (R1 R4 R7 R11) hardly called (8-9 calls against 172 on 2500 in `_c`), and at the end of `_c` 7 of the
+11 calling nodes were on 2500. Same pattern as the lopsided two groups: an idle call is blocked 8 s after hearing a
+call of any pitch (call_blocked_after_heard_ms), so a busy group keeps the others quiet; same-pitch neighbours heard
+each other 83 % in `_c` where both called. In the mixed two-group run (`two_mixed_b`) the split held 6/6 but 2500 made
+87 calls against 47. Open question for tuning: block the idle call only after hearing the node's own pitch.

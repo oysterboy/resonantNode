@@ -98,3 +98,20 @@ L and S4flat only (S4 is hardly heard), 2750 Hz, 6 calls per caller, 117 of 120 
   - S4flat chorus (--excited 3 --rest-ms 15000 --lock-ms 400): 20 chains, median 14.1 s and 10 nodes, unison reached
     in 10 %, 17 of 20 ended within 30 s.
   The model's lag compensation is not yet set from the measured onset (L ~170, S4flat ~60 ms).
+
+### S4flat with shorter duration minimums (2026-12-19 08:58-09:19, shortdur_2026-12-19-*)
+
+Owner ok 2026-12-19. Same as short_ S4flat-2750 (seven-point onsets, B, 2750 Hz, one pass), one knob per round:
+
+| round | heard 1 / 2 / 3+ steps | extra |
+|---|---|---|
+| S4flat, minimums 70 / 60 ms (short_, 02:13) | 73 / 22 / 7 % | 0 |
+| min duration 30 (d30) | 67 / 19 / 6 % | 0 |
+| + min release coverage 30 (d30c30) | 83 / 25 / 9 % | 16 |
+| L, for reference (short_) | 96 / 44 / 9 % | 2 |
+
+- Min duration alone moves the rejects from duration_too_short to coverage_too_low (60 of 68): no gain.
+- With coverage too: neighbours 83 %, far 9 % (as L), but 16 detections above the calls played (room noise or doubled
+  detections), from 0. Still lost: R3 -> R4, R5 -> R2, R11 -> R10 (0/8), R5 -> R3 / R4 and R8 -> R6 half.
+- The time checks bring back about a third of the lost neighbours; the rest is the onset's headroom under a short
+  call's level (a calibration on the held level, measured with the short call).

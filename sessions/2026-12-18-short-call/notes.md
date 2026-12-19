@@ -115,3 +115,32 @@ Owner ok 2026-12-19. Same as short_ S4flat-2750 (seven-point onsets, B, 2750 Hz,
   detections), from 0. Still lost: R3 -> R4, R5 -> R2, R11 -> R10 (0/8), R5 -> R3 / R4 and R8 -> R6 half.
 - The time checks bring back about a third of the lost neighbours; the rest is the onset's headroom under a short
   call's level (a calibration on the held level, measured with the short call).
+
+### The held level, from the onset-lag traces (2026-12-19, no sound: lag_2026-12-19/calls.jsonl)
+
+RB TRACE is the raw mic at the call's pitch, 8 ms windows, 0.5 dB steps (audio/RoomCapture.h), not the detector's
+scalar. Per listener and call (R12 left out, see above):
+- The scales line up: the verdict's strength against the trace's peak, 345 verdicts, 0.80 dB per dB, residual 0.8 dB.
+- Peak minus the level the call stays over for T ms (windows above, counted, not necessarily joined), median (p90):
+
+| call | T = 40 ms | 100 ms | 160 ms |
+|---|---|---|---|
+| L | 2.5 (4.0) | 4.5 (6.5) | 6.8 (8.5) |
+| S4flat | 3.0 (5.0) | 6.5 (8.0) | 9.5 (12.0) |
+
+  The same at 1, 2 and 3+ steps (within 1 dB): a call has the same shape near and far.
+- The onset at 0.9 of the peak is 0.9 dB under it; the time checks want ~60 ms over it, which a call holds about
+  3.5-6 dB under its peak. Hence the late crossings and the too-short rejects.
+- Near and far calls lose the same dB from peak to held level, so a threshold between the neighbours' held level and
+  the far nodes' held level keeps today's 4-6 dB separation, and a far call that pokes over it at its peak is too
+  short over it: the time checks then reject it.
+
+Plan (for the owner):
+1. Firmware, diagnostic only: `RB level` also prints `held=`, the level the detector's own scalar stayed over for
+   scalar_min_release_coverage_ms in that second. The calibration runs log it as they log peak= now; no RB TRACE run
+   per pitch (31 min per pitch and call).
+2. calthr: the same rule on held= instead of peak=.
+3. Calibration with S4flat (firefly's call, minimums 30 / 30) and with L (tryout minimums), 2500 / 2750 / 3000 Hz
+   first, one pass per call and pitch: about 1 h 15 min with sound.
+4. Test each call with its own table, as short_ (2750 / 3000): ~40 min. Both tables within ~10 % of each other: one
+   set serves both calls.

@@ -62,3 +62,18 @@ chain's peak while the others are still going, and with base_scatter_bins 0 land
 Live on all twelve: behavior.base_scatter_bins 0 -> 1 (with two pitches the jump folds at the edge, so it always lands
 on the other pitch; ResonantBehavior::enterRest), behavior.rest_ms 16000 -> 25000 (back on the new pitch once the
 field has calmed). Log `two_switch/`.
+After a rest the switch was heard only when the node answered its new group or made its next idle call (20 s +- 5 of
+silence, none within 20 s of any train heard): up to ~50 s after the burst in a calm field. Live on all twelve:
+behavior.call_after_silence_ms 20000 -> 8000, behavior.call_blocked_after_heard_ms 20000 -> 8000 (spread stays 5000).
+Log `two_switch_idle8/`.
+Reseed and muted start (owner): all muted, band_range_high_hz 3000 then 2750 on each node (the base count changes, so
+the Node re-seeds each node's base from its rotation: the starting split by roster again), 8 s, then unmuted one per
+second. Log `two_switch_idle8_b/`.
+Owner: "switch only after a long silence; after a chain, switch with low probability and only on the next idle call": needs firmware (switch_chance_pct, switch_on_idle, switch_after_quiet_ms, being built). Meanwhile behavior.base_scatter_bins 1 -> 0 (the coin toss at the rest). Log `two_cointoss/`.
+
+**The switch rule built (main f62a763b) and live (2026-12-19 ~21:00).** behavior.switch_chance_pct,
+behavior.switch_on_idle, behavior.switch_after_quiet_ms. OTA to R2-R12 (`ota_f62a763b.log`): R2-R6, R8-R12 updated;
+R7 not (two retries: "OTA wifi not_joined"), stays on 161f15e7. R1 not sent (owner: "skip dio"; a QIO image would
+break its saving), stays on its DIO ffea9baa. Then all twelve: G's pitches, rc5's timing, start 100, G's light, the
+coin toss, rest 25 s, idle 8 s / 8 s, and switch_chance_pct 20, switch_on_idle 1, switch_after_quiet_ms 30000 (R1
+and R7 refuse the three, unknown on their firmware, and keep the old switching). Log `two_switch_rule/`.

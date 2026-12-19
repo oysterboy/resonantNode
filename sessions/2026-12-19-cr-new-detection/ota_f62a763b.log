@@ -1,0 +1,46 @@
+R2   image sent after 1 s, next
+R3   image sent after 1 s, next
+R4   image sent after 1 s, next
+R5   image sent after 1 s, next
+R6   image sent after 1 s, next
+R7   image sent after 1 s, next
+R8   image sent after 1 s, next
+R9   image sent after 1 s, next
+R10  image sent after 3 s, next
+R11  image sent after 1 s, next
+R12  image sent after 2 s, next
+R2   updated  161f15e7 -> f62a763b  after 35 s
+R2   muted
+R3   updated  161f15e7 -> f62a763b  after 35 s
+R3   muted
+R4   updated  161f15e7 -> f62a763b  after 39 s
+R4   muted
+R5   updated  161f15e7 -> f62a763b  after 43 s
+R5   muted
+R6   updated  161f15e7 -> f62a763b  after 43 s
+R6   muted
+R7   NOT updated  161f15e7 -> 161f15e7  after 201 s
+R8   updated  161f15e7 -> f62a763b  after 199 s
+R8   muted
+R9   updated  161f15e7 -> f62a763b  after 199 s
+R9   muted
+R10  updated  161f15e7 -> f62a763b  after 200 s
+R10  muted
+R11  updated  161f15e7 -> f62a763b  after 199 s
+R11  muted
+R12  updated  161f15e7 -> f62a763b  after 199 s
+R12  muted
+not updated: R7
+     OTA start url=http://192.168.1.236:8070/node.bin
+     OTA wifi network=2/2
+     OTA wifi ip=192.168.1.205 rssi=-76
+     OTA download error=-106 detail=Verify Bin Header Failed
+     OTA download retry=1
+     NET reply from=R7 seq=56282 part=1 OTA download error=-1 detail=HTTP error: connection refused
+     NET reply from=R7 seq=56282 part=1 OTA wifi network=1/2
+     NET reply from=R7 seq=56282 part=1 OTA wifi not_joined
+     NET reply from=R7 seq=56282 part=1 OTA result=download_failed
+R7   NOT updated  161f15e7 -> ?  after 28 s  result=download_failed
+not updated: R7
+R7   NOT updated  161f15e7 -> ?  after 200 s
+not updated: R7

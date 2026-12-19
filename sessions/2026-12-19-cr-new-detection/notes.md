@@ -118,3 +118,12 @@ Fine shift (owner, 22:24): PARAM LOAD, the 24 values tonight's setups moved rese
 today's stored values), carried from g-rc6: long call, wait 150, spread 1200, chain 15, plateau 15, start 100, rest 25 s,
 idle call after 8 s; left out: switch rule, 8 s block after hearing (saved 1 s). Rotation back to the roster.
 `shift_setup_2026-12-19.log`, log `shift`.
+Fine shift saved as preset tryout-0-rc6 (owner: "fine, save that"; main 4ec53910), captured from R6 at 22:3x. Start
+chance stays 100 with plateau 15: every node answers every call it hears until the top of its chain (15), and each
+answer glides it toward the pitch heard. Log `shift` (22:27-22:3x), then `shift_b`.
+Tonight's presets, all on firmware f62a763b, each node's onset table stored on the node (and in
+tools/bench/presets/onset-tables-2026-12-19.json): one pitch tryout-b-rc5 (now with the switch rule's defaults),
+two groups tryout-g-rc6 (split R1 R2 R3 R6 R9 R11 / R4 R5 R7 R8 R10 R12 by output.hop_rotation 0 / 1), three groups
+tryout-f-rc6 (split R2 R3 R6 R10 / R5 R8 R9 R12 / R1 R4 R7 R11, rotation 0 / 1 / 2), fine shift tryout-0-rc6 (roster
+rotation), firefly tryout-firefly-rc1 (prepared, not run). PARAM LOAD brings back only stored values: a live value
+from the setup before stays unless the next preset sets it, so every preset is a full capture.

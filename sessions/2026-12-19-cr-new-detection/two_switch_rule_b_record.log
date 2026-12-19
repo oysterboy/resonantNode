@@ -1,0 +1,12 @@
+recording R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 for 60 min into bench/sessions/2026-12-19-cr-new-detection/two_switch_rule_b
+Traceback (most recent call last):
+  File "C:\+ DATA\Nodes\resonantNode\tools\bench\fieldtimeline.py", line 389, in <module>
+    main()
+  File "C:\+ DATA\Nodes\resonantNode\tools\bench\fieldtimeline.py", line 381, in main
+    record(a)
+  File "C:\+ DATA\Nodes\resonantNode\tools\bench\fieldtimeline.py", line 64, in record
+    buf += s.read(4096)
+           ^^^^^^^^^^^^
+  File "C:\Users\admin\.platformio\penv\Lib\site-packages\serial\serialwin32.py", line 295, in read
+    raise SerialException("GetOverlappedResult failed ({!r})".format(ctypes.WinError()))
+serial.serialutil.SerialException: GetOverlappedResult failed (PermissionError(13, 'Zugriff verweigert', None, 5))

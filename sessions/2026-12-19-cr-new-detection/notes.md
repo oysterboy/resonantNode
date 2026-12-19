@@ -83,3 +83,8 @@ later. Both back on the setup and unmuted; R1 now takes the switch rule, R7 stil
 R7 by USB (COM3, MAC 24:dc:c3:4b:7d:74, flash 0x68/0x4016, so not R1): normal lr2 image of f62a763b written at
 0x10000, hash verified; boots with its 33 stored params and knows `behavior.switch_chance_pct`. R7's WiFi at the
 room spot: rssi -76 today, -77 on 2026-12-15, the edge for a download.
+WiFi probe (`rssi_probe.log`, an OTA command to a port with no server): R6 rssi -64, R7 -76 on the network the PC
+is on (network 2, 192.168.1.x). Network 1 is not in range for either, so its `not_joined` is normal; R7's failed
+updates are its 12 dB weaker link on network 2. Both kept their firmware and kept playing.
+R7 back on the two-group switch-rule setup live after its USB flash; log restarted as `two_switch_rule_c`
+(`two_switch_rule_b` ran 20 min until the gateway's USB dropped).

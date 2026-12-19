@@ -1,0 +1,98 @@
+21:53:20 crsetup mute nodes=R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 unmute=False extra=
+21:53:20 > NET R1 PARAM SET output.silent 1
+21:53:20 < NET reply from=R1 seq=52496 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:20 < NET reply from=R1 seq=52496 part=0 RB silent=1
+21:53:20 < NET reply from=R1 seq=52496 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:20 < NET reply from=R1 seq=52496 done parts=1
+21:53:20 > NET R1 PARAM GET output.silent
+21:53:21 < from=R1 seq=52497 part=0 PARAM GET path=output.silent module=output value=1
+21:53:21 R1 round 1: 0 of 1 not confirmed 
+21:53:21 > NET R2 PARAM SET output.silent 1
+21:53:21 < NET reply from=R2 seq=52498 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:21 < NET reply from=R2 seq=52498 part=0 RB silent=1
+21:53:21 < NET reply from=R2 seq=52498 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:21 < NET reply from=R2 seq=52498 done parts=1
+21:53:21 > NET R2 PARAM GET output.silent
+21:53:21 < from=R2 seq=52499 part=0 PARAM GET path=output.silent module=output value=1
+21:53:21 R2 round 1: 0 of 1 not confirmed 
+21:53:21 > NET R3 PARAM SET output.silent 1
+21:53:21 < NET reply from=R3 seq=52500 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:21 < NET reply from=R3 seq=52500 part=0 RB silent=1
+21:53:21 < NET reply from=R3 seq=52500 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:21 < NET reply from=R3 seq=52500 done parts=1
+21:53:22 > NET R3 PARAM GET output.silent
+21:53:22 < from=R3 seq=52501 part=0 PARAM GET path=output.silent module=output value=1
+21:53:22 R3 round 1: 0 of 1 not confirmed 
+21:53:22 > NET R4 PARAM SET output.silent 1
+21:53:22 < NET reply from=R4 seq=52502 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:22 < NET reply from=R4 seq=52502 part=0 RB silent=1
+21:53:22 < NET reply from=R4 seq=52502 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:22 < NET reply from=R4 seq=52502 done parts=1
+21:53:22 > NET R4 PARAM GET output.silent
+21:53:22 < from=R4 seq=52503 part=0 PARAM GET path=output.silent module=output value=1
+21:53:22 R4 round 1: 0 of 1 not confirmed 
+21:53:22 > NET R5 PARAM SET output.silent 1
+21:53:22 < NET reply from=R5 seq=52504 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:22 < NET reply from=R5 seq=52504 part=0 RB silent=1
+21:53:22 < NET reply from=R5 seq=52504 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:22 < NET reply from=R5 seq=52504 done parts=1
+21:53:23 > NET R5 PARAM GET output.silent
+21:53:23 < from=R5 seq=52505 part=0 PARAM GET path=output.silent module=output value=1
+21:53:23 R5 round 1: 0 of 1 not confirmed 
+21:53:23 > NET R6 PARAM SET output.silent 1
+21:53:23 < NET reply from=R6 seq=52506 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:23 < NET reply from=R6 seq=52506 part=0 RB silent=1
+21:53:23 < NET reply from=R6 seq=52506 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:23 < NET reply from=R6 seq=52506 done parts=1
+21:53:23 > NET R6 PARAM GET output.silent
+21:53:23 < from=R6 seq=52507 part=0 PARAM GET path=output.silent module=output value=1
+21:53:23 R6 round 1: 0 of 1 not confirmed 
+21:53:23 > NET R7 PARAM SET output.silent 1
+21:53:23 < NET reply from=R7 seq=52508 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:23 < NET reply from=R7 seq=52508 part=0 RB silent=1
+21:53:23 < NET reply from=R7 seq=52508 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:23 < NET reply from=R7 seq=52508 done parts=1
+21:53:24 > NET R7 PARAM GET output.silent
+21:53:24 < from=R7 seq=52509 part=0 PARAM GET path=output.silent module=output value=1
+21:53:24 R7 round 1: 0 of 1 not confirmed 
+21:53:24 > NET R8 PARAM SET output.silent 1
+21:53:24 < NET reply from=R8 seq=52510 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:24 < NET reply from=R8 seq=52510 part=0 RB silent=1
+21:53:24 < NET reply from=R8 seq=52510 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:24 < NET reply from=R8 seq=52510 done parts=1
+21:53:24 > NET R8 PARAM GET output.silent
+21:53:24 < from=R8 seq=52511 part=0 PARAM GET path=output.silent module=output value=1
+21:53:24 R8 round 1: 0 of 1 not confirmed 
+21:53:24 > NET R9 PARAM SET output.silent 1
+21:53:25 < NET reply from=R9 seq=52512 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:25 < NET reply from=R9 seq=52512 part=0 RB silent=1
+21:53:25 < NET reply from=R9 seq=52512 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:25 < NET reply from=R9 seq=52512 done parts=1
+21:53:25 > NET R9 PARAM GET output.silent
+21:53:25 < from=R9 seq=52513 part=0 PARAM GET path=output.silent module=output value=1
+21:53:25 R9 round 1: 0 of 1 not confirmed 
+21:53:25 > NET R10 PARAM SET output.silent 1
+21:53:25 < NET reply from=R10 seq=52514 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:25 < NET reply from=R10 seq=52514 part=0 RB silent=1
+21:53:25 < NET reply from=R10 seq=52514 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:25 < NET reply from=R10 seq=52514 done parts=1
+21:53:25 > NET R10 PARAM GET output.silent
+21:53:25 < from=R10 seq=52515 part=0 PARAM GET path=output.silent module=output value=1
+21:53:25 R10 round 1: 0 of 1 not confirmed 
+21:53:25 > NET R11 PARAM SET output.silent 1
+21:53:25 < NET reply from=R11 seq=52516 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:25 < NET reply from=R11 seq=52516 part=0 RB silent=1
+21:53:25 < NET reply from=R11 seq=52516 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:25 < NET reply from=R11 seq=52516 done parts=1
+21:53:26 > NET R11 PARAM GET output.silent
+21:53:26 < from=R11 seq=52517 part=0 PARAM GET path=output.silent module=output value=1
+21:53:26 R11 round 1: 0 of 1 not confirmed 
+21:53:26 > NET R12 PARAM SET output.silent 1
+21:53:26 < NET reply from=R12 seq=52518 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+21:53:26 < NET reply from=R12 seq=52518 part=0 RB silent=1
+21:53:26 < NET reply from=R12 seq=52518 part=0 RB hop_check status=ok train_ms=425 heard_train_ms=475 gap_ms=0 release_debounce_ms=20 max_gap_ms=20 duration_ms=30..550 issues=none
+21:53:26 < NET reply from=R12 seq=52518 done parts=1
+21:53:26 > NET R12 PARAM GET output.silent
+21:53:26 < from=R12 seq=52519 part=0 PARAM GET path=output.silent module=output value=1
+21:53:26 R12 round 1: 0 of 1 not confirmed 
+21:53:26 done failed=-

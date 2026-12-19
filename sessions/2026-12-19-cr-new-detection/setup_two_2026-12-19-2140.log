@@ -1,0 +1,16 @@
+# crsetup output, 2026-12-19 evening (mute, two, two --unmute; then R2 alone)
+setup=mute failed=-
+R12 ok
+setup=two failed=R2
+unmuted
+setup=two failed=R2
+21:47:25
+
+[exited with code 0]
+# R2 alone
+R2 FAILED
+unmuted
+setup=two failed=R2
+build=f62a763b uptime_s=4207 path=behavior.switch_chance_pct value=20 path=behavior.band_range_low_hz value=1850 path=light.hue_high value=180
+
+[exited with code 0]

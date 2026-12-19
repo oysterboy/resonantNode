@@ -90,3 +90,8 @@ R7 back on the two-group switch-rule setup live after its USB flash; log restart
 (`two_switch_rule_b` ran 20 min until the gateway's USB dropped).
 R7 probed again at 21:35 (after the owner's change at its spot): rssi -65, as good as R6's -64. Log restarted as
 `two_switch_rule_d` (`_c` ran about 10 min).
+Two groups from mute, all 12 (21:41-21:47, `setup_two_2026-12-19-2140.log`): crsetup reported R2 failed in both
+passes and again alone. R2 lost some of the burst of PARAM SETs over the radio; sent one per second it took each
+value. It played its stored state (short call, 1850-3150) for about 10 min after the unmute, until the pitch range,
+the long call and the idle scatter were set by hand; then all 27 setup values read back right. Log of the clean
+run: `two_switch_rule_e` (from about 21:58).

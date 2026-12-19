@@ -52,3 +52,44 @@ Replay built with g++ in a cloud container (the PlatformIO registry was not reac
   previous pulse's echo, x2 on the first): the room run measures the real S4flat.
 - What it does not say: room reach on another night, the composer's own S4 pulse lengths (25, 22, 18, 15 ms against
   the cut's 25, 24, 23, 22), the chord.
+
+## Room results (2026-12-19 night)
+
+Boards: R2-R12, R1 (jingle) and R7 (weak speaker) left out. Onset per listener from the seven-point calibration
+(../2026-12-11-room-reach/pitchcal7_thr.json, calthr with the pair median), preset B. Nothing stored.
+
+### Part 1, reach (02:13-03:13, firmware 8cba7e7a, short_2026-12-19-*)
+
+| call | 2750 Hz, heard 1 / 2 / 3+ steps | 3000 Hz |
+|---|---|---|
+| L (stored, ~375 ms) | 96 / 44 / 9 % | 81 / 22 / 2 % |
+| S4 (4 pulses, ~165 ms) | 15 / 0 / 0 % | 25 / 0 / 0 % |
+| S4flat (S4 without the swell) | 73 / 22 / 7 % | 68 / 12 / 4 % |
+
+- S4 is lost almost everywhere (replay estimate: about half). S4flat keeps about three quarters of the neighbours
+  (estimate: as L) and reaches no farther than L.
+- S4flat's lost neighbours are mostly duration_too_short at ~40 ms (48 of 81 rejects at 2750 Hz): over the onset
+  for too short a time. The onsets were calibrated on L at 0.9 of a neighbour's median peak; a short flat call has
+  little time above that. The same mechanism loses L's few neighbours (room-reach notes, "Seven points").
+- The run took 60 min, not 25-30.
+
+### Part 2, onset lag (03:16-03:47, firmware cea7dd63 = 8cba7e7a + start_ms / heard_ms, lag_2026-12-19)
+
+L and S4flat only (S4 is hardly heard), 2750 Hz, 6 calls per caller, 117 of 120 calls with every hold and trace.
+
+| call, steps | valid verdicts | onset after arrival, median (p10-p90) ms | onset after call |
+|---|---|---|---|
+| L 1 | 153 | 172 (88-1076) | 196 (98-1201) |
+| L 2 | 50 | 212 (176-953) | 220 (188-1032) |
+| L 3+ | 33 | 196 (103-925) | 220 (111-1286) |
+| S4flat 1 | 106 | 64 (10-1154) | 70 (11-1216) |
+| S4flat 2 | 18 | 50 (7-54) | 61 (53-1258) |
+| S4flat 3+ | 12 | 82 (71-752) | 95 (80-810) |
+
+- The detector's onset sits ~170-210 ms into L (the swell: the onset is crossed late) and ~50-80 ms into S4flat.
+- R12 as listener has a median of 1135 ms (29 verdicts), against 124-183 ms for every other listener; without R12,
+  L 1-step is 162 (86-590). The long tails (p90 up to ~1.2 s, both variants) are not explained yet: either the
+  arrival window (first 10 dB rise in the trace) or a verdict matched to the wrong call. Look before reading the
+  spread as the detector's.
+- The model input (tools/sim/firefly.py --matrix short_2026-12-19-S4flat-2750/matrices.jsonl --train-ms 165) is not
+  run yet: the tool is on claude/festive-knuth-9iswiv.

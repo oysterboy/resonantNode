@@ -77,3 +77,6 @@ R7 not (two retries: "OTA wifi not_joined"), stays on 161f15e7. R1 not sent (own
 break its saving), stays on its DIO ffea9baa. Then all twelve: G's pitches, rc5's timing, start 100, G's light, the
 coin toss, rest 25 s, idle 8 s / 8 s, and switch_chance_pct 20, switch_on_idle 1, switch_after_quiet_ms 30000 (R1
 and R7 refuse the three, unknown on their firmware, and keep the old switching). Log `two_switch_rule/`.
+Retry (owner): R1 by radio with its own DIO image of f62a763b (`resonantNode-releases/f62a763b-switch/r1.bin`):
+updated 2b1982d7 -> f62a763b in 40 s, so R1 takes OTA again on DIO. R7 failed a third time (no WiFi join): by USB
+later. Both back on the setup and unmuted; R1 now takes the switch rule, R7 still refuses it.

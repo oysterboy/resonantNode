@@ -188,3 +188,23 @@ Owner's choice, 2026-12-19: one table for both calls, the peak table `2026-12-11
 (median rule); S4flat keeps the 30/30 ms minimums (83 / 25 / 9 at 2750). The neighbour pairs still lost (R3->R4,
 R5->R2, R11->R10 at 2750, and R3->R8, R8->R6, R10->R12, R11->R10, R12->R10 at 3000) are room placement, not
 thresholds. Nothing stored on the nodes.
+
+**What gets stored (owner 2026-12-19: "wait for firefly then store all", firefly off, preset B included).** On
+R2-R12 by radio after the firefly image: each node's onset table (`pitchcal7_thr.json`, seven points), the short call
+(`output.hop_trill_pulses 4`, `output.trill_swell_pulses 0`), its minimums (`detection.scalar_min_duration_ms 30`,
+`detection.scalar_min_release_coverage_ms 30`), preset B's two values (`detection.scalar_max_duration_ms 550`,
+`detection.amp_medium 1200`), `behavior.firefly 0`. Script: `scripts/storeall.py`.
+
+Why B goes with it: every calibration and test since 2026-12-16 ran with B on top of the stored tryout values (A:
+max 450, amp_medium 1500); the table and the short call's 83 / 25 / 9 % were measured under B and are only known to
+hold there. B was chosen on its own evidence: A-B-A-B by day 2026-12-17 (room-reach notes), one step 81-100 % with B
+against 41-84 % with A; a call heard from one step stays loud longer (above floor+50 dB at 3000 Hz 508 ms at 1 step),
+so a 450 ms max rejects neighbours first and far nodes never.
+
+What B costs: the 450 ms max came from chords of answers (decisions/2026-10-29-max-duration-450-for-chords.md), and
+its false-alarm check with music and speech playback (bench_audio.wav) ran at 450, not 550. Room quiet counts with B
+(2026-12-17 08:00-08:29, rush hour): 0 detections on every node; music at 550 is untested.
+
+The alternative: keep A's 450 / 1500 stored and calibrate the table again under A (one pass per pitch, about 70
+minutes for seven pitches, then a test at 2750 and 3000), accepting fewer neighbours heard by A's day result. Or
+store B now and run the music playback check at 550 on the desk before the next public run.

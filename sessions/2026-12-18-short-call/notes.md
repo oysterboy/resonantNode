@@ -176,3 +176,15 @@ Heard at 1 / 2 / 3+ steps (each call with its own table, against the peak tables
 Next, for the owner: either keep the held measure but set the threshold nearer the held level (1.0 instead of 0.9,
 or the midpoint to the 3+ p90 always), or stay with the peak tables and the 30/30 minimums for S4flat. 3000 Hz loses
 five neighbour pairs to the room whatever the table.
+
+**Held level ruled out, peak tables kept (2026-12-19).** The full held level as the threshold (margin 1.0 instead of
+0.9) moves only R3, R8, R10 and R11, by 11 % at most, and leaves the 3+ step share over threshold at 20-25 % (R11
+47 %). At those four listeners the loudest 3+ step call holds as high as the quietest neighbour (R3 2872/2872, R8
+2560/2560, R10 2417 vs 2872, R11 2282 vs 2872), so no held-level threshold separates them; the 2750 test was not run.
+The peak table at 0.9 sits above the held level, so a far call crosses it only briefly and the duration checks reject
+it: the old calibration also filters far calls by how long they stay loud.
+
+Owner's choice, 2026-12-19: one table for both calls, the peak table `2026-12-11-room-reach/pitchcal7_thr.json`
+(median rule); S4flat keeps the 30/30 ms minimums (83 / 25 / 9 at 2750). The neighbour pairs still lost (R3->R4,
+R5->R2, R11->R10 at 2750, and R3->R8, R8->R6, R10->R12, R11->R10, R12->R10 at 3000) are room placement, not
+thresholds. Nothing stored on the nodes.

@@ -1099,6 +1099,13 @@ void Node::processDetectionFrame(const AudioSamplePacket& audioSamplePacket, uns
             serialOut().print(verdict.primaryStartMs);
             serialOut().print(" heard_ms=");
             serialOut().print(verdict.primaryHeardAtMs);
+            if (b.config.firefly) {
+                // BEH-013: the clock after this train (decision= says what the train did to it).
+                serialOut().print(" clock=");
+                serialOut().print(b.fireflyMode);
+                serialOut().print(" phase=");
+                serialOut().print(b.fireflyPhasePermille);
+            }
             serialOut().print(" profile=");
             serialOut().println(profileName());
             printInspectionFacts(verdict.occurrenceId);

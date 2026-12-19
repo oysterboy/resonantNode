@@ -60,6 +60,7 @@ uint32_t ResonantBehavior::defaultRandom(uint32_t bound) {
 
 void ResonantBehavior::setRandomSource(RandomFn fn) {
     _random = fn != nullptr ? fn : &ResonantBehavior::defaultRandom;
+    _firefly.setRandomSource(_random);
 }
 
 uint32_t ResonantBehavior::trainsIn(unsigned long durationMs, uint32_t unitMs) {
@@ -146,6 +147,8 @@ void ResonantBehavior::resetState() {
     _lastFieldState = {};
     _rest = {};
     _level = {};
+    _firefly.reset();
+    _fireflyCallMs = 0;
 }
 
 void ResonantBehavior::configure(const BehaviorGateConfig& profile) {
@@ -155,10 +158,37 @@ void ResonantBehavior::configure(const BehaviorGateConfig& profile) {
     // timeout was set to 5 s.
     const bool idleChanged =
         profile.idleTimeoutMs != _config.idleTimeoutMs || profile.idleTimeVariationMs != _config.idleTimeVariationMs;
+    const bool fireflyChanged = profile.firefly != _config.firefly;
     _config = profile;
     if (idleChanged) {
         rescheduleIdleFromWaitStart();
     }
+    applyFireflyConfig();
+    if (fireflyChanged) {
+        // A switch of the rule set (NET * PARAM SET behavior.firefly 1): the clock starts asleep, and an answer that
+        // was waiting under the automaton is not played by the clock's rules.
+        _firefly.reset();
+        if (_state == State::HeardPattern) {
+            _state = State::Idle;
+            _heard = {};
+        }
+    }
+}
+
+void ResonantBehavior::applyFireflyConfig() {
+    FireflyClock::Config c;
+    c.periodMs = _config.fireflyPeriodMs;
+    c.spreadPct = _config.fireflySpreadPct;
+    c.couplingPct = _config.fireflyCouplingPct;
+    c.awakePeriods = _config.fireflyAwakePeriods;
+    c.darkMs = _config.fireflyDarkMs;
+    c.wake = _config.fireflyWake;
+    // The model's refractory is the call plus a hold after it (firefly.py: train_ms + refractory_ms); here the own
+    // call's length as played, or the heard train's unit before the first one, plus the after-own refractory.
+    const uint32_t callMs = _fireflyCallMs != 0 ? _fireflyCallMs : _heardTrainMs;
+    c.refractoryMs = callMs + _config.refractoryAfterEmitMs;
+    _firefly.configure(c);
+    _firefly.setRandomSource(_random);
 }
 
 ResonantBehavior::BehaviorDecision ResonantBehavior::handleOccurrenceVerdict(const detection::OccurrenceVerdict& result,
@@ -209,6 +239,10 @@ ResonantBehavior::BehaviorDecision ResonantBehavior::handleOccurrenceVerdict(con
         }
         _counts.patternsIgnoredInvalid++;
         return _last.decision;
+    }
+
+    if (_config.firefly) {
+        return handleFireflyVerdict(result, now);
     }
 
     _last.behaviorEligible = false;
@@ -292,6 +326,58 @@ ResonantBehavior::BehaviorDecision ResonantBehavior::handleOccurrenceVerdict(con
     return _last.decision;
 }
 
+// BEH-013: the clock takes the valid train in reach. No level, no draw, no answer: the clock's phase decides the next
+// call. The shared own-call deafness: a train that started at or after the own call's start while the call and its
+// tail are suppressed may be the call itself; one that started before it was heard whole (detection drops a train
+// cut by the own call), so it reaches the clock as in the model (firefly.py deaf_at).
+ResonantBehavior::BehaviorDecision ResonantBehavior::handleFireflyVerdict(const detection::OccurrenceVerdict& result,
+                                                                          unsigned long now) {
+    _last.behaviorEligible = false;
+    if (!withinReach(result)) {
+        setDecision(BehaviorDecision::OutOfReach);
+        _counts.outOfReach++;
+        return _last.decision;
+    }
+    holdIdleOff(now);
+    const unsigned long startMs = result.primaryStartMs != 0 ? result.primaryStartMs : now;
+    if (behaviorSuppressed(now) && timing::atOrAfter(startMs, _timing.lastEmitMs)) {
+        setDecision(BehaviorDecision::SelfSuppressed);
+        _counts.blockedSelfSuppressed++;
+        return _last.decision;
+    }
+    _last.behaviorEligible = true;
+    switch (_firefly.heard(now, startMs)) {
+        case FireflyClock::Heard::Woken:
+            setDecision(BehaviorDecision::ClockWoken);
+            break;
+        case FireflyClock::Heard::Advanced:
+            setDecision(BehaviorDecision::ClockAdvanced);
+            break;
+        case FireflyClock::Heard::Aligned:
+            setDecision(BehaviorDecision::ClockAligned);
+            break;
+        case FireflyClock::Heard::Refractory:
+            setDecision(BehaviorDecision::RefractoryAfterEmit);
+            _counts.blockedRefractory++;
+            break;
+        case FireflyClock::Heard::Dark:
+            _last.behaviorEligible = false;
+            setDecision(BehaviorDecision::ClockDark);
+            break;
+    }
+    return _last.decision;
+}
+
+// A heard train holds the idle call off (firefly.py: next_idle = max(next_idle, idle_after(now))): the idle call is
+// for a quiet room, and only an asleep clock takes it.
+void ResonantBehavior::holdIdleOff(unsigned long now) {
+    const unsigned long at = now + randomIdleDelayMs(_random, idleMinMs(), idleMaxMs());
+    if (_idle.nextAtMs == 0 || timing::after(at, _idle.nextAtMs)) {
+        _idle.scheduledFromMs = now;
+        _idle.nextAtMs = at;
+    }
+}
+
 void ResonantBehavior::update(unsigned long now) {
     if (!_outputsEnabled) {
         return;  // as when the Node skips the call
@@ -319,6 +405,16 @@ void ResonantBehavior::update(unsigned long now) {
         _timing.lastHeardPatternMs = heardPatternMs != 0 ? heardPatternMs : now;
     }
 
+    // BEH-013: the clock runs whatever the state; its stop starts the idle wait (the model's idle call counts from
+    // falling asleep), its completion is a call when the node is free.
+    FireflyClock::Tick clock;
+    if (_config.firefly) {
+        clock = _firefly.update(now);
+        if (clock.lapsed) {
+            scheduleNextIdle(now);
+        }
+    }
+
     // --- state machine ---
     switch (_state) {
 
@@ -334,6 +430,9 @@ void ResonantBehavior::update(unsigned long now) {
                 _request.pattern = ChirpPattern::Single;
                 _timing.lastEmitMs = now;
                 _state = State::Chirping;
+                if (_config.firefly && _firefly.asleep(now)) {
+                    _firefly.startWithCall(now);  // RB CALL as a kick: the clock starts with it, as with an idle call
+                }
             } else if (_request.testPending) {
                 _request.testPending = false;
                 _request.requested = true;
@@ -341,6 +440,18 @@ void ResonantBehavior::update(unsigned long now) {
                 _request.pattern = ChirpPattern::Single;
                 _timing.lastEmitMs = now;
                 _state = State::Chirping;
+            } else if (_config.firefly && clock.call) {
+                _last.wouldEmit = true;
+                setDecision(BehaviorDecision::WouldEmit);
+                _request.requested = true;
+                _request.source = ChirpRequestSource::Firefly;
+                _request.pattern = ChirpPattern::Single;
+                _timing.lastEmitMs = now;
+                _state = State::Chirping;
+                _counts.wouldEmit++;
+                glideBase();  // the clock's call is the node's network signal, as an answer: one step nearer the heard
+            } else if (_config.firefly && !_firefly.asleep(now)) {
+                // Awake or dark: the clock calls, the idle call waits for it to sleep.
             } else if (canIdle(now)) {
                 _last.wouldEmit = true;
                 setDecision(BehaviorDecision::WouldEmit);
@@ -352,6 +463,9 @@ void ResonantBehavior::update(unsigned long now) {
                 _state = State::Chirping;
                 _counts.wouldEmit++;
                 scheduleNextIdle(now);
+                if (_config.firefly) {
+                    _firefly.startWithCall(now);  // asleep: the idle call starts the clock with itself
+                }
             }
             break;
 
@@ -379,6 +493,11 @@ void ResonantBehavior::update(unsigned long now) {
                 _state = State::Idle;
             }
             break;
+    }
+    if (clock.call && _request.source != ChirpRequestSource::Firefly) {
+        // Busy (a call, a test chirp, the own refractory): this beat is not played. The clock restarted at now, so
+        // the next call still comes on its beat.
+        _counts.fireflySkipped++;
     }
 }
 
@@ -414,6 +533,8 @@ const char* ResonantBehavior::chirpRequestSourceName() const {
             return "selftest";
         case ChirpRequestSource::Call:
             return "call";
+        case ChirpRequestSource::Firefly:
+            return "firefly";
     }
 
     return "unknown";
@@ -462,7 +583,7 @@ ResonantBehavior::SignalShape ResonantBehavior::signalShape() const {
     // The self-test's chirps are the network signal too: with hop-train-only detection (DET-015) another node's
     // SELFTEST external would not hear a plain chirp.
     return (_request.source == ChirpRequestSource::HeardPattern || _request.source == ChirpRequestSource::Call ||
-            _request.source == ChirpRequestSource::SelfTest)
+            _request.source == ChirpRequestSource::SelfTest || _request.source == ChirpRequestSource::Firefly)
         ? SignalShape::NetworkSignal
         : SignalShape::Chirp;
 }
@@ -482,6 +603,15 @@ void ResonantBehavior::notifyChirpStarted(unsigned long now, unsigned long emitS
     setDecision(BehaviorDecision::Emitted);
     _counts.emitted++;
 
+    if (_config.firefly) {
+        // BEH-013: no level and no rest (the excited clock's dark is the clock's own); the call's length sets the
+        // clock's refractory.
+        if (emitSpanMs > 0 && emitSpanMs != _fireflyCallMs) {
+            _fireflyCallMs = static_cast<uint32_t>(emitSpanMs);
+            applyFireflyConfig();
+        }
+        return;
+    }
     // The level automaton: an own emission is one event; at the top the node rests from the end of this emission.
     if (_config.levelMax > 0 && raiseLevel(now, 1)) {
         enterRest(now + emitSpanMs + _config.restMs, BehaviorDecision::RestLevel);
@@ -739,6 +869,14 @@ const char* ResonantBehavior::behaviorDecisionName(BehaviorDecision decision) {
             return "rest_level";
         case BehaviorDecision::OutOfReach:
             return "out_of_reach";
+        case BehaviorDecision::ClockWoken:
+            return "clock_woken";
+        case BehaviorDecision::ClockAdvanced:
+            return "clock_advanced";
+        case BehaviorDecision::ClockAligned:
+            return "clock_aligned";
+        case BehaviorDecision::ClockDark:
+            return "clock_dark";
     }
 
     return "unknown";
@@ -926,5 +1064,18 @@ BehaviorStatus ResonantBehavior::status(unsigned long now) const {
     st.blockedSelfSuppressed = _counts.blockedSelfSuppressed;
     st.wouldEmitCount = _counts.wouldEmit;
     st.emittedCount = _counts.emitted;
+    st.fireflyMode = FireflyClock::modeName(_firefly.mode(now));
+    st.fireflyPhasePermille = _firefly.phasePermille(now);
+    st.fireflyPeriodMs = static_cast<unsigned long>(_firefly.periodMs() + 0.5f);
+    st.fireflyAwakeRemainingMs = _firefly.awakeRemainingMs(now);
+    st.fireflyDarkRemainingMs = _firefly.darkRemainingMs(now);
+    const FireflyClock::Counters& fc = _firefly.counters();
+    st.fireflyCalls = fc.calls;
+    st.fireflyPulses = fc.pulses;
+    st.fireflyAligned = fc.aligned;
+    st.fireflyWoken = fc.woken;
+    st.fireflyDark = fc.dark;
+    st.fireflyLapses = fc.lapses;
+    st.fireflySkipped = _counts.fireflySkipped;
     return st;
 }

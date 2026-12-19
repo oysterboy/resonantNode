@@ -4,6 +4,7 @@
 #include "../app/RingQueue.h"
 #include "BehaviorProfile.h"
 #include "BehaviorStatus.h"
+#include "FireflyClock.h"
 #include "../detection/field/FieldState.h"
 #include "../detection/evaluation/OccurrenceVerdict.h"
 #include "../output/OutputRequest.h"
@@ -15,6 +16,9 @@ Owns the local reaction state machine for ResonantNode.
 Consumes OccurrenceVerdict and FieldState.
 Decides behaviorEligible, blocking reasons, idle timing, wait/refractory/self-suppression,
 and requested chirp pattern.
+Owns two rule sets for when to call (decisions/2026-12-19-firefly-a-behavior-in-the-node.md): the answer automaton
+(a heard train drawn against the level) and the firefly clock (FireflyClock, BEH-013), picked by config().firefly;
+the gates, the base bin, the outputs gate, the status and the events are shared.
 
 Does not inspect Occurrences, FeatureStreams, or detector internals.
 Does not execute hardware output directly.
@@ -43,6 +47,12 @@ public:
         RestLevel,
         // BEH-011: a train heard (and counted toward the level) too far from the own note to be answered.
         OutOfReach,
+        // BEH-013, the firefly clock: a heard train woke it, advanced it, made it take the heard beat, or came in the
+        // dark after it stopped (ignored). A train inside its refractory is RefractoryAfterEmit.
+        ClockWoken,
+        ClockAdvanced,
+        ClockAligned,
+        ClockDark,
     };
     // A uniform draw in [0, bound); the Arduino random() on the board, a scripted source in the host tests.
     using RandomFn = uint32_t (*)(uint32_t bound);
@@ -54,7 +64,10 @@ public:
     // output params (train length plus the room-tail margin of HopGapContract), as it hands in the base grid; a
     // constant here went stale when the signal became the 75 ms glide (review 2026-11-05 M1 / D6). 0: every verdict
     // counts one train (the echo modes, where a verdict is a clap or a phrase). Kept by resetState().
-    void setHeardTrainMs(uint32_t ms) { _heardTrainMs = ms; }
+    void setHeardTrainMs(uint32_t ms) {
+        _heardTrainMs = ms;
+        applyFireflyConfig();
+    }
     uint32_t heardTrainMs() const { return _heardTrainMs; }
     uint32_t trainsInVerdict(const detection::OccurrenceVerdict& verdict) const;
     static uint32_t trainsIn(unsigned long durationMs, uint32_t unitMs);
@@ -199,6 +212,9 @@ public:
 
     bool behaviorSuppressed(unsigned long now) const;
 
+    // BEH-013: the firefly clock, read-only (its mode, phase and counters are in status() too).
+    const FireflyClock& fireflyClock() const { return _firefly; }
+
     // Event handling. emitSpanMs: how long the emission sounds (a hop train
     // is longer than behaviorSuppressSelfChirpMs); own-emit suppression
     // covers at least that span (decisions/2026-10-09-own-emit-suppression-
@@ -214,6 +230,10 @@ private:
     void glideBase();
     void wanderBase();  // before an idle call: nothing heard since the last one -> a random base
     void setDecision(BehaviorDecision decision);
+    // BEH-013: a valid verdict when the firefly clock decides; the clock's config from _config and the call length.
+    BehaviorDecision handleFireflyVerdict(const detection::OccurrenceVerdict& result, unsigned long now);
+    void applyFireflyConfig();
+    void holdIdleOff(unsigned long now);
 
     // --- configured timing (BehaviorGateConfig.h documents the fields) ---
     BehaviorGateConfig _config = {};
@@ -282,7 +302,8 @@ private:
         HeardPattern,
         Idle,
         SelfTest,
-        Call
+        Call,
+        Firefly  // BEH-013: the firefly clock completed
     };
     struct ChirpRequest {
         bool requested = false;
@@ -309,6 +330,7 @@ private:
         unsigned long yielded = 0;
         unsigned long outOfReach = 0;
         unsigned long heldOff = 0;
+        unsigned long fireflySkipped = 0;  // the clock completed while not Idle (a test chirp, a call): no call
     };
     Counters _counts = {};
 
@@ -336,6 +358,9 @@ private:
     };
     Base _base = {};
     uint32_t _heardTrainMs = 0;  // setHeardTrainMs(); kept by resetState(), like the base grid
+    // BEH-013: the clock, and the length of the last own call (its refractory counts from the call's start).
+    FireflyClock _firefly;
+    uint32_t _fireflyCallMs = 0;
     static uint32_t defaultRandom(uint32_t bound);  // random() on the board
     RandomFn _random = &ResonantBehavior::defaultRandom;
     void decayLevel(unsigned long now);

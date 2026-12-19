@@ -662,6 +662,16 @@ substeps marked "on site" wait for those days.
    31.1 FireflyClock in src/behavior/ with host tests; ResonantBehavior drives its calls from it when
         behavior.firefly is 1; the behavior.firefly_* params (the registry's limit raised); 0 leaves the answer
         automaton unchanged. Every env builds, the host suites pass.
+        Built 2026-12-19 (COMMIT): src/behavior/FireflyClock.h (header-only, the desk model's pulse, wake and excited
+        clock), ResonantBehavior picks it by behavior.firefly; seven params appended (behavior.firefly,
+        firefly_period_ms 2000, firefly_spread_pct 2, firefly_coupling_pct 15, firefly_awake_periods 3,
+        firefly_dark_ms 15000, firefly_wake 0 join); kMaxParams 96 -> 112, which also brings back the three
+        light.idle_dip_* params the cap had refused since the onset table's seven points (the Node registers 106
+        now; test_param_commands checks the fit). Host suite test_firefly_clock (15 cases). RB STATUS firefly.*,
+        RB verdict clock= / phase=, decisions clock_woken / clock_advanced / clock_aligned / clock_dark, calls
+        source=firefly. Choices left to the room: the clock's call glides the base like an answer; the idle call that
+        starts an asleep clock is the idle call as configured (with an announcement, if on, the train comes
+        announce + gap after the clock's zero); a clock completion while the node is busy is skipped, the beat kept.
    31.2 In the room: the Node image by OTA on R2-R12, the short call and the clock live (nothing stored), chains
         watched with the field timeline. Targets come from watching it (research note, "Targets").
    Gate: 31.1 green on CI; in the room the clock locks neighbours and every chain ends, logged in a bench session.

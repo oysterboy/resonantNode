@@ -270,6 +270,15 @@ enum class ParamId : uint16_t {
     Detection_ScalarOnset2250,
     Detection_ScalarOnset2750,
     Detection_ScalarOnset3250,
+    // BEH-013, the firefly clock: on / off, period, spread, coupling, K, dark, wake rule. Appended, so stored values
+    // keep their ids.
+    Behavior_Firefly,
+    Behavior_FireflyPeriodMs,
+    Behavior_FireflySpreadPct,
+    Behavior_FireflyCouplingPct,
+    Behavior_FireflyAwakePeriods,
+    Behavior_FireflyDarkMs,
+    Behavior_FireflyWake,
 };
 
 }  // namespace param

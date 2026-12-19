@@ -62,6 +62,21 @@ struct BehaviorStatus {
     unsigned long baseGlides = 0;
     unsigned long baseScatters = 0;
     unsigned long baseWanders = 0;  // a band per node: moves before an idle call after hearing nothing
+    // BEH-013, the firefly clock (config.firefly): asleep / awake / dark, the phase in thousandths, the own period,
+    // ms left awake and dark; its calls, heard trains that moved it (pulses), took the heard beat (aligned), woke it,
+    // came in the dark, the stops (lapses), and completions skipped because the node was busy.
+    const char* fireflyMode = "asleep";
+    unsigned long fireflyPhasePermille = 0;
+    unsigned long fireflyPeriodMs = 0;
+    unsigned long fireflyAwakeRemainingMs = 0;
+    unsigned long fireflyDarkRemainingMs = 0;
+    unsigned long fireflyCalls = 0;
+    unsigned long fireflyPulses = 0;
+    unsigned long fireflyAligned = 0;
+    unsigned long fireflyWoken = 0;
+    unsigned long fireflyDark = 0;
+    unsigned long fireflyLapses = 0;
+    unsigned long fireflySkipped = 0;
 
     // Counters since the last resetState().
     unsigned long patternsReceived = 0;

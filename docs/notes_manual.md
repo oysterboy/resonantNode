@@ -116,7 +116,7 @@ detection.scalar_*        ScalarTransientDetector thresholds and timing (13 para
 detection.band_low_hz / band_high_hz / amp_medium / contrast_medium
 detection.shape_*         the shape inspector (DET-015): look-back, tail, run and step limits (8 params;
                           its level is detection.scalar_release_threshold)
-behavior.*                wait, refractory, self-suppression, idle call, rest, the level automaton
+behavior.*                wait, refractory, self-suppression, idle call, rest, the level automaton, the firefly clock
                           (chain_length, level_fall_ms, answer_spread_ms, start_chance_pct since 2026-11-05, plateau_pct and spread_shrinks
                           since 2026-11-06; the Behavior paths were renamed on
                           2026-11-06, the old-to-new table is in decisions/2026-11-06-param-review-owner-answers.md)
@@ -176,6 +176,22 @@ table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-par
 | `drift_step_hz` | the step toward the heard call per answer (250 = a bin, as before; 50 = BEH-010's creep; 0 = none) | Hz | cond.: `band_per_node` 1 |
 | `answer_reach_hz` | answer only a train that starts within this many Hz of the own note; one further out in the window still counts toward the level (BEH-011: the window counts the field, the reach decides the answer; 125 = the own 250 Hz slot only; 0 = no limit, the default). `RB STATUS` counts them as `behavior.out_of_reach` | Hz | cond.: `band_per_node` 1 |
 | `hold_off_pct` | the chance a waiting answer is dropped when another train within reach is heard meanwhile: another node answered first, so this one keeps quiet (BEH-012: call and response instead of several answering at once; 0 = off, the default, only the level's yield). Works best with a wider `answer_spread_ms` (2-3 s), since a train is heard only after it ends. `RB STATUS` counts them as `behavior.held_off` | % | yes, while an answer waits (`wait_after_heard_ms` plus the spread) |
+| `firefly` | the firefly rule set (BEH-013, decisions/2026-12-19-firefly-a-behavior-in-the-node.md): a clock per node calls each period and heard trains move it, instead of answers; 0 = the answer automaton (the default) | bool | yes; the clock starts asleep |
+| `firefly_period_ms` | the clock's period, the room's tempo | ms | cond.: `firefly` 1 |
+| `firefly_spread_pct` | each node's own period within plus or minus this share, drawn once per node; the drift that ends a unison that no longer hears itself | % | cond.: `firefly` 1 |
+| `firefly_coupling_pct` | how far a heard train moves the clock (eps x 100 on the concave charge curve); outside the refractory, the own call plus `after_own_no_answer_ms` | % | cond.: `firefly` 1 |
+| `firefly_awake_periods` | the clock runs this many periods past the last train heard (own calls do not extend it), then stops; 0 = never stops | periods | cond.: `firefly` 1 |
+| `firefly_dark_ms` | after the clock stops, heard trains are ignored this long; then asleep, until an idle call (`call_after_silence_ms`) or a heard train starts it. Keep it clearly longer than `firefly_awake_periods` periods, or the chorus relays and never ends | ms | cond.: `firefly` 1 |
+| `firefly_wake` | how a heard train wakes an asleep clock: 0 joins the heard beat (quick unison), 1 a random phase (the fuller arc, longer chains) | 0/1 | cond.: `firefly` 1 |
+
+Firefly by radio, every node in seconds: `NET * PARAM SET behavior.firefly 1` (back: `... 0`). The short call
+(~165 ms) the desk model locks with is `output.*` only: `NET * PARAM SET output.hop_trill_pulses 4` and
+`NET * PARAM SET output.trill_swell_pulses 0`. With firefly on, `RB STATUS` adds `firefly.*` (mode asleep / awake /
+dark, phase, own period, ms left awake and dark, calls, pulses, aligned, woken, dark, lapses, skipped), the
+`RB verdict` line adds `clock=` and `phase=`, the decision on a heard train is `clock_woken`, `clock_advanced`,
+`clock_aligned`, `clock_dark` or `refractory_after_emit`, and the clock's calls show as `source=firefly` (the event
+log's decision letters `u`, `p`, `j`, `x`). The level automaton, its rest and the answers are off meanwhile; the
+reach (`answer_reach_hz`), the own-call deafness, the base glide and the idle call stay.
 
 `output.*` and `node.*`: the sound and the node's own switches.
 

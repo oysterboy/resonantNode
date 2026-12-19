@@ -257,7 +257,10 @@ BEH-011's reach.
 
 ### BEH-013 - firefly sync: a clock per node that heard trains advance, instead of answers
 
-Status: PLANNED 2026-12-19 (step 31). Decided where it lives: docs/decisions/2026-12-19-firefly-a-behavior-in-the-node.md.
+Status: PARTIAL 2026-12-19 (step 31). Decided where it lives: docs/decisions/2026-12-19-firefly-a-behavior-in-the-node.md.
+Built (host and compile only, the room pending): items 1-5 below, `src/behavior/FireflyClock.h` with its suite
+`test_firefly_clock`, the seven `behavior.firefly*` params (notes_manual.md, "Param reference (Node)"). The heard
+train is any pitch within `behavior.answer_reach_hz` (0 = all). Open: the room (chains that lock and end).
 Design and desk model: docs/research/firefly-sync.md.
 
 Why: the owner asked for a sync behavior after Strogatz's *Sync* (2026-12-18). With the onset per listener the nodes

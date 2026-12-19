@@ -76,6 +76,20 @@ inline void describeParams(ParamRegistry& registry, BehaviorGateConfig& b) {
     // BEH-012: the chance a waiting answer is dropped when another node answers first (0 = off).
     registry.addUInt32(ParamId::Behavior_HoldOffPct, ModuleId::Behavior, "behavior.hold_off_pct", &b.holdOffPct, 0U,
                        100U);
+    // BEH-013, the firefly clock (FireflyClock.h): on / off, period, spread, coupling, K, dark, wake rule.
+    registry.addBool(ParamId::Behavior_Firefly, ModuleId::Behavior, "behavior.firefly", &b.firefly);
+    registry.addUInt32(ParamId::Behavior_FireflyPeriodMs, ModuleId::Behavior, "behavior.firefly_period_ms",
+                       &b.fireflyPeriodMs, 500U, 20000U);
+    registry.addUInt32(ParamId::Behavior_FireflySpreadPct, ModuleId::Behavior, "behavior.firefly_spread_pct",
+                       &b.fireflySpreadPct, 0U, 20U);
+    registry.addUInt32(ParamId::Behavior_FireflyCouplingPct, ModuleId::Behavior, "behavior.firefly_coupling_pct",
+                       &b.fireflyCouplingPct, 0U, 100U);
+    registry.addUInt32(ParamId::Behavior_FireflyAwakePeriods, ModuleId::Behavior, "behavior.firefly_awake_periods",
+                       &b.fireflyAwakePeriods, 0U, 20U);
+    registry.addUInt32(ParamId::Behavior_FireflyDarkMs, ModuleId::Behavior, "behavior.firefly_dark_ms",
+                       &b.fireflyDarkMs, 0U, 600000U);
+    registry.addUInt32(ParamId::Behavior_FireflyWake, ModuleId::Behavior, "behavior.firefly_wake", &b.fireflyWake, 0U,
+                       1U);
 }
 
 }  // namespace param

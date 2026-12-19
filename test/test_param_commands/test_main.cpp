@@ -16,6 +16,9 @@ test_param_registry.
 #include "../../src/app/ParamBindings.h"
 #include "../../src/app/ParamCommands.cpp"
 #include "../../src/app/ParamIds.h"
+#include "../../src/detection/features/NetworkBand.h"
+#include "../../src/modes/resonant/ResonantNodeLight.h"
+#include "../../src/modes/resonant/ResonantNodeSignalComposer.h"
 
 namespace {
 
@@ -73,15 +76,39 @@ void tearDown() {}
 void test_bindings_register_every_field_once() {
     param::ParamRegistry r = makeRegistry();
     TEST_ASSERT_EQUAL_UINT32(
-        19 + 25,
+        19 + 32,
         r.count());  // detection 19 (scalar_onset_2000..3500, seven points, added 2026-12-18) + behavior 25 (the old rest triggers and scalar_min_strength retired 2026-11-06;
-    // base_step_hz, listen_widen_bins, drift_step_hz added 2026-12-08, BEH-010; answer_reach_hz BEH-011, hold_off_pct BEH-012)
+    // base_step_hz, listen_widen_bins, drift_step_hz added 2026-12-08, BEH-010; answer_reach_hz BEH-011, hold_off_pct BEH-012;
+    // the firefly clock's seven, BEH-013)
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_onset_threshold"));
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_max_gap_ms"));
     TEST_ASSERT_NOT_NULL(r.find("behavior.rest_ms"));
     TEST_ASSERT_NULL(r.find("detection.scalar_observed_stream"));  // the profile's, not a param
     TEST_ASSERT_EQUAL_STRING("detection", r.groupName(r.find("detection.scalar_cooldown_ms")->group));
     TEST_ASSERT_EQUAL_STRING("behavior", r.groupName(r.find("behavior.call_enabled")->group));
+}
+
+// Every param the Node registers fits the registry: an add past kMaxParams is refused, and the param is gone from
+// PARAM LIST and the stored values, the last-described (light.*) first, with only a boot count to say so.
+// NodeSwitches (ResonantNodeParams.h, three params) needs the board's NVS header, so its three are counted by hand.
+void test_node_params_fit_the_registry() {
+    param::ParamRegistry r;
+    detection::ScalarTransientConfig sc;
+    NetworkBand band;
+    NodeSignalComposer::Values out;
+    BehaviorGateConfig b;
+    detection::InspectionLimits limits;
+    NodeLight::Values light;
+    param::describeParams(r, sc);
+    param::describeParams(r, band);
+    param::describeParams(r, out);
+    param::describeParams(r, b);
+    param::describeParams(r, limits);
+    param::describeParams(r, light);
+    const size_t kNodeSwitches = 3;
+    TEST_ASSERT_EQUAL_UINT32(0, r.refusedAdds());
+    TEST_ASSERT_TRUE(r.count() + kNodeSwitches <= param::ParamRegistry::kMaxParams);
+    TEST_ASSERT_NOT_NULL(r.find("light.idle_dip_hold_ms"));
 }
 
 // decisions/2026-12-18-onset-per-pitch.md: a straight line between the set points, the nearest outside, the shared
@@ -180,6 +207,7 @@ void test_save_and_load_need_a_store() {
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_bindings_register_every_field_once);
+    RUN_TEST(test_node_params_fit_the_registry);
     RUN_TEST(test_onset_per_pitch_interpolates_between_set_points);
     RUN_TEST(test_set_writes_the_field_and_names_the_group);
     RUN_TEST(test_refused_set_changes_nothing);

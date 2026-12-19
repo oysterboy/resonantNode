@@ -177,6 +177,21 @@ void Node::printRbStatus(const char* line) {
     printKeyValue("behavior.base_glides", b.baseGlides);
     printKeyValue("behavior.base_scatters", b.baseScatters);
     printKeyValue("behavior.base_wanders", b.baseWanders);
+    if (b.config.firefly) {
+        // BEH-013: the clock's state and what moved it.
+        printKeyValue("firefly.mode", b.fireflyMode);
+        printKeyValue("firefly.phase_permille", b.fireflyPhasePermille);
+        printKeyValue("firefly.period_ms", b.fireflyPeriodMs);
+        printKeyValue("firefly.awake_left_ms", b.fireflyAwakeRemainingMs);
+        printKeyValue("firefly.dark_left_ms", b.fireflyDarkRemainingMs);
+        printKeyValue("firefly.calls", b.fireflyCalls);
+        printKeyValue("firefly.pulses", b.fireflyPulses);
+        printKeyValue("firefly.aligned", b.fireflyAligned);
+        printKeyValue("firefly.woken", b.fireflyWoken);
+        printKeyValue("firefly.dark", b.fireflyDark);
+        printKeyValue("firefly.lapses", b.fireflyLapses);
+        printKeyValue("firefly.skipped", b.fireflySkipped);
+    }
     printKeyValue("behavior.last_rest", b.lastRestReasonName);
     printKeyValue("behavior.blocked_resting", b.blockedResting);
     serialOut().print(" ");

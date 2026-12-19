@@ -97,7 +97,8 @@ private:
 
 // Behavior's decision on a heard train as one letter: c answer scheduled, o out of reach, y yielded, d declined by
 // the level, r resting or the rest it started, b output busy, f refractory, w an answer already waiting, s
-// self-suppressed, - anything else.
+// self-suppressed; the firefly clock (BEH-013): u woke it, p advanced it, j it took the heard beat, x the dark;
+// - anything else.
 template <typename Decision>
 char decisionLetter(Decision d) {
     switch (d) {
@@ -120,6 +121,14 @@ char decisionLetter(Decision d) {
             return 'w';
         case Decision::SelfSuppressed:
             return 's';
+        case Decision::ClockWoken:
+            return 'u';
+        case Decision::ClockAdvanced:
+            return 'p';
+        case Decision::ClockAligned:
+            return 'j';
+        case Decision::ClockDark:
+            return 'x';
         default:
             return '-';
     }

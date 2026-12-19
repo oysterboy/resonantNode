@@ -87,6 +87,17 @@ struct BehaviorGateConfig {
     // BEH-012: the chance in % that a waiting answer is dropped when another train within reach is heard (another
     // node answered first). 0 = only the level's yield, as before; 100 = always.
     uint32_t holdOffPct = 0;
+    // BEH-013, the firefly rule set (decisions/2026-12-19-firefly-a-behavior-in-the-node.md): on, a clock per node
+    // decides when to call (FireflyClock.h) instead of the answer automaton; off, the answer automaton as before.
+    // The values are the desk model's (docs/research/firefly-sync.md, "The excited clock": K 3 and a dark of 15 s
+    // end every chain on the grid; the dark must clearly outlast K periods, or the chorus relays).
+    bool firefly = false;
+    uint32_t fireflyPeriodMs = 2000;
+    uint32_t fireflySpreadPct = 2;  // the own period within +- this share; the drift that ends a deaf unison
+    uint32_t fireflyCouplingPct = 15;  // eps x 100
+    uint32_t fireflyAwakePeriods = 3;  // K; 0 = always awake, never dark
+    uint32_t fireflyDarkMs = 15000;
+    uint32_t fireflyWake = 0;  // 0 join the heard beat, 1 a random phase (the fuller arc, longer chains)
 };
 
 // What the Node ships with: the field's settings of the 2026-11-05 overnight run, confirmed by the owner as the

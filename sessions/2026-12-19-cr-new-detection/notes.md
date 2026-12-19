@@ -80,3 +80,6 @@ and R7 refuse the three, unknown on their firmware, and keep the old switching).
 Retry (owner): R1 by radio with its own DIO image of f62a763b (`resonantNode-releases/f62a763b-switch/r1.bin`):
 updated 2b1982d7 -> f62a763b in 40 s, so R1 takes OTA again on DIO. R7 failed a third time (no WiFi join): by USB
 later. Both back on the setup and unmuted; R1 now takes the switch rule, R7 still refuses it.
+R7 by USB (COM3, MAC 24:dc:c3:4b:7d:74, flash 0x68/0x4016, so not R1): normal lr2 image of f62a763b written at
+0x10000, hash verified; boots with its 33 stored params and knows `behavior.switch_chance_pct`. R7's WiFi at the
+room spot: rssi -76 today, -77 on 2026-12-15, the edge for a download.

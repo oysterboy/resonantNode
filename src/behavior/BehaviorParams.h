@@ -55,6 +55,12 @@ inline void describeParams(ParamRegistry& registry, BehaviorGateConfig& b) {
     // mode, the range it moves on.
     registry.addUInt32(ParamId::Behavior_BaseScatterBins, ModuleId::Behavior, "behavior.base_scatter_bins",
                        &b.baseScatterBins, 0U, 7U);
+    // When a node changes pitch (BehaviorProfile.h): the rest's chance, held for the idle call, the quiet before.
+    registry.addUInt32(ParamId::Behavior_SwitchChancePct, ModuleId::Behavior, "behavior.switch_chance_pct",
+                       &b.switchChancePct, 0U, 100U);
+    registry.addBool(ParamId::Behavior_SwitchOnIdle, ModuleId::Behavior, "behavior.switch_on_idle", &b.switchOnIdle);
+    registry.addUInt32(ParamId::Behavior_SwitchAfterQuietMs, ModuleId::Behavior, "behavior.switch_after_quiet_ms",
+                       &b.switchAfterQuietMs, 0U, 600000U);
     registry.addBool(ParamId::Behavior_BandPerNode, ModuleId::Behavior, "behavior.band_per_node", &b.bandPerNode);
     // Down to 250 Hz: measured 2026-11-04, a train on 300-1300 Hz was heard 40 / 40 on the desk, stronger than on
     // 950-1950 (bench/sessions/2026-11-04-lowband); 300-5000 is the range asked for. The room's low noise is untested.

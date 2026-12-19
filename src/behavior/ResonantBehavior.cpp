@@ -455,7 +455,11 @@ void ResonantBehavior::update(unsigned long now) {
             } else if (canIdle(now)) {
                 _last.wouldEmit = true;
                 setDecision(BehaviorDecision::WouldEmit);
-                wanderBase();  // a band per node: alone since the last call, this one goes out from elsewhere
+                if (_base.switchPending && quietForSwitch(now)) {
+                    _base.switchPending = false;
+                    scatterBase();  // the rest's held move: this call is the first on the new pitch
+                }
+                wanderBase(now);  // a band per node: alone since the last call, this one goes out from elsewhere
                 _request.requested = true;
                 _request.source = ChirpRequestSource::Idle;
                 _request.pattern = ChirpPattern::Idle;
@@ -625,22 +629,15 @@ void ResonantBehavior::enterRest(unsigned long untilMs, BehaviorDecision reason)
     _rest.armed = true;
     _rest.entered++;
     _rest.lastReason = reason;
-    // The automaton's rest scatters the base (BEH-009), so a field that converged on one base spreads out again.
+    // The automaton's rest scatters the base (BEH-009), so a field that converged on one base spreads out again; with a
+    // chance below 100 only sometimes, and with switchOnIdle held for the next idle call.
     if (reason == BehaviorDecision::RestLevel && _config.baseGlide && _base.count > 1) {
-        if (_config.baseScatterBins == 0) {
-            _base.bin = _random(_base.count);
-        } else {
-            // 1..k bins up or down, folded back inside the grid (in positions: a bin is binHz / spacingHz of them).
-            const uint32_t perBin =
-                _base.spacingHz > 0 && _base.binHz > _base.spacingHz ? _base.binHz / _base.spacingHz : 1U;
-            const long step = 1 + static_cast<long>(_random(_config.baseScatterBins * perBin));
-            long bin = static_cast<long>(_base.bin) + (_random(2) == 0 ? step : -step);
-            const long top = static_cast<long>(_base.count) - 1;
-            bin = bin < 0 ? -bin : (bin > top ? 2 * top - bin : bin);
-            _base.bin = static_cast<uint32_t>(bin < 0 ? 0 : (bin > top ? top : bin));
+        const bool move = _config.switchChancePct >= 100 || _random(100) < _config.switchChancePct;
+        if (move && _config.switchOnIdle) {
+            _base.switchPending = true;
+        } else if (move) {
+            scatterBase();
         }
-        _base.heard = -1;
-        _base.scatters++;
     }
     // Rest means no answers: one already scheduled is dropped, not played during the rest.
     if (_state == State::HeardPattern) {
@@ -988,13 +985,35 @@ void ResonantBehavior::noteHeardBase(const detection::OccurrenceVerdict& verdict
     _base.heard = index < 0 ? 0 : (index > last ? last : index);
 }
 
-void ResonantBehavior::wanderBase() {
-    if (_config.bandPerNode && _base.count > 1 && !_base.heardSinceIdle) {
+void ResonantBehavior::wanderBase(unsigned long now) {
+    if (_config.bandPerNode && _base.count > 1 && !_base.heardSinceIdle && quietForSwitch(now)) {
         _base.bin = _random(_base.count);
         _base.heard = -1;
         _base.wanders++;
     }
     _base.heardSinceIdle = false;
+}
+
+void ResonantBehavior::scatterBase() {
+    if (_config.baseScatterBins == 0) {
+        _base.bin = _random(_base.count);
+    } else {
+        // 1..k bins up or down, folded back inside the grid (in positions: a bin is binHz / spacingHz of them).
+        const uint32_t perBin =
+            _base.spacingHz > 0 && _base.binHz > _base.spacingHz ? _base.binHz / _base.spacingHz : 1U;
+        const long step = 1 + static_cast<long>(_random(_config.baseScatterBins * perBin));
+        long bin = static_cast<long>(_base.bin) + (_random(2) == 0 ? step : -step);
+        const long top = static_cast<long>(_base.count) - 1;
+        bin = bin < 0 ? -bin : (bin > top ? 2 * top - bin : bin);
+        _base.bin = static_cast<uint32_t>(bin < 0 ? 0 : (bin > top ? top : bin));
+    }
+    _base.heard = -1;
+    _base.scatters++;
+}
+
+bool ResonantBehavior::quietForSwitch(unsigned long now) const {
+    return _config.switchAfterQuietMs == 0 ||
+        timing::elapsedSince(now, _timing.lastHeardPatternMs, _config.switchAfterQuietMs);
 }
 
 // One answer's drift toward the base heard: driftStepHz in positions (at least one while it is on), never past it.

@@ -279,6 +279,10 @@ enum class ParamId : uint16_t {
     Behavior_FireflyAwakePeriods,
     Behavior_FireflyDarkMs,
     Behavior_FireflyWake,
+    // When a node changes pitch: the rest's chance, held for the idle call, the quiet before. Appended.
+    Behavior_SwitchChancePct,
+    Behavior_SwitchOnIdle,
+    Behavior_SwitchAfterQuietMs,
 };
 
 }  // namespace param

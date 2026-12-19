@@ -171,6 +171,9 @@ table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-par
 | `band_per_node` | each node its own window on the range, so the windows differ per node | bool | yes |
 | `band_range_low_hz`, `band_range_high_hz` | the range the windows sit on | Hz | cond.: `band_per_node` 1 |
 | `base_scatter_bins` | how far the base moves at a rest (0 = anywhere) | bins | cond.: `band_per_node` 1 |
+| `switch_chance_pct` | the chance a rest moves the node's pitch (100 = every rest) | % | cond.: `band_per_node` 1 or base bins |
+| `switch_on_idle` | the rest's pitch move is held until the node's next idle call; until then it answers on its old pitch | bool | yes |
+| `switch_after_quiet_ms` | a pitch move at an idle call (the held one, or the wander of a node alone since its last call) only after this long without a heard train (0 = no wait) | ms | yes |
 | `base_step_hz` | the positions' grid (BEH-010): 250 = a bin, as before; 50 = base notes 50 Hz apart, the window and the call placed on the node's own note | Hz | cond.: `band_per_node` 1 |
 | `listen_widen_bins` | the window one to three bins (250 Hz each) wider on each side than the node's own call, held to what the bank's 8 bins leave (BEH-010; 0 = as before) | bins | cond.: `band_per_node` 1 |
 | `drift_step_hz` | the step toward the heard call per answer (250 = a bin, as before; 50 = BEH-010's creep; 0 = none) | Hz | cond.: `band_per_node` 1 |

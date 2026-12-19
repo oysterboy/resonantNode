@@ -66,6 +66,14 @@ struct BehaviorGateConfig {
     // The scatter's range: 0 = a random base anywhere; k = 1..k bins from where it was (a band per node
     // needs 1, decisions/2026-10-31-bands-per-node.md).
     uint32_t baseScatterBins = 0;
+    // When a node changes pitch (owner 2026-12-19, bench/sessions/2026-12-19-cr-new-detection: a switch should read as
+    // "exhausted, now I switch", not as part of the burst). The chance a rest moves the base (100 = every rest, as
+    // before); on, the move is held until the node's next idle call and it answers on its old pitch until then; and a
+    // move at an idle call (the held one, or the wander of a node alone since its last call) only after this long
+    // without a heard train (0 = no wait, as before).
+    uint32_t switchChancePct = 100;
+    bool switchOnIdle = false;
+    uint32_t switchAfterQuietMs = 0;
     // A band per node (decisions/2026-10-31-bands-per-node.md): the base is the position of the node's own window on
     // bandRangeLowHz..HighHz (the Node applies the window to the detector), and a node that heard nothing since its
     // last idle call wanders to a random position before the next. Off: the shared band with base bins

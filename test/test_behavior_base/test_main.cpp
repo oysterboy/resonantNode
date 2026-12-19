@@ -160,6 +160,74 @@ void test_rest_scatter_within_a_range() {
     TEST_ASSERT_EQUAL_UINT32(1, b.baseBin());
 }
 
+// The rest's chance (behavior.switch_chance_pct): a draw under the chance moves the base, one at or over it keeps it.
+void test_rest_switch_chance() {
+    BehaviorGateConfig cfg;
+    cfg.idleEnabled = false;
+    cfg.levelMax = 2;
+    cfg.switchChancePct = 20;
+    ResonantBehavior kept = make(cfg, 0);
+    script({1, 50});  // declined; the chance's draw 50: no move
+    kept.handleOccurrenceVerdict(train(1000, 3700), 1000);
+    TEST_ASSERT_EQUAL(Decision::RestLevel, kept.handleOccurrenceVerdict(train(1300, 3700), 1300));
+    TEST_ASSERT_EQUAL_UINT32(0, kept.baseBin());
+    TEST_ASSERT_EQUAL_UINT32(0, kept.status(1300).baseScatters);
+    ResonantBehavior moved = make(cfg, 0);
+    script({1, 10, 2});  // declined; the chance's draw 10: a move; the scatter's draw 2
+    moved.handleOccurrenceVerdict(train(1000, 3700), 1000);
+    moved.handleOccurrenceVerdict(train(1300, 3700), 1300);
+    TEST_ASSERT_EQUAL_UINT32(2, moved.baseBin());
+    TEST_ASSERT_EQUAL_UINT32(1, moved.status(1300).baseScatters);
+}
+
+// A rest's move held for the next idle call (behavior.switch_on_idle), and with behavior.switch_after_quiet_ms only
+// for an idle call that follows that long without a heard train.
+BehaviorGateConfig switchOnIdle(uint32_t quietMs) {
+    BehaviorGateConfig cfg;
+    cfg.levelMax = 2;
+    cfg.restMs = 1000;
+    cfg.idleEnabled = true;
+    cfg.idleTimeoutMs = 1000;
+    cfg.idleTimeVariationMs = 0;
+    cfg.idleBlockedAfterHeardMs = 0;
+    cfg.idleBlockedAfterOwnEmitMs = 0;
+    cfg.switchOnIdle = true;
+    cfg.switchAfterQuietMs = quietMs;
+    return cfg;
+}
+
+void test_rest_switch_held_for_the_idle_call() {
+    ResonantBehavior b = make(switchOnIdle(0), 0);
+    script({3, 3, 3, 3, 3, 3, 3, 3});  // declined (3 % 2), the scatter's draw 3 % 4
+    b.handleOccurrenceVerdict(train(1000, 3700), 1000);
+    TEST_ASSERT_EQUAL(Decision::RestLevel, b.handleOccurrenceVerdict(train(1300, 3700), 1300));
+    TEST_ASSERT_EQUAL_UINT32(0, b.baseBin());  // held: still the old pitch
+    TEST_ASSERT_EQUAL_UINT32(0, b.status(1300).baseScatters);
+    b.update(5000);
+    b.update(7000);
+    TEST_ASSERT_TRUE(b.shouldStartChirp());  // the idle call, on the new pitch
+    TEST_ASSERT_EQUAL_UINT32(3, b.baseBin());
+    TEST_ASSERT_EQUAL_UINT32(1, b.status(7000).baseScatters);
+}
+
+void test_rest_switch_waits_for_quiet() {
+    ResonantBehavior b = make(switchOnIdle(10000), 0);
+    script({3, 3, 3, 3, 3, 3, 3, 3});
+    b.handleOccurrenceVerdict(train(1000, 3700), 1000);
+    b.handleOccurrenceVerdict(train(1300, 3700), 1300);
+    b.update(5000);
+    b.update(7000);
+    TEST_ASSERT_TRUE(b.shouldStartChirp());  // an idle call 5.7 s after the last train: too soon to switch
+    TEST_ASSERT_EQUAL_UINT32(0, b.baseBin());
+    b.notifyChirpStarted(7000, 165);
+    b.notifyChirpFinished(7165);
+    b.update(9000);
+    b.update(12000);
+    TEST_ASSERT_TRUE(b.shouldStartChirp());  // 10.7 s quiet: the held move comes with this call
+    TEST_ASSERT_EQUAL_UINT32(3, b.baseBin());
+    TEST_ASSERT_EQUAL_UINT32(1, b.status(12000).baseScatters);
+}
+
 // Hearing while the outputs are off still notes the base heard; resetState keeps the base.
 void test_outputs_off_hears_and_reset_keeps_the_base() {
     ResonantBehavior b = make(answerEvery(), 2);
@@ -383,6 +451,9 @@ int main(int, char**) {
     RUN_TEST(test_no_glide_when_off);
     RUN_TEST(test_rest_scatters_the_base);
     RUN_TEST(test_rest_scatter_within_a_range);
+    RUN_TEST(test_rest_switch_chance);
+    RUN_TEST(test_rest_switch_held_for_the_idle_call);
+    RUN_TEST(test_rest_switch_waits_for_quiet);
     RUN_TEST(test_outputs_off_hears_and_reset_keeps_the_base);
     return UNITY_END();
 }

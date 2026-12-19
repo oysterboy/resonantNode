@@ -228,7 +228,10 @@ private:
     void enterRest(unsigned long untilMs, BehaviorDecision reason);
     void noteHeardBase(const detection::OccurrenceVerdict& verdict);
     void glideBase();
-    void wanderBase();  // before an idle call: nothing heard since the last one -> a random base
+    void wanderBase(unsigned long now);
+    void scatterBase();
+    bool quietForSwitch(
+        unsigned long now) const;  // before an idle call: nothing heard since the last one -> a random base
     void setDecision(BehaviorDecision decision);
     // BEH-013: a valid verdict when the firefly clock decides; the clock's config from _config and the call length.
     BehaviorDecision handleFireflyVerdict(const detection::OccurrenceVerdict& result, unsigned long now);
@@ -352,6 +355,7 @@ private:
         uint32_t widenBins = 0;
         long heard = -1;  // the base last heard, as an index; -1 none since boot or the last scatter
         bool heardSinceIdle = false;
+        bool switchPending = false;  // a rest's move held for the next idle call (switchOnIdle)
         unsigned long glides = 0;
         unsigned long scatters = 0;
         unsigned long wanders = 0;

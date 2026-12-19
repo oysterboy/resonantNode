@@ -32,3 +32,16 @@ written=7 at 19:05) read 0 afterwards. Suspect: R1's NVS, full or damaged; the j
 on 2026-12-15 (not checked). R1 runs rc5 and its onset table live tonight; a reboot puts it back on whatever the
 store still holds. Fix by USB: PARAM RESET, then the base and the table again; if that fails too, erase the NVS
 partition.
+
+**R1 fixed by USB (2026-12-19 ~20:00): its flash drops writes in QIO mode.** PARAM RESET did not help (saved 32,
+loaded 0). esptool `erase_region 0x9000 0x5000` cleared the NVS, but a save still left the whole NVS partition at 0xFF
+(read back with `read_flash`): the firmware's writes never reached the chip, while esptool's did. Flash: Puya
+(manufacturer 0x85, device 0x2016, 4 MB), status register 0x0000 (no write protection). The same firmware built with
+`board_build.flash_mode = dio` (one-off env `r1dio` extending esp32dev-lr2, config kept with the image in
+`resonantNode-releases/ffea9baa-r1-dio/`, outside git: the image holds the WiFi password) saves and keeps its values
+across a reset. Then PARAM RESET, tryout-0-rc1, the new detection values, the short call, firefly 0, R1's onset table
+(r1r7cal_thr.json), saved: 32 stored, all loaded after a reset. R1 is on rc5 live, muted until the gateway is back.
+
+Consequence: R1 must only get DIO images (a QIO image by OTA brings the dropped writes back, and probably explains its
+OTA rollbacks since 2026-12-15). The other boards stay on QIO 80 (decisions/2026-10-09-flash-qio80-and-i2s-sample-clock.md)
+unless they show the same.

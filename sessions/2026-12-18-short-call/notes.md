@@ -91,5 +91,10 @@ L and S4flat only (S4 is hardly heard), 2750 Hz, 6 calls per caller, 117 of 120 
   L 1-step is 162 (86-590). The long tails (p90 up to ~1.2 s, both variants) are not explained yet: either the
   arrival window (first 10 dB rise in the trace) or a verdict matched to the wrong call. Look before reading the
   spread as the detector's.
-- The model input (tools/sim/firefly.py --matrix short_2026-12-19-S4flat-2750/matrices.jsonl --train-ms 165) is not
-  run yet: the tool is on claude/festive-knuth-9iswiv.
+- Desk model on the measured reach (tools/sim/firefly.py from claude/festive-knuth-9iswiv, defaults: period 2000 ms,
+  eps 0.15, lag comp 1.0, seed 1, one seed only):
+  - S4flat 2750 (--train-ms 165): order parameter r 0.59, rounds with every node within 450 ms 27 %, locked from 16 s.
+  - L 2750 (--train-ms 375): r 0.88, every node within 450 ms 25 %, round spread median 515 ms, locked from 206 s.
+  - S4flat chorus (--excited 3 --rest-ms 15000 --lock-ms 400): 20 chains, median 14.1 s and 10 nodes, unison reached
+    in 10 %, 17 of 20 ended within 30 s.
+  The model's lag compensation is not yet set from the measured onset (L ~170, S4flat ~60 ms).

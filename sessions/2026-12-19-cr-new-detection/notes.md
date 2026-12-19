@@ -137,3 +137,5 @@ hear each other again, which keeps every clock awake, but 15 % coupling does not
 threshold: +-2 % needs about 30 %). Owner's wish: build to sync, then stop, or drift and resync.
 Owner 22:38: "coming back to sync now" (same run, nothing changed): the drift-and-resync cycle happens on its own
 at 15 % coupling, slowly.
+Firefly tweaks (owner, live): coupling 15 -> 30 % (22:39, log `firefly_join_c30`), awake 3 -> 2 periods (22:43,
+`firefly_c30_a2`), owner: "3 beats better", back to 3 (log `firefly_c30_a3`); coupling stays 30.

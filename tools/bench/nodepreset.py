@@ -18,8 +18,8 @@ them), behavior (what a node does: timing, drift, reach, scatter), light, detect
 without a value in a segment asked for is refused before anything is sent. Per-node values go only with a whole preset.
 
 A capture asks one board for PARAM DUMP and writes every detection.*, behavior.*, output.* and light.* value it holds,
-except the per-node ones (output.hop_rotation, output.silent) and the light's current limit (light.max_ma, which
-belongs to the board's supply), so the file restores the whole setup, not only a difference.
+except the per-node ones (output.hop_rotation, output.silent), each node's onset table (detection.scalar_onset_2000 ..
+_3500) and the light's current limit (light.max_ma, which belongs to the board's supply), so the file restores the whole setup, not only a difference.
 
 Ports open without resetting the boards (DTR / RTS low) and close again. Through a gateway, the gateway's port is the
 only one opened; a Node used as the gateway runs `NET *` commands itself too.
@@ -35,7 +35,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PRESET_DIR = os.path.join(HERE, "presets")
 CAPTURED_MODULES = ("detection.", "behavior.", "output.", "light.")
 PER_NODE = {"output.hop_rotation", "output.silent"}
-NOT_CAPTURED = PER_NODE | {"light.max_ma"}
+# Each node's onset table (decisions/2026-12-18-onset-per-pitch.md) is calibrated per listener: a capture from one
+# board must not carry its table to the others.
+ONSET_TABLE = {"detection.scalar_onset_%d" % hz for hz in range(2000, 3501, 250)}
+NOT_CAPTURED = PER_NODE | {"light.max_ma"} | ONSET_TABLE
 
 SEGMENTS = ("call", "range", "behavior", "light", "detection")
 # The detection params a call preset sets to match its sound: apart from the call, nodes stop hearing each other
@@ -217,7 +220,7 @@ def capture(args):
         raise SystemExit("%s exists; --force to overwrite" % dest)
     with open(dest, "w", encoding="utf-8", newline="\n") as f:
         f.write("# %s\n" % (args.what or args.capture))
-        f.write("# captured %s from %s, %d params (detection, behavior, output, light; not rotation, silent or max_ma)\n"
+        f.write("# captured %s from %s, %d params (detection, behavior, output, light; not rotation, silent, the onset table or max_ma)\n"
                 % (time.strftime("%Y-%m-%d %H:%M"), source, len(values)))
         for path, value in values:
             f.write("PARAM SET %s %s\n" % (path, value))

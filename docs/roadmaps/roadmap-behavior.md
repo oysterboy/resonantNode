@@ -255,6 +255,32 @@ hold-off 100 takes answers per call from 2.97 to 2.08 and overlapping calls 43 -
 train is heard only after it ends (~0.4 s), so closer waits collide. Next: a wider flat spread (4-5 s), and with
 BEH-011's reach.
 
+### BEH-013 - firefly sync: a clock per node that heard trains advance, instead of answers
+
+Status: PLANNED 2026-12-19 (step 31). Decided where it lives: docs/decisions/2026-12-19-firefly-a-behavior-in-the-node.md.
+Design and desk model: docs/research/firefly-sync.md.
+
+Why: the owner asked for a sync behavior after Strogatz's *Sync* (2026-12-18). With the onset per listener the nodes
+hear neighbours, rarely farther: the local coupling the firefly models need. The desk model on the room's measured
+hearing locks with a short call (~165 ms) in 11-16 s, and the excited clock ends every chain.
+
+```text
+1. FireflyClock (src/behavior/): phase per node, own period T (+- a spread per node), a call at phase 1.
+2. A valid heard train (any pitch, or only the own pitch group) back-dated to primaryStartMs (full lag compensation),
+   then Mirollo-Strogatz: no effect inside the refractory after the own call, else charge f(phi) + eps on a concave
+   curve; reaching 1 aligns the next call to the heard train's beat.
+3. The excited clock: the clock runs only for K periods after the last heard train; then dark for D (heard trains
+   ignored), then asleep; asleep, an idle call after the existing idle timing starts the clock, a heard train wakes
+   it (join the heard beat, or a random phase).
+4. ResonantBehavior picks the rule set by behavior.firefly (0 = the answer automaton, unchanged); the rest (deafness,
+   base bin, outputs on, status, events) is shared.
+5. Params behavior.firefly_* (period, spread, coupling, K, dark, wake); the short call stays output.* params.
+```
+
+Gate: host tests of the clock (free run, advance, refractory, back-dating, excited and dark, wake rules, 0 = today);
+every env builds; then in the room: chains that lock and end, watched with the field timeline (own targets, research
+note "Targets").
+
 ## Current focus
 
 ```text

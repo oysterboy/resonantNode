@@ -650,6 +650,22 @@ substeps marked "on site" wait for those days.
    Gate: every node in the roster on esp32dev-lr2, `PARAM load stored=` the same on every board, both switches and
    the way back heard in the room; then 18 and 25.
 
+31. [RUNNING 2026-12-19: the host build] Build BEH-013: firefly sync, a clock per node that heard trains advance. (issue #103) PC,
+   then the room by OTA.
+   Where: a Behavior rule set in the Node, picked by behavior.firefly, not a mode
+   (decisions/2026-12-19-firefly-a-behavior-in-the-node.md). Design and the desk model: docs/research/firefly-sync.md.
+   Evidence before the build (bench/sessions/2026-12-18-short-call/notes.md): the short call S4flat
+   (output.hop_trill_pulses 4, output.trill_swell_pulses 0, ~165 ms) reaches neighbours 83 / 25 / 9 % at 1 / 2 / 3+
+   steps with minimums 30 / 30 ms, at 2750 Hz; its onset lag is 64 ms median at one step (the long call 172 ms); one
+   peak onset table (2026-12-11-room-reach/pitchcal7_thr.json) serves both calls; a held-level calibration was tried
+   and ruled out.
+   31.1 FireflyClock in src/behavior/ with host tests; ResonantBehavior drives its calls from it when
+        behavior.firefly is 1; the behavior.firefly_* params (the registry's limit raised); 0 leaves the answer
+        automaton unchanged. Every env builds, the host suites pass.
+   31.2 In the room: the Node image by OTA on R2-R12, the short call and the clock live (nothing stored), chains
+        watched with the field timeline. Targets come from watching it (research note, "Targets").
+   Gate: 31.1 green on CI; in the room the clock locks neighbours and every chain ends, logged in a bench session.
+
 ## After the performance (2026-12-13), tentative
 
 Owner 2026-11-06: nothing below runs before the performance; each block becomes a step after it, in this order

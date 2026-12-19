@@ -1170,6 +1170,16 @@ field mood interpretation
 blocking reasons
 ```
 
+Behavior may hold more than one rule set for when to emit: the answer
+automaton (a heard train schedules an answer) and the firefly clock (a heard
+train advances a free-running clock, BEH-013). One rule set drives the
+emission requests at a time, picked by behavior-facing config; both read the
+same verdict and share the refractory, the own-emit deafness and the base bin.
+A rule set is not a mode: it changes the reaction, not the device
+(`decisions/2026-12-19-firefly-a-behavior-in-the-node.md`). A rule set may
+time itself from the verdict's heard-train start; that start is on the same
+clock as Behavior's `now`, so the lag is `now - start` with no conversion.
+
 ---
 
 ### 6.2 Behavior Modulation and Intended Drift

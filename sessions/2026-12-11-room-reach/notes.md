@@ -781,5 +781,22 @@ calibration repeats: the levels are the room and the nodes, not noise or the hou
 
 Owner in the room, R6 and R7 alternating by radio (each unmuted only for its call): the stored short call every 2 s,
 then the long call (hop_trill_pulses 10, swell 3) on one pitch, 2750 Hz, every 1.5 s. Owner: "No real difference."
-R7's speaker, noted as weak earlier, sounds like R6's now. R7 stayed on 161f15e7 after the OTA (all nodes restarted
-together about 14 min before, a power cycle, not R7 alone). Restored with PARAM LOAD and mute.
+R7's speaker, noted as weak earlier, sounds like R6's now. R7 stayed on 161f15e7 after the OTA with no restart since (the uptimes rose by the same 509 s on every node between
+two pings; an earlier reading of a power cycle was wrong). Restored with PARAM LOAD and mute.
+
+## R1 and R7 calibrated as listeners (2026-12-19 17:39-19:00)
+
+`scripts/r1r7cal_2026-12-19.sh`, log `r1r7cal_2026-12-19.log`: all twelve calling, 4 calls per caller, one pass per
+pitch, the long call, the stored detection (B, minimums 30/30, the onset table) underneath. 11 min per pitch (the
+radio reads, not the calls, set the time). R1 and R7 tables: `r1r7cal_thr.json`; every listener recalculated from
+the same run: `r17cal_all_thr.json` (not stored, for comparison).
+
+- R1: 3647 / 5211 / 4024 / 4426 / 2597 / 4652 / 5229 (2000..3500 by 250); R7: 3815 / 5079 / 4365 / 5052 / 3032 /
+  2942 / 3369. Same range as the others.
+- Far calls over threshold: at several pitches a node 3+ steps away is as loud at R1 or R7 as its quietest
+  neighbour, so the rule's threshold (0.9 of that neighbour) lets them through: R1 47 % at 2000, 30 % at 2500, 19 %
+  at 3000; R7 61 % at 2000, 38 % at 3250, 44 % at 3500. R1 and R8 hear each other at every pitch (3 steps).
+- The others' saved table against this run's recalculation: median -2 %, 52 of 70 values within 10 %; outliers R8
+  2750 +47 %, R3 2000 -29 %, R8 2000 +22 % (4 calls per pair, so noisier than the saved 8-16).
+- Neighbours hearing R1 and R7 with their saved thresholds: R7 heard by every neighbour at every pitch, by no node
+  3+ away. R1: R2 misses it at 2750 and 3500 (0/4); R8 hears it at every pitch, R6 and R12 at 2000.

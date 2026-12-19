@@ -1,0 +1,552 @@
+start 17:39:07
+2026-12-19 17:39:08 PASS 0 order [2000]
+2026-12-19 17:39:08 RADIO before 2000 gateway rx=215 rejected=0 queue_full=0 tx=558 tx_failed=0 outbox_full=0 stray_log -
+2026-12-19 17:39:38 MATRIX pass=0 pitch=2000 nodes=R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12
+2026-12-19 17:39:59 WINDOWS @2000 R1=1750-2250 R2=1750-2250 R3=1750-2250 R4=1750-2250 R5=1750-2250 R6=1750-2250 R7=1750-2250 R8=1750-2250 R9=1750-2250 R10=1750-2250 R11=1750-2250 R12=1750-2250
+2026-12-19 17:40:51 R1 @2000 queued 4/4: R2=5 R3=5 R4=5 R5=5 R6=5 R7=10 R8=5 R9=0 R10=0 R11=0 R12=5
+2026-12-19 17:41:43 R2 @2000 queued 4/4: R1=0 R3=13 R4=13 R5=13 R6=0 R7=13 R8=13 R9=0 R10=1 R11=13 R12=3
+2026-12-19 17:42:36 R3 @2000 queued 4/4: R1=4 R2=4 R4=4 R5=4 R6=0 R7=4 R8=4 R9=0 R10=2 R11=0 R12=0
+2026-12-19 17:43:26 R4 @2000 queued 4/4: R1=4 R2=4 R3=0 R5=4 R6=4 R7=4 R8=4 R9=0 R10=4 R11=7 R12=4
+2026-12-19 17:44:17 R5 @2000 queued 3/4: R1=3 R2=3 R3=3 R4=3 R6=0 R7=6 R8=3 R9=0 R10=2 R11=0 R12=0
+2026-12-19 17:45:06 R6 @2000 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R7=4 R8=4 R9=4 R10=4 R11=4 R12=4
+2026-12-19 17:45:58 R7 @2000 queued 4/4: R1=2 R2=14 R3=14 R4=0 R5=0 R6=14 R8=14 R9=14 R10=14 R11=14 R12=14
+2026-12-19 17:46:48 R8 @2000 queued 4/4: R1=4 R2=4 R3=4 R4=4 R5=0 R6=4 R7=4 R9=4 R10=0 R11=8 R12=4
+2026-12-19 17:47:40 R9 @2000 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=7 R8=4 R10=0 R11=4 R12=4
+2026-12-19 17:48:31 R10 @2000 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=3 R8=4 R9=4 R11=4 R12=8
+2026-12-19 17:49:23 R11 @2000 queued 4/4: R1=4 R2=4 R3=4 R4=4 R5=0 R6=4 R7=4 R8=4 R9=4 R10=4 R12=4
+2026-12-19 17:50:14 R12 @2000 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=4 R9=4 R10=4 R11=4
+2026-12-19 17:50:14 MATRIX done pass=0 pitch=2000 in 636 s
+2026-12-19 17:50:15 RADIO end gateway rx=6583 rejected=0 queue_full=0 tx=2871 tx_failed=0 outbox_full=0 stray_log R1=80 R10=81 R11=80 R12=77 R2=81 R3=86 R4=85 R5=88 R6=91 R7=85 R8=87 R9=85
+2026-12-19 17:50:15 RESTORE: PARAM LOAD, then mute
+2026-12-19 17:50:16 restored R1 muted=True ping_silent=True
+2026-12-19 17:50:19 restored R2 muted=True ping_silent=True
+2026-12-19 17:50:21 restored R3 muted=True ping_silent=True
+2026-12-19 17:50:23 restored R4 muted=True ping_silent=True
+2026-12-19 17:50:28 restored R5 muted=True ping_silent=False
+2026-12-19 17:50:30 restored R6 muted=True ping_silent=True
+2026-12-19 17:50:32 restored R7 muted=True ping_silent=True
+2026-12-19 17:50:34 restored R8 muted=True ping_silent=True
+2026-12-19 17:50:37 restored R9 muted=True ping_silent=True
+2026-12-19 17:50:39 restored R10 muted=True ping_silent=True
+2026-12-19 17:50:41 restored R11 muted=True ping_silent=True
+2026-12-19 17:50:44 restored R12 muted=True ping_silent=True
+  FLAG R1->R2: 8 calls, median 7508, p10 465, quietest 465
+  FLAG R1->R5: 8 calls, median 8219, p10 2523, quietest 2523
+  FLAG R10->R11: 8 calls, median 9534, p10 478, quietest 478
+  FLAG R10->R12: 7 calls, median 5190, p10 392, quietest 392
+  FLAG R10->R9: 7 calls, median 10596, p10 1184, quietest 1184
+  FLAG R11->R10: 8 calls, median 7471, p10 2299, quietest 2299
+  FLAG R11->R6: 8 calls, median 10130, p10 1564, quietest 1564
+  FLAG R11->R7: 6 calls, median 7827, p10 406, quietest 406
+  FLAG R11->R9: 8 calls, median 4430, p10 1433, quietest 1433
+  FLAG R12->R10: 7 calls, median 3805, p10 2194, quietest 2194
+  FLAG R3->R4: 8 calls, median 6936, p10 625, quietest 625
+  FLAG R3->R5: 8 calls, median 8618, p10 3279, quietest 3279
+  FLAG R3->R8: 8 calls, median 4456, p10 1498, quietest 1498
+  FLAG R4->R3: 8 calls, median 5303, p10 611, quietest 611
+  FLAG R4->R5: 8 calls, median 8253, p10 510, quietest 510
+  FLAG R4->R8: 8 calls, median 9294, p10 1298, quietest 1298
+  FLAG R5->R1: 6 calls, median 4053, p10 719, quietest 719
+  FLAG R5->R2: 6 calls, median 6511, p10 2210, quietest 2210
+  FLAG R5->R3: 6 calls, median 7032, p10 468, quietest 468
+  FLAG R5->R4: 4 calls, median 6193, p10 415, quietest 415
+  FLAG R6->R11: 8 calls, median 5414, p10 2627, quietest 2627
+  FLAG R6->R7: 7 calls, median 8003, p10 3716, quietest 3716
+  FLAG R6->R8: 7 calls, median 6880, p10 3345, quietest 3345
+  FLAG R8->R3: 8 calls, median 9676, p10 1141, quietest 1141
+  FLAG R8->R4: 8 calls, median 6961, p10 402, quietest 402
+  FLAG R8->R6: 8 calls, median 8268, p10 6406, quietest 6406
+  FLAG R8->R7: 8 calls, median 4239, p10 459, quietest 459
+  FLAG R9->R10: 5 calls, median 3563, p10 3301, quietest 3301
+  FLAG R9->R11: 8 calls, median 4602, p10 376, quietest 376
+  FLAG R9->R12: 8 calls, median 3759, p10 592, quietest 592
+listener  quietest neighbour (median)  loudest 2-step (p90)  loudest 3+ (p90)  -> threshold  3+ calls over it
+  R1        4053      6803      6366   ->   3647    47%
+  R2        6511      7137      7870   ->   5859    15%
+  R3        5303     11910      8695   ->   4772    31%
+  R4        6193      7613      5897   ->   5573    14%
+  R5        7095      4364      4169   ->   5632     0%
+  R6        6991      6824      7628   ->   6291    17%
+  R7        4239      6351      5442   ->   3815    61%
+  R8        4456      5657      6074   ->   4010    63%
+  R9        4430      5710      5136   ->   3987     9%
+  R10       3563      8444      5688   ->   3206    56%
+  R11       4602      5982      4372   ->   4141    10%
+  R12       3759      3947      5816   ->   3383    57%
+2026-12-19 17:50:44 PASS 0 order [2250]
+2026-12-19 17:50:45 RADIO before 2250 gateway rx=6732 rejected=0 queue_full=0 tx=2979 tx_failed=0 outbox_full=0 stray_log -
+2026-12-19 17:51:14 MATRIX pass=0 pitch=2250 nodes=R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12
+2026-12-19 17:51:35 WINDOWS @2250 R1=2000-2500 R2=2000-2500 R3=2000-2500 R4=2000-2500 R5=2000-2500 R6=2000-2500 R7=2000-2500 R8=2000-2500 R9=2000-2500 R10=2000-2500 R11=2000-2500 R12=2000-2500
+2026-12-19 17:52:27 R1 @2250 queued 4/4: R2=4 R3=4 R4=4 R5=4 R6=0 R7=4 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 17:53:19 R2 @2250 queued 4/4: R1=0 R3=4 R4=4 R5=4 R6=0 R7=4 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 17:54:10 R3 @2250 queued 4/4: R1=4 R2=4 R4=4 R5=4 R6=4 R7=4 R8=8 R9=0 R10=0 R11=0 R12=0
+2026-12-19 17:55:03 R4 @2250 queued 4/4: R1=4 R2=4 R3=4 R5=4 R6=4 R7=4 R8=4 R9=0 R10=4 R11=4 R12=0
+2026-12-19 17:55:56 R5 @2250 queued 4/4: R1=4 R2=4 R3=4 R4=4 R6=0 R7=4 R8=4 R9=0 R10=4 R11=0 R12=0
+2026-12-19 17:56:50 R6 @2250 queued 4/4: R1=4 R2=0 R3=0 R4=4 R5=0 R7=4 R8=4 R9=0 R10=4 R11=4 R12=0
+2026-12-19 17:57:43 R7 @2250 queued 4/4: R1=8 R2=4 R3=4 R4=4 R5=4 R6=4 R8=4 R9=4 R10=4 R11=4 R12=0
+2026-12-19 17:58:34 R8 @2250 queued 4/4: R1=4 R2=4 R3=4 R4=4 R5=0 R6=4 R7=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 17:59:27 R9 @2250 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=4 R10=4 R11=1 R12=4
+2026-12-19 18:00:17 R10 @2250 queued 4/4: R1=0 R2=0 R3=4 R4=0 R5=0 R6=0 R7=4 R8=0 R9=4 R11=4 R12=4
+2026-12-19 18:01:09 R11 @2250 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=4 R7=4 R8=4 R9=4 R10=4 R12=0
+2026-12-19 18:01:58 R12 @2250 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=0 R9=4 R10=4 R11=3
+2026-12-19 18:01:58 MATRIX done pass=0 pitch=2250 in 644 s
+2026-12-19 18:01:59 RADIO end gateway rx=12745 rejected=0 queue_full=0 tx=5286 tx_failed=0 outbox_full=0 stray_log R1=78 R10=87 R11=83 R12=77 R2=86 R3=84 R4=84 R5=75 R6=89 R7=87 R8=89 R9=92
+2026-12-19 18:01:59 RESTORE: PARAM LOAD, then mute
+2026-12-19 18:02:01 restored R1 muted=True ping_silent=True
+2026-12-19 18:02:05 restored R2 muted=True ping_silent=False
+2026-12-19 18:02:08 restored R3 muted=True ping_silent=True
+2026-12-19 18:02:10 restored R4 muted=True ping_silent=True
+2026-12-19 18:02:12 restored R5 muted=True ping_silent=True
+2026-12-19 18:02:15 restored R6 muted=True ping_silent=True
+2026-12-19 18:02:17 restored R7 muted=True ping_silent=True
+2026-12-19 18:02:19 restored R8 muted=True ping_silent=True
+2026-12-19 18:02:21 restored R9 muted=True ping_silent=True
+2026-12-19 18:02:23 restored R10 muted=True ping_silent=True
+2026-12-19 18:02:26 restored R11 muted=True ping_silent=True
+2026-12-19 18:02:28 restored R12 muted=True ping_silent=True
+  FLAG R1->R2: 8 calls, median 8787, p10 863, quietest 863
+  FLAG R1->R5: 7 calls, median 7017, p10 1228, quietest 1228
+  FLAG R10->R11: 8 calls, median 5191, p10 328, quietest 328
+  FLAG R10->R12: 6 calls, median 6061, p10 699, quietest 699
+  FLAG R10->R9: 7 calls, median 9457, p10 532, quietest 532
+  FLAG R11->R10: 7 calls, median 4178, p10 462, quietest 462
+  FLAG R11->R6: 7 calls, median 5769, p10 455, quietest 455
+  FLAG R11->R7: 6 calls, median 8330, p10 354, quietest 354
+  FLAG R11->R9: 6 calls, median 6408, p10 484, quietest 484
+  FLAG R12->R10: 8 calls, median 6082, p10 1429, quietest 1429
+  FLAG R12->R9: 8 calls, median 7211, p10 479, quietest 479
+  FLAG R2->R1: 6 calls, median 8659, p10 707, quietest 707
+  FLAG R2->R5: 8 calls, median 7043, p10 309, quietest 309
+  FLAG R3->R4: 8 calls, median 6932, p10 368, quietest 368
+  FLAG R3->R5: 6 calls, median 7173, p10 2643, quietest 2643
+  FLAG R3->R8: 8 calls, median 4352, p10 736, quietest 736
+  FLAG R4->R3: 7 calls, median 6584, p10 1789, quietest 1789
+  FLAG R4->R5: 6 calls, median 8696, p10 1818, quietest 1818
+  FLAG R4->R8: 8 calls, median 6201, p10 492, quietest 492
+  FLAG R5->R1: 8 calls, median 5791, p10 475, quietest 475
+  FLAG R5->R2: 8 calls, median 5203, p10 519, quietest 519
+  FLAG R5->R3: 8 calls, median 6845, p10 378, quietest 378
+  FLAG R5->R4: 8 calls, median 5670, p10 343, quietest 343
+  FLAG R6->R11: 8 calls, median 6702, p10 321, quietest 321
+  FLAG R6->R7: 7 calls, median 5795, p10 3271, quietest 3271
+  FLAG R6->R8: 7 calls, median 5799, p10 3636, quietest 3636
+  FLAG R7->R11: 8 calls, median 8613, p10 526, quietest 526
+  FLAG R7->R6: 8 calls, median 10375, p10 2169, quietest 2169
+  FLAG R7->R8: 8 calls, median 8221, p10 386, quietest 386
+  FLAG R8->R3: 8 calls, median 7144, p10 480, quietest 480
+  FLAG R8->R4: 8 calls, median 6999, p10 531, quietest 531
+  FLAG R8->R6: 8 calls, median 5331, p10 451, quietest 451
+  FLAG R8->R7: 8 calls, median 6594, p10 493, quietest 493
+  FLAG R9->R10: 8 calls, median 4302, p10 1417, quietest 1417
+  FLAG R9->R11: 8 calls, median 5566, p10 1374, quietest 1374
+  FLAG R9->R12: 8 calls, median 5973, p10 2055, quietest 2055
+listener  quietest neighbour (median)  loudest 2-step (p90)  loudest 3+ (p90)  -> threshold  3+ calls over it
+  R1        5791      5213      4889   ->   5211     0%
+  R2        5203      7193      5480   ->   4682    16%
+  R3        6584      8579      5530   ->   5925     0%
+  R4        5670      8579      3900   ->   4785     0%
+  R5        7017      5220      6411   ->   6315    14%
+  R6        5331      6712      4788   ->   4797     0%
+  R7        5795      5827      4363   ->   5079     0%
+  R8        4352      5557      6356   ->   3916    32%
+  R9        6408      6924      4642   ->   5525     0%
+  R10       4178      8586      4080   ->   3760    20%
+  R11       5191      4806      4664   ->   4671     0%
+  R12       5973      3745      5030   ->   5375     0%
+2026-12-19 18:02:28 PASS 0 order [2500]
+2026-12-19 18:02:29 RADIO before 2500 gateway rx=12894 rejected=0 queue_full=0 tx=5394 tx_failed=0 outbox_full=0 stray_log -
+2026-12-19 18:02:57 MATRIX pass=0 pitch=2500 nodes=R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12
+2026-12-19 18:03:19 WINDOWS @2500 R1=2250-2750 R2=2250-2750 R3=2250-2750 R4=2250-2750 R5=2250-2750 R6=2250-2750 R7=2250-2750 R8=2250-2750 R9=2250-2750 R10=2250-2750 R11=2250-2750 R12=2250-2750
+2026-12-19 18:04:09 R1 @2500 queued 4/4: R2=4 R3=4 R4=4 R5=4 R6=0 R7=4 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:05:02 R2 @2500 queued 4/4: R1=4 R3=4 R4=4 R5=4 R6=3 R7=0 R8=8 R9=0 R10=0 R11=4 R12=0
+2026-12-19 18:05:55 R3 @2500 queued 4/4: R1=4 R2=4 R4=4 R5=4 R6=0 R7=4 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:06:46 R4 @2500 queued 4/4: R1=2 R2=4 R3=0 R5=0 R6=4 R7=4 R8=8 R9=0 R10=0 R11=4 R12=0
+2026-12-19 18:07:36 R5 @2500 queued 4/4: R1=4 R2=4 R3=4 R4=4 R6=0 R7=0 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:08:26 R6 @2500 queued 4/4: R1=0 R2=0 R3=0 R4=1 R5=0 R7=4 R8=4 R9=0 R10=0 R11=4 R12=4
+2026-12-19 18:09:17 R7 @2500 queued 4/4: R1=4 R2=0 R3=0 R4=4 R5=4 R6=4 R8=4 R9=4 R10=4 R11=4 R12=4
+2026-12-19 18:10:07 R8 @2500 queued 4/4: R1=4 R2=0 R3=4 R4=4 R5=0 R6=4 R7=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:10:58 R9 @2500 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=0 R8=0 R10=4 R11=4 R12=4
+2026-12-19 18:11:49 R10 @2500 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=4 R7=4 R8=4 R9=4 R11=4 R12=4
+2026-12-19 18:12:41 R11 @2500 queued 4/4: R1=0 R2=0 R3=4 R4=4 R5=0 R6=4 R7=7 R8=0 R9=4 R10=4 R12=4
+2026-12-19 18:13:32 R12 @2500 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=0 R9=4 R10=4 R11=4
+2026-12-19 18:13:32 MATRIX done pass=0 pitch=2500 in 634 s
+2026-12-19 18:13:32 RADIO end gateway rx=18782 rejected=0 queue_full=0 tx=7695 tx_failed=0 outbox_full=0 stray_log R1=76 R10=83 R11=81 R12=77 R2=78 R3=78 R4=82 R5=78 R6=88 R7=85 R8=84 R9=87
+2026-12-19 18:13:32 RESTORE: PARAM LOAD, then mute
+2026-12-19 18:13:34 restored R1 muted=True ping_silent=True
+2026-12-19 18:13:36 restored R2 muted=True ping_silent=True
+2026-12-19 18:13:39 restored R3 muted=True ping_silent=True
+2026-12-19 18:13:41 restored R4 muted=True ping_silent=True
+2026-12-19 18:13:43 restored R5 muted=True ping_silent=True
+2026-12-19 18:13:46 restored R6 muted=True ping_silent=True
+2026-12-19 18:13:47 restored R7 muted=True ping_silent=True
+2026-12-19 18:13:50 restored R8 muted=True ping_silent=True
+2026-12-19 18:13:52 restored R9 muted=True ping_silent=True
+2026-12-19 18:13:54 restored R10 muted=True ping_silent=True
+2026-12-19 18:13:57 restored R11 muted=True ping_silent=True
+2026-12-19 18:13:59 restored R12 muted=True ping_silent=True
+  FLAG R1->R2: 7 calls, median 8586, p10 1845, quietest 1845
+  FLAG R1->R5: 6 calls, median 6860, p10 957, quietest 957
+  FLAG R10->R11: 8 calls, median 5066, p10 530, quietest 530
+  FLAG R10->R12: 7 calls, median 5639, p10 328, quietest 328
+  FLAG R10->R9: 7 calls, median 8035, p10 427, quietest 427
+  FLAG R11->R10: 8 calls, median 5610, p10 709, quietest 709
+  FLAG R11->R6: 8 calls, median 4675, p10 337, quietest 337
+  FLAG R11->R7: 7 calls, median 5115, p10 1907, quietest 1907
+  FLAG R11->R9: 5 calls, median 5649, p10 512, quietest 512
+  FLAG R12->R10: 7 calls, median 5738, p10 338, quietest 338
+  FLAG R12->R9: 4 calls, median 5245, p10 5242, quietest 5242
+  FLAG R2->R1: 4 calls, median 4842, p10 4797, quietest 4797
+  FLAG R2->R5: 6 calls, median 9738, p10 1277, quietest 1277
+  FLAG R3->R4: 8 calls, median 4397, p10 2608, quietest 2608
+  FLAG R3->R5: 8 calls, median 6598, p10 5027, quietest 5027
+  FLAG R3->R8: 8 calls, median 4679, p10 759, quietest 759
+  FLAG R4->R3: 8 calls, median 5021, p10 316, quietest 316
+  FLAG R4->R5: 8 calls, median 4921, p10 334, quietest 334
+  FLAG R4->R8: 6 calls, median 5681, p10 1017, quietest 1017
+  FLAG R5->R1: 8 calls, median 4472, p10 1055, quietest 1055
+  FLAG R5->R2: 5 calls, median 6100, p10 5837, quietest 5837
+  FLAG R5->R3: 8 calls, median 7253, p10 1146, quietest 1146
+  FLAG R5->R4: 8 calls, median 4683, p10 1681, quietest 1681
+  FLAG R6->R11: 6 calls, median 4713, p10 770, quietest 770
+  FLAG R6->R7: 6 calls, median 6305, p10 546, quietest 546
+  FLAG R6->R8: 8 calls, median 3673, p10 498, quietest 498
+  FLAG R7->R11: 7 calls, median 6461, p10 2327, quietest 2327
+  FLAG R7->R6: 7 calls, median 8430, p10 3454, quietest 3454
+  FLAG R7->R8: 8 calls, median 9431, p10 328, quietest 328
+  FLAG R8->R4: 8 calls, median 5348, p10 1368, quietest 1368
+  FLAG R8->R6: 8 calls, median 5702, p10 1912, quietest 1912
+  FLAG R8->R7: 8 calls, median 4850, p10 2131, quietest 2131
+  FLAG R9->R10: 8 calls, median 3723, p10 1104, quietest 1104
+  FLAG R9->R11: 8 calls, median 5071, p10 2014, quietest 2014
+  FLAG R9->R12: 8 calls, median 4097, p10 456, quietest 456
+listener  quietest neighbour (median)  loudest 2-step (p90)  loudest 3+ (p90)  -> threshold  3+ calls over it
+  R1        4472      4916      5333   ->   4024    30%
+  R2        6100      8675      4779   ->   5439     0%
+  R3        5021      7428      8107   ->   4518    16%
+  R4        4397      5849      4852   ->   3957    25%
+  R5        4921      4528      6243   ->   4428    14%
+  R6        4675      5534      4453   ->   4207    13%
+  R7        4850      6132      4093   ->   4365     0%
+  R8        3673      5694      5872   ->   3305    32%
+  R9        5245      7177      3679   ->   4462     0%
+  R10       3723      4659      3546   ->   3350     9%
+  R11       4713      4055      5021   ->   4241    21%
+  R12       4097      3961      5710   ->   3687    16%
+2026-12-19 18:13:59 PASS 0 order [2750]
+2026-12-19 18:14:00 RADIO before 2750 gateway rx=18932 rejected=0 queue_full=0 tx=7803 tx_failed=0 outbox_full=0 stray_log -
+2026-12-19 18:14:28 MATRIX pass=0 pitch=2750 nodes=R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12
+2026-12-19 18:14:50 WINDOWS @2750 R1=2500-3000 R2=2500-3000 R3=2500-3000 R4=2500-3000 R5=2500-3000 R6=2500-3000 R7=2500-3000 R8=2500-3000 R9=2500-3000 R10=2500-3000 R11=2500-3000 R12=2500-3000
+2026-12-19 18:15:43 R1 @2750 queued 4/4: R2=0 R3=4 R4=6 R5=4 R6=0 R7=0 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:16:33 R2 @2750 queued 4/4: R1=2 R3=4 R4=4 R5=4 R6=0 R7=6 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:17:26 R3 @2750 queued 4/4: R1=1 R2=4 R4=8 R5=4 R6=0 R7=4 R8=8 R9=0 R10=0 R11=8 R12=0
+2026-12-19 18:18:19 R4 @2750 queued 4/4: R1=4 R2=0 R3=4 R5=4 R6=0 R7=4 R8=4 R9=0 R10=0 R11=4 R12=0
+2026-12-19 18:19:10 R5 @2750 queued 3/4: R1=5 R2=3 R3=6 R4=3 R6=0 R7=0 R8=6 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:20:02 R6 @2750 queued 4/4: R1=0 R2=0 R3=4 R4=0 R5=0 R7=4 R8=4 R9=0 R10=4 R11=4 R12=0
+2026-12-19 18:20:53 R7 @2750 queued 4/4: R1=4 R2=0 R3=4 R4=4 R5=4 R6=8 R8=4 R9=4 R10=4 R11=4 R12=4
+2026-12-19 18:21:46 R8 @2750 queued 4/4: R1=4 R2=0 R3=4 R4=4 R5=0 R6=4 R7=4 R9=0 R10=0 R11=8 R12=0
+2026-12-19 18:22:37 R9 @2750 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=0 R10=4 R11=3 R12=8
+2026-12-19 18:23:27 R10 @2750 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=8 R8=0 R9=4 R11=4 R12=4
+2026-12-19 18:24:22 R11 @2750 queued 4/4: R1=0 R2=0 R3=4 R4=0 R5=0 R6=4 R7=4 R8=4 R9=5 R10=4 R12=8
+2026-12-19 18:25:12 R12 @2750 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=0 R9=4 R10=0 R11=4
+2026-12-19 18:25:12 MATRIX done pass=0 pitch=2750 in 644 s
+2026-12-19 18:25:13 RADIO end gateway rx=24939 rejected=0 queue_full=0 tx=10101 tx_failed=0 outbox_full=0 stray_log R1=79 R10=86 R11=83 R12=81 R2=72 R3=83 R4=85 R5=87 R6=87 R7=88 R8=83 R9=87
+2026-12-19 18:25:13 RESTORE: PARAM LOAD, then mute
+2026-12-19 18:25:14 restored R1 muted=True ping_silent=True
+2026-12-19 18:25:17 restored R2 muted=True ping_silent=True
+2026-12-19 18:25:19 restored R3 muted=True ping_silent=True
+2026-12-19 18:25:21 restored R4 muted=True ping_silent=True
+2026-12-19 18:25:24 restored R5 muted=True ping_silent=True
+2026-12-19 18:25:26 restored R6 muted=True ping_silent=True
+2026-12-19 18:25:28 restored R7 muted=True ping_silent=True
+2026-12-19 18:25:30 restored R8 muted=True ping_silent=True
+2026-12-19 18:25:32 restored R9 muted=True ping_silent=True
+2026-12-19 18:25:35 restored R10 muted=True ping_silent=True
+2026-12-19 18:25:37 restored R11 muted=True ping_silent=True
+2026-12-19 18:25:39 restored R12 muted=True ping_silent=True
+  FLAG R1->R5: 8 calls, median 4357, p10 822, quietest 822
+  FLAG R10->R11: 8 calls, median 4177, p10 2184, quietest 2184
+  FLAG R10->R12: 8 calls, median 4962, p10 1945, quietest 1945
+  FLAG R10->R9: 6 calls, median 5214, p10 552, quietest 552
+  FLAG R11->R10: 4 calls, median 4345, p10 4266, quietest 4266
+  FLAG R11->R6: 7 calls, median 4941, p10 1807, quietest 1807
+  FLAG R11->R7: 8 calls, median 5815, p10 2998, quietest 2998
+  FLAG R11->R9: 8 calls, median 5394, p10 710, quietest 710
+  FLAG R12->R10: 7 calls, median 4256, p10 566, quietest 566
+  FLAG R12->R9: 4 calls, median 5616, p10 5600, quietest 5600
+  FLAG R2->R1: 8 calls, median 5435, p10 2347, quietest 2347
+  FLAG R2->R5: 6 calls, median 4710, p10 4119, quietest 4119
+  FLAG R3->R4: 6 calls, median 4336, p10 377, quietest 377
+  FLAG R3->R5: 7 calls, median 7759, p10 2600, quietest 2600
+  FLAG R3->R8: 7 calls, median 5594, p10 2110, quietest 2110
+  FLAG R4->R3: 8 calls, median 4331, p10 632, quietest 632
+  FLAG R4->R5: 6 calls, median 8404, p10 3611, quietest 3611
+  FLAG R4->R8: 6 calls, median 5830, p10 2037, quietest 2037
+  FLAG R5->R1: 6 calls, median 5137, p10 545, quietest 545
+  FLAG R5->R2: 6 calls, median 7996, p10 497, quietest 497
+  FLAG R5->R3: 6 calls, median 4340, p10 625, quietest 625
+  FLAG R5->R4: 5 calls, median 4402, p10 397, quietest 397
+  FLAG R6->R11: 8 calls, median 6575, p10 312, quietest 312
+  FLAG R6->R7: 6 calls, median 5614, p10 1843, quietest 1843
+  FLAG R6->R8: 7 calls, median 5201, p10 1358, quietest 1358
+  FLAG R7->R11: 7 calls, median 8301, p10 692, quietest 692
+  FLAG R7->R6: 8 calls, median 6903, p10 317, quietest 317
+  FLAG R7->R8: 7 calls, median 9906, p10 772, quietest 772
+  FLAG R8->R3: 5 calls, median 6829, p10 502, quietest 502
+  FLAG R8->R4: 7 calls, median 5534, p10 1988, quietest 1988
+  FLAG R8->R6: 4 calls, median 5011, p10 4963, quietest 4963
+  FLAG R8->R7: 7 calls, median 6565, p10 4456, quietest 4456
+  FLAG R9->R10: 6 calls, median 4561, p10 3851, quietest 3851
+  FLAG R9->R11: 6 calls, median 3737, p10 1610, quietest 1610
+  FLAG R9->R12: 5 calls, median 6686, p10 1632, quietest 1632
+listener  quietest neighbour (median)  loudest 2-step (p90)  loudest 3+ (p90)  -> threshold  3+ calls over it
+  R1        5137      4995      3715   ->   4426     0%
+  R2        7996      6588      5576   ->   6786     0%
+  R3        4331      5021      4661   ->   3897    41%
+  R4        4336      6186      3162   ->   3749     0%
+  R5        4357      3856      5689   ->   3921    15%
+  R6        4941      4270      4628   ->   4446    11%
+  R7        5614      4683      4970   ->   5052     0%
+  R8        5201      5907      4007   ->   4604     0%
+  R9        5214      4994      4087   ->   4650     0%
+  R10       4256      5730      4061   ->   3830    11%
+  R11       3737      3817      4328   ->   3363    39%
+  R12       4962      5724      4140   ->   4465     0%
+2026-12-19 18:25:40 PASS 0 order [3000]
+2026-12-19 18:25:40 RADIO before 3000 gateway rx=25089 rejected=0 queue_full=0 tx=10209 tx_failed=0 outbox_full=0 stray_log -
+2026-12-19 18:26:11 MATRIX pass=0 pitch=3000 nodes=R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12
+2026-12-19 18:26:32 WINDOWS @3000 R1=2750-3250 R2=2750-3250 R3=2750-3250 R4=2750-3250 R5=2750-3250 R6=2750-3250 R7=2750-3250 R8=2750-3250 R9=2750-3250 R10=2750-3250 R11=2750-3250 R12=2750-3250
+2026-12-19 18:27:26 R1 @3000 queued 4/4: R2=4 R3=4 R4=4 R5=4 R6=0 R7=0 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:28:20 R2 @3000 queued 4/4: R1=0 R3=0 R4=0 R5=4 R6=0 R7=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:29:12 R3 @3000 queued 4/4: R1=4 R2=0 R4=0 R5=4 R6=2 R7=4 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:30:03 R4 @3000 queued 4/4: R1=4 R2=4 R3=7 R5=4 R6=0 R7=0 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:30:54 R5 @3000 queued 4/4: R1=4 R2=0 R3=4 R4=4 R6=2 R7=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:31:50 R6 @3000 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R7=4 R8=4 R9=4 R10=0 R11=4 R12=4
+2026-12-19 18:32:42 R7 @3000 queued 4/4: R1=0 R2=0 R3=4 R4=4 R5=4 R6=4 R8=4 R9=4 R10=4 R11=0 R12=4
+2026-12-19 18:33:33 R8 @3000 queued 4/4: R1=1 R2=0 R3=4 R4=4 R5=4 R6=0 R7=4 R9=4 R10=0 R11=0 R12=0
+2026-12-19 18:34:23 R9 @3000 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=4 R10=4 R11=4 R12=4
+2026-12-19 18:35:13 R10 @3000 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=4 R7=4 R8=0 R9=4 R11=4 R12=4
+2026-12-19 18:36:05 R11 @3000 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=4 R7=4 R8=4 R9=1 R10=0 R12=0
+2026-12-19 18:36:54 R12 @3000 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=0 R8=0 R9=4 R10=0 R11=0
+2026-12-19 18:36:54 MATRIX done pass=0 pitch=3000 in 644 s
+2026-12-19 18:36:55 RADIO end gateway rx=30910 rejected=0 queue_full=0 tx=12534 tx_failed=0 outbox_full=0 stray_log R1=78 R10=84 R11=77 R12=78 R2=72 R3=81 R4=79 R5=85 R6=85 R7=84 R8=90 R9=82
+2026-12-19 18:36:55 RESTORE: PARAM LOAD, then mute
+2026-12-19 18:36:57 restored R1 muted=True ping_silent=True
+2026-12-19 18:36:59 restored R2 muted=True ping_silent=True
+2026-12-19 18:37:01 restored R3 muted=True ping_silent=True
+2026-12-19 18:37:03 restored R4 muted=True ping_silent=True
+2026-12-19 18:37:06 restored R5 muted=True ping_silent=True
+2026-12-19 18:37:08 restored R6 muted=True ping_silent=True
+2026-12-19 18:37:10 restored R7 muted=True ping_silent=True
+2026-12-19 18:37:12 restored R8 muted=True ping_silent=True
+2026-12-19 18:37:15 restored R9 muted=True ping_silent=True
+2026-12-19 18:37:17 restored R10 muted=True ping_silent=True
+2026-12-19 18:37:19 restored R11 muted=True ping_silent=True
+2026-12-19 18:37:22 restored R12 muted=True ping_silent=True
+  FLAG R1->R2: 8 calls, median 5445, p10 1858, quietest 1858
+  FLAG R1->R5: 4 calls, median 5516, p10 5443, quietest 5443
+  FLAG R10->R11: 6 calls, median 4780, p10 382, quietest 382
+  FLAG R10->R12: 7 calls, median 3124, p10 2369, quietest 2369
+  FLAG R10->R9: 7 calls, median 5831, p10 798, quietest 798
+  FLAG R11->R10: 8 calls, median 4087, p10 1802, quietest 1802
+  FLAG R11->R6: 8 calls, median 3774, p10 1329, quietest 1329
+  FLAG R11->R7: 4 calls, median 4743, p10 4705, quietest 4705
+  FLAG R11->R9: 8 calls, median 3265, p10 2167, quietest 2167
+  FLAG R12->R10: 8 calls, median 3415, p10 1815, quietest 1815
+  FLAG R12->R9: 8 calls, median 4516, p10 2894, quietest 2894
+  FLAG R2->R1: 8 calls, median 2886, p10 851, quietest 851
+  FLAG R2->R5: 5 calls, median 3937, p10 884, quietest 884
+  FLAG R3->R4: 8 calls, median 3547, p10 461, quietest 461
+  FLAG R3->R5: 6 calls, median 4290, p10 345, quietest 345
+  FLAG R3->R8: 6 calls, median 3198, p10 321, quietest 321
+  FLAG R4->R3: 7 calls, median 5689, p10 890, quietest 890
+  FLAG R4->R5: 6 calls, median 4691, p10 426, quietest 426
+  FLAG R4->R8: 6 calls, median 5643, p10 443, quietest 443
+  FLAG R5->R1: 7 calls, median 5428, p10 1138, quietest 1138
+  FLAG R5->R2: 8 calls, median 4493, p10 303, quietest 303
+  FLAG R5->R3: 7 calls, median 7845, p10 461, quietest 461
+  FLAG R5->R4: 6 calls, median 6329, p10 2935, quietest 2935
+  FLAG R6->R11: 6 calls, median 5234, p10 304, quietest 304
+  FLAG R6->R7: 8 calls, median 3369, p10 336, quietest 336
+  FLAG R6->R8: 4 calls, median 3513, p10 3474, quietest 3474
+  FLAG R7->R11: 8 calls, median 4481, p10 922, quietest 922
+  FLAG R7->R6: 8 calls, median 5229, p10 2232, quietest 2232
+  FLAG R7->R8: 8 calls, median 7980, p10 345, quietest 345
+  FLAG R8->R3: 8 calls, median 6043, p10 773, quietest 773
+  FLAG R8->R4: 6 calls, median 6934, p10 1692, quietest 1692
+  FLAG R8->R6: 8 calls, median 2859, p10 1880, quietest 1880
+  FLAG R8->R7: 5 calls, median 4574, p10 400, quietest 400
+  FLAG R9->R10: 6 calls, median 5199, p10 3067, quietest 3067
+  FLAG R9->R11: 5 calls, median 4630, p10 2725, quietest 2725
+  FLAG R9->R12: 6 calls, median 4561, p10 2906, quietest 2906
+listener  quietest neighbour (median)  loudest 2-step (p90)  loudest 3+ (p90)  -> threshold  3+ calls over it
+  R1        2886      4990      4526   ->   2597    19%
+  R2        4493      5445      4558   ->   4043    16%
+  R3        5689      7821      3627   ->   4658     0%
+  R4        3547      4479      2581   ->   3064     0%
+  R5        3937      4550      3876   ->   3543    11%
+  R6        2859      3831      3199   ->   2573    41%
+  R7        3369      4560      2981   ->   3032     0%
+  R8        3198      3591      3643   ->   2878    32%
+  R9        3265      5351      4000   ->   2938    13%
+  R10       3415      3650      2660   ->   3037     0%
+  R11       4481      2980      3998   ->   4032     0%
+  R12       3124      3541      3312   ->   2811    17%
+2026-12-19 18:37:22 PASS 0 order [3250]
+2026-12-19 18:37:23 RADIO before 3250 gateway rx=31060 rejected=0 queue_full=0 tx=12642 tx_failed=0 outbox_full=0 stray_log -
+2026-12-19 18:37:52 MATRIX pass=0 pitch=3250 nodes=R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12
+2026-12-19 18:38:13 WINDOWS @3250 R1=3000-3500 R2=3000-3500 R3=3000-3500 R4=3000-3500 R5=3000-3500 R6=3000-3500 R7=3000-3500 R8=3000-3500 R9=3000-3500 R10=3000-3500 R11=3000-3500 R12=3000-3500
+2026-12-19 18:39:04 R1 @3250 queued 4/4: R2=4 R3=4 R4=4 R5=4 R6=0 R7=4 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:39:55 R2 @3250 queued 4/4: R1=4 R3=4 R4=4 R5=4 R6=0 R7=4 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:40:45 R3 @3250 queued 4/4: R1=4 R2=4 R4=4 R5=4 R6=0 R7=4 R8=4 R9=0 R10=4 R11=4 R12=0
+2026-12-19 18:41:41 R4 @3250 queued 4/4: R1=4 R2=4 R3=4 R5=4 R6=0 R7=12 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:42:32 R5 @3250 queued 4/4: R1=4 R2=4 R3=4 R4=4 R6=0 R7=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:43:22 R6 @3250 queued 4/4: R1=0 R2=0 R3=0 R4=4 R5=0 R7=5 R8=4 R9=4 R10=4 R11=4 R12=4
+2026-12-19 18:44:11 R7 @3250 queued 4/4: R1=4 R2=4 R3=4 R4=4 R5=0 R6=4 R8=4 R9=4 R10=4 R11=4 R12=0
+2026-12-19 18:45:01 R8 @3250 queued 4/4: R1=7 R2=2 R3=4 R4=6 R5=0 R6=4 R7=4 R9=4 R10=4 R11=4 R12=0
+2026-12-19 18:45:51 R9 @3250 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=0 R10=0 R11=4 R12=4
+2026-12-19 18:46:41 R10 @3250 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=0 R9=4 R11=4 R12=4
+2026-12-19 18:47:31 R11 @3250 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=4 R7=4 R8=0 R9=4 R10=8 R12=0
+2026-12-19 18:48:24 R12 @3250 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=4 R7=0 R8=0 R9=4 R10=4 R11=4
+2026-12-19 18:48:24 MATRIX done pass=0 pitch=3250 in 632 s
+2026-12-19 18:48:25 RADIO end gateway rx=36873 rejected=0 queue_full=0 tx=14952 tx_failed=0 outbox_full=0 stray_log R1=68 R10=76 R11=80 R12=73 R2=62 R3=67 R4=76 R5=69 R6=76 R7=78 R8=80 R9=77
+2026-12-19 18:48:25 RESTORE: PARAM LOAD, then mute
+2026-12-19 18:48:26 restored R1 muted=True ping_silent=True
+2026-12-19 18:48:29 restored R2 muted=True ping_silent=True
+2026-12-19 18:48:31 restored R3 muted=True ping_silent=True
+2026-12-19 18:48:33 restored R4 muted=True ping_silent=True
+2026-12-19 18:48:36 restored R5 muted=True ping_silent=True
+2026-12-19 18:48:38 restored R6 muted=True ping_silent=True
+2026-12-19 18:48:40 restored R7 muted=True ping_silent=True
+2026-12-19 18:48:42 restored R8 muted=True ping_silent=True
+2026-12-19 18:48:45 restored R9 muted=True ping_silent=True
+2026-12-19 18:48:47 restored R10 muted=True ping_silent=True
+2026-12-19 18:48:49 restored R11 muted=True ping_silent=True
+2026-12-19 18:48:51 restored R12 muted=True ping_silent=True
+  FLAG R1->R2: 8 calls, median 6276, p10 2906, quietest 2906
+  FLAG R1->R5: 8 calls, median 6619, p10 4697, quietest 4697
+  FLAG R10->R11: 8 calls, median 5380, p10 1633, quietest 1633
+  FLAG R10->R12: 8 calls, median 5899, p10 1710, quietest 1710
+  FLAG R10->R9: 6 calls, median 5774, p10 2053, quietest 2053
+  FLAG R11->R10: 6 calls, median 4540, p10 2308, quietest 2308
+  FLAG R11->R6: 5 calls, median 6254, p10 402, quietest 402
+  FLAG R11->R7: 6 calls, median 4340, p10 2574, quietest 2574
+  FLAG R11->R9: 8 calls, median 5197, p10 325, quietest 325
+  FLAG R12->R10: 8 calls, median 5397, p10 2353, quietest 2353
+  FLAG R12->R9: 5 calls, median 5427, p10 420, quietest 420
+  FLAG R2->R1: 7 calls, median 5169, p10 3677, quietest 3677
+  FLAG R2->R5: 7 calls, median 8367, p10 486, quietest 486
+  FLAG R3->R4: 5 calls, median 5701, p10 440, quietest 440
+  FLAG R3->R5: 8 calls, median 6269, p10 3922, quietest 3922
+  FLAG R3->R8: 8 calls, median 6292, p10 555, quietest 555
+  FLAG R4->R3: 8 calls, median 6194, p10 1320, quietest 1320
+  FLAG R4->R8: 7 calls, median 6741, p10 329, quietest 329
+  FLAG R5->R1: 6 calls, median 5252, p10 4786, quietest 4786
+  FLAG R5->R2: 7 calls, median 5618, p10 430, quietest 430
+  FLAG R5->R3: 6 calls, median 7202, p10 2968, quietest 2968
+  FLAG R5->R4: 8 calls, median 6661, p10 508, quietest 508
+  FLAG R6->R11: 7 calls, median 8136, p10 954, quietest 954
+  FLAG R6->R7: 7 calls, median 7001, p10 388, quietest 388
+  FLAG R6->R8: 7 calls, median 5906, p10 386, quietest 386
+  FLAG R7->R11: 8 calls, median 12985, p10 505, quietest 505
+  FLAG R7->R6: 8 calls, median 7616, p10 635, quietest 635
+  FLAG R7->R8: 6 calls, median 13806, p10 593, quietest 593
+  FLAG R8->R3: 7 calls, median 5901, p10 537, quietest 537
+  FLAG R8->R4: 8 calls, median 5205, p10 512, quietest 512
+  FLAG R8->R6: 6 calls, median 5676, p10 5613, quietest 5613
+  FLAG R8->R7: 7 calls, median 3269, p10 1000, quietest 1000
+  FLAG R9->R10: 4 calls, median 3736, p10 3711, quietest 3711
+  FLAG R9->R11: 7 calls, median 4498, p10 2720, quietest 2720
+  FLAG R9->R12: 7 calls, median 5174, p10 3265, quietest 3265
+listener  quietest neighbour (median)  loudest 2-step (p90)  loudest 3+ (p90)  -> threshold  3+ calls over it
+  R1        5169      6662      5234   ->   4652     9%
+  R2        5618      6937      6435   ->   5056     8%
+  R3        5901      9741      5155   ->   5310     0%
+  R4        5205      6414      4406   ->   4684     0%
+  R5        6269      5511      4595   ->   5432     0%
+  R6        5676      4179      5133   ->   5108     4%
+  R7        3269      6042      3969   ->   2942    38%
+  R8        5906      4635      5209   ->   5315     0%
+  R9        5197      6911      5111   ->   4677     9%
+  R10       3736      6319      5350   ->   3362    36%
+  R11       4498      4705      4626   ->   4048    11%
+  R12       5174      3709      6078   ->   4656     7%
+2026-12-19 18:48:52 PASS 0 order [3500]
+2026-12-19 18:48:52 RADIO before 3500 gateway rx=37023 rejected=0 queue_full=0 tx=15060 tx_failed=0 outbox_full=0 stray_log -
+2026-12-19 18:49:23 MATRIX pass=0 pitch=3500 nodes=R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12
+2026-12-19 18:49:44 WINDOWS @3500 R1=3250-3750 R2=3250-3750 R3=3250-3750 R4=3250-3750 R5=3250-3750 R6=3250-3750 R7=3250-3750 R8=3250-3750 R9=3250-3750 R10=3250-3750 R11=3250-3750 R12=3250-3750
+2026-12-19 18:50:35 R1 @3500 queued 4/4: R2=0 R3=4 R4=4 R5=4 R6=0 R7=0 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:51:24 R2 @3500 queued 4/4: R1=4 R3=4 R4=4 R5=4 R6=0 R7=4 R8=0 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:52:14 R3 @3500 queued 4/4: R1=3 R2=4 R4=4 R5=8 R6=0 R7=4 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:53:03 R4 @3500 queued 4/4: R1=0 R2=0 R3=4 R5=4 R6=4 R7=4 R8=4 R9=0 R10=0 R11=0 R12=0
+2026-12-19 18:53:56 R5 @3500 queued 4/4: R1=0 R2=4 R3=0 R4=0 R6=0 R7=4 R8=0 R9=0 R10=0 R11=1 R12=0
+2026-12-19 18:54:47 R6 @3500 queued 4/4: R1=0 R2=0 R3=0 R4=4 R5=0 R7=4 R8=4 R9=0 R10=4 R11=4 R12=0
+2026-12-19 18:55:37 R7 @3500 queued 4/4: R1=4 R2=0 R3=4 R4=4 R5=0 R6=4 R8=4 R9=4 R10=4 R11=4 R12=4
+2026-12-19 18:56:28 R8 @3500 queued 4/4: R1=4 R2=0 R3=4 R4=4 R5=4 R6=4 R7=4 R9=0 R10=0 R11=4 R12=0
+2026-12-19 18:57:21 R9 @3500 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=0 R10=4 R11=4 R12=4
+2026-12-19 18:58:11 R10 @3500 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=4 R8=0 R9=4 R11=4 R12=4
+2026-12-19 18:59:03 R11 @3500 queued 4/4: R1=0 R2=0 R3=0 R4=4 R5=0 R6=4 R7=4 R8=0 R9=4 R10=4 R12=0
+2026-12-19 18:59:54 R12 @3500 queued 4/4: R1=0 R2=0 R3=0 R4=0 R5=0 R6=0 R7=8 R8=0 R9=4 R10=4 R11=4
+2026-12-19 18:59:54 MATRIX done pass=0 pitch=3500 in 631 s
+2026-12-19 18:59:54 RADIO end gateway rx=42762 rejected=0 queue_full=0 tx=17364 tx_failed=0 outbox_full=0 stray_log R1=82 R10=76 R11=75 R12=76 R2=77 R3=83 R4=84 R5=64 R6=78 R7=79 R8=81 R9=78
+2026-12-19 18:59:54 RESTORE: PARAM LOAD, then mute
+2026-12-19 18:59:56 restored R1 muted=True ping_silent=True
+2026-12-19 19:00:01 restored R2 muted=True ping_silent=False
+2026-12-19 19:00:03 restored R3 muted=True ping_silent=True
+2026-12-19 19:00:05 restored R4 muted=True ping_silent=True
+2026-12-19 19:00:08 restored R5 muted=True ping_silent=True
+2026-12-19 19:00:10 restored R6 muted=True ping_silent=True
+2026-12-19 19:00:12 restored R7 muted=True ping_silent=True
+2026-12-19 19:00:14 restored R8 muted=True ping_silent=True
+2026-12-19 19:00:17 restored R9 muted=True ping_silent=True
+2026-12-19 19:00:19 restored R10 muted=True ping_silent=True
+2026-12-19 19:00:21 restored R11 muted=True ping_silent=True
+2026-12-19 19:00:23 restored R12 muted=True ping_silent=True
+  FLAG R1->R2: 8 calls, median 5657, p10 1075, quietest 1075
+  FLAG R10->R11: 8 calls, median 5221, p10 945, quietest 945
+  FLAG R10->R12: 7 calls, median 5391, p10 4194, quietest 4194
+  FLAG R10->R9: 8 calls, median 6113, p10 1075, quietest 1075
+  FLAG R11->R6: 8 calls, median 5278, p10 3513, quietest 3513
+  FLAG R11->R7: 8 calls, median 3744, p10 1078, quietest 1078
+  FLAG R11->R9: 4 calls, median 6274, p10 6256, quietest 6256
+  FLAG R12->R10: 7 calls, median 6328, p10 628, quietest 628
+  FLAG R12->R9: 7 calls, median 6281, p10 3233, quietest 3233
+  FLAG R2->R1: 6 calls, median 5810, p10 2799, quietest 2799
+  FLAG R2->R5: 4 calls, median 7410, p10 7337, quietest 7337
+  FLAG R3->R4: 8 calls, median 8290, p10 1289, quietest 1289
+  FLAG R3->R5: 8 calls, median 7177, p10 500, quietest 500
+  FLAG R3->R8: 8 calls, median 6468, p10 408, quietest 408
+  FLAG R4->R3: 8 calls, median 7174, p10 554, quietest 554
+  FLAG R4->R5: 8 calls, median 6851, p10 502, quietest 502
+  FLAG R4->R8: 8 calls, median 5177, p10 315, quietest 315
+  FLAG R5->R1: 8 calls, median 7045, p10 457, quietest 457
+  FLAG R5->R2: 7 calls, median 6133, p10 428, quietest 428
+  FLAG R5->R3: 8 calls, median 4753, p10 1489, quietest 1489
+  FLAG R5->R4: 7 calls, median 4134, p10 2823, quietest 2823
+  FLAG R6->R11: 4 calls, median 6525, p10 6508, quietest 6508
+  FLAG R6->R7: 8 calls, median 8181, p10 2482, quietest 2482
+  FLAG R6->R8: 4 calls, median 5357, p10 5274, quietest 5274
+  FLAG R7->R11: 6 calls, median 11853, p10 454, quietest 454
+  FLAG R7->R6: 8 calls, median 10991, p10 8014, quietest 8014
+  FLAG R7->R8: 8 calls, median 12037, p10 703, quietest 703
+  FLAG R8->R3: 8 calls, median 5976, p10 462, quietest 462
+  FLAG R8->R4: 7 calls, median 6603, p10 326, quietest 326
+  FLAG R8->R6: 6 calls, median 6851, p10 1032, quietest 1032
+  FLAG R8->R7: 7 calls, median 4943, p10 322, quietest 322
+  FLAG R9->R10: 7 calls, median 5318, p10 4787, quietest 4787
+  FLAG R9->R11: 5 calls, median 5929, p10 2715, quietest 2715
+  FLAG R9->R12: 8 calls, median 4365, p10 528, quietest 528
+listener  quietest neighbour (median)  loudest 2-step (p90)  loudest 3+ (p90)  -> threshold  3+ calls over it
+  R1        5810      5900      5459   ->   5229    10%
+  R2        5657      7588      5539   ->   5091     8%
+  R3        4753      8355      4215   ->   4277     0%
+  R4        4134      6404      4851   ->   3720    31%
+  R5        6851      6556      4899   ->   5875     0%
+  R6        5278      5195      4278   ->   4750     0%
+  R7        3744      5235      4229   ->   3369    44%
+  R8        5177      4195      4460   ->   4659     0%
+  R9        6113      6443      4214   ->   5163     0%
+  R10       5318      6658      4971   ->   4786     9%
+  R11       5221      5153      3949   ->   4585     0%
+  R12       4365      3720      6250   ->   3928    14%
+{"R1": {"detection.scalar_onset_2000": 3647, "detection.scalar_onset_2250": 5211, "detection.scalar_onset_2500": 4024, "detection.scalar_onset_2750": 4426, "detection.scalar_onset_3000": 2597, "detection.scalar_onset_3250": 4652, "detection.scalar_onset_3500": 5229}, "R7": {"detection.scalar_onset_2000": 3815, "detection.scalar_onset_2250": 5079, "detection.scalar_onset_2500": 4365, "detection.scalar_onset_2750": 5052, "detection.scalar_onset_3000": 3032, "detection.scalar_onset_3250": 2942, "detection.scalar_onset_3500": 3369}}
+done 19:00:24

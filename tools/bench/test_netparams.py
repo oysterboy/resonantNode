@@ -4,73 +4,11 @@ one command arriving after the next was sent) and refuses an unknown path. Stdli
     python3 tools/bench/test_netparams.py
 """
 import os
-import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netparams  # noqa: E402
-
-
-class FakeGateway:
-    """A serial port with one Node behind it. drop: share of commands lost; late: share of replies held back until
-    the next read after the next command (the trap: a late ok must not count for the next value)."""
-
-    def __init__(self, node="R2", drop=0.0, late=0.0, known=None, seed=1, radio=True):
-        self.node, self.drop, self.late, self.radio = node, drop, late, radio
-        self.known = known
-        self.values = {}
-        self.stored = {}
-        self.rng = random.Random(seed)
-        self.out = b""
-        self.held = b""
-        self.seq = 0
-
-    def reply(self, text):
-        self.seq += 1
-        if not self.radio:
-            return (text + "\n").encode()
-        return ("NET reply from=%s seq=%d part=0 %s\nNET reply from=%s seq=%d done parts=1\n"
-                % (self.node, self.seq, text, self.node, self.seq)).encode()
-
-    def write(self, data):
-        line = data.decode().strip()
-        if self.radio:
-            parts = line.split(" ", 2)
-            assert parts[0] == "NET" and parts[1] == self.node, line
-            line = parts[2]
-        # a reply held back from the previous command comes now, after this command went out
-        self.out += self.held
-        self.held = b""
-        if self.rng.random() < self.drop:
-            return
-        w = line.split()
-        if w[:2] == ["PARAM", "SET"]:
-            path, value = w[2], w[3]
-            if self.known is not None and path not in self.known:
-                text = "PARAM SET path=%s status=unknown" % path
-            else:
-                old = self.values.get(path, "0")
-                self.values[path] = value
-                text = "PARAM SET path=%s module=x old=%s new=%s status=ok" % (path, old, value)
-        elif w[:2] == ["PARAM", "GET"]:
-            text = "PARAM GET path=%s module=x value=%s" % (w[2], self.values.get(w[2], "0"))
-        elif w[:2] == ["PARAM", "LOAD"]:
-            self.values = dict(self.stored)
-            text = "PARAM load stored=%d applied=%d" % (len(self.stored), len(self.stored))
-        elif w[:2] == ["PARAM", "SAVE"]:
-            self.stored = dict(self.values)
-            text = "PARAM SAVE written=%d unchanged=0 removed=0 failed=0 status=ok" % len(self.stored)
-        else:
-            text = "unknown command"
-        r = self.reply(text)
-        if self.rng.random() < self.late:
-            self.held = r
-        else:
-            self.out += r
-
-    def read(self, n):
-        chunk, self.out = self.out[:n], self.out[n:]
-        return chunk
+from fakenode import FakeGateway  # noqa: E402
 
 
 VALUES = {"behavior.band_range_high_hz": 2750, "behavior.band_range_low_hz": 2500, "output.hop_trill_pulses": 10,
@@ -147,6 +85,38 @@ if nodepreset:
     nodepreset.apply_link(link(gw), "R2", cmds, 5)
     check("preset tryout-g-rc5 (%d values) on a lossy node: all set" % len(values),
           all(netparams.same(gw.values.get(k), v) for k, v in values.items()))
+
+# A GET answer cut short behind a radio gap (value=2 of value=2750) is never taken: read again or reported.
+gw = FakeGateway(gap_get=0.5, seed=5)
+gw.values.update({k: str(v) for k, v in VALUES.items()})
+lk = link(gw)
+check("gap line: no cut value read back", all(lk.get("R2", k) in (str(v), None) for k, v in VALUES.items() for _ in range(5)))
+
+# sync(): one dump, only the differing values sent, verified by a second dump.
+gw = FakeGateway(seed=2)
+gw.values.update({k: str(v) for k, v in VALUES.items()})
+gw.values["behavior.chain_length"] = "100"
+want = dict(VALUES, **{"behavior.chain_length": 15})
+sent = []
+orig = gw.write
+gw.write = lambda d: (sent.append(d), orig(d))
+check("sync: all confirmed", netparams.sync(link(gw), "R2", want) == {} and gw.values["behavior.chain_length"] == "15")
+check("sync: only the differing value sent", sum(b"PARAM SET" in d for d in sent) == 1)
+
+# sync() on a lossy node with lost dump parts: never claims a value it does not hold.
+claims, confirmed, runs = 0, 0, 30
+for seed in range(1, runs + 1):
+    gw = FakeGateway(drop=0.2, late=0.1, part_drop=0.05, seed=seed)
+    wrong = netparams.sync(link(gw), "R2", VALUES, rounds=4)
+    claims += any(gw.values.get(k) != str(v) for k, v in VALUES.items() if k not in wrong)
+    confirmed += not wrong
+check("sync lossy, %d seeds: no value claimed that is not set" % runs, claims == 0)
+check("sync lossy, %d seeds: most fully confirmed (%d)" % (runs, confirmed), confirmed >= runs * 3 // 4)
+
+# USB dump: no done line, over when the board falls quiet.
+gw = FakeGateway(radio=False)
+gw.values.update({"a.b": "1", "c.d": "2"})
+check("usb dump", netparams.dump(link(gw), "R1") == {"a.b": "1", "c.d": "2"})
 
 # Number forms: 2500 and 2500.0 are the same value.
 check("same(): 2500 == 2500.0, text by text", netparams.same("2500.0", 2500) and not netparams.same("on", "1")

@@ -616,6 +616,17 @@ writes every detection.*, behavior.*, output.* and light.* value a board holds, 
 new preset: capture the running setup before trying another. A preset that needs a newer image says
 so in its description.
 
+`python tools/bench/roomsetup.py <setup> --gateway COM14` puts the whole room on one setup: each node muted, `PARAM LOAD`,
+the setup's preset whole (a reload brings back only stored values, so a value another setup set live stays unless
+the preset sets it), each node's start pitch (`output.hop_rotation`), every value confirmed by a settings dump, then
+unmuted one per second. Setups: `one` (tryout-b-rc5), `two` (tryout-g-rc6), `three` (tryout-f-rc6), `shift`
+(tryout-0-rc6), `firefly` (tryout-firefly-rc2, join wake), `firefly-r` (tryout-firefly-r-rc1, random wake), `mute`.
+The two- and three-group splits are in the script, mixed so every node has a same-pitch neighbour; the others start
+on the roster's rotation. `--set a=b,...` adds live values, `--preset <name>` runs another preset with a setup's
+start pitches, `--muted` leaves the room muted, `--dry` prints the plan without opening the port. A node that is
+not confirmed stays muted, one that does not answer at all is listed as unreachable; the log goes to the newest
+bench session. The onset tables are not sent: they are stored on each node.
+
 Save whole, apply whole or in part: `--only <segments>` (comma-separated) sends only those parts of a preset, so one
 setup's sound can run with another's behavior. Tweak single values from there, then capture the result as a new whole.
 

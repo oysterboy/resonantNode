@@ -24,6 +24,9 @@ import urllib.request
 
 import serial
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netparams  # noqa: E402
+
 SECRETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "include", "wifi_secrets.h")
 
 
@@ -83,15 +86,12 @@ def ping(node):
 
 
 def mute(node):
-    """A Node boots unmuted (output.silent is not stored): mute it once it runs the new image."""
-    for _ in range(5):
-        s.reset_input_buffer()
-        s.write(("NET %s PARAM SET output.silent 1\n" % node).encode())
-        time.sleep(1.5)
-        if re.search(r"from=%s .*status=ok" % node, s.read(65536).decode(errors="replace")):
-            print("%-4s muted" % node, flush=True)
-            return
-    print("%-4s MUTE FAILED" % node, flush=True)
+    """A Node boots unmuted (output.silent is not stored): mute it once it runs the new image, confirmed by read-back
+    (netparams: the reply must name output.silent, a late ok for another command does not count)."""
+    if netparams.Link(s, radio=True, timeout=1.5).apply(node, {"output.silent": 1}, rounds=3):
+        print("%-4s MUTE FAILED" % node, flush=True)
+    else:
+        print("%-4s muted" % node, flush=True)
 
 
 def server_done():

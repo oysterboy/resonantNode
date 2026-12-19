@@ -1,4 +1,5 @@
-# tryout-firefly-rc1 (2026-12-19, prepared for the room, not yet run there): tryout-b-rc5 (one pitch, 3000 Hz) with the firefly clock on (behavior.firefly 1, the firefly_* params at the firmware's defaults) and the short call S4flat (output.hop_trill_pulses 4, output.trill_swell_pulses 0), as step 31.2 plans. Needs firmware 161f15e7 or later.
+# tryout-firefly-rc1 (2026-12-19): tryout-b-rc5 on one pitch, 2750 Hz, with the firefly clock on (behavior.firefly 1, the firefly_* params at the firmware's defaults: period 2 s +-2 %, coupling 15 %, awake 3 periods, dark 15 s, join wake) and the short call S4flat (output.hop_trill_pulses 4, output.trill_swell_pulses 0). Needs firmware 161f15e7 or later.
+# 2750 Hz, not b-rc5's 3000: on the room's measured hearing the desk model reached full unison in 45 % of chains at 2750 against 13 % at 3000 (docs/research/firefly-sync.md). First room run 2026-12-19 (bench sessions/2026-12-19-cr-new-detection): sync within 8 s, unison about 35 s, then drift, a slow resync, and no end at coupling 15; coupling 30 was being tried live after it, not yet in this preset.
 # Derived by hand from tryout-b-rc5, not captured from a running node.
 PARAM SET detection.scalar_onset_threshold 2000
 PARAM SET detection.scalar_release_threshold 1500
@@ -53,8 +54,8 @@ PARAM SET behavior.plateau_pct 15
 PARAM SET behavior.spread_shrinks 1
 PARAM SET behavior.base_scatter_bins 0
 PARAM SET behavior.band_per_node 1
-PARAM SET behavior.band_range_low_hz 3000
-PARAM SET behavior.band_range_high_hz 3000
+PARAM SET behavior.band_range_low_hz 2750
+PARAM SET behavior.band_range_high_hz 2750
 PARAM SET behavior.base_step_hz 50
 PARAM SET behavior.listen_widen_bins 1
 PARAM SET behavior.drift_step_hz 50

@@ -69,6 +69,11 @@ class Link:
                 line = raw.decode("ascii", errors="replace").strip()
                 if self.radio and tag not in line:
                     continue
+                # A line after a lost radio fragment is flushed marked gap=1 and may be cut short (value=25 of
+                # value=2500, src/net/NetGateway.cpp): never taken as an answer.
+                if " gap=1 " in line:
+                    self.note("< (gap, ignored) " + line)
+                    continue
                 if line:
                     self.note("< " + line)
                 m = want.search(line)
@@ -139,6 +144,92 @@ class Link:
             if not todo:  # all confirmed, or only refusals left
                 return wrong
         return wrong
+
+
+VALUE = re.compile(r"PARAM path=(\S+) module=\S+ type=\S+ value=(\S+)")
+
+
+def _dump_lines(link, node, timeout):
+    """One PARAM DUMP: (values, complete). By radio complete means every part up to `done parts=N` arrived."""
+    link.ser.read(65536)
+    link._buf = b""
+    sent = ("NET %s PARAM DUMP" % node) if link.radio else "PARAM DUMP"
+    link.note("> " + sent)
+    link.ser.write((sent + "\n").encode())
+    tag, values, parts, total, gap = "from=%s " % node, {}, set(), None, False
+    # Over at the done line (radio), or when the port stays quiet for the link's reply timeout: no answer at all
+    # (a lost command) costs one timeout, not the whole dump's; by USB there is no done line, so quiet ends it.
+    end, quiet_until = time.time() + timeout, time.time() + link.timeout
+    buf = b""
+    while time.time() < end:
+        chunk = link.ser.read(4096)
+        if not chunk:
+            if time.time() > quiet_until:
+                break
+            continue
+        quiet_until = time.time() + link.timeout
+        buf += chunk
+        while b"\n" in buf:
+            raw, buf = buf.split(b"\n", 1)
+            line = raw.decode("ascii", errors="replace").strip()
+            if link.radio and tag not in line:
+                continue
+            if " gap=1 " in line:
+                gap = True
+                continue
+            m = re.search(r" part=(\d+) ", line)
+            if m:
+                parts.add(int(m.group(1)))
+            m = re.search(r"done parts=(\d+)", line)
+            if m:
+                total = int(m.group(1))
+                gap = gap or " missing=" in line
+            m = VALUE.search(line)
+            if m:
+                values[m.group(1)] = m.group(2)
+        if link.radio and total is not None:
+            break
+    if link.radio:
+        complete = total is not None and not gap and parts >= set(range(total))
+    else:
+        complete = bool(values)
+    link.note("< dump %s: %d values, %s" % (node, len(values), "complete" if complete else "INCOMPLETE"))
+    return values, complete
+
+
+def dump(link, node, timeout=30.0, tries=3):
+    """Every param a node reports in one PARAM DUMP, {path: value text}; None without a complete dump in tries."""
+    for _ in range(tries):
+        values, complete = _dump_lines(link, node, timeout)
+        if complete:
+            return values
+        time.sleep(min(1.0, link.timeout))
+    return None
+
+
+def sync(link, node, values, rounds=3):
+    """Like Link.apply, but reads the node whole (PARAM DUMP) and sends only what differs: a preset of ~100 values
+    costs two dumps and the changed SETs instead of ~200 commands. Falls back to apply() without a complete dump.
+    Returns {path: read back (None: not in the dump; "refused <status>")} for what is still not confirmed."""
+    refused = {}
+    for rnd in range(1, rounds + 2):
+        have = dump(link, node)
+        if have is None:
+            link.note("%s no complete dump: value by value" % node)
+            rest = {p: v for p, v in values.items() if p not in refused}
+            wrong = link.apply(node, rest, rounds)
+            wrong.update(refused)
+            return wrong
+        wrong = {p: have.get(p) for p, v in values.items() if p not in refused and not same(have.get(p), v)}
+        link.note("%s dump %d: %d of %d differ %s" % (node, rnd, len(wrong), len(values), " ".join(sorted(wrong))))
+        if not wrong or rnd > rounds:
+            wrong.update(refused)
+            return wrong
+        for path in wrong:
+            status = link.set_status(node, path, values[path])
+            if status not in (None, "ok"):
+                refused[path] = "refused " + status
+    return refused
 
 
 def describe(wrong, values):

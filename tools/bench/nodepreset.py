@@ -30,8 +30,6 @@ import os
 import re
 import time
 
-import serial
-
 import netparams
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -104,6 +102,8 @@ def read_preset(name):
 
 
 def open_port(port, timeout=0.1):
+    import serial  # here, not at the top: the host tests read presets without pyserial
+
     s = serial.Serial()
     s.port, s.baudrate, s.timeout = port, 115200, timeout
     s.dtr = False

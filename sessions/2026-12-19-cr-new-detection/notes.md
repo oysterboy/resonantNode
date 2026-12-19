@@ -105,3 +105,6 @@ Three groups from tryout-g-rc6 (owner, 22:14, `three_split_2026-12-19.log`): ban
 output.hop_rotation (2500 R2 R3 R6 R10, 2750 R5 R8 R9 R12, 3000 R1 R4 R7 R11). Red-green-blue is not possible live:
 the hue blends the short way round, so 0 -> 240 passes magenta. Owner looked at b (240 -> 120) and c (0 -> 120) and
 chose a, red / magenta / blue. Captured from R6 as tryout-f-rc6 (main). Logs `three_mixed`, `three_mixed_b`.
+Onset tables read back live from all 12 (22:25, `onset_readback_2026-12-19.log`): every value matches pitchcal7_thr.json
+(R2-R12) and r1r7cal_thr.json (R1, R7). One file with all twelve on main: tools/bench/presets/onset-tables-2026-12-19.json.
+Log restarted as `three_mixed_c`.

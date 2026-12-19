@@ -769,3 +769,10 @@ calthr flagged R8 -> R4 at one pitch (9 calls, one at 799). Tests, B, one pass, 
   is crossed only near the call's end. A swelling call and a threshold near its peak cut each other; the short-call
   check's S4flat (no swell) bears on it.
 - Short-call part 1 runs with pitchcal7_thr.json (short_thr.txt).
+
+### Repeat of the three new points (2026-12-19 01:09-02:13, pcalR_2026-12-19-*)
+
+Same as pcal_ (B, 2 passes), about an hour later. Per pair median level, first run against the repeat (calrepeat.py):
+2250 and 2750 Hz 100 % of 90 pairs within 1 dB, 3250 Hz 96 % within 1 dB, all within 2 dB; neighbour pairs all within
+1 dB. Thresholds (calthr, median) per node within -5..+8 % (R6 at 3250 +8 %, R3 at 2750 +6 %); no pair flagged. The
+calibration repeats: the levels are the room and the nodes, not noise or the hour.

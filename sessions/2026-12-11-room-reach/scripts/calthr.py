@@ -7,22 +7,30 @@ A pair's median, not its 10th percentile: calls of one pair repeat within about 
 split calls (cal3, R12 -> R9: 2951 / 2324 / 501 among 5100s), and the 10th percentile let one of them set the
 threshold (notes.md, "Does a calibration repeat?"). A pair with fewer than 16 calls or its 10th percentile over 2 dB
 under its median is flagged: measure it again rather than trust it.
-Usage: calthr.py CAL_DIR OUT.json [margin=0.7]"""
+With --held the rule reads held= (the level a call held for the detector's coverage time, firmware 01d3e3f0) instead
+of peak=, for neighbours and far callers alike (short-call notes, "The held level").
+Usage: calthr.py CAL_DIR OUT.json [margin=0.7] [--held] [--one-pass]"""
 import json, math, re, sys, statistics as st
 from collections import defaultdict
 sys.path.insert(0, __file__.replace("\\", "/").rsplit("/", 1)[0])
 from nightreport import steps
 
-d, out = sys.argv[1], sys.argv[2]
-margin = float(sys.argv[3]) if len(sys.argv) > 3 else 0.7
+HELD = "--held" in sys.argv
+ONE_PASS = "--one-pass" in sys.argv  # 8 calls per pair, not 16
+argv = [x for x in sys.argv if x not in ("--held", "--one-pass")]
+d, out = argv[1], argv[2]
+margin = float(argv[3]) if len(argv) > 3 else 0.7
 pk = defaultdict(list)
 onset0 = release0 = None
 for line in open(d + "/reasons.log", encoding="utf-8"):
     m = re.match(r"\S+ \S+ (\d+) (R\d+) (R\d+) RB level peak=(\d+) onset=(\d+) release=(\d+)", line)
     if m and int(m.group(4)) > 300:
-        pk[(m.group(2), m.group(3))].append(int(m.group(4)))
+        h = re.search(r" held=(\d+)", line) if HELD else None
+        if HELD and (not h or int(h.group(1)) <= 300):
+            continue
+        pk[(m.group(2), m.group(3))].append(int(h.group(1)) if HELD else int(m.group(4)))
         onset0, release0 = int(m.group(5)), int(m.group(6))
-CALLS = 16  # 8 calls x 2 passes: each call peaks in one 1 s window, the next window holds its tail
+CALLS = 8 if ONE_PASS else 16  # 8 calls x 2 passes: each call peaks in one 1 s window, the next window holds its tail
 for k in pk:
     pk[k] = sorted(pk[k], reverse=True)[:CALLS]
 q = lambda v, f: sorted(v)[min(len(v) - 1, int(len(v) * f))]

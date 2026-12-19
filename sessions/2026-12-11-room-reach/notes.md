@@ -748,3 +748,24 @@ Owner 2026-12-18: repeat the measurements, to see whether the calibration is rea
   (R3 at 3500 Hz the widest), R9 3312 / 3256, R2 5748 / 5733 / 5933.
 - Next: calthr with the median and a flag for a pair with under 16 calls or a spread over 2 dB; the three new points
   (2250 / 2750 / 3250) measured a second time after the seven-point test.
+
+### Seven points, a calibration per 250 Hz bin (2026-12-18 23:36 - 2026-12-19 01:09, pcal_/ptest7_*)
+
+Firmware 8cba7e7a on R2-R12 (onset per pitch at 2000, 2250 ... 3500). 2250 / 2750 / 3250 calibrated (B, 2 passes,
+calthr with the pair median); with the evening's four points (redone with the median) into pitchcal7_thr.json.
+calthr flagged R8 -> R4 at one pitch (9 calls, one at 799). Tests, B, one pass, heard at 1 / 2 / 3+ steps:
+
+| pitch | four points (ptest_) | seven points (ptest7_) |
+|---|---|---|
+| 2250 | 90 / 61 / 21 | 90 / 56 / 11 |
+| 2750 | 85 / 55 / 7 | 88 / 33 / 9 |
+| 2625 (between bins) | - | 96 / 53 / 6 |
+
+- Far hearings fall (2250: 21 -> 11 %), neighbours barely rise: the lost neighbours are mostly not a threshold
+  between points. R9 -> R11 is lost at calibrated pitches and was never detected in the calibration either (shared
+  onset 2000): at R11 the call stays over release for 65 ms of ~375 (duration_too_short).
+- Most other lost neighbours pass onset (level / onset 1.12-1.16: R8 -> R6, R11 -> R10, R9 -> R10) and are rejected
+  as too short (36-66 ms) or coverage too low: the stored call swells, the onset sits at 0.9 of the pair's peak, so it
+  is crossed only near the call's end. A swelling call and a threshold near its peak cut each other; the short-call
+  check's S4flat (no swell) bears on it.
+- Short-call part 1 runs with pitchcal7_thr.json (short_thr.txt).

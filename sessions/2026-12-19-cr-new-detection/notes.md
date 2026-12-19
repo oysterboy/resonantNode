@@ -114,3 +114,7 @@ the 3000 group (R1 R4 R7 R11) hardly called (8-9 calls against 172 on 2500 in `_
 call of any pitch (call_blocked_after_heard_ms), so a busy group keeps the others quiet; same-pitch neighbours heard
 each other 83 % in `_c` where both called. In the mixed two-group run (`two_mixed_b`) the split held 6/6 but 2500 made
 87 calls against 47. Open question for tuning: block the idle call only after hearing the node's own pitch.
+Fine shift (owner, 22:24): PARAM LOAD, the 24 values tonight's setups moved reset to the saved base (tryout-0-rc1 plus
+today's stored values), carried from g-rc6: long call, wait 150, spread 1200, chain 15, plateau 15, start 100, rest 25 s,
+idle call after 8 s; left out: switch rule, 8 s block after hearing (saved 1 s). Rotation back to the roster.
+`shift_setup_2026-12-19.log`, log `shift`.

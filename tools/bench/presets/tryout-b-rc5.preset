@@ -94,3 +94,8 @@ PARAM SET light.sat_pct 80
 PARAM SET light.idle_dip_ms 500
 PARAM SET light.idle_dip_pct 5
 PARAM SET light.idle_dip_hold_ms 500
+# Added 2026-12-19 (not captured: the image of the capture had no switch rule): the firmware defaults, so a live
+# switch rule from a two- or three-group run does not stay on (PARAM LOAD only brings back stored values).
+PARAM SET behavior.switch_chance_pct 100
+PARAM SET behavior.switch_on_idle 0
+PARAM SET behavior.switch_after_quiet_ms 0

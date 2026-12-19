@@ -672,6 +672,9 @@ substeps marked "on site" wait for those days.
         source=firefly. Choices left to the room: the clock's call glides the base like an answer; the idle call that
         starts an asleep clock is the idle call as configured (with an announcement, if on, the train comes
         announce + gap after the clock's zero); a clock completion while the node is busy is skipped, the beat kept.
+        2026-12-19: 161f15e7 (31.1 plus the static-DRAM fix) on R2-R12 by OTA, R7 included and up past 5 min; stored on
+        each (owner 2026-12-19, firefly off): the short call, minimums 30 / 30, preset B's 550 / 1200, the onset table
+        (R7 none: left out of the calibrations); bench/sessions/2026-12-18-short-call/storeall_2026-12-19.log.
    31.2 In the room: the Node image by OTA on R2-R12, the short call and the clock live (nothing stored), chains
         watched with the field timeline. Targets come from watching it (research note, "Targets").
    Gate: 31.1 green on CI; in the room the clock locks neighbours and every chain ends, logged in a bench session.

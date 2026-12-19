@@ -13,6 +13,7 @@ ap.add_argument("port")
 ap.add_argument("table")
 ap.add_argument("--nodes", required=True)
 ap.add_argument("--common", default="")
+ap.add_argument("--after", default="", help="live SETs after the save, not saved (e.g. output.silent=1)")
 ap.add_argument("--dry", action="store_true")
 a = ap.parse_args()
 
@@ -72,6 +73,8 @@ for n in nodes:
         failed.append(n)
         continue
     r = ask_retry(n, "PARAM SAVE", 4.0, lambda r: "status=ok" in r or "saved" in r.lower())
+    for k, v in [kv.split("=", 1) for kv in a.after.split(",") if kv]:
+        ask_retry(n, "PARAM SET %s %s" % (k, v), 2.5, lambda r: "status=ok" in r)
     print("%s: %d set, SAVE -> %s" % (n, len(sets), r.strip()[:120]), flush=True)
     saved.append(n)
     time.sleep(0.3)

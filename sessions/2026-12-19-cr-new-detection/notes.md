@@ -143,3 +143,6 @@ Saved as preset tryout-firefly-rc2 (join wake, coupling 30, awake 3; owner: one 
 random wake on all (22:48, firefly_wake 1), log `firefly_random_c30`.
 Owner on the random wake (firefly-r-rc1): "syncs slower, no full unison, no ends. Still not bad." As the desk model
 said for the wake: slower convergence; the ending is still missing with both wakes.
+Firefly, one pitch again (22:58, owner: one more try for quicker / more frequent unison): firefly-rc2 with clock spread
+1 % (log `firefly_join_s1`), then coupling 40 (23:01, `firefly_join_s1_c40`). Saved as tryout-firefly-rc3. Before that, two
+pitches with the random wake (22:54, `firefly_two_random`, split as g-rc6, red / blue), no owner comment recorded.

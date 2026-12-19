@@ -886,3 +886,1367 @@
 22:48:17 > NET R12 PARAM GET behavior.firefly_wake
 22:48:17 < NET reply from=R12 seq=24935 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
 22:48:17 R12 round 1: 0 of 1 not confirmed 
+22:52:28 firefly-r-rc1 on two pitches 2500/2750, mixed split, red/blue
+22:52:28 > NET R1 PARAM SET output.silent 1
+22:52:28 < NET reply from=R1 seq=26065 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:52:28 > NET R1 PARAM SET behavior.band_range_low_hz 2500
+22:52:28 < NET reply from=R1 seq=26066 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:52:28 > NET R1 PARAM SET behavior.band_range_high_hz 2750
+22:52:28 < NET reply from=R1 seq=26067 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:52:28 > NET R1 PARAM SET behavior.base_step_hz 250
+22:52:29 < NET reply from=R1 seq=26068 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:52:29 > NET R1 PARAM SET behavior.listen_widen_bins 3
+22:52:29 < NET reply from=R1 seq=26069 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:52:29 > NET R1 PARAM SET light.floor_pct 30
+22:52:29 < NET reply from=R1 seq=26070 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:52:29 > NET R1 PARAM SET light.hue_high 180
+22:52:29 < NET reply from=R1 seq=26071 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:52:29 > NET R1 PARAM SET light.hue_low 0
+22:52:30 < NET reply from=R1 seq=26072 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:52:30 > NET R1 PARAM SET light.idle_top_pct 33
+22:52:30 < NET reply from=R1 seq=26073 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:52:30 > NET R1 PARAM SET light.sat_pct 100
+22:52:30 < NET reply from=R1 seq=26074 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:52:30 > NET R1 PARAM SET output.hop_rotation 0
+22:52:30 < NET reply from=R1 seq=26075 part=0 PARAM SET path=output.hop_rotation module=output old=2 new=0 status=ok
+22:52:30 > NET R1 PARAM GET output.silent
+22:52:31 < NET reply from=R1 seq=26076 part=0 PARAM GET path=output.silent module=output value=1
+22:52:31 > NET R1 PARAM GET behavior.band_range_low_hz
+22:52:31 < NET reply from=R1 seq=26077 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:52:31 > NET R1 PARAM GET behavior.band_range_high_hz
+22:52:31 < NET reply from=R1 seq=26078 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:52:31 > NET R1 PARAM GET behavior.base_step_hz
+22:52:31 < NET reply from=R1 seq=26079 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:52:31 > NET R1 PARAM GET behavior.listen_widen_bins
+22:52:31 < NET reply from=R1 seq=26080 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:52:32 > NET R1 PARAM GET light.floor_pct
+22:52:32 < NET reply from=R1 seq=26081 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:52:32 > NET R1 PARAM GET light.hue_high
+22:52:32 < NET reply from=R1 seq=26082 part=0 PARAM GET path=light.hue_high module=light value=180
+22:52:32 > NET R1 PARAM GET light.hue_low
+22:52:32 < NET reply from=R1 seq=26083 part=0 PARAM GET path=light.hue_low module=light value=0
+22:52:32 > NET R1 PARAM GET light.idle_top_pct
+22:52:32 < NET reply from=R1 seq=26084 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:52:33 > NET R1 PARAM GET light.sat_pct
+22:52:33 < NET reply from=R1 seq=26085 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:52:33 > NET R1 PARAM GET output.hop_rotation
+22:52:33 < NET reply from=R1 seq=26086 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:52:33 R1 round 1: 0 of 11 not confirmed 
+22:52:33 > NET R2 PARAM SET output.silent 1
+22:52:33 < NET reply from=R2 seq=26087 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:52:33 > NET R2 PARAM SET behavior.band_range_low_hz 2500
+22:52:33 < NET reply from=R2 seq=26088 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:52:34 > NET R2 PARAM SET behavior.band_range_high_hz 2750
+22:52:34 < NET reply from=R2 seq=26089 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:52:34 > NET R2 PARAM SET behavior.base_step_hz 250
+22:52:34 < NET reply from=R2 seq=26090 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:52:34 > NET R2 PARAM SET behavior.listen_widen_bins 3
+22:52:34 < NET reply from=R2 seq=26091 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:52:34 > NET R2 PARAM SET light.floor_pct 30
+22:52:34 < NET reply from=R2 seq=26092 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:52:35 > NET R2 PARAM SET light.hue_high 180
+22:52:35 < NET reply from=R2 seq=26093 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:52:35 > NET R2 PARAM SET light.hue_low 0
+22:52:35 < NET reply from=R2 seq=26094 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:52:35 > NET R2 PARAM SET light.idle_top_pct 33
+22:52:35 < NET reply from=R2 seq=26095 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:52:35 > NET R2 PARAM SET light.sat_pct 100
+22:52:35 < NET reply from=R2 seq=26096 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:52:36 > NET R2 PARAM SET output.hop_rotation 0
+22:52:36 < NET reply from=R2 seq=26097 part=0 PARAM SET path=output.hop_rotation module=output old=3 new=0 status=ok
+22:52:36 > NET R2 PARAM GET output.silent
+22:52:36 < NET reply from=R2 seq=26098 part=0 PARAM GET path=output.silent module=output value=1
+22:52:36 > NET R2 PARAM GET behavior.band_range_low_hz
+22:52:36 < NET reply from=R2 seq=26099 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:52:36 > NET R2 PARAM GET behavior.band_range_high_hz
+22:52:36 < NET reply from=R2 seq=26100 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:52:37 > NET R2 PARAM GET behavior.base_step_hz
+22:52:37 < NET reply from=R2 seq=26101 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:52:37 > NET R2 PARAM GET behavior.listen_widen_bins
+22:52:37 < NET reply from=R2 seq=26102 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:52:37 > NET R2 PARAM GET light.floor_pct
+22:52:37 < NET reply from=R2 seq=26103 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:52:37 > NET R2 PARAM GET light.hue_high
+22:52:37 < NET reply from=R2 seq=26104 part=0 PARAM GET path=light.hue_high module=light value=180
+22:52:38 > NET R2 PARAM GET light.hue_low
+22:52:38 < NET reply from=R2 seq=26105 part=0 PARAM GET path=light.hue_low module=light value=0
+22:52:38 > NET R2 PARAM GET light.idle_top_pct
+22:52:38 < NET reply from=R2 seq=26106 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:52:38 > NET R2 PARAM GET light.sat_pct
+22:52:38 < NET reply from=R2 seq=26107 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:52:38 > NET R2 PARAM GET output.hop_rotation
+22:52:38 < NET reply from=R2 seq=26108 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:52:38 R2 round 1: 0 of 11 not confirmed 
+22:52:38 > NET R3 PARAM SET output.silent 1
+22:52:39 < NET reply from=R3 seq=26109 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:52:39 > NET R3 PARAM SET behavior.band_range_low_hz 2500
+22:52:39 < NET reply from=R3 seq=26110 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:52:39 > NET R3 PARAM SET behavior.band_range_high_hz 2750
+22:52:39 < NET reply from=R3 seq=26111 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:52:39 > NET R3 PARAM SET behavior.base_step_hz 250
+22:52:39 < NET reply from=R3 seq=26112 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:52:40 > NET R3 PARAM SET behavior.listen_widen_bins 3
+22:52:40 < NET reply from=R3 seq=26113 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:52:40 > NET R3 PARAM SET light.floor_pct 30
+22:52:40 < NET reply from=R3 seq=26114 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:52:40 > NET R3 PARAM SET light.hue_high 180
+22:52:40 < NET reply from=R3 seq=26115 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:52:40 > NET R3 PARAM SET light.hue_low 0
+22:52:40 < NET reply from=R3 seq=26116 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:52:41 > NET R3 PARAM SET light.idle_top_pct 33
+22:52:41 < NET reply from=R3 seq=26117 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:52:41 > NET R3 PARAM SET light.sat_pct 100
+22:52:41 < NET reply from=R3 seq=26118 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:52:41 > NET R3 PARAM SET output.hop_rotation 0
+22:52:41 < NET reply from=R3 seq=26119 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=0 status=ok
+22:52:41 > NET R3 PARAM GET output.silent
+22:52:41 < NET reply from=R3 seq=26120 part=0 PARAM GET path=output.silent module=output value=1
+22:52:42 > NET R3 PARAM GET behavior.band_range_low_hz
+22:52:42 < NET reply from=R3 seq=26121 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:52:42 > NET R3 PARAM GET behavior.band_range_high_hz
+22:52:42 < NET reply from=R3 seq=26122 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:52:42 > NET R3 PARAM GET behavior.base_step_hz
+22:52:42 < NET reply from=R3 seq=26123 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:52:42 > NET R3 PARAM GET behavior.listen_widen_bins
+22:52:42 < NET reply from=R3 seq=26124 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:52:43 > NET R3 PARAM GET light.floor_pct
+22:52:43 < NET reply from=R3 seq=26125 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:52:43 > NET R3 PARAM GET light.hue_high
+22:52:43 < NET reply from=R3 seq=26126 part=0 PARAM GET path=light.hue_high module=light value=180
+22:52:43 > NET R3 PARAM GET light.hue_low
+22:52:43 < NET reply from=R3 seq=26127 part=0 PARAM GET path=light.hue_low module=light value=0
+22:52:43 > NET R3 PARAM GET light.idle_top_pct
+22:52:43 < NET reply from=R3 seq=26128 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:52:43 > NET R3 PARAM GET light.sat_pct
+22:52:44 < NET reply from=R3 seq=26129 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:52:44 > NET R3 PARAM GET output.hop_rotation
+22:52:44 < NET reply from=R3 seq=26130 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:52:44 R3 round 1: 0 of 11 not confirmed 
+22:52:44 > NET R4 PARAM SET output.silent 1
+22:52:44 < NET reply from=R4 seq=26131 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:52:44 > NET R4 PARAM SET behavior.band_range_low_hz 2500
+22:52:44 < NET reply from=R4 seq=26132 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:52:45 > NET R4 PARAM SET behavior.band_range_high_hz 2750
+22:52:45 < NET reply from=R4 seq=26133 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:52:45 > NET R4 PARAM SET behavior.base_step_hz 250
+22:52:45 < NET reply from=R4 seq=26134 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:52:45 > NET R4 PARAM SET behavior.listen_widen_bins 3
+22:52:45 < NET reply from=R4 seq=26135 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:52:45 > NET R4 PARAM SET light.floor_pct 30
+22:52:45 < NET reply from=R4 seq=26136 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:52:45 > NET R4 PARAM SET light.hue_high 180
+22:52:46 < NET reply from=R4 seq=26137 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:52:46 > NET R4 PARAM SET light.hue_low 0
+22:52:46 < NET reply from=R4 seq=26138 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:52:46 > NET R4 PARAM SET light.idle_top_pct 33
+22:52:46 < NET reply from=R4 seq=26139 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:52:46 > NET R4 PARAM SET light.sat_pct 100
+22:52:46 < NET reply from=R4 seq=26140 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:52:47 > NET R4 PARAM SET output.hop_rotation 1
+22:52:47 < NET reply from=R4 seq=26141 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=1 status=ok
+22:52:47 > NET R4 PARAM GET output.silent
+22:52:47 < NET reply from=R4 seq=26142 part=0 PARAM GET path=output.silent module=output value=1
+22:52:47 > NET R4 PARAM GET behavior.band_range_low_hz
+22:52:47 < NET reply from=R4 seq=26143 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:52:47 > NET R4 PARAM GET behavior.band_range_high_hz
+22:52:47 < NET reply from=R4 seq=26144 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:52:47 > NET R4 PARAM GET behavior.base_step_hz
+22:52:48 < NET reply from=R4 seq=26145 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:52:48 > NET R4 PARAM GET behavior.listen_widen_bins
+22:52:48 < NET reply from=R4 seq=26146 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:52:48 > NET R4 PARAM GET light.floor_pct
+22:52:48 < NET reply from=R4 seq=26147 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:52:48 > NET R4 PARAM GET light.hue_high
+22:52:48 < NET reply from=R4 seq=26148 part=0 PARAM GET path=light.hue_high module=light value=180
+22:52:49 > NET R4 PARAM GET light.hue_low
+22:52:49 < NET reply from=R4 seq=26149 part=0 PARAM GET path=light.hue_low module=light value=0
+22:52:49 > NET R4 PARAM GET light.idle_top_pct
+22:52:49 < NET reply from=R4 seq=26150 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:52:49 > NET R4 PARAM GET light.sat_pct
+22:52:49 < NET reply from=R4 seq=26151 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:52:49 > NET R4 PARAM GET output.hop_rotation
+22:52:49 < NET reply from=R4 seq=26152 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:52:49 R4 round 1: 0 of 11 not confirmed 
+22:52:49 > NET R5 PARAM SET output.silent 1
+22:52:50 < NET reply from=R5 seq=26153 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:52:50 > NET R5 PARAM SET behavior.band_range_low_hz 2500
+22:52:50 < NET reply from=R5 seq=26154 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:52:50 > NET R5 PARAM SET behavior.band_range_high_hz 2750
+22:52:50 < NET reply from=R5 seq=26155 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:52:50 > NET R5 PARAM SET behavior.base_step_hz 250
+22:52:50 < NET reply from=R5 seq=26156 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:52:51 > NET R5 PARAM SET behavior.listen_widen_bins 3
+22:52:51 < NET reply from=R5 seq=26157 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:52:51 > NET R5 PARAM SET light.floor_pct 30
+22:52:51 < NET reply from=R5 seq=26158 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:52:51 > NET R5 PARAM SET light.hue_high 180
+22:52:51 < NET reply from=R5 seq=26159 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:52:51 > NET R5 PARAM SET light.hue_low 0
+22:52:51 < NET reply from=R5 seq=26160 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:52:52 > NET R5 PARAM SET light.idle_top_pct 33
+22:52:52 < NET reply from=R5 seq=26161 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:52:52 > NET R5 PARAM SET light.sat_pct 100
+22:52:52 < NET reply from=R5 seq=26162 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:52:52 > NET R5 PARAM SET output.hop_rotation 1
+22:52:52 < NET reply from=R5 seq=26163 part=0 PARAM SET path=output.hop_rotation module=output old=2 new=1 status=ok
+22:52:52 > NET R5 PARAM GET output.silent
+22:52:52 < NET reply from=R5 seq=26164 part=0 PARAM GET path=output.silent module=output value=1
+22:52:52 > NET R5 PARAM GET behavior.band_range_low_hz
+22:52:53 < NET reply from=R5 seq=26165 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:52:53 > NET R5 PARAM GET behavior.band_range_high_hz
+22:52:53 < NET reply from=R5 seq=26166 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:52:53 > NET R5 PARAM GET behavior.base_step_hz
+22:52:53 < NET reply from=R5 seq=26167 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:52:53 > NET R5 PARAM GET behavior.listen_widen_bins
+22:52:53 < NET reply from=R5 seq=26168 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:52:53 > NET R5 PARAM GET light.floor_pct
+22:52:54 < NET reply from=R5 seq=26169 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:52:54 > NET R5 PARAM GET light.hue_high
+22:52:54 < NET reply from=R5 seq=26170 part=0 PARAM GET path=light.hue_high module=light value=180
+22:52:54 > NET R5 PARAM GET light.hue_low
+22:52:54 < NET reply from=R5 seq=26171 part=0 PARAM GET path=light.hue_low module=light value=0
+22:52:54 > NET R5 PARAM GET light.idle_top_pct
+22:52:54 < NET reply from=R5 seq=26172 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:52:54 > NET R5 PARAM GET light.sat_pct
+22:52:55 < NET reply from=R5 seq=26173 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:52:55 > NET R5 PARAM GET output.hop_rotation
+22:52:55 < NET reply from=R5 seq=26174 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:52:55 R5 round 1: 0 of 11 not confirmed 
+22:52:55 > NET R6 PARAM SET output.silent 1
+22:52:55 < NET reply from=R6 seq=26175 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:52:55 > NET R6 PARAM SET behavior.band_range_low_hz 2500
+22:52:55 < NET reply from=R6 seq=26176 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:52:55 > NET R6 PARAM SET behavior.band_range_high_hz 2750
+22:52:56 < NET reply from=R6 seq=26177 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:52:56 > NET R6 PARAM SET behavior.base_step_hz 250
+22:52:56 < NET reply from=R6 seq=26178 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:52:56 > NET R6 PARAM SET behavior.listen_widen_bins 3
+22:52:56 < NET reply from=R6 seq=26179 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:52:56 > NET R6 PARAM SET light.floor_pct 30
+22:52:56 < NET reply from=R6 seq=26180 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:52:56 > NET R6 PARAM SET light.hue_high 180
+22:52:57 < NET reply from=R6 seq=26181 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:52:57 > NET R6 PARAM SET light.hue_low 0
+22:52:57 < NET reply from=R6 seq=26182 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:52:57 > NET R6 PARAM SET light.idle_top_pct 33
+22:52:57 < NET reply from=R6 seq=26183 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:52:57 > NET R6 PARAM SET light.sat_pct 100
+22:52:57 < NET reply from=R6 seq=26184 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:52:57 > NET R6 PARAM SET output.hop_rotation 0
+22:52:57 < NET reply from=R6 seq=26185 part=0 PARAM SET path=output.hop_rotation module=output old=3 new=0 status=ok
+22:52:58 > NET R6 PARAM GET output.silent
+22:52:58 < NET reply from=R6 seq=26186 part=0 PARAM GET path=output.silent module=output value=1
+22:52:58 > NET R6 PARAM GET behavior.band_range_low_hz
+22:52:58 < NET reply from=R6 seq=26187 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:52:58 > NET R6 PARAM GET behavior.band_range_high_hz
+22:52:58 < NET reply from=R6 seq=26188 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:52:58 > NET R6 PARAM GET behavior.base_step_hz
+22:52:58 < NET reply from=R6 seq=26189 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:52:59 > NET R6 PARAM GET behavior.listen_widen_bins
+22:52:59 < NET reply from=R6 seq=26190 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:52:59 > NET R6 PARAM GET light.floor_pct
+22:52:59 < NET reply from=R6 seq=26191 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:52:59 > NET R6 PARAM GET light.hue_high
+22:52:59 < NET reply from=R6 seq=26192 part=0 PARAM GET path=light.hue_high module=light value=180
+22:52:59 > NET R6 PARAM GET light.hue_low
+22:52:59 < NET reply from=R6 seq=26193 part=0 PARAM GET path=light.hue_low module=light value=0
+22:53:00 > NET R6 PARAM GET light.idle_top_pct
+22:53:00 < NET reply from=R6 seq=26194 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:53:00 > NET R6 PARAM GET light.sat_pct
+22:53:00 < NET reply from=R6 seq=26195 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:53:00 > NET R6 PARAM GET output.hop_rotation
+22:53:00 < NET reply from=R6 seq=26196 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:53:00 R6 round 1: 0 of 11 not confirmed 
+22:53:00 > NET R7 PARAM SET output.silent 1
+22:53:00 < NET reply from=R7 seq=26197 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:53:00 > NET R7 PARAM SET behavior.band_range_low_hz 2500
+22:53:01 < NET reply from=R7 seq=26198 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:53:01 > NET R7 PARAM SET behavior.band_range_high_hz 2750
+22:53:01 < NET reply from=R7 seq=26199 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:53:01 > NET R7 PARAM SET behavior.base_step_hz 250
+22:53:01 < NET reply from=R7 seq=26200 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:53:01 > NET R7 PARAM SET behavior.listen_widen_bins 3
+22:53:01 < NET reply from=R7 seq=26201 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:53:01 > NET R7 PARAM SET light.floor_pct 30
+22:53:02 < NET reply from=R7 seq=26202 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:53:02 > NET R7 PARAM SET light.hue_high 180
+22:53:02 < NET reply from=R7 seq=26203 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:53:02 > NET R7 PARAM SET light.hue_low 0
+22:53:02 < NET reply from=R7 seq=26204 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:53:02 > NET R7 PARAM SET light.idle_top_pct 33
+22:53:02 < NET reply from=R7 seq=26205 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:53:02 > NET R7 PARAM SET light.sat_pct 100
+22:53:03 < NET reply from=R7 seq=26206 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:53:03 > NET R7 PARAM SET output.hop_rotation 1
+22:53:03 < NET reply from=R7 seq=26207 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=1 status=ok
+22:53:03 > NET R7 PARAM GET output.silent
+22:53:03 < NET reply from=R7 seq=26208 part=0 PARAM GET path=output.silent module=output value=1
+22:53:03 > NET R7 PARAM GET behavior.band_range_low_hz
+22:53:03 < NET reply from=R7 seq=26209 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:53:03 > NET R7 PARAM GET behavior.band_range_high_hz
+22:53:03 < NET reply from=R7 seq=26210 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:53:04 > NET R7 PARAM GET behavior.base_step_hz
+22:53:04 < NET reply from=R7 seq=26211 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:53:04 > NET R7 PARAM GET behavior.listen_widen_bins
+22:53:04 < NET reply from=R7 seq=26212 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:53:04 > NET R7 PARAM GET light.floor_pct
+22:53:04 < NET reply from=R7 seq=26213 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:53:04 > NET R7 PARAM GET light.hue_high
+22:53:04 < NET reply from=R7 seq=26214 part=0 PARAM GET path=light.hue_high module=light value=180
+22:53:05 > NET R7 PARAM GET light.hue_low
+22:53:05 < NET reply from=R7 seq=26215 part=0 PARAM GET path=light.hue_low module=light value=0
+22:53:05 > NET R7 PARAM GET light.idle_top_pct
+22:53:05 < NET reply from=R7 seq=26216 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:53:05 > NET R7 PARAM GET light.sat_pct
+22:53:05 < NET reply from=R7 seq=26217 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:53:05 > NET R7 PARAM GET output.hop_rotation
+22:53:05 < NET reply from=R7 seq=26218 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:53:05 R7 round 1: 0 of 11 not confirmed 
+22:53:06 > NET R8 PARAM SET output.silent 1
+22:53:06 < NET reply from=R8 seq=26219 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:53:06 > NET R8 PARAM SET behavior.band_range_low_hz 2500
+22:53:06 < NET reply from=R8 seq=26220 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:53:06 > NET R8 PARAM SET behavior.band_range_high_hz 2750
+22:53:06 < NET reply from=R8 seq=26221 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:53:06 > NET R8 PARAM SET behavior.base_step_hz 250
+22:53:06 < NET reply from=R8 seq=26222 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:53:07 > NET R8 PARAM SET behavior.listen_widen_bins 3
+22:53:07 < NET reply from=R8 seq=26223 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:53:07 > NET R8 PARAM SET light.floor_pct 30
+22:53:07 < NET reply from=R8 seq=26224 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:53:07 > NET R8 PARAM SET light.hue_high 180
+22:53:07 < NET reply from=R8 seq=26225 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:53:07 > NET R8 PARAM SET light.hue_low 0
+22:53:07 < NET reply from=R8 seq=26226 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:53:08 > NET R8 PARAM SET light.idle_top_pct 33
+22:53:08 < NET reply from=R8 seq=26227 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:53:08 > NET R8 PARAM SET light.sat_pct 100
+22:53:08 < NET reply from=R8 seq=26228 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:53:08 > NET R8 PARAM SET output.hop_rotation 1
+22:53:08 < NET reply from=R8 seq=26229 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=1 status=ok
+22:53:08 > NET R8 PARAM GET output.silent
+22:53:08 < NET reply from=R8 seq=26230 part=0 PARAM GET path=output.silent module=output value=1
+22:53:09 > NET R8 PARAM GET behavior.band_range_low_hz
+22:53:09 < NET reply from=R8 seq=26231 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:53:09 > NET R8 PARAM GET behavior.band_range_high_hz
+22:53:09 < NET reply from=R8 seq=26232 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:53:09 > NET R8 PARAM GET behavior.base_step_hz
+22:53:09 < NET reply from=R8 seq=26233 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:53:09 > NET R8 PARAM GET behavior.listen_widen_bins
+22:53:09 < NET reply from=R8 seq=26234 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:53:10 > NET R8 PARAM GET light.floor_pct
+22:53:10 < NET reply from=R8 seq=26235 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:53:10 > NET R8 PARAM GET light.hue_high
+22:53:10 < NET reply from=R8 seq=26236 part=0 PARAM GET path=light.hue_high module=light value=180
+22:53:10 > NET R8 PARAM GET light.hue_low
+22:53:10 < NET reply from=R8 seq=26237 part=0 PARAM GET path=light.hue_low module=light value=0
+22:53:10 > NET R8 PARAM GET light.idle_top_pct
+22:53:10 < NET reply from=R8 seq=26238 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:53:10 > NET R8 PARAM GET light.sat_pct
+22:53:11 < NET reply from=R8 seq=26239 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:53:11 > NET R8 PARAM GET output.hop_rotation
+22:53:11 < NET reply from=R8 seq=26240 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:53:11 R8 round 1: 0 of 11 not confirmed 
+22:53:11 > NET R9 PARAM SET output.silent 1
+22:53:11 < NET reply from=R9 seq=26241 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:53:11 > NET R9 PARAM SET behavior.band_range_low_hz 2500
+22:53:11 < NET reply from=R9 seq=26242 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:53:11 > NET R9 PARAM SET behavior.band_range_high_hz 2750
+22:53:12 < NET reply from=R9 seq=26243 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:53:12 > NET R9 PARAM SET behavior.base_step_hz 250
+22:53:12 < NET reply from=R9 seq=26244 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:53:12 > NET R9 PARAM SET behavior.listen_widen_bins 3
+22:53:12 < NET reply from=R9 seq=26245 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:53:12 > NET R9 PARAM SET light.floor_pct 30
+22:53:12 < NET reply from=R9 seq=26246 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:53:12 > NET R9 PARAM SET light.hue_high 180
+22:53:13 < NET reply from=R9 seq=26247 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:53:13 > NET R9 PARAM SET light.hue_low 0
+22:53:13 < NET reply from=R9 seq=26248 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:53:13 > NET R9 PARAM SET light.idle_top_pct 33
+22:53:13 < NET reply from=R9 seq=26249 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:53:13 > NET R9 PARAM SET light.sat_pct 100
+22:53:13 < NET reply from=R9 seq=26250 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:53:13 > NET R9 PARAM SET output.hop_rotation 0
+22:53:14 < NET reply from=R9 seq=26251 part=0 PARAM SET path=output.hop_rotation module=output old=2 new=0 status=ok
+22:53:14 > NET R9 PARAM GET output.silent
+22:53:14 < NET reply from=R9 seq=26252 part=0 PARAM GET path=output.silent module=output value=1
+22:53:14 > NET R9 PARAM GET behavior.band_range_low_hz
+22:53:14 < NET reply from=R9 seq=26253 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:53:14 > NET R9 PARAM GET behavior.band_range_high_hz
+22:53:14 < NET reply from=R9 seq=26254 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:53:14 > NET R9 PARAM GET behavior.base_step_hz
+22:53:15 < NET reply from=R9 seq=26255 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:53:15 > NET R9 PARAM GET behavior.listen_widen_bins
+22:53:15 < NET reply from=R9 seq=26256 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:53:15 > NET R9 PARAM GET light.floor_pct
+22:53:15 < NET reply from=R9 seq=26257 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:53:15 > NET R9 PARAM GET light.hue_high
+22:53:15 < NET reply from=R9 seq=26258 part=0 PARAM GET path=light.hue_high module=light value=180
+22:53:15 > NET R9 PARAM GET light.hue_low
+22:53:16 < NET reply from=R9 seq=26259 part=0 PARAM GET path=light.hue_low module=light value=0
+22:53:16 > NET R9 PARAM GET light.idle_top_pct
+22:53:16 < NET reply from=R9 seq=26260 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:53:16 > NET R9 PARAM GET light.sat_pct
+22:53:16 < NET reply from=R9 seq=26261 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:53:16 > NET R9 PARAM GET output.hop_rotation
+22:53:16 < NET reply from=R9 seq=26262 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:53:16 R9 round 1: 0 of 11 not confirmed 
+22:53:16 > NET R10 PARAM SET output.silent 1
+22:53:16 < NET reply from=R10 seq=26263 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:53:17 > NET R10 PARAM SET behavior.band_range_low_hz 2500
+22:53:17 < NET reply from=R10 seq=26264 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:53:17 > NET R10 PARAM SET behavior.band_range_high_hz 2750
+22:53:17 < NET reply from=R10 seq=26265 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:53:17 > NET R10 PARAM SET behavior.base_step_hz 250
+22:53:17 < NET reply from=R10 seq=26266 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:53:17 > NET R10 PARAM SET behavior.listen_widen_bins 3
+22:53:17 < NET reply from=R10 seq=26267 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:53:18 > NET R10 PARAM SET light.floor_pct 30
+22:53:18 < NET reply from=R10 seq=26268 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:53:18 > NET R10 PARAM SET light.hue_high 180
+22:53:18 < NET reply from=R10 seq=26269 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:53:18 > NET R10 PARAM SET light.hue_low 0
+22:53:18 < NET reply from=R10 seq=26270 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:53:18 > NET R10 PARAM SET light.idle_top_pct 33
+22:53:18 < NET reply from=R10 seq=26271 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:53:19 > NET R10 PARAM SET light.sat_pct 100
+22:53:19 < NET reply from=R10 seq=26272 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:53:19 > NET R10 PARAM SET output.hop_rotation 1
+22:53:19 < NET reply from=R10 seq=26273 part=0 PARAM SET path=output.hop_rotation module=output old=3 new=1 status=ok
+22:53:19 > NET R10 PARAM GET output.silent
+22:53:19 < NET reply from=R10 seq=26274 part=0 PARAM GET path=output.silent module=output value=1
+22:53:19 > NET R10 PARAM GET behavior.band_range_low_hz
+22:53:19 < NET reply from=R10 seq=26275 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:53:20 > NET R10 PARAM GET behavior.band_range_high_hz
+22:53:20 < NET reply from=R10 seq=26276 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:53:20 > NET R10 PARAM GET behavior.base_step_hz
+22:53:20 < NET reply from=R10 seq=26277 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:53:20 > NET R10 PARAM GET behavior.listen_widen_bins
+22:53:20 < NET reply from=R10 seq=26278 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:53:20 > NET R10 PARAM GET light.floor_pct
+22:53:20 < NET reply from=R10 seq=26279 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:53:20 > NET R10 PARAM GET light.hue_high
+22:53:21 < NET reply from=R10 seq=26280 part=0 PARAM GET path=light.hue_high module=light value=180
+22:53:21 > NET R10 PARAM GET light.hue_low
+22:53:21 < NET reply from=R10 seq=26281 part=0 PARAM GET path=light.hue_low module=light value=0
+22:53:21 > NET R10 PARAM GET light.idle_top_pct
+22:53:21 < NET reply from=R10 seq=26282 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:53:21 > NET R10 PARAM GET light.sat_pct
+22:53:21 < NET reply from=R10 seq=26283 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:53:21 > NET R10 PARAM GET output.hop_rotation
+22:53:22 < NET reply from=R10 seq=26284 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:53:22 R10 round 1: 0 of 11 not confirmed 
+22:53:22 > NET R11 PARAM SET output.silent 1
+22:53:22 < NET reply from=R11 seq=26285 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:53:22 > NET R11 PARAM SET behavior.band_range_low_hz 2500
+22:53:22 < NET reply from=R11 seq=26286 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:53:22 > NET R11 PARAM SET behavior.band_range_high_hz 2750
+22:53:22 < NET reply from=R11 seq=26287 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:53:23 > NET R11 PARAM SET behavior.base_step_hz 250
+22:53:23 < NET reply from=R11 seq=26288 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:53:23 > NET R11 PARAM SET behavior.listen_widen_bins 3
+22:53:23 < NET reply from=R11 seq=26289 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:53:23 > NET R11 PARAM SET light.floor_pct 30
+22:53:23 < NET reply from=R11 seq=26290 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:53:23 > NET R11 PARAM SET light.hue_high 180
+22:53:23 < NET reply from=R11 seq=26291 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:53:23 > NET R11 PARAM SET light.hue_low 0
+22:53:24 < NET reply from=R11 seq=26292 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:53:24 > NET R11 PARAM SET light.idle_top_pct 33
+22:53:24 < NET reply from=R11 seq=26293 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:53:24 > NET R11 PARAM SET light.sat_pct 100
+22:53:24 < NET reply from=R11 seq=26294 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:53:24 > NET R11 PARAM SET output.hop_rotation 0
+22:53:24 < NET reply from=R11 seq=26295 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=0 status=ok
+22:53:24 > NET R11 PARAM GET output.silent
+22:53:25 < NET reply from=R11 seq=26296 part=0 PARAM GET path=output.silent module=output value=1
+22:53:25 > NET R11 PARAM GET behavior.band_range_low_hz
+22:53:25 < NET reply from=R11 seq=26297 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:53:25 > NET R11 PARAM GET behavior.band_range_high_hz
+22:53:25 < NET reply from=R11 seq=26298 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:53:25 > NET R11 PARAM GET behavior.base_step_hz
+22:53:25 < NET reply from=R11 seq=26299 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:53:25 > NET R11 PARAM GET behavior.listen_widen_bins
+22:53:26 < NET reply from=R11 seq=26300 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:53:26 > NET R11 PARAM GET light.floor_pct
+22:53:26 < NET reply from=R11 seq=26301 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:53:26 > NET R11 PARAM GET light.hue_high
+22:53:26 < NET reply from=R11 seq=26302 part=0 PARAM GET path=light.hue_high module=light value=180
+22:53:26 > NET R11 PARAM GET light.hue_low
+22:53:26 < NET reply from=R11 seq=26303 part=0 PARAM GET path=light.hue_low module=light value=0
+22:53:26 > NET R11 PARAM GET light.idle_top_pct
+22:53:27 < NET reply from=R11 seq=26304 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:53:27 > NET R11 PARAM GET light.sat_pct
+22:53:27 < NET reply from=R11 seq=26305 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:53:27 > NET R11 PARAM GET output.hop_rotation
+22:53:27 < NET reply from=R11 seq=26306 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:53:27 R11 round 1: 0 of 11 not confirmed 
+22:53:27 > NET R12 PARAM SET output.silent 1
+22:53:30 > NET R12 PARAM SET output.silent 1
+22:53:34 > NET R12 PARAM SET output.silent 1
+22:53:37 > NET R12 PARAM SET behavior.band_range_low_hz 2500
+22:53:40 > NET R12 PARAM SET behavior.band_range_low_hz 2500
+22:53:40 < NET reply from=R12 seq=26311 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2750 new=2500 status=ok
+22:53:40 > NET R12 PARAM SET behavior.band_range_high_hz 2750
+22:53:43 > NET R12 PARAM SET behavior.band_range_high_hz 2750
+22:53:46 > NET R12 PARAM SET behavior.band_range_high_hz 2750
+22:53:47 < NET reply from=R12 seq=26314 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:53:47 > NET R12 PARAM SET behavior.base_step_hz 250
+22:53:50 > NET R12 PARAM SET behavior.base_step_hz 250
+22:53:50 < NET reply from=R12 seq=26316 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+22:53:50 > NET R12 PARAM SET behavior.listen_widen_bins 3
+22:53:50 < NET reply from=R12 seq=26317 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+22:53:50 > NET R12 PARAM SET light.floor_pct 30
+22:53:50 < NET reply from=R12 seq=26318 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+22:53:51 > NET R12 PARAM SET light.hue_high 180
+22:53:51 < NET reply from=R12 seq=26319 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+22:53:51 > NET R12 PARAM SET light.hue_low 0
+22:53:51 < NET reply from=R12 seq=26320 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+22:53:51 > NET R12 PARAM SET light.idle_top_pct 33
+22:53:51 < NET reply from=R12 seq=26321 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+22:53:51 > NET R12 PARAM SET light.sat_pct 100
+22:53:51 < NET reply from=R12 seq=26322 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+22:53:52 > NET R12 PARAM SET output.hop_rotation 1
+22:53:55 > NET R12 PARAM SET output.hop_rotation 1
+22:53:58 > NET R12 PARAM SET output.hop_rotation 1
+22:53:58 < NET reply from=R12 seq=26325 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=1 status=ok
+22:53:58 > NET R12 PARAM GET output.silent
+22:53:58 < NET reply from=R12 seq=26326 part=0 PARAM GET path=output.silent module=output value=0
+22:53:58 > NET R12 PARAM GET behavior.band_range_low_hz
+22:53:59 < NET reply from=R12 seq=26327 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:53:59 > NET R12 PARAM GET behavior.band_range_high_hz
+22:53:59 < NET reply from=R12 seq=26328 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:53:59 > NET R12 PARAM GET behavior.base_step_hz
+22:53:59 < NET reply from=R12 seq=26329 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:53:59 > NET R12 PARAM GET behavior.listen_widen_bins
+22:53:59 < NET reply from=R12 seq=26330 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:53:59 > NET R12 PARAM GET light.floor_pct
+22:54:03 > NET R12 PARAM GET light.floor_pct
+22:54:03 < NET reply from=R12 seq=26332 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:54:03 > NET R12 PARAM GET light.hue_high
+22:54:03 < NET reply from=R12 seq=26333 part=0 PARAM GET path=light.hue_high module=light value=180
+22:54:03 > NET R12 PARAM GET light.hue_low
+22:54:03 < NET reply from=R12 seq=26334 part=0 PARAM GET path=light.hue_low module=light value=0
+22:54:03 > NET R12 PARAM GET light.idle_top_pct
+22:54:03 < NET reply from=R12 seq=26335 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:54:04 > NET R12 PARAM GET light.sat_pct
+22:54:04 < NET reply from=R12 seq=26336 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:54:04 > NET R12 PARAM GET output.hop_rotation
+22:54:04 < NET reply from=R12 seq=26337 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:54:04 R12 round 1: 1 of 11 not confirmed output.silent
+22:54:04 > NET R12 PARAM SET output.silent 1
+22:54:07 > NET R12 PARAM SET output.silent 1
+22:54:07 < NET reply from=R12 seq=26339 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:54:07 > NET R12 PARAM GET output.silent
+22:54:08 < NET reply from=R12 seq=26340 part=0 PARAM GET path=output.silent module=output value=1
+22:54:08 > NET R12 PARAM GET behavior.band_range_low_hz
+22:54:08 < NET reply from=R12 seq=26341 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2500
+22:54:08 > NET R12 PARAM GET behavior.band_range_high_hz
+22:54:08 < NET reply from=R12 seq=26342 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:54:08 > NET R12 PARAM GET behavior.base_step_hz
+22:54:08 < NET reply from=R12 seq=26343 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=250
+22:54:08 > NET R12 PARAM GET behavior.listen_widen_bins
+22:54:12 > NET R12 PARAM GET behavior.listen_widen_bins
+22:54:12 < NET reply from=R12 seq=26345 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=3
+22:54:12 > NET R12 PARAM GET light.floor_pct
+22:54:12 < NET reply from=R12 seq=26346 part=0 PARAM GET path=light.floor_pct module=light value=30
+22:54:12 > NET R12 PARAM GET light.hue_high
+22:54:12 < NET reply from=R12 seq=26347 part=0 PARAM GET path=light.hue_high module=light value=180
+22:54:12 > NET R12 PARAM GET light.hue_low
+22:54:12 < NET reply from=R12 seq=26348 part=0 PARAM GET path=light.hue_low module=light value=0
+22:54:13 > NET R12 PARAM GET light.idle_top_pct
+22:54:13 < NET reply from=R12 seq=26349 part=0 PARAM GET path=light.idle_top_pct module=light value=33
+22:54:13 > NET R12 PARAM GET light.sat_pct
+22:54:13 < NET reply from=R12 seq=26350 part=0 PARAM GET path=light.sat_pct module=light value=100
+22:54:13 > NET R12 PARAM GET output.hop_rotation
+22:54:13 < NET reply from=R12 seq=26351 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:54:13 R12 round 2: 0 of 11 not confirmed 
+22:54:16 > NET R1 PARAM SET output.silent 0
+22:54:16 < NET reply from=R1 seq=26352 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:18 > NET R2 PARAM SET output.silent 0
+22:54:18 < NET reply from=R2 seq=26353 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:19 > NET R3 PARAM SET output.silent 0
+22:54:19 < NET reply from=R3 seq=26354 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:20 > NET R4 PARAM SET output.silent 0
+22:54:20 < NET reply from=R4 seq=26355 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:21 > NET R5 PARAM SET output.silent 0
+22:54:22 < NET reply from=R5 seq=26356 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:23 > NET R6 PARAM SET output.silent 0
+22:54:23 < NET reply from=R6 seq=26357 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:24 > NET R7 PARAM SET output.silent 0
+22:54:24 < NET reply from=R7 seq=26358 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:25 > NET R8 PARAM SET output.silent 0
+22:54:25 < NET reply from=R8 seq=26359 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:26 > NET R9 PARAM SET output.silent 0
+22:54:27 < NET reply from=R9 seq=26360 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:28 > NET R10 PARAM SET output.silent 0
+22:54:28 < NET reply from=R10 seq=26361 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:29 > NET R11 PARAM SET output.silent 0
+22:54:29 < NET reply from=R11 seq=26362 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:54:30 > NET R12 PARAM SET output.silent 0
+22:54:30 < NET reply from=R12 seq=26363 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:56:13 back to one pitch: tryout-firefly-rc2 (join) + firefly_spread_pct 1
+22:56:13 > NET R1 PARAM SET output.silent 1
+22:56:14 < NET reply from=R1 seq=27036 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:56:14 > NET R1 PARAM SET behavior.band_range_low_hz 2750
+22:56:14 < NET reply from=R1 seq=27037 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:56:14 > NET R1 PARAM SET behavior.band_range_high_hz 2750
+22:56:14 < NET reply from=R1 seq=27038 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:56:14 > NET R1 PARAM SET behavior.base_step_hz 50
+22:56:14 < NET reply from=R1 seq=27039 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:56:14 > NET R1 PARAM SET behavior.listen_widen_bins 1
+22:56:15 < NET reply from=R1 seq=27040 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:56:15 > NET R1 PARAM SET light.floor_pct 15
+22:56:15 < NET reply from=R1 seq=27041 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:56:15 > NET R1 PARAM SET light.hue_high 200
+22:56:15 < NET reply from=R1 seq=27042 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:56:15 > NET R1 PARAM SET light.hue_low 20
+22:56:15 < NET reply from=R1 seq=27043 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:56:15 > NET R1 PARAM SET light.idle_top_pct 25
+22:56:16 < NET reply from=R1 seq=27044 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:56:16 > NET R1 PARAM SET light.sat_pct 80
+22:56:16 < NET reply from=R1 seq=27045 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:56:16 > NET R1 PARAM SET output.hop_rotation 2
+22:56:16 < NET reply from=R1 seq=27046 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=2 status=ok
+22:56:16 > NET R1 PARAM SET behavior.firefly_wake 0
+22:56:16 < NET reply from=R1 seq=27047 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:56:16 > NET R1 PARAM SET behavior.firefly_spread_pct 1
+22:56:17 < NET reply from=R1 seq=27048 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:56:17 > NET R1 PARAM GET output.silent
+22:56:17 < NET reply from=R1 seq=27049 part=0 PARAM GET path=output.silent module=output value=1
+22:56:17 > NET R1 PARAM GET behavior.band_range_low_hz
+22:56:17 < NET reply from=R1 seq=27050 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:56:17 > NET R1 PARAM GET behavior.band_range_high_hz
+22:56:17 < NET reply from=R1 seq=27051 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:56:17 > NET R1 PARAM GET behavior.base_step_hz
+22:56:18 < NET reply from=R1 seq=27052 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:56:18 > NET R1 PARAM GET behavior.listen_widen_bins
+22:56:18 < NET reply from=R1 seq=27053 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:56:18 > NET R1 PARAM GET light.floor_pct
+22:56:18 < NET reply from=R1 seq=27054 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:56:18 > NET R1 PARAM GET light.hue_high
+22:56:18 < NET reply from=R1 seq=27055 part=0 PARAM GET path=light.hue_high module=light value=200
+22:56:18 > NET R1 PARAM GET light.hue_low
+22:56:19 < NET reply from=R1 seq=27056 part=0 PARAM GET path=light.hue_low module=light value=20
+22:56:19 > NET R1 PARAM GET light.idle_top_pct
+22:56:19 < NET reply from=R1 seq=27057 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:56:19 > NET R1 PARAM GET light.sat_pct
+22:56:19 < NET reply from=R1 seq=27058 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:56:19 > NET R1 PARAM GET output.hop_rotation
+22:56:19 < NET reply from=R1 seq=27059 part=0 PARAM GET path=output.hop_rotation module=output value=2
+22:56:19 > NET R1 PARAM GET behavior.firefly_wake
+22:56:20 < NET reply from=R1 seq=27060 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:56:20 > NET R1 PARAM GET behavior.firefly_spread_pct
+22:56:20 < NET reply from=R1 seq=27061 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:56:20 R1 round 1: 0 of 13 not confirmed 
+22:56:20 > NET R2 PARAM SET output.silent 1
+22:56:20 < NET reply from=R2 seq=27062 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:56:20 > NET R2 PARAM SET behavior.band_range_low_hz 2750
+22:56:20 < NET reply from=R2 seq=27063 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:56:20 > NET R2 PARAM SET behavior.band_range_high_hz 2750
+22:56:21 < NET reply from=R2 seq=27064 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:56:21 > NET R2 PARAM SET behavior.base_step_hz 50
+22:56:21 < NET reply from=R2 seq=27065 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:56:21 > NET R2 PARAM SET behavior.listen_widen_bins 1
+22:56:21 < NET reply from=R2 seq=27066 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:56:21 > NET R2 PARAM SET light.floor_pct 15
+22:56:21 < NET reply from=R2 seq=27067 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:56:21 > NET R2 PARAM SET light.hue_high 200
+22:56:22 < NET reply from=R2 seq=27068 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:56:22 > NET R2 PARAM SET light.hue_low 20
+22:56:22 < NET reply from=R2 seq=27069 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:56:22 > NET R2 PARAM SET light.idle_top_pct 25
+22:56:22 < NET reply from=R2 seq=27070 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:56:22 > NET R2 PARAM SET light.sat_pct 80
+22:56:22 < NET reply from=R2 seq=27071 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:56:22 > NET R2 PARAM SET output.hop_rotation 3
+22:56:23 < NET reply from=R2 seq=27072 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=3 status=ok
+22:56:23 > NET R2 PARAM SET behavior.firefly_wake 0
+22:56:23 < NET reply from=R2 seq=27073 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:56:23 > NET R2 PARAM SET behavior.firefly_spread_pct 1
+22:56:23 < NET reply from=R2 seq=27074 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:56:23 > NET R2 PARAM GET output.silent
+22:56:23 < NET reply from=R2 seq=27075 part=0 PARAM GET path=output.silent module=output value=1
+22:56:23 > NET R2 PARAM GET behavior.band_range_low_hz
+22:56:23 < NET reply from=R2 seq=27076 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:56:24 > NET R2 PARAM GET behavior.band_range_high_hz
+22:56:24 < NET reply from=R2 seq=27077 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:56:24 > NET R2 PARAM GET behavior.base_step_hz
+22:56:24 < NET reply from=R2 seq=27078 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:56:24 > NET R2 PARAM GET behavior.listen_widen_bins
+22:56:24 < NET reply from=R2 seq=27079 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:56:24 > NET R2 PARAM GET light.floor_pct
+22:56:24 < NET reply from=R2 seq=27080 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:56:25 > NET R2 PARAM GET light.hue_high
+22:56:25 < NET reply from=R2 seq=27081 part=0 PARAM GET path=light.hue_high module=light value=200
+22:56:25 > NET R2 PARAM GET light.hue_low
+22:56:25 < NET reply from=R2 seq=27082 part=0 PARAM GET path=light.hue_low module=light value=20
+22:56:25 > NET R2 PARAM GET light.idle_top_pct
+22:56:25 < NET reply from=R2 seq=27083 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:56:25 > NET R2 PARAM GET light.sat_pct
+22:56:25 < NET reply from=R2 seq=27084 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:56:26 > NET R2 PARAM GET output.hop_rotation
+22:56:26 < NET reply from=R2 seq=27085 part=0 PARAM GET path=output.hop_rotation module=output value=3
+22:56:26 > NET R2 PARAM GET behavior.firefly_wake
+22:56:26 < NET reply from=R2 seq=27086 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:56:26 > NET R2 PARAM GET behavior.firefly_spread_pct
+22:56:26 < NET reply from=R2 seq=27087 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:56:26 R2 round 1: 0 of 13 not confirmed 
+22:56:26 > NET R3 PARAM SET output.silent 1
+22:56:26 < NET reply from=R3 seq=27088 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:56:27 > NET R3 PARAM SET behavior.band_range_low_hz 2750
+22:56:27 < NET reply from=R3 seq=27089 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:56:27 > NET R3 PARAM SET behavior.band_range_high_hz 2750
+22:56:27 < NET reply from=R3 seq=27090 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:56:27 > NET R3 PARAM SET behavior.base_step_hz 50
+22:56:27 < NET reply from=R3 seq=27091 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:56:27 > NET R3 PARAM SET behavior.listen_widen_bins 1
+22:56:27 < NET reply from=R3 seq=27092 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:56:28 > NET R3 PARAM SET light.floor_pct 15
+22:56:28 < NET reply from=R3 seq=27093 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:56:28 > NET R3 PARAM SET light.hue_high 200
+22:56:28 < NET reply from=R3 seq=27094 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:56:28 > NET R3 PARAM SET light.hue_low 20
+22:56:28 < NET reply from=R3 seq=27095 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:56:28 > NET R3 PARAM SET light.idle_top_pct 25
+22:56:28 < NET reply from=R3 seq=27096 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:56:28 > NET R3 PARAM SET light.sat_pct 80
+22:56:29 < NET reply from=R3 seq=27097 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:56:29 > NET R3 PARAM SET output.hop_rotation 0
+22:56:29 < NET reply from=R3 seq=27098 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=0 status=ok
+22:56:29 > NET R3 PARAM SET behavior.firefly_wake 0
+22:56:29 < NET reply from=R3 seq=27099 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:56:29 > NET R3 PARAM SET behavior.firefly_spread_pct 1
+22:56:29 < NET reply from=R3 seq=27100 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:56:29 > NET R3 PARAM GET output.silent
+22:56:30 < NET reply from=R3 seq=27101 part=0 PARAM GET path=output.silent module=output value=1
+22:56:30 > NET R3 PARAM GET behavior.band_range_low_hz
+22:56:30 < NET reply from=R3 seq=27102 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:56:30 > NET R3 PARAM GET behavior.band_range_high_hz
+22:56:30 < NET reply from=R3 seq=27103 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:56:30 > NET R3 PARAM GET behavior.base_step_hz
+22:56:30 < NET reply from=R3 seq=27104 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:56:30 > NET R3 PARAM GET behavior.listen_widen_bins
+22:56:31 < NET reply from=R3 seq=27105 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:56:31 > NET R3 PARAM GET light.floor_pct
+22:56:31 < NET reply from=R3 seq=27106 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:56:31 > NET R3 PARAM GET light.hue_high
+22:56:31 < NET reply from=R3 seq=27107 part=0 PARAM GET path=light.hue_high module=light value=200
+22:56:31 > NET R3 PARAM GET light.hue_low
+22:56:31 < NET reply from=R3 seq=27108 part=0 PARAM GET path=light.hue_low module=light value=20
+22:56:31 > NET R3 PARAM GET light.idle_top_pct
+22:56:32 < NET reply from=R3 seq=27109 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:56:32 > NET R3 PARAM GET light.sat_pct
+22:56:32 < NET reply from=R3 seq=27110 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:56:32 > NET R3 PARAM GET output.hop_rotation
+22:56:32 < NET reply from=R3 seq=27111 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:56:32 > NET R3 PARAM GET behavior.firefly_wake
+22:56:32 < NET reply from=R3 seq=27112 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:56:32 > NET R3 PARAM GET behavior.firefly_spread_pct
+22:56:33 < NET reply from=R3 seq=27113 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:56:33 R3 round 1: 0 of 13 not confirmed 
+22:56:33 > NET R4 PARAM SET output.silent 1
+22:56:33 < NET reply from=R4 seq=27114 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:56:33 > NET R4 PARAM SET behavior.band_range_low_hz 2750
+22:56:33 < NET reply from=R4 seq=27115 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:56:33 > NET R4 PARAM SET behavior.band_range_high_hz 2750
+22:56:33 < NET reply from=R4 seq=27116 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:56:33 > NET R4 PARAM SET behavior.base_step_hz 50
+22:56:34 < NET reply from=R4 seq=27117 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:56:34 > NET R4 PARAM SET behavior.listen_widen_bins 1
+22:56:34 < NET reply from=R4 seq=27118 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:56:34 > NET R4 PARAM SET light.floor_pct 15
+22:56:34 < NET reply from=R4 seq=27119 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:56:34 > NET R4 PARAM SET light.hue_high 200
+22:56:34 < NET reply from=R4 seq=27120 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:56:34 > NET R4 PARAM SET light.hue_low 20
+22:56:35 < NET reply from=R4 seq=27121 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:56:35 > NET R4 PARAM SET light.idle_top_pct 25
+22:56:35 < NET reply from=R4 seq=27122 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:56:35 > NET R4 PARAM SET light.sat_pct 80
+22:56:35 < NET reply from=R4 seq=27123 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:56:35 > NET R4 PARAM SET output.hop_rotation 1
+22:56:35 < NET reply from=R4 seq=27124 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=1 status=ok
+22:56:35 > NET R4 PARAM SET behavior.firefly_wake 0
+22:56:36 < NET reply from=R4 seq=27125 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:56:36 > NET R4 PARAM SET behavior.firefly_spread_pct 1
+22:56:36 < NET reply from=R4 seq=27126 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:56:36 > NET R4 PARAM GET output.silent
+22:56:36 < NET reply from=R4 seq=27127 part=0 PARAM GET path=output.silent module=output value=1
+22:56:36 > NET R4 PARAM GET behavior.band_range_low_hz
+22:56:36 < NET reply from=R4 seq=27128 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:56:36 > NET R4 PARAM GET behavior.band_range_high_hz
+22:56:37 < NET reply from=R4 seq=27129 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:56:37 > NET R4 PARAM GET behavior.base_step_hz
+22:56:37 < NET reply from=R4 seq=27130 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:56:37 > NET R4 PARAM GET behavior.listen_widen_bins
+22:56:37 < NET reply from=R4 seq=27131 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:56:37 > NET R4 PARAM GET light.floor_pct
+22:56:37 < NET reply from=R4 seq=27132 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:56:37 > NET R4 PARAM GET light.hue_high
+22:56:38 < NET reply from=R4 seq=27133 part=0 PARAM GET path=light.hue_high module=light value=200
+22:56:38 > NET R4 PARAM GET light.hue_low
+22:56:38 < NET reply from=R4 seq=27134 part=0 PARAM GET path=light.hue_low module=light value=20
+22:56:38 > NET R4 PARAM GET light.idle_top_pct
+22:56:38 < NET reply from=R4 seq=27135 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:56:38 > NET R4 PARAM GET light.sat_pct
+22:56:38 < NET reply from=R4 seq=27136 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:56:38 > NET R4 PARAM GET output.hop_rotation
+22:56:38 < NET reply from=R4 seq=27137 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:56:39 > NET R4 PARAM GET behavior.firefly_wake
+22:56:39 < NET reply from=R4 seq=27138 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:56:39 > NET R4 PARAM GET behavior.firefly_spread_pct
+22:56:39 < NET reply from=R4 seq=27139 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:56:39 R4 round 1: 0 of 13 not confirmed 
+22:56:39 > NET R5 PARAM SET output.silent 1
+22:56:39 < NET reply from=R5 seq=27140 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:56:39 > NET R5 PARAM SET behavior.band_range_low_hz 2750
+22:56:39 < NET reply from=R5 seq=27141 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:56:40 > NET R5 PARAM SET behavior.band_range_high_hz 2750
+22:56:40 < NET reply from=R5 seq=27142 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:56:40 > NET R5 PARAM SET behavior.base_step_hz 50
+22:56:40 < NET reply from=R5 seq=27143 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:56:40 > NET R5 PARAM SET behavior.listen_widen_bins 1
+22:56:40 < NET reply from=R5 seq=27144 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:56:40 > NET R5 PARAM SET light.floor_pct 15
+22:56:40 < NET reply from=R5 seq=27145 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:56:41 > NET R5 PARAM SET light.hue_high 200
+22:56:41 < NET reply from=R5 seq=27146 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:56:41 > NET R5 PARAM SET light.hue_low 20
+22:56:41 < NET reply from=R5 seq=27147 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:56:41 > NET R5 PARAM SET light.idle_top_pct 25
+22:56:41 < NET reply from=R5 seq=27148 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:56:41 > NET R5 PARAM SET light.sat_pct 80
+22:56:41 < NET reply from=R5 seq=27149 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:56:42 > NET R5 PARAM SET output.hop_rotation 2
+22:56:42 < NET reply from=R5 seq=27150 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=2 status=ok
+22:56:42 > NET R5 PARAM SET behavior.firefly_wake 0
+22:56:42 < NET reply from=R5 seq=27151 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:56:42 > NET R5 PARAM SET behavior.firefly_spread_pct 1
+22:56:42 < NET reply from=R5 seq=27152 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:56:42 > NET R5 PARAM GET output.silent
+22:56:42 < NET reply from=R5 seq=27153 part=0 PARAM GET path=output.silent module=output value=1
+22:56:43 > NET R5 PARAM GET behavior.band_range_low_hz
+22:56:43 < NET reply from=R5 seq=27154 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:56:43 > NET R5 PARAM GET behavior.band_range_high_hz
+22:56:43 < NET reply from=R5 seq=27155 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:56:43 > NET R5 PARAM GET behavior.base_step_hz
+22:56:43 < NET reply from=R5 seq=27156 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:56:43 > NET R5 PARAM GET behavior.listen_widen_bins
+22:56:43 < NET reply from=R5 seq=27157 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:56:44 > NET R5 PARAM GET light.floor_pct
+22:56:44 < NET reply from=R5 seq=27158 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:56:44 > NET R5 PARAM GET light.hue_high
+22:56:44 < NET reply from=R5 seq=27159 part=0 PARAM GET path=light.hue_high module=light value=200
+22:56:44 > NET R5 PARAM GET light.hue_low
+22:56:44 < NET reply from=R5 seq=27160 part=0 PARAM GET path=light.hue_low module=light value=20
+22:56:44 > NET R5 PARAM GET light.idle_top_pct
+22:56:44 < NET reply from=R5 seq=27161 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:56:45 > NET R5 PARAM GET light.sat_pct
+22:56:45 < NET reply from=R5 seq=27162 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:56:45 > NET R5 PARAM GET output.hop_rotation
+22:56:45 < NET reply from=R5 seq=27163 part=0 PARAM GET path=output.hop_rotation module=output value=2
+22:56:45 > NET R5 PARAM GET behavior.firefly_wake
+22:56:45 < NET reply from=R5 seq=27164 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:56:45 > NET R5 PARAM GET behavior.firefly_spread_pct
+22:56:45 < NET reply from=R5 seq=27165 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:56:45 R5 round 1: 0 of 13 not confirmed 
+22:56:45 > NET R6 PARAM SET output.silent 1
+22:56:46 < NET reply from=R6 seq=27166 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:56:46 > NET R6 PARAM SET behavior.band_range_low_hz 2750
+22:56:46 < NET reply from=R6 seq=27167 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:56:46 > NET R6 PARAM SET behavior.band_range_high_hz 2750
+22:56:46 < NET reply from=R6 seq=27168 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:56:46 > NET R6 PARAM SET behavior.base_step_hz 50
+22:56:46 < NET reply from=R6 seq=27169 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:56:46 > NET R6 PARAM SET behavior.listen_widen_bins 1
+22:56:47 < NET reply from=R6 seq=27170 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:56:47 > NET R6 PARAM SET light.floor_pct 15
+22:56:47 < NET reply from=R6 seq=27171 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:56:47 > NET R6 PARAM SET light.hue_high 200
+22:56:47 < NET reply from=R6 seq=27172 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:56:47 > NET R6 PARAM SET light.hue_low 20
+22:56:47 < NET reply from=R6 seq=27173 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:56:47 > NET R6 PARAM SET light.idle_top_pct 25
+22:56:48 < NET reply from=R6 seq=27174 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:56:48 > NET R6 PARAM SET light.sat_pct 80
+22:56:48 < NET reply from=R6 seq=27175 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:56:48 > NET R6 PARAM SET output.hop_rotation 3
+22:56:48 < NET reply from=R6 seq=27176 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=3 status=ok
+22:56:48 > NET R6 PARAM SET behavior.firefly_wake 0
+22:56:48 < NET reply from=R6 seq=27177 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:56:49 > NET R6 PARAM SET behavior.firefly_spread_pct 1
+22:56:49 < NET reply from=R6 seq=27178 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:56:49 > NET R6 PARAM GET output.silent
+22:56:49 < NET reply from=R6 seq=27179 part=0 PARAM GET path=output.silent module=output value=1
+22:56:49 > NET R6 PARAM GET behavior.band_range_low_hz
+22:56:49 < NET reply from=R6 seq=27180 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:56:49 > NET R6 PARAM GET behavior.band_range_high_hz
+22:56:49 < NET reply from=R6 seq=27181 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:56:50 > NET R6 PARAM GET behavior.base_step_hz
+22:56:50 < NET reply from=R6 seq=27182 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:56:50 > NET R6 PARAM GET behavior.listen_widen_bins
+22:56:50 < NET reply from=R6 seq=27183 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:56:50 > NET R6 PARAM GET light.floor_pct
+22:56:50 < NET reply from=R6 seq=27184 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:56:50 > NET R6 PARAM GET light.hue_high
+22:56:50 < NET reply from=R6 seq=27185 part=0 PARAM GET path=light.hue_high module=light value=200
+22:56:50 > NET R6 PARAM GET light.hue_low
+22:56:51 < NET reply from=R6 seq=27186 part=0 PARAM GET path=light.hue_low module=light value=20
+22:56:51 > NET R6 PARAM GET light.idle_top_pct
+22:56:51 < NET reply from=R6 seq=27187 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:56:51 > NET R6 PARAM GET light.sat_pct
+22:56:51 < NET reply from=R6 seq=27188 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:56:51 > NET R6 PARAM GET output.hop_rotation
+22:56:51 < NET reply from=R6 seq=27189 part=0 PARAM GET path=output.hop_rotation module=output value=3
+22:56:51 > NET R6 PARAM GET behavior.firefly_wake
+22:56:55 > NET R6 PARAM GET behavior.firefly_wake
+22:56:55 < NET reply from=R6 seq=27191 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:56:55 > NET R6 PARAM GET behavior.firefly_spread_pct
+22:56:55 < NET reply from=R6 seq=27192 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:56:55 R6 round 1: 0 of 13 not confirmed 
+22:56:55 > NET R7 PARAM SET output.silent 1
+22:56:55 < NET reply from=R7 seq=27193 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:56:55 > NET R7 PARAM SET behavior.band_range_low_hz 2750
+22:56:55 < NET reply from=R7 seq=27194 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:56:56 > NET R7 PARAM SET behavior.band_range_high_hz 2750
+22:56:56 < NET reply from=R7 seq=27195 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:56:56 > NET R7 PARAM SET behavior.base_step_hz 50
+22:56:56 < NET reply from=R7 seq=27196 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:56:56 > NET R7 PARAM SET behavior.listen_widen_bins 1
+22:56:56 < NET reply from=R7 seq=27197 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:56:56 > NET R7 PARAM SET light.floor_pct 15
+22:56:56 < NET reply from=R7 seq=27198 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:56:57 > NET R7 PARAM SET light.hue_high 200
+22:56:57 < NET reply from=R7 seq=27199 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:56:57 > NET R7 PARAM SET light.hue_low 20
+22:56:57 < NET reply from=R7 seq=27200 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:56:57 > NET R7 PARAM SET light.idle_top_pct 25
+22:56:57 < NET reply from=R7 seq=27201 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:56:57 > NET R7 PARAM SET light.sat_pct 80
+22:56:57 < NET reply from=R7 seq=27202 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:56:58 > NET R7 PARAM SET output.hop_rotation 0
+22:56:58 < NET reply from=R7 seq=27203 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=0 status=ok
+22:56:58 > NET R7 PARAM SET behavior.firefly_wake 0
+22:56:58 < NET reply from=R7 seq=27204 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:56:58 > NET R7 PARAM SET behavior.firefly_spread_pct 1
+22:56:58 < NET reply from=R7 seq=27205 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:56:58 > NET R7 PARAM GET output.silent
+22:56:58 < NET reply from=R7 seq=27206 part=0 PARAM GET path=output.silent module=output value=1
+22:56:59 > NET R7 PARAM GET behavior.band_range_low_hz
+22:56:59 < NET reply from=R7 seq=27207 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:56:59 > NET R7 PARAM GET behavior.band_range_high_hz
+22:56:59 < NET reply from=R7 seq=27208 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:56:59 > NET R7 PARAM GET behavior.base_step_hz
+22:56:59 < NET reply from=R7 seq=27209 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:56:59 > NET R7 PARAM GET behavior.listen_widen_bins
+22:56:59 < NET reply from=R7 seq=27210 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:57:00 > NET R7 PARAM GET light.floor_pct
+22:57:00 < NET reply from=R7 seq=27211 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:57:00 > NET R7 PARAM GET light.hue_high
+22:57:00 < NET reply from=R7 seq=27212 part=0 PARAM GET path=light.hue_high module=light value=200
+22:57:00 > NET R7 PARAM GET light.hue_low
+22:57:00 < NET reply from=R7 seq=27213 part=0 PARAM GET path=light.hue_low module=light value=20
+22:57:00 > NET R7 PARAM GET light.idle_top_pct
+22:57:00 < NET reply from=R7 seq=27214 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:57:01 > NET R7 PARAM GET light.sat_pct
+22:57:01 < NET reply from=R7 seq=27215 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:57:01 > NET R7 PARAM GET output.hop_rotation
+22:57:01 < NET reply from=R7 seq=27216 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:57:01 > NET R7 PARAM GET behavior.firefly_wake
+22:57:01 < NET reply from=R7 seq=27217 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:57:01 > NET R7 PARAM GET behavior.firefly_spread_pct
+22:57:01 < NET reply from=R7 seq=27218 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:57:01 R7 round 1: 0 of 13 not confirmed 
+22:57:01 > NET R8 PARAM SET output.silent 1
+22:57:02 < NET reply from=R8 seq=27219 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:57:02 > NET R8 PARAM SET behavior.band_range_low_hz 2750
+22:57:02 < NET reply from=R8 seq=27220 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:57:02 > NET R8 PARAM SET behavior.band_range_high_hz 2750
+22:57:02 < NET reply from=R8 seq=27221 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:57:02 > NET R8 PARAM SET behavior.base_step_hz 50
+22:57:02 < NET reply from=R8 seq=27222 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:57:03 > NET R8 PARAM SET behavior.listen_widen_bins 1
+22:57:03 < NET reply from=R8 seq=27223 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:57:03 > NET R8 PARAM SET light.floor_pct 15
+22:57:03 < NET reply from=R8 seq=27224 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:57:03 > NET R8 PARAM SET light.hue_high 200
+22:57:03 < NET reply from=R8 seq=27225 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:57:03 > NET R8 PARAM SET light.hue_low 20
+22:57:03 < NET reply from=R8 seq=27226 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:57:03 > NET R8 PARAM SET light.idle_top_pct 25
+22:57:04 < NET reply from=R8 seq=27227 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:57:04 > NET R8 PARAM SET light.sat_pct 80
+22:57:04 < NET reply from=R8 seq=27228 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:57:04 > NET R8 PARAM SET output.hop_rotation 1
+22:57:04 < NET reply from=R8 seq=27229 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=1 status=ok
+22:57:04 > NET R8 PARAM SET behavior.firefly_wake 0
+22:57:04 < NET reply from=R8 seq=27230 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:57:04 > NET R8 PARAM SET behavior.firefly_spread_pct 1
+22:57:05 < NET reply from=R8 seq=27231 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:57:05 > NET R8 PARAM GET output.silent
+22:57:05 < NET reply from=R8 seq=27232 part=0 PARAM GET path=output.silent module=output value=1
+22:57:05 > NET R8 PARAM GET behavior.band_range_low_hz
+22:57:05 < NET reply from=R8 seq=27233 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:57:05 > NET R8 PARAM GET behavior.band_range_high_hz
+22:57:05 < NET reply from=R8 seq=27234 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:57:05 > NET R8 PARAM GET behavior.base_step_hz
+22:57:06 < NET reply from=R8 seq=27235 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:57:06 > NET R8 PARAM GET behavior.listen_widen_bins
+22:57:06 < NET reply from=R8 seq=27236 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:57:06 > NET R8 PARAM GET light.floor_pct
+22:57:06 < NET reply from=R8 seq=27237 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:57:06 > NET R8 PARAM GET light.hue_high
+22:57:06 < NET reply from=R8 seq=27238 part=0 PARAM GET path=light.hue_high module=light value=200
+22:57:06 > NET R8 PARAM GET light.hue_low
+22:57:07 < NET reply from=R8 seq=27239 part=0 PARAM GET path=light.hue_low module=light value=20
+22:57:07 > NET R8 PARAM GET light.idle_top_pct
+22:57:07 < NET reply from=R8 seq=27240 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:57:07 > NET R8 PARAM GET light.sat_pct
+22:57:07 < NET reply from=R8 seq=27241 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:57:07 > NET R8 PARAM GET output.hop_rotation
+22:57:07 < NET reply from=R8 seq=27242 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:57:07 > NET R8 PARAM GET behavior.firefly_wake
+22:57:08 < NET reply from=R8 seq=27243 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:57:08 > NET R8 PARAM GET behavior.firefly_spread_pct
+22:57:08 < NET reply from=R8 seq=27244 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:57:08 R8 round 1: 0 of 13 not confirmed 
+22:57:08 > NET R9 PARAM SET output.silent 1
+22:57:08 < NET reply from=R9 seq=27245 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:57:08 > NET R9 PARAM SET behavior.band_range_low_hz 2750
+22:57:08 < NET reply from=R9 seq=27246 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:57:08 > NET R9 PARAM SET behavior.band_range_high_hz 2750
+22:57:09 < NET reply from=R9 seq=27247 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:57:09 > NET R9 PARAM SET behavior.base_step_hz 50
+22:57:09 < NET reply from=R9 seq=27248 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:57:09 > NET R9 PARAM SET behavior.listen_widen_bins 1
+22:57:09 < NET reply from=R9 seq=27249 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:57:09 > NET R9 PARAM SET light.floor_pct 15
+22:57:09 < NET reply from=R9 seq=27250 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:57:09 > NET R9 PARAM SET light.hue_high 200
+22:57:10 < NET reply from=R9 seq=27251 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:57:10 > NET R9 PARAM SET light.hue_low 20
+22:57:10 < NET reply from=R9 seq=27252 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:57:10 > NET R9 PARAM SET light.idle_top_pct 25
+22:57:10 < NET reply from=R9 seq=27253 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:57:10 > NET R9 PARAM SET light.sat_pct 80
+22:57:10 < NET reply from=R9 seq=27254 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:57:10 > NET R9 PARAM SET output.hop_rotation 2
+22:57:11 < NET reply from=R9 seq=27255 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=2 status=ok
+22:57:11 > NET R9 PARAM SET behavior.firefly_wake 0
+22:57:11 < NET reply from=R9 seq=27256 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:57:11 > NET R9 PARAM SET behavior.firefly_spread_pct 1
+22:57:11 < NET reply from=R9 seq=27257 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:57:11 > NET R9 PARAM GET output.silent
+22:57:11 < NET reply from=R9 seq=27258 part=0 PARAM GET path=output.silent module=output value=1
+22:57:11 > NET R9 PARAM GET behavior.band_range_low_hz
+22:57:11 < NET reply from=R9 seq=27259 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:57:12 > NET R9 PARAM GET behavior.band_range_high_hz
+22:57:12 < NET reply from=R9 seq=27260 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:57:12 > NET R9 PARAM GET behavior.base_step_hz
+22:57:12 < NET reply from=R9 seq=27261 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:57:12 > NET R9 PARAM GET behavior.listen_widen_bins
+22:57:12 < NET reply from=R9 seq=27262 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:57:12 > NET R9 PARAM GET light.floor_pct
+22:57:12 < NET reply from=R9 seq=27263 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:57:13 > NET R9 PARAM GET light.hue_high
+22:57:13 < NET reply from=R9 seq=27264 part=0 PARAM GET path=light.hue_high module=light value=200
+22:57:13 > NET R9 PARAM GET light.hue_low
+22:57:13 < NET reply from=R9 seq=27265 part=0 PARAM GET path=light.hue_low module=light value=20
+22:57:13 > NET R9 PARAM GET light.idle_top_pct
+22:57:13 < NET reply from=R9 seq=27266 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:57:13 > NET R9 PARAM GET light.sat_pct
+22:57:13 < NET reply from=R9 seq=27267 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:57:14 > NET R9 PARAM GET output.hop_rotation
+22:57:14 < NET reply from=R9 seq=27268 part=0 PARAM GET path=output.hop_rotation module=output value=2
+22:57:14 > NET R9 PARAM GET behavior.firefly_wake
+22:57:14 < NET reply from=R9 seq=27269 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:57:14 > NET R9 PARAM GET behavior.firefly_spread_pct
+22:57:14 < NET reply from=R9 seq=27270 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:57:14 R9 round 1: 0 of 13 not confirmed 
+22:57:14 > NET R10 PARAM SET output.silent 1
+22:57:14 < NET reply from=R10 seq=27271 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:57:15 > NET R10 PARAM SET behavior.band_range_low_hz 2750
+22:57:15 < NET reply from=R10 seq=27272 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:57:15 > NET R10 PARAM SET behavior.band_range_high_hz 2750
+22:57:15 < NET reply from=R10 seq=27273 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:57:15 > NET R10 PARAM SET behavior.base_step_hz 50
+22:57:15 < NET reply from=R10 seq=27274 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:57:15 > NET R10 PARAM SET behavior.listen_widen_bins 1
+22:57:15 < NET reply from=R10 seq=27275 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:57:16 > NET R10 PARAM SET light.floor_pct 15
+22:57:16 < NET reply from=R10 seq=27276 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:57:16 > NET R10 PARAM SET light.hue_high 200
+22:57:16 < NET reply from=R10 seq=27277 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:57:16 > NET R10 PARAM SET light.hue_low 20
+22:57:16 < NET reply from=R10 seq=27278 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:57:16 > NET R10 PARAM SET light.idle_top_pct 25
+22:57:16 < NET reply from=R10 seq=27279 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:57:17 > NET R10 PARAM SET light.sat_pct 80
+22:57:17 < NET reply from=R10 seq=27280 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:57:17 > NET R10 PARAM SET output.hop_rotation 3
+22:57:17 < NET reply from=R10 seq=27281 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=3 status=ok
+22:57:17 > NET R10 PARAM SET behavior.firefly_wake 0
+22:57:17 < NET reply from=R10 seq=27282 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:57:17 > NET R10 PARAM SET behavior.firefly_spread_pct 1
+22:57:17 < NET reply from=R10 seq=27283 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:57:18 > NET R10 PARAM GET output.silent
+22:57:18 < NET reply from=R10 seq=27284 part=0 PARAM GET path=output.silent module=output value=1
+22:57:18 > NET R10 PARAM GET behavior.band_range_low_hz
+22:57:18 < NET reply from=R10 seq=27285 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:57:18 > NET R10 PARAM GET behavior.band_range_high_hz
+22:57:18 < NET reply from=R10 seq=27286 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:57:18 > NET R10 PARAM GET behavior.base_step_hz
+22:57:18 < NET reply from=R10 seq=27287 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:57:18 > NET R10 PARAM GET behavior.listen_widen_bins
+22:57:19 < NET reply from=R10 seq=27288 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:57:19 > NET R10 PARAM GET light.floor_pct
+22:57:19 < NET reply from=R10 seq=27289 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:57:19 > NET R10 PARAM GET light.hue_high
+22:57:19 < NET reply from=R10 seq=27290 part=0 PARAM GET path=light.hue_high module=light value=200
+22:57:19 > NET R10 PARAM GET light.hue_low
+22:57:19 < NET reply from=R10 seq=27291 part=0 PARAM GET path=light.hue_low module=light value=20
+22:57:19 > NET R10 PARAM GET light.idle_top_pct
+22:57:20 < NET reply from=R10 seq=27292 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:57:20 > NET R10 PARAM GET light.sat_pct
+22:57:20 < NET reply from=R10 seq=27293 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:57:20 > NET R10 PARAM GET output.hop_rotation
+22:57:20 < NET reply from=R10 seq=27294 part=0 PARAM GET path=output.hop_rotation module=output value=3
+22:57:20 > NET R10 PARAM GET behavior.firefly_wake
+22:57:20 < NET reply from=R10 seq=27295 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:57:20 > NET R10 PARAM GET behavior.firefly_spread_pct
+22:57:21 < NET reply from=R10 seq=27296 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:57:21 R10 round 1: 0 of 13 not confirmed 
+22:57:21 > NET R11 PARAM SET output.silent 1
+22:57:21 < NET reply from=R11 seq=27297 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:57:21 > NET R11 PARAM SET behavior.band_range_low_hz 2750
+22:57:21 < NET reply from=R11 seq=27298 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:57:21 > NET R11 PARAM SET behavior.band_range_high_hz 2750
+22:57:21 < NET reply from=R11 seq=27299 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:57:21 > NET R11 PARAM SET behavior.base_step_hz 50
+22:57:22 < NET reply from=R11 seq=27300 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:57:22 > NET R11 PARAM SET behavior.listen_widen_bins 1
+22:57:22 < NET reply from=R11 seq=27301 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:57:22 > NET R11 PARAM SET light.floor_pct 15
+22:57:22 < NET reply from=R11 seq=27302 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:57:22 > NET R11 PARAM SET light.hue_high 200
+22:57:22 < NET reply from=R11 seq=27303 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:57:22 > NET R11 PARAM SET light.hue_low 20
+22:57:23 < NET reply from=R11 seq=27304 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:57:23 > NET R11 PARAM SET light.idle_top_pct 25
+22:57:23 < NET reply from=R11 seq=27305 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:57:23 > NET R11 PARAM SET light.sat_pct 80
+22:57:23 < NET reply from=R11 seq=27306 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:57:23 > NET R11 PARAM SET output.hop_rotation 0
+22:57:23 < NET reply from=R11 seq=27307 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=0 status=ok
+22:57:24 > NET R11 PARAM SET behavior.firefly_wake 0
+22:57:24 < NET reply from=R11 seq=27308 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:57:24 > NET R11 PARAM SET behavior.firefly_spread_pct 1
+22:57:24 < NET reply from=R11 seq=27309 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:57:24 > NET R11 PARAM GET output.silent
+22:57:24 < NET reply from=R11 seq=27310 part=0 PARAM GET path=output.silent module=output value=1
+22:57:24 > NET R11 PARAM GET behavior.band_range_low_hz
+22:57:24 < NET reply from=R11 seq=27311 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:57:24 > NET R11 PARAM GET behavior.band_range_high_hz
+22:57:25 < NET reply from=R11 seq=27312 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:57:25 > NET R11 PARAM GET behavior.base_step_hz
+22:57:25 < NET reply from=R11 seq=27313 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:57:25 > NET R11 PARAM GET behavior.listen_widen_bins
+22:57:25 < NET reply from=R11 seq=27314 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:57:25 > NET R11 PARAM GET light.floor_pct
+22:57:25 < NET reply from=R11 seq=27315 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:57:25 > NET R11 PARAM GET light.hue_high
+22:57:26 < NET reply from=R11 seq=27316 part=0 PARAM GET path=light.hue_high module=light value=200
+22:57:26 > NET R11 PARAM GET light.hue_low
+22:57:26 < NET reply from=R11 seq=27317 part=0 PARAM GET path=light.hue_low module=light value=20
+22:57:26 > NET R11 PARAM GET light.idle_top_pct
+22:57:26 < NET reply from=R11 seq=27318 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:57:26 > NET R11 PARAM GET light.sat_pct
+22:57:26 < NET reply from=R11 seq=27319 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:57:26 > NET R11 PARAM GET output.hop_rotation
+22:57:27 < NET reply from=R11 seq=27320 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:57:27 > NET R11 PARAM GET behavior.firefly_wake
+22:57:27 < NET reply from=R11 seq=27321 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:57:27 > NET R11 PARAM GET behavior.firefly_spread_pct
+22:57:27 < NET reply from=R11 seq=27322 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:57:27 R11 round 1: 0 of 13 not confirmed 
+22:57:27 > NET R12 PARAM SET output.silent 1
+22:57:27 < NET reply from=R12 seq=27323 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:57:27 > NET R12 PARAM SET behavior.band_range_low_hz 2750
+22:57:28 < NET reply from=R12 seq=27324 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=2500 new=2750 status=ok
+22:57:28 > NET R12 PARAM SET behavior.band_range_high_hz 2750
+22:57:28 < NET reply from=R12 seq=27325 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=2750 new=2750 status=ok
+22:57:28 > NET R12 PARAM SET behavior.base_step_hz 50
+22:57:28 < NET reply from=R12 seq=27326 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=250 new=50 status=ok
+22:57:28 > NET R12 PARAM SET behavior.listen_widen_bins 1
+22:57:28 < NET reply from=R12 seq=27327 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=3 new=1 status=ok
+22:57:29 > NET R12 PARAM SET light.floor_pct 15
+22:57:29 < NET reply from=R12 seq=27328 part=0 PARAM SET path=light.floor_pct module=light old=30 new=15 status=ok
+22:57:29 > NET R12 PARAM SET light.hue_high 200
+22:57:29 < NET reply from=R12 seq=27329 part=0 PARAM SET path=light.hue_high module=light old=180 new=200 status=ok
+22:57:29 > NET R12 PARAM SET light.hue_low 20
+22:57:29 < NET reply from=R12 seq=27330 part=0 PARAM SET path=light.hue_low module=light old=0 new=20 status=ok
+22:57:29 > NET R12 PARAM SET light.idle_top_pct 25
+22:57:29 < NET reply from=R12 seq=27331 part=0 PARAM SET path=light.idle_top_pct module=light old=33 new=25 status=ok
+22:57:30 > NET R12 PARAM SET light.sat_pct 80
+22:57:30 < NET reply from=R12 seq=27332 part=0 PARAM SET path=light.sat_pct module=light old=100 new=80 status=ok
+22:57:30 > NET R12 PARAM SET output.hop_rotation 1
+22:57:30 < NET reply from=R12 seq=27333 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=1 status=ok
+22:57:30 > NET R12 PARAM SET behavior.firefly_wake 0
+22:57:30 < NET reply from=R12 seq=27334 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=1 new=0 status=ok
+22:57:30 > NET R12 PARAM SET behavior.firefly_spread_pct 1
+22:57:30 < NET reply from=R12 seq=27335 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=2 new=1 status=ok
+22:57:31 > NET R12 PARAM GET output.silent
+22:57:31 < NET reply from=R12 seq=27336 part=0 PARAM GET path=output.silent module=output value=1
+22:57:31 > NET R12 PARAM GET behavior.band_range_low_hz
+22:57:31 < NET reply from=R12 seq=27337 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:57:31 > NET R12 PARAM GET behavior.band_range_high_hz
+22:57:34 > NET R12 PARAM GET behavior.band_range_high_hz
+22:57:34 < NET reply from=R12 seq=27339 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:57:34 > NET R12 PARAM GET behavior.base_step_hz
+22:57:35 < NET reply from=R12 seq=27340 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:57:35 > NET R12 PARAM GET behavior.listen_widen_bins
+22:57:35 < NET reply from=R12 seq=27341 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:57:35 > NET R12 PARAM GET light.floor_pct
+22:57:35 < NET reply from=R12 seq=27342 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:57:35 > NET R12 PARAM GET light.hue_high
+22:57:35 < NET reply from=R12 seq=27343 part=0 PARAM GET path=light.hue_high module=light value=200
+22:57:35 > NET R12 PARAM GET light.hue_low
+22:57:39 > NET R12 PARAM GET light.hue_low
+22:57:39 < NET reply from=R12 seq=27345 part=0 PARAM GET path=light.hue_low module=light value=20
+22:57:39 > NET R12 PARAM GET light.idle_top_pct
+22:57:42 > NET R12 PARAM GET light.idle_top_pct
+22:57:42 < NET reply from=R12 seq=27347 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:57:42 > NET R12 PARAM GET light.sat_pct
+22:57:42 < NET reply from=R12 seq=27348 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:57:43 > NET R12 PARAM GET output.hop_rotation
+22:57:46 > NET R12 PARAM GET output.hop_rotation
+22:57:46 < NET reply from=R12 seq=27350 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:57:46 > NET R12 PARAM GET behavior.firefly_wake
+22:57:49 > NET R12 PARAM GET behavior.firefly_wake
+22:57:49 < NET reply from=R12 seq=27352 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:57:49 > NET R12 PARAM GET behavior.firefly_spread_pct
+22:57:53 > NET R12 PARAM GET behavior.firefly_spread_pct
+22:57:56 R12 round 1: 1 of 13 not confirmed behavior.firefly_spread_pct
+22:57:56 > NET R12 PARAM SET behavior.firefly_spread_pct 1
+22:57:59 > NET R12 PARAM SET behavior.firefly_spread_pct 1
+22:58:02 > NET R12 PARAM SET behavior.firefly_spread_pct 1
+22:58:02 < NET reply from=R12 seq=27357 part=0 PARAM SET path=behavior.firefly_spread_pct module=behavior old=1 new=1 status=ok
+22:58:02 > NET R12 PARAM GET output.silent
+22:58:02 < NET reply from=R12 seq=27358 part=0 PARAM GET path=output.silent module=output value=1
+22:58:02 > NET R12 PARAM GET behavior.band_range_low_hz
+22:58:03 < NET reply from=R12 seq=27359 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:58:03 > NET R12 PARAM GET behavior.band_range_high_hz
+22:58:06 > NET R12 PARAM GET behavior.band_range_high_hz
+22:58:06 < NET reply from=R12 seq=27361 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:58:06 > NET R12 PARAM GET behavior.base_step_hz
+22:58:06 < NET reply from=R12 seq=27362 part=0 PARAM GET path=behavior.base_step_hz module=behavior value=50
+22:58:06 > NET R12 PARAM GET behavior.listen_widen_bins
+22:58:07 < NET reply from=R12 seq=27363 part=0 PARAM GET path=behavior.listen_widen_bins module=behavior value=1
+22:58:07 > NET R12 PARAM GET light.floor_pct
+22:58:10 > NET R12 PARAM GET light.floor_pct
+22:58:10 < NET reply from=R12 seq=27365 part=0 PARAM GET path=light.floor_pct module=light value=15
+22:58:10 > NET R12 PARAM GET light.hue_high
+22:58:13 > NET R12 PARAM GET light.hue_high
+22:58:13 < NET reply from=R12 seq=27367 part=0 PARAM GET path=light.hue_high module=light value=200
+22:58:13 > NET R12 PARAM GET light.hue_low
+22:58:17 > NET R12 PARAM GET light.hue_low
+22:58:17 < NET reply from=R12 seq=27369 part=0 PARAM GET path=light.hue_low module=light value=20
+22:58:17 > NET R12 PARAM GET light.idle_top_pct
+22:58:17 < NET reply from=R12 seq=27370 part=0 PARAM GET path=light.idle_top_pct module=light value=25
+22:58:17 > NET R12 PARAM GET light.sat_pct
+22:58:17 < NET reply from=R12 seq=27371 part=0 PARAM GET path=light.sat_pct module=light value=80
+22:58:17 > NET R12 PARAM GET output.hop_rotation
+22:58:17 < NET reply from=R12 seq=27372 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:58:18 > NET R12 PARAM GET behavior.firefly_wake
+22:58:18 < NET reply from=R12 seq=27373 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=0
+22:58:18 > NET R12 PARAM GET behavior.firefly_spread_pct
+22:58:18 < NET reply from=R12 seq=27374 part=0 PARAM GET path=behavior.firefly_spread_pct module=behavior value=1
+22:58:18 R12 round 2: 0 of 13 not confirmed 
+22:58:21 > NET R1 PARAM SET output.silent 0
+22:58:21 < NET reply from=R1 seq=27375 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:22 > NET R2 PARAM SET output.silent 0
+22:58:22 < NET reply from=R2 seq=27376 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:24 > NET R3 PARAM SET output.silent 0
+22:58:24 < NET reply from=R3 seq=27377 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:25 > NET R4 PARAM SET output.silent 0
+22:58:25 < NET reply from=R4 seq=27378 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:26 > NET R5 PARAM SET output.silent 0
+22:58:26 < NET reply from=R5 seq=27379 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:27 > NET R6 PARAM SET output.silent 0
+22:58:28 < NET reply from=R6 seq=27380 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:29 > NET R7 PARAM SET output.silent 0
+22:58:29 < NET reply from=R7 seq=27381 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:30 > NET R8 PARAM SET output.silent 0
+22:58:30 < NET reply from=R8 seq=27382 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:31 > NET R9 PARAM SET output.silent 0
+22:58:31 < NET reply from=R9 seq=27383 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:32 > NET R10 PARAM SET output.silent 0
+22:58:33 < NET reply from=R10 seq=27384 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:34 > NET R11 PARAM SET output.silent 0
+22:58:34 < NET reply from=R11 seq=27385 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:58:35 > NET R12 PARAM SET output.silent 0
+22:58:38 > NET R12 PARAM SET output.silent 0
+22:58:38 < NET reply from=R12 seq=27387 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+23:01:48 owner: firefly_coupling_pct 40
+23:01:48 > NET R1 PARAM SET behavior.firefly_coupling_pct 40
+23:01:48 < NET reply from=R1 seq=28828 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:48 > NET R1 PARAM GET behavior.firefly_coupling_pct
+23:01:48 < NET reply from=R1 seq=28829 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:48 R1 round 1: 0 of 1 not confirmed 
+23:01:48 > NET R2 PARAM SET behavior.firefly_coupling_pct 40
+23:01:49 < NET reply from=R2 seq=28830 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:49 > NET R2 PARAM GET behavior.firefly_coupling_pct
+23:01:49 < NET reply from=R2 seq=28831 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:49 R2 round 1: 0 of 1 not confirmed 
+23:01:49 > NET R3 PARAM SET behavior.firefly_coupling_pct 40
+23:01:49 < NET reply from=R3 seq=28832 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:49 > NET R3 PARAM GET behavior.firefly_coupling_pct
+23:01:49 < NET reply from=R3 seq=28833 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:49 R3 round 1: 0 of 1 not confirmed 
+23:01:49 > NET R4 PARAM SET behavior.firefly_coupling_pct 40
+23:01:50 < NET reply from=R4 seq=28834 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:50 > NET R4 PARAM GET behavior.firefly_coupling_pct
+23:01:50 < NET reply from=R4 seq=28835 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:50 R4 round 1: 0 of 1 not confirmed 
+23:01:50 > NET R5 PARAM SET behavior.firefly_coupling_pct 40
+23:01:50 < NET reply from=R5 seq=28836 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:50 > NET R5 PARAM GET behavior.firefly_coupling_pct
+23:01:50 < NET reply from=R5 seq=28837 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:50 R5 round 1: 0 of 1 not confirmed 
+23:01:50 > NET R6 PARAM SET behavior.firefly_coupling_pct 40
+23:01:51 < NET reply from=R6 seq=28838 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:51 > NET R6 PARAM GET behavior.firefly_coupling_pct
+23:01:51 < NET reply from=R6 seq=28839 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:51 R6 round 1: 0 of 1 not confirmed 
+23:01:51 > NET R7 PARAM SET behavior.firefly_coupling_pct 40
+23:01:51 < NET reply from=R7 seq=28840 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:51 > NET R7 PARAM GET behavior.firefly_coupling_pct
+23:01:51 < NET reply from=R7 seq=28841 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:51 R7 round 1: 0 of 1 not confirmed 
+23:01:51 > NET R8 PARAM SET behavior.firefly_coupling_pct 40
+23:01:52 < NET reply from=R8 seq=28842 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:52 > NET R8 PARAM GET behavior.firefly_coupling_pct
+23:01:52 < NET reply from=R8 seq=28843 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:52 R8 round 1: 0 of 1 not confirmed 
+23:01:52 > NET R9 PARAM SET behavior.firefly_coupling_pct 40
+23:01:52 < NET reply from=R9 seq=28844 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:52 > NET R9 PARAM GET behavior.firefly_coupling_pct
+23:01:52 < NET reply from=R9 seq=28845 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:52 R9 round 1: 0 of 1 not confirmed 
+23:01:52 > NET R10 PARAM SET behavior.firefly_coupling_pct 40
+23:01:53 < NET reply from=R10 seq=28846 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:53 > NET R10 PARAM GET behavior.firefly_coupling_pct
+23:01:53 < NET reply from=R10 seq=28847 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:53 R10 round 1: 0 of 1 not confirmed 
+23:01:53 > NET R11 PARAM SET behavior.firefly_coupling_pct 40
+23:01:53 < NET reply from=R11 seq=28848 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:53 > NET R11 PARAM GET behavior.firefly_coupling_pct
+23:01:53 < NET reply from=R11 seq=28849 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:53 R11 round 1: 0 of 1 not confirmed 
+23:01:53 > NET R12 PARAM SET behavior.firefly_coupling_pct 40
+23:01:54 < NET reply from=R12 seq=28850 part=0 PARAM SET path=behavior.firefly_coupling_pct module=behavior old=30 new=40 status=ok
+23:01:54 > NET R12 PARAM GET behavior.firefly_coupling_pct
+23:01:54 < NET reply from=R12 seq=28851 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
+23:01:54 R12 round 1: 0 of 1 not confirmed 

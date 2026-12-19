@@ -662,7 +662,7 @@ substeps marked "on site" wait for those days.
    31.1 FireflyClock in src/behavior/ with host tests; ResonantBehavior drives its calls from it when
         behavior.firefly is 1; the behavior.firefly_* params (the registry's limit raised); 0 leaves the answer
         automaton unchanged. Every env builds, the host suites pass.
-        Built 2026-12-19 (COMMIT): src/behavior/FireflyClock.h (header-only, the desk model's pulse, wake and excited
+        Built 2026-12-19 (744a42b7): src/behavior/FireflyClock.h (header-only, the desk model's pulse, wake and excited
         clock), ResonantBehavior picks it by behavior.firefly; seven params appended (behavior.firefly,
         firefly_period_ms 2000, firefly_spread_pct 2, firefly_coupling_pct 15, firefly_awake_periods 3,
         firefly_dark_ms 15000, firefly_wake 0 join); kMaxParams 96 -> 112, which also brings back the three

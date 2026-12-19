@@ -762,3 +762,127 @@
 22:46:50 > NET R12 PARAM GET behavior.firefly_awake_periods
 22:46:53 > NET R12 PARAM GET behavior.firefly_awake_periods
 22:46:56 R12 round 3: 1 of 1 not confirmed behavior.firefly_awake_periods
+22:47:11 > NET R12 PARAM SET behavior.firefly_awake_periods 3
+22:47:15 > NET R12 PARAM SET behavior.firefly_awake_periods 3
+22:47:18 > NET R12 PARAM SET behavior.firefly_awake_periods 3
+22:47:21 > NET R12 PARAM GET behavior.firefly_awake_periods
+22:47:24 > NET R12 PARAM GET behavior.firefly_awake_periods
+22:47:27 R12 round 1: 1 of 1 not confirmed behavior.firefly_awake_periods
+22:47:27 > NET R12 PARAM SET behavior.firefly_awake_periods 3
+22:47:30 > NET R12 PARAM SET behavior.firefly_awake_periods 3
+22:47:34 > NET R12 PARAM SET behavior.firefly_awake_periods 3
+22:47:37 > NET R12 PARAM GET behavior.firefly_awake_periods
+22:47:37 < NET reply from=R12 seq=24883 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:37 R12 round 2: 0 of 1 not confirmed 
+22:47:37 > NET R1 PARAM GET behavior.firefly_awake_periods
+22:47:37 < NET reply from=R1 seq=24884 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:37 > NET R1 PARAM GET behavior.firefly_coupling_pct
+22:47:37 < NET reply from=R1 seq=24885 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:38 > NET R2 PARAM GET behavior.firefly_awake_periods
+22:47:38 < NET reply from=R2 seq=24886 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:38 > NET R2 PARAM GET behavior.firefly_coupling_pct
+22:47:38 < NET reply from=R2 seq=24887 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:38 > NET R3 PARAM GET behavior.firefly_awake_periods
+22:47:38 < NET reply from=R3 seq=24888 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:38 > NET R3 PARAM GET behavior.firefly_coupling_pct
+22:47:38 < NET reply from=R3 seq=24889 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:38 > NET R4 PARAM GET behavior.firefly_awake_periods
+22:47:39 < NET reply from=R4 seq=24890 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:39 > NET R4 PARAM GET behavior.firefly_coupling_pct
+22:47:39 < NET reply from=R4 seq=24891 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:39 > NET R5 PARAM GET behavior.firefly_awake_periods
+22:47:39 < NET reply from=R5 seq=24892 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:39 > NET R5 PARAM GET behavior.firefly_coupling_pct
+22:47:39 < NET reply from=R5 seq=24893 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:39 > NET R6 PARAM GET behavior.firefly_awake_periods
+22:47:40 < NET reply from=R6 seq=24894 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:40 > NET R6 PARAM GET behavior.firefly_coupling_pct
+22:47:40 < NET reply from=R6 seq=24895 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:40 > NET R7 PARAM GET behavior.firefly_awake_periods
+22:47:40 < NET reply from=R7 seq=24896 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:40 > NET R7 PARAM GET behavior.firefly_coupling_pct
+22:47:40 < NET reply from=R7 seq=24897 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:40 > NET R8 PARAM GET behavior.firefly_awake_periods
+22:47:41 < NET reply from=R8 seq=24898 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:41 > NET R8 PARAM GET behavior.firefly_coupling_pct
+22:47:41 < NET reply from=R8 seq=24899 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:41 > NET R9 PARAM GET behavior.firefly_awake_periods
+22:47:41 < NET reply from=R9 seq=24900 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:41 > NET R9 PARAM GET behavior.firefly_coupling_pct
+22:47:41 < NET reply from=R9 seq=24901 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:41 > NET R10 PARAM GET behavior.firefly_awake_periods
+22:47:42 < NET reply from=R10 seq=24902 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:42 > NET R10 PARAM GET behavior.firefly_coupling_pct
+22:47:42 < NET reply from=R10 seq=24903 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:42 > NET R11 PARAM GET behavior.firefly_awake_periods
+22:47:42 < NET reply from=R11 seq=24904 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:42 > NET R11 PARAM GET behavior.firefly_coupling_pct
+22:47:42 < NET reply from=R11 seq=24905 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:47:42 > NET R12 PARAM GET behavior.firefly_awake_periods
+22:47:46 > NET R12 PARAM GET behavior.firefly_awake_periods
+22:47:46 < NET reply from=R12 seq=24907 part=0 PARAM GET path=behavior.firefly_awake_periods module=behavior value=3
+22:47:46 > NET R12 PARAM GET behavior.firefly_coupling_pct
+22:47:46 < NET reply from=R12 seq=24908 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=30
+22:48:05 owner: then random; firefly_wake 1
+22:48:05 > NET R1 PARAM SET behavior.firefly_wake 1
+22:48:05 < NET reply from=R1 seq=24910 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:05 > NET R1 PARAM GET behavior.firefly_wake
+22:48:05 < NET reply from=R1 seq=24911 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:05 R1 round 1: 0 of 1 not confirmed 
+22:48:05 > NET R2 PARAM SET behavior.firefly_wake 1
+22:48:05 < NET reply from=R2 seq=24912 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:05 > NET R2 PARAM GET behavior.firefly_wake
+22:48:06 < NET reply from=R2 seq=24913 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:06 R2 round 1: 0 of 1 not confirmed 
+22:48:06 > NET R3 PARAM SET behavior.firefly_wake 1
+22:48:06 < NET reply from=R3 seq=24914 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:06 > NET R3 PARAM GET behavior.firefly_wake
+22:48:06 < NET reply from=R3 seq=24915 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:06 R3 round 1: 0 of 1 not confirmed 
+22:48:06 > NET R4 PARAM SET behavior.firefly_wake 1
+22:48:06 < NET reply from=R4 seq=24916 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:06 > NET R4 PARAM GET behavior.firefly_wake
+22:48:07 < NET reply from=R4 seq=24917 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:07 R4 round 1: 0 of 1 not confirmed 
+22:48:07 > NET R5 PARAM SET behavior.firefly_wake 1
+22:48:07 < NET reply from=R5 seq=24918 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:07 > NET R5 PARAM GET behavior.firefly_wake
+22:48:07 < NET reply from=R5 seq=24919 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:07 R5 round 1: 0 of 1 not confirmed 
+22:48:07 > NET R6 PARAM SET behavior.firefly_wake 1
+22:48:07 < NET reply from=R6 seq=24920 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:07 > NET R6 PARAM GET behavior.firefly_wake
+22:48:08 < NET reply from=R6 seq=24921 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:08 R6 round 1: 0 of 1 not confirmed 
+22:48:08 > NET R7 PARAM SET behavior.firefly_wake 1
+22:48:08 < NET reply from=R7 seq=24922 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:08 > NET R7 PARAM GET behavior.firefly_wake
+22:48:08 < NET reply from=R7 seq=24923 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:08 R7 round 1: 0 of 1 not confirmed 
+22:48:08 > NET R8 PARAM SET behavior.firefly_wake 1
+22:48:08 < NET reply from=R8 seq=24924 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:08 > NET R8 PARAM GET behavior.firefly_wake
+22:48:09 < NET reply from=R8 seq=24925 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:09 R8 round 1: 0 of 1 not confirmed 
+22:48:09 > NET R9 PARAM SET behavior.firefly_wake 1
+22:48:09 < NET reply from=R9 seq=24926 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:09 > NET R9 PARAM GET behavior.firefly_wake
+22:48:09 < NET reply from=R9 seq=24927 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:09 R9 round 1: 0 of 1 not confirmed 
+22:48:09 > NET R10 PARAM SET behavior.firefly_wake 1
+22:48:09 < NET reply from=R10 seq=24928 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:09 > NET R10 PARAM GET behavior.firefly_wake
+22:48:10 < NET reply from=R10 seq=24929 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:10 R10 round 1: 0 of 1 not confirmed 
+22:48:10 > NET R11 PARAM SET behavior.firefly_wake 1
+22:48:10 < NET reply from=R11 seq=24930 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:10 > NET R11 PARAM GET behavior.firefly_wake
+22:48:10 < NET reply from=R11 seq=24931 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:10 R11 round 1: 0 of 1 not confirmed 
+22:48:10 > NET R12 PARAM SET behavior.firefly_wake 1
+22:48:13 > NET R12 PARAM SET behavior.firefly_wake 1
+22:48:17 > NET R12 PARAM SET behavior.firefly_wake 1
+22:48:17 < NET reply from=R12 seq=24934 part=0 PARAM SET path=behavior.firefly_wake module=behavior old=0 new=1 status=ok
+22:48:17 > NET R12 PARAM GET behavior.firefly_wake
+22:48:17 < NET reply from=R12 seq=24935 part=0 PARAM GET path=behavior.firefly_wake module=behavior value=1
+22:48:17 R12 round 1: 0 of 1 not confirmed 

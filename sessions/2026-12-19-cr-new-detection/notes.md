@@ -139,3 +139,5 @@ Owner 22:38: "coming back to sync now" (same run, nothing changed): the drift-an
 at 15 % coupling, slowly.
 Firefly tweaks (owner, live): coupling 15 -> 30 % (22:39, log `firefly_join_c30`), awake 3 -> 2 periods (22:43,
 `firefly_c30_a2`), owner: "3 beats better", back to 3 (log `firefly_c30_a3`); coupling stays 30.
+Saved as preset tryout-firefly-rc2 (join wake, coupling 30, awake 3; owner: one of several firefly presets). Then the
+random wake on all (22:48, firefly_wake 1), log `firefly_random_c30`.

@@ -141,3 +141,5 @@ Firefly tweaks (owner, live): coupling 15 -> 30 % (22:39, log `firefly_join_c30`
 `firefly_c30_a2`), owner: "3 beats better", back to 3 (log `firefly_c30_a3`); coupling stays 30.
 Saved as preset tryout-firefly-rc2 (join wake, coupling 30, awake 3; owner: one of several firefly presets). Then the
 random wake on all (22:48, firefly_wake 1), log `firefly_random_c30`.
+Owner on the random wake (firefly-r-rc1): "syncs slower, no full unison, no ends. Still not bad." As the desk model
+said for the wake: slower convergence; the ending is still missing with both wakes.

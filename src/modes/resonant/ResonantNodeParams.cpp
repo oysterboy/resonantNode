@@ -42,6 +42,9 @@ bool NodeParams::changedFromDefault(const char* path) const {
 }
 
 void NodeParams::rememberValues() {
+    if (!_remembered) {
+        _remembered.reset(new double[param::ParamRegistry::kMaxParams]());
+    }
     const size_t count = _registry.count();
     for (size_t i = 0; i < count; ++i) {
         _remembered[i] = _registry.numericValue(_registry.at(i));
@@ -50,6 +53,9 @@ void NodeParams::rememberValues() {
 
 unsigned long NodeParams::printChangedSinceRemembered(Print& out) const {
     unsigned long changed = 0;
+    if (!_remembered) {
+        return 0;
+    }
     const size_t count = _registry.count();
     for (size_t i = 0; i < count; ++i) {
         const param::ParamBinding& binding = _registry.at(i);

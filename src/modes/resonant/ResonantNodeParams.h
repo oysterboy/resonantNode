@@ -1,5 +1,6 @@
 #pragma once
 
+#include <memory>
 #include <stddef.h>
 
 #include <ParamRegistry.h>
@@ -81,5 +82,7 @@ public:
 private:
     param::ParamRegistry _registry;
     NvsParamStore _store;
-    double _remembered[param::ParamRegistry::kMaxParams] = {};  // not on the loop stack (3.4 KB headroom)
+    // On the heap, made at the first RB PROFILE: static DRAM is full on the lr2 image (the kMaxParams array of
+    // doubles overflowed it by 544 B, 2026-12-19), and only the profile switch needs it.
+    std::unique_ptr<double[]> _remembered;
 };

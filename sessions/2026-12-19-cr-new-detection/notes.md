@@ -95,3 +95,9 @@ passes and again alone. R2 lost some of the burst of PARAM SETs over the radio; 
 value. It played its stored state (short call, 1850-3150) for about 10 min after the unmute, until the pitch range,
 the long call and the idle scatter were set by hand; then all 27 setup values read back right. Log of the clean
 run: `two_switch_rule_e` (from about 21:58).
+Neighbours not hearing each other (owner, 22:05): the split was 8 on 2500 against 3-4 on 2750 (R7, R9, R10, R12,
+the back half). The 2750 nodes heard the busy 2500 group, so the 8 s block after hearing kept them from calling
+(6-20 calls in 6 min against ~70); same-pitch neighbours heard each other 75-80 % as all evening, the stranded ones
+5-57 %. Mixed 6/6 split set live by output.hop_rotation (`mixed_split_2026-12-19.log`, 22:10): 2500 R1 R2 R3 R6 R9
+R11, 2750 R4 R5 R7 R8 R10 R12, every node with a same-pitch neighbour. Logs `two_mixed`, `two_mixed_b`. Captured
+from R6 as preset tryout-g-rc6 (main).

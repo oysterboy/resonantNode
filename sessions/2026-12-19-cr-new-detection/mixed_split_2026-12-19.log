@@ -1,0 +1,134 @@
+22:10:14 mixed 6/6 split: rotation 0 (2500) R1,R2,R3,R6,R9,R11, 1 (2750) the rest
+22:10:14 > NET R1 PARAM SET output.silent 1
+22:10:14 < NET reply from=R1 seq=58953 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:15 > NET R1 PARAM SET output.hop_rotation 0
+22:10:15 < NET reply from=R1 seq=58954 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=0 status=ok
+22:10:15 > NET R1 PARAM GET output.silent
+22:10:15 < NET reply from=R1 seq=58955 part=0 PARAM GET path=output.silent module=output value=1
+22:10:15 > NET R1 PARAM GET output.hop_rotation
+22:10:15 < NET reply from=R1 seq=58956 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:10:15 R1 round 1: 0 of 2 not confirmed 
+22:10:15 > NET R2 PARAM SET output.silent 1
+22:10:16 < NET reply from=R2 seq=58957 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:16 > NET R2 PARAM SET output.hop_rotation 0
+22:10:16 < NET reply from=R2 seq=58958 part=0 PARAM SET path=output.hop_rotation module=output old=12 new=0 status=ok
+22:10:16 > NET R2 PARAM GET output.silent
+22:10:16 < NET reply from=R2 seq=58959 part=0 PARAM GET path=output.silent module=output value=1
+22:10:16 > NET R2 PARAM GET output.hop_rotation
+22:10:16 < NET reply from=R2 seq=58960 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:10:16 R2 round 1: 0 of 2 not confirmed 
+22:10:16 > NET R3 PARAM SET output.silent 1
+22:10:17 < NET reply from=R3 seq=58961 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:17 > NET R3 PARAM SET output.hop_rotation 0
+22:10:17 < NET reply from=R3 seq=58962 part=0 PARAM SET path=output.hop_rotation module=output old=11 new=0 status=ok
+22:10:17 > NET R3 PARAM GET output.silent
+22:10:17 < NET reply from=R3 seq=58963 part=0 PARAM GET path=output.silent module=output value=1
+22:10:17 > NET R3 PARAM GET output.hop_rotation
+22:10:17 < NET reply from=R3 seq=58964 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:10:17 R3 round 1: 0 of 2 not confirmed 
+22:10:17 > NET R4 PARAM SET output.silent 1
+22:10:18 < NET reply from=R4 seq=58965 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:18 > NET R4 PARAM SET output.hop_rotation 1
+22:10:18 < NET reply from=R4 seq=58966 part=0 PARAM SET path=output.hop_rotation module=output old=10 new=1 status=ok
+22:10:18 > NET R4 PARAM GET output.silent
+22:10:18 < NET reply from=R4 seq=58967 part=0 PARAM GET path=output.silent module=output value=1
+22:10:18 > NET R4 PARAM GET output.hop_rotation
+22:10:18 < NET reply from=R4 seq=58968 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:10:18 R4 round 1: 0 of 2 not confirmed 
+22:10:18 > NET R5 PARAM SET output.silent 1
+22:10:19 < NET reply from=R5 seq=58969 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:19 > NET R5 PARAM SET output.hop_rotation 1
+22:10:19 < NET reply from=R5 seq=58970 part=0 PARAM SET path=output.hop_rotation module=output old=6 new=1 status=ok
+22:10:19 > NET R5 PARAM GET output.silent
+22:10:19 < NET reply from=R5 seq=58971 part=0 PARAM GET path=output.silent module=output value=1
+22:10:19 > NET R5 PARAM GET output.hop_rotation
+22:10:19 < NET reply from=R5 seq=58972 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:10:19 R5 round 1: 0 of 2 not confirmed 
+22:10:19 > NET R6 PARAM SET output.silent 1
+22:10:20 < NET reply from=R6 seq=58973 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:20 > NET R6 PARAM SET output.hop_rotation 0
+22:10:20 < NET reply from=R6 seq=58974 part=0 PARAM SET path=output.hop_rotation module=output old=6 new=0 status=ok
+22:10:20 > NET R6 PARAM GET output.silent
+22:10:20 < NET reply from=R6 seq=58975 part=0 PARAM GET path=output.silent module=output value=1
+22:10:20 > NET R6 PARAM GET output.hop_rotation
+22:10:20 < NET reply from=R6 seq=58976 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:10:20 R6 round 1: 0 of 2 not confirmed 
+22:10:20 > NET R7 PARAM SET output.silent 1
+22:10:21 < NET reply from=R7 seq=58977 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:21 > NET R7 PARAM SET output.hop_rotation 1
+22:10:21 < NET reply from=R7 seq=58978 part=0 PARAM SET path=output.hop_rotation module=output old=17 new=1 status=ok
+22:10:21 > NET R7 PARAM GET output.silent
+22:10:21 < NET reply from=R7 seq=58979 part=0 PARAM GET path=output.silent module=output value=1
+22:10:21 > NET R7 PARAM GET output.hop_rotation
+22:10:21 < NET reply from=R7 seq=58980 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:10:21 R7 round 1: 0 of 2 not confirmed 
+22:10:21 > NET R8 PARAM SET output.silent 1
+22:10:22 < NET reply from=R8 seq=58981 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:22 > NET R8 PARAM SET output.hop_rotation 1
+22:10:22 < NET reply from=R8 seq=58982 part=0 PARAM SET path=output.hop_rotation module=output old=8 new=1 status=ok
+22:10:22 > NET R8 PARAM GET output.silent
+22:10:22 < NET reply from=R8 seq=58983 part=0 PARAM GET path=output.silent module=output value=1
+22:10:22 > NET R8 PARAM GET output.hop_rotation
+22:10:22 < NET reply from=R8 seq=58984 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:10:22 R8 round 1: 0 of 2 not confirmed 
+22:10:22 > NET R9 PARAM SET output.silent 1
+22:10:23 < NET reply from=R9 seq=58985 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:23 > NET R9 PARAM SET output.hop_rotation 0
+22:10:23 < NET reply from=R9 seq=58986 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=0 status=ok
+22:10:23 > NET R9 PARAM GET output.silent
+22:10:23 < NET reply from=R9 seq=58987 part=0 PARAM GET path=output.silent module=output value=1
+22:10:23 > NET R9 PARAM GET output.hop_rotation
+22:10:23 < NET reply from=R9 seq=58988 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:10:23 R9 round 1: 0 of 2 not confirmed 
+22:10:23 > NET R10 PARAM SET output.silent 1
+22:10:24 < NET reply from=R10 seq=58989 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:24 > NET R10 PARAM SET output.hop_rotation 1
+22:10:24 < NET reply from=R10 seq=58990 part=0 PARAM SET path=output.hop_rotation module=output old=5 new=1 status=ok
+22:10:24 > NET R10 PARAM GET output.silent
+22:10:24 < NET reply from=R10 seq=58991 part=0 PARAM GET path=output.silent module=output value=1
+22:10:24 > NET R10 PARAM GET output.hop_rotation
+22:10:24 < NET reply from=R10 seq=58992 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:10:24 R10 round 1: 0 of 2 not confirmed 
+22:10:25 > NET R11 PARAM SET output.silent 1
+22:10:25 < NET reply from=R11 seq=58993 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:25 > NET R11 PARAM SET output.hop_rotation 0
+22:10:25 < NET reply from=R11 seq=58994 part=0 PARAM SET path=output.hop_rotation module=output old=2 new=0 status=ok
+22:10:25 > NET R11 PARAM GET output.silent
+22:10:25 < NET reply from=R11 seq=58995 part=0 PARAM GET path=output.silent module=output value=1
+22:10:25 > NET R11 PARAM GET output.hop_rotation
+22:10:25 < NET reply from=R11 seq=58996 part=0 PARAM GET path=output.hop_rotation module=output value=0
+22:10:25 R11 round 1: 0 of 2 not confirmed 
+22:10:26 > NET R12 PARAM SET output.silent 1
+22:10:26 < NET reply from=R12 seq=58997 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:10:26 > NET R12 PARAM SET output.hop_rotation 1
+22:10:26 < NET reply from=R12 seq=58998 part=0 PARAM SET path=output.hop_rotation module=output old=9 new=1 status=ok
+22:10:26 > NET R12 PARAM GET output.silent
+22:10:26 < NET reply from=R12 seq=58999 part=0 PARAM GET path=output.silent module=output value=1
+22:10:26 > NET R12 PARAM GET output.hop_rotation
+22:10:29 > NET R12 PARAM GET output.hop_rotation
+22:10:30 < NET reply from=R12 seq=59001 part=0 PARAM GET path=output.hop_rotation module=output value=1
+22:10:30 R12 round 1: 0 of 2 not confirmed 
+22:10:35 > NET R1 PARAM SET output.silent 0
+22:10:35 < NET reply from=R1 seq=59002 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:36 > NET R2 PARAM SET output.silent 0
+22:10:36 < NET reply from=R2 seq=59003 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:37 > NET R3 PARAM SET output.silent 0
+22:10:37 < NET reply from=R3 seq=59004 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:39 > NET R4 PARAM SET output.silent 0
+22:10:39 < NET reply from=R4 seq=59005 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:40 > NET R5 PARAM SET output.silent 0
+22:10:40 < NET reply from=R5 seq=59006 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:41 > NET R6 PARAM SET output.silent 0
+22:10:41 < NET reply from=R6 seq=59007 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:42 > NET R7 PARAM SET output.silent 0
+22:10:42 < NET reply from=R7 seq=59008 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:44 > NET R8 PARAM SET output.silent 0
+22:10:44 < NET reply from=R8 seq=59009 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:45 > NET R9 PARAM SET output.silent 0
+22:10:45 < NET reply from=R9 seq=59010 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:46 > NET R10 PARAM SET output.silent 0
+22:10:46 < NET reply from=R10 seq=59011 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:47 > NET R11 PARAM SET output.silent 0
+22:10:48 < NET reply from=R11 seq=59012 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:10:49 > NET R12 PARAM SET output.silent 0
+22:10:49 < NET reply from=R12 seq=59013 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok

@@ -1,0 +1,568 @@
+22:33:13 firefly: tryout-firefly-rc1 on 2750 Hz (the host runs' better pitch), clock at the firmware defaults (join wake)
+22:33:13 > NET R1 PARAM SET output.silent 1
+22:33:13 < NET reply from=R1 seq=65454 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:33:13 > NET R1 PARAM SET output.hop_trill_pulses 4
+22:33:13 < NET reply from=R1 seq=65455 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:33:13 > NET R1 PARAM SET output.trill_swell_pulses 0
+22:33:13 < NET reply from=R1 seq=65456 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:33:13 > NET R1 PARAM SET behavior.call_after_silence_ms 30000
+22:33:14 < NET reply from=R1 seq=65457 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:33:14 > NET R1 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:33:14 < NET reply from=R1 seq=65458 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:33:14 > NET R1 PARAM SET behavior.rest_ms 16000
+22:33:14 < NET reply from=R1 seq=65459 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:33:14 > NET R1 PARAM SET behavior.start_chance_pct 25
+22:33:14 < NET reply from=R1 seq=65460 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:33:14 > NET R1 PARAM SET behavior.band_range_high_hz 2750
+22:33:15 < NET reply from=R1 seq=65461 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:33:15 > NET R1 PARAM SET behavior.band_range_low_hz 2750
+22:33:15 < NET reply from=R1 seq=65462 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:33:15 > NET R1 PARAM SET behavior.answer_reach_hz 125
+22:33:15 < NET reply from=R1 seq=65463 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:33:15 > NET R1 PARAM SET behavior.firefly 1
+22:33:15 < NET reply from=R1 seq=65464 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:33:15 > NET R1 PARAM GET output.silent
+22:33:16 < NET reply from=R1 seq=65465 part=0 PARAM GET path=output.silent module=output value=1
+22:33:16 > NET R1 PARAM GET output.hop_trill_pulses
+22:33:16 < NET reply from=R1 seq=65466 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:33:16 > NET R1 PARAM GET output.trill_swell_pulses
+22:33:16 < NET reply from=R1 seq=65467 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:33:16 > NET R1 PARAM GET behavior.call_after_silence_ms
+22:33:16 < NET reply from=R1 seq=65468 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:33:16 > NET R1 PARAM GET behavior.call_blocked_after_heard_ms
+22:33:17 < NET reply from=R1 seq=65469 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:33:17 > NET R1 PARAM GET behavior.rest_ms
+22:33:17 < NET reply from=R1 seq=65470 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:33:17 > NET R1 PARAM GET behavior.start_chance_pct
+22:33:17 < NET reply from=R1 seq=65471 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:33:17 > NET R1 PARAM GET behavior.band_range_high_hz
+22:33:17 < NET reply from=R1 seq=65472 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:33:17 > NET R1 PARAM GET behavior.band_range_low_hz
+22:33:17 < NET reply from=R1 seq=65473 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:33:18 > NET R1 PARAM GET behavior.answer_reach_hz
+22:33:18 < NET reply from=R1 seq=65474 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:33:18 > NET R1 PARAM GET behavior.firefly
+22:33:18 < NET reply from=R1 seq=65475 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:33:18 R1 round 1: 0 of 11 not confirmed 
+22:33:18 > NET R2 PARAM SET output.silent 1
+22:33:18 < NET reply from=R2 seq=65476 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:33:18 > NET R2 PARAM SET output.hop_trill_pulses 4
+22:33:18 < NET reply from=R2 seq=65477 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:33:19 > NET R2 PARAM SET output.trill_swell_pulses 0
+22:33:19 < NET reply from=R2 seq=65478 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:33:19 > NET R2 PARAM SET behavior.call_after_silence_ms 30000
+22:33:19 < NET reply from=R2 seq=65479 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:33:19 > NET R2 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:33:19 < NET reply from=R2 seq=65480 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:33:19 > NET R2 PARAM SET behavior.rest_ms 16000
+22:33:19 < NET reply from=R2 seq=65481 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:33:20 > NET R2 PARAM SET behavior.start_chance_pct 25
+22:33:20 < NET reply from=R2 seq=65482 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:33:20 > NET R2 PARAM SET behavior.band_range_high_hz 2750
+22:33:20 < NET reply from=R2 seq=65483 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:33:20 > NET R2 PARAM SET behavior.band_range_low_hz 2750
+22:33:20 < NET reply from=R2 seq=65484 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:33:20 > NET R2 PARAM SET behavior.answer_reach_hz 125
+22:33:20 < NET reply from=R2 seq=65485 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:33:21 > NET R2 PARAM SET behavior.firefly 1
+22:33:21 < NET reply from=R2 seq=65486 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:33:21 > NET R2 PARAM GET output.silent
+22:33:21 < NET reply from=R2 seq=65487 part=0 PARAM GET path=output.silent module=output value=1
+22:33:21 > NET R2 PARAM GET output.hop_trill_pulses
+22:33:21 < NET reply from=R2 seq=65488 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:33:21 > NET R2 PARAM GET output.trill_swell_pulses
+22:33:21 < NET reply from=R2 seq=65489 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:33:22 > NET R2 PARAM GET behavior.call_after_silence_ms
+22:33:22 < NET reply from=R2 seq=65490 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:33:22 > NET R2 PARAM GET behavior.call_blocked_after_heard_ms
+22:33:22 < NET reply from=R2 seq=65491 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:33:22 > NET R2 PARAM GET behavior.rest_ms
+22:33:22 < NET reply from=R2 seq=65492 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:33:22 > NET R2 PARAM GET behavior.start_chance_pct
+22:33:22 < NET reply from=R2 seq=65493 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:33:23 > NET R2 PARAM GET behavior.band_range_high_hz
+22:33:23 < NET reply from=R2 seq=65494 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:33:23 > NET R2 PARAM GET behavior.band_range_low_hz
+22:33:23 < NET reply from=R2 seq=65495 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:33:23 > NET R2 PARAM GET behavior.answer_reach_hz
+22:33:23 < NET reply from=R2 seq=65496 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:33:23 > NET R2 PARAM GET behavior.firefly
+22:33:23 < NET reply from=R2 seq=65497 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:33:23 R2 round 1: 0 of 11 not confirmed 
+22:33:24 > NET R3 PARAM SET output.silent 1
+22:33:24 < NET reply from=R3 seq=65498 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:33:24 > NET R3 PARAM SET output.hop_trill_pulses 4
+22:33:24 < NET reply from=R3 seq=65499 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:33:24 > NET R3 PARAM SET output.trill_swell_pulses 0
+22:33:24 < NET reply from=R3 seq=65500 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:33:24 > NET R3 PARAM SET behavior.call_after_silence_ms 30000
+22:33:25 < NET reply from=R3 seq=65501 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:33:25 > NET R3 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:33:25 < NET reply from=R3 seq=65502 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:33:25 > NET R3 PARAM SET behavior.rest_ms 16000
+22:33:25 < NET reply from=R3 seq=65503 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:33:25 > NET R3 PARAM SET behavior.start_chance_pct 25
+22:33:25 < NET reply from=R3 seq=65504 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:33:25 > NET R3 PARAM SET behavior.band_range_high_hz 2750
+22:33:26 < NET reply from=R3 seq=65505 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:33:26 > NET R3 PARAM SET behavior.band_range_low_hz 2750
+22:33:26 < NET reply from=R3 seq=65506 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:33:26 > NET R3 PARAM SET behavior.answer_reach_hz 125
+22:33:26 < NET reply from=R3 seq=65507 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:33:26 > NET R3 PARAM SET behavior.firefly 1
+22:33:26 < NET reply from=R3 seq=65508 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:33:26 > NET R3 PARAM GET output.silent
+22:33:27 < NET reply from=R3 seq=65509 part=0 PARAM GET path=output.silent module=output value=1
+22:33:27 > NET R3 PARAM GET output.hop_trill_pulses
+22:33:27 < NET reply from=R3 seq=65510 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:33:27 > NET R3 PARAM GET output.trill_swell_pulses
+22:33:27 < NET reply from=R3 seq=65511 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:33:27 > NET R3 PARAM GET behavior.call_after_silence_ms
+22:33:27 < NET reply from=R3 seq=65512 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:33:27 > NET R3 PARAM GET behavior.call_blocked_after_heard_ms
+22:33:28 < NET reply from=R3 seq=65513 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:33:28 > NET R3 PARAM GET behavior.rest_ms
+22:33:28 < NET reply from=R3 seq=65514 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:33:28 > NET R3 PARAM GET behavior.start_chance_pct
+22:33:28 < NET reply from=R3 seq=65515 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:33:28 > NET R3 PARAM GET behavior.band_range_high_hz
+22:33:28 < NET reply from=R3 seq=65516 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:33:28 > NET R3 PARAM GET behavior.band_range_low_hz
+22:33:29 < NET reply from=R3 seq=65517 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:33:29 > NET R3 PARAM GET behavior.answer_reach_hz
+22:33:29 < NET reply from=R3 seq=65518 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:33:29 > NET R3 PARAM GET behavior.firefly
+22:33:29 < NET reply from=R3 seq=65519 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:33:29 R3 round 1: 0 of 11 not confirmed 
+22:33:29 > NET R4 PARAM SET output.silent 1
+22:33:29 < NET reply from=R4 seq=65520 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:33:29 > NET R4 PARAM SET output.hop_trill_pulses 4
+22:33:30 < NET reply from=R4 seq=65521 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:33:30 > NET R4 PARAM SET output.trill_swell_pulses 0
+22:33:30 < NET reply from=R4 seq=65522 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:33:30 > NET R4 PARAM SET behavior.call_after_silence_ms 30000
+22:33:30 < NET reply from=R4 seq=65523 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:33:30 > NET R4 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:33:30 < NET reply from=R4 seq=65524 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:33:30 > NET R4 PARAM SET behavior.rest_ms 16000
+22:33:31 < NET reply from=R4 seq=65525 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:33:31 > NET R4 PARAM SET behavior.start_chance_pct 25
+22:33:31 < NET reply from=R4 seq=65526 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:33:31 > NET R4 PARAM SET behavior.band_range_high_hz 2750
+22:33:31 < NET reply from=R4 seq=65527 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:33:31 > NET R4 PARAM SET behavior.band_range_low_hz 2750
+22:33:31 < NET reply from=R4 seq=65528 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:33:31 > NET R4 PARAM SET behavior.answer_reach_hz 125
+22:33:32 < NET reply from=R4 seq=65529 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:33:32 > NET R4 PARAM SET behavior.firefly 1
+22:33:32 < NET reply from=R4 seq=65530 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:33:32 > NET R4 PARAM GET output.silent
+22:33:32 < NET reply from=R4 seq=65531 part=0 PARAM GET path=output.silent module=output value=1
+22:33:32 > NET R4 PARAM GET output.hop_trill_pulses
+22:33:32 < NET reply from=R4 seq=65532 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:33:32 > NET R4 PARAM GET output.trill_swell_pulses
+22:33:32 < NET reply from=R4 seq=65533 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:33:33 > NET R4 PARAM GET behavior.call_after_silence_ms
+22:33:33 < NET reply from=R4 seq=65534 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:33:33 > NET R4 PARAM GET behavior.call_blocked_after_heard_ms
+22:33:33 < NET reply from=R4 seq=65535 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:33:33 > NET R4 PARAM GET behavior.rest_ms
+22:33:33 < NET reply from=R4 seq=1 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:33:33 > NET R4 PARAM GET behavior.start_chance_pct
+22:33:33 < NET reply from=R4 seq=2 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:33:34 > NET R4 PARAM GET behavior.band_range_high_hz
+22:33:34 < NET reply from=R4 seq=3 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:33:34 > NET R4 PARAM GET behavior.band_range_low_hz
+22:33:34 < NET reply from=R4 seq=4 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:33:34 > NET R4 PARAM GET behavior.answer_reach_hz
+22:33:34 < NET reply from=R4 seq=5 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:33:34 > NET R4 PARAM GET behavior.firefly
+22:33:34 < NET reply from=R4 seq=6 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:33:34 R4 round 1: 0 of 11 not confirmed 
+22:33:35 > NET R5 PARAM SET output.silent 1
+22:33:35 < NET reply from=R5 seq=7 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:33:35 > NET R5 PARAM SET output.hop_trill_pulses 4
+22:33:35 < NET reply from=R5 seq=8 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:33:35 > NET R5 PARAM SET output.trill_swell_pulses 0
+22:33:35 < NET reply from=R5 seq=9 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:33:35 > NET R5 PARAM SET behavior.call_after_silence_ms 30000
+22:33:36 < NET reply from=R5 seq=10 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:33:36 > NET R5 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:33:36 < NET reply from=R5 seq=11 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:33:36 > NET R5 PARAM SET behavior.rest_ms 16000
+22:33:36 < NET reply from=R5 seq=12 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:33:36 > NET R5 PARAM SET behavior.start_chance_pct 25
+22:33:36 < NET reply from=R5 seq=13 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:33:36 > NET R5 PARAM SET behavior.band_range_high_hz 2750
+22:33:36 < NET reply from=R5 seq=14 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:33:37 > NET R5 PARAM SET behavior.band_range_low_hz 2750
+22:33:37 < NET reply from=R5 seq=15 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:33:37 > NET R5 PARAM SET behavior.answer_reach_hz 125
+22:33:37 < NET reply from=R5 seq=16 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:33:37 > NET R5 PARAM SET behavior.firefly 1
+22:33:37 < NET reply from=R5 seq=17 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:33:37 > NET R5 PARAM GET output.silent
+22:33:37 < NET reply from=R5 seq=18 part=0 PARAM GET path=output.silent module=output value=1
+22:33:38 > NET R5 PARAM GET output.hop_trill_pulses
+22:33:38 < NET reply from=R5 seq=19 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:33:38 > NET R5 PARAM GET output.trill_swell_pulses
+22:33:38 < NET reply from=R5 seq=20 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:33:38 > NET R5 PARAM GET behavior.call_after_silence_ms
+22:33:38 < NET reply from=R5 seq=21 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:33:38 > NET R5 PARAM GET behavior.call_blocked_after_heard_ms
+22:33:38 < NET reply from=R5 seq=22 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:33:39 > NET R5 PARAM GET behavior.rest_ms
+22:33:39 < NET reply from=R5 seq=23 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:33:39 > NET R5 PARAM GET behavior.start_chance_pct
+22:33:39 < NET reply from=R5 seq=24 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:33:39 > NET R5 PARAM GET behavior.band_range_high_hz
+22:33:39 < NET reply from=R5 seq=25 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:33:39 > NET R5 PARAM GET behavior.band_range_low_hz
+22:33:39 < NET reply from=R5 seq=26 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:33:40 > NET R5 PARAM GET behavior.answer_reach_hz
+22:33:40 < NET reply from=R5 seq=27 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:33:40 > NET R5 PARAM GET behavior.firefly
+22:33:40 < NET reply from=R5 seq=28 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:33:40 R5 round 1: 0 of 11 not confirmed 
+22:33:40 > NET R6 PARAM SET output.silent 1
+22:33:40 < NET reply from=R6 seq=29 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:33:40 > NET R6 PARAM SET output.hop_trill_pulses 4
+22:33:40 < NET reply from=R6 seq=30 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:33:41 > NET R6 PARAM SET output.trill_swell_pulses 0
+22:33:41 < NET reply from=R6 seq=31 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:33:41 > NET R6 PARAM SET behavior.call_after_silence_ms 30000
+22:33:41 < NET reply from=R6 seq=32 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:33:41 > NET R6 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:33:41 < NET reply from=R6 seq=33 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:33:41 > NET R6 PARAM SET behavior.rest_ms 16000
+22:33:41 < NET reply from=R6 seq=34 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:33:42 > NET R6 PARAM SET behavior.start_chance_pct 25
+22:33:42 < NET reply from=R6 seq=35 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:33:42 > NET R6 PARAM SET behavior.band_range_high_hz 2750
+22:33:42 < NET reply from=R6 seq=36 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:33:42 > NET R6 PARAM SET behavior.band_range_low_hz 2750
+22:33:42 < NET reply from=R6 seq=37 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:33:42 > NET R6 PARAM SET behavior.answer_reach_hz 125
+22:33:42 < NET reply from=R6 seq=38 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:33:43 > NET R6 PARAM SET behavior.firefly 1
+22:33:43 < NET reply from=R6 seq=39 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:33:43 > NET R6 PARAM GET output.silent
+22:33:43 < NET reply from=R6 seq=40 part=0 PARAM GET path=output.silent module=output value=1
+22:33:43 > NET R6 PARAM GET output.hop_trill_pulses
+22:33:43 < NET reply from=R6 seq=41 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:33:43 > NET R6 PARAM GET output.trill_swell_pulses
+22:33:43 < NET reply from=R6 seq=42 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:33:44 > NET R6 PARAM GET behavior.call_after_silence_ms
+22:33:44 < NET reply from=R6 seq=43 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:33:44 > NET R6 PARAM GET behavior.call_blocked_after_heard_ms
+22:33:44 < NET reply from=R6 seq=44 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:33:44 > NET R6 PARAM GET behavior.rest_ms
+22:33:44 < NET reply from=R6 seq=45 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:33:44 > NET R6 PARAM GET behavior.start_chance_pct
+22:33:44 < NET reply from=R6 seq=46 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:33:44 > NET R6 PARAM GET behavior.band_range_high_hz
+22:33:45 < NET reply from=R6 seq=47 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:33:45 > NET R6 PARAM GET behavior.band_range_low_hz
+22:33:45 < NET reply from=R6 seq=48 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:33:45 > NET R6 PARAM GET behavior.answer_reach_hz
+22:33:45 < NET reply from=R6 seq=49 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:33:45 > NET R6 PARAM GET behavior.firefly
+22:33:45 < NET reply from=R6 seq=50 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:33:45 R6 round 1: 0 of 11 not confirmed 
+22:33:45 > NET R7 PARAM SET output.silent 1
+22:33:46 < NET reply from=R7 seq=51 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:33:46 > NET R7 PARAM SET output.hop_trill_pulses 4
+22:33:46 < NET reply from=R7 seq=52 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:33:46 > NET R7 PARAM SET output.trill_swell_pulses 0
+22:33:46 < NET reply from=R7 seq=53 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:33:46 > NET R7 PARAM SET behavior.call_after_silence_ms 30000
+22:33:46 < NET reply from=R7 seq=54 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:33:47 > NET R7 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:33:47 < NET reply from=R7 seq=55 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:33:47 > NET R7 PARAM SET behavior.rest_ms 16000
+22:33:47 < NET reply from=R7 seq=56 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:33:47 > NET R7 PARAM SET behavior.start_chance_pct 25
+22:33:47 < NET reply from=R7 seq=57 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:33:47 > NET R7 PARAM SET behavior.band_range_high_hz 2750
+22:33:47 < NET reply from=R7 seq=58 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:33:48 > NET R7 PARAM SET behavior.band_range_low_hz 2750
+22:33:48 < NET reply from=R7 seq=59 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:33:48 > NET R7 PARAM SET behavior.answer_reach_hz 125
+22:33:48 < NET reply from=R7 seq=60 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:33:48 > NET R7 PARAM SET behavior.firefly 1
+22:33:48 < NET reply from=R7 seq=61 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:33:48 > NET R7 PARAM GET output.silent
+22:33:48 < NET reply from=R7 seq=62 part=0 PARAM GET path=output.silent module=output value=1
+22:33:49 > NET R7 PARAM GET output.hop_trill_pulses
+22:33:49 < NET reply from=R7 seq=63 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:33:49 > NET R7 PARAM GET output.trill_swell_pulses
+22:33:49 < NET reply from=R7 seq=64 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:33:49 > NET R7 PARAM GET behavior.call_after_silence_ms
+22:33:49 < NET reply from=R7 seq=65 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:33:49 > NET R7 PARAM GET behavior.call_blocked_after_heard_ms
+22:33:49 < NET reply from=R7 seq=66 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:33:50 > NET R7 PARAM GET behavior.rest_ms
+22:33:50 < NET reply from=R7 seq=67 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:33:50 > NET R7 PARAM GET behavior.start_chance_pct
+22:33:50 < NET reply from=R7 seq=68 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:33:50 > NET R7 PARAM GET behavior.band_range_high_hz
+22:33:50 < NET reply from=R7 seq=69 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:33:50 > NET R7 PARAM GET behavior.band_range_low_hz
+22:33:50 < NET reply from=R7 seq=70 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:33:51 > NET R7 PARAM GET behavior.answer_reach_hz
+22:33:51 < NET reply from=R7 seq=71 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:33:51 > NET R7 PARAM GET behavior.firefly
+22:33:51 < NET reply from=R7 seq=72 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:33:51 R7 round 1: 0 of 11 not confirmed 
+22:33:51 > NET R8 PARAM SET output.silent 1
+22:33:51 < NET reply from=R8 seq=73 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:33:51 > NET R8 PARAM SET output.hop_trill_pulses 4
+22:33:51 < NET reply from=R8 seq=74 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:33:52 > NET R8 PARAM SET output.trill_swell_pulses 0
+22:33:52 < NET reply from=R8 seq=75 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:33:52 > NET R8 PARAM SET behavior.call_after_silence_ms 30000
+22:33:52 < NET reply from=R8 seq=76 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:33:52 > NET R8 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:33:52 < NET reply from=R8 seq=77 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:33:52 > NET R8 PARAM SET behavior.rest_ms 16000
+22:33:52 < NET reply from=R8 seq=78 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:33:53 > NET R8 PARAM SET behavior.start_chance_pct 25
+22:33:53 < NET reply from=R8 seq=79 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:33:53 > NET R8 PARAM SET behavior.band_range_high_hz 2750
+22:33:53 < NET reply from=R8 seq=80 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:33:53 > NET R8 PARAM SET behavior.band_range_low_hz 2750
+22:33:53 < NET reply from=R8 seq=81 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:33:53 > NET R8 PARAM SET behavior.answer_reach_hz 125
+22:33:53 < NET reply from=R8 seq=82 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:33:54 > NET R8 PARAM SET behavior.firefly 1
+22:33:54 < NET reply from=R8 seq=83 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:33:54 > NET R8 PARAM GET output.silent
+22:33:54 < NET reply from=R8 seq=84 part=0 PARAM GET path=output.silent module=output value=1
+22:33:54 > NET R8 PARAM GET output.hop_trill_pulses
+22:33:54 < NET reply from=R8 seq=85 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:33:54 > NET R8 PARAM GET output.trill_swell_pulses
+22:33:54 < NET reply from=R8 seq=86 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:33:54 > NET R8 PARAM GET behavior.call_after_silence_ms
+22:33:55 < NET reply from=R8 seq=87 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:33:55 > NET R8 PARAM GET behavior.call_blocked_after_heard_ms
+22:33:55 < NET reply from=R8 seq=88 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:33:55 > NET R8 PARAM GET behavior.rest_ms
+22:33:55 < NET reply from=R8 seq=89 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:33:55 > NET R8 PARAM GET behavior.start_chance_pct
+22:33:55 < NET reply from=R8 seq=90 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:33:56 > NET R8 PARAM GET behavior.band_range_high_hz
+22:33:56 < NET reply from=R8 seq=91 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:33:56 > NET R8 PARAM GET behavior.band_range_low_hz
+22:33:56 < NET reply from=R8 seq=92 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:33:56 > NET R8 PARAM GET behavior.answer_reach_hz
+22:33:56 < NET reply from=R8 seq=93 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:33:56 > NET R8 PARAM GET behavior.firefly
+22:33:56 < NET reply from=R8 seq=94 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:33:56 R8 round 1: 0 of 11 not confirmed 
+22:33:56 > NET R9 PARAM SET output.silent 1
+22:33:57 < NET reply from=R9 seq=95 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:33:57 > NET R9 PARAM SET output.hop_trill_pulses 4
+22:33:57 < NET reply from=R9 seq=96 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:33:57 > NET R9 PARAM SET output.trill_swell_pulses 0
+22:33:57 < NET reply from=R9 seq=97 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:33:57 > NET R9 PARAM SET behavior.call_after_silence_ms 30000
+22:33:57 < NET reply from=R9 seq=98 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:33:58 > NET R9 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:33:58 < NET reply from=R9 seq=99 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:33:58 > NET R9 PARAM SET behavior.rest_ms 16000
+22:33:58 < NET reply from=R9 seq=100 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:33:58 > NET R9 PARAM SET behavior.start_chance_pct 25
+22:33:58 < NET reply from=R9 seq=101 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:33:58 > NET R9 PARAM SET behavior.band_range_high_hz 2750
+22:33:58 < NET reply from=R9 seq=102 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:33:59 > NET R9 PARAM SET behavior.band_range_low_hz 2750
+22:33:59 < NET reply from=R9 seq=103 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:33:59 > NET R9 PARAM SET behavior.answer_reach_hz 125
+22:33:59 < NET reply from=R9 seq=104 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:33:59 > NET R9 PARAM SET behavior.firefly 1
+22:33:59 < NET reply from=R9 seq=105 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:33:59 > NET R9 PARAM GET output.silent
+22:33:59 < NET reply from=R9 seq=106 part=0 PARAM GET path=output.silent module=output value=1
+22:34:00 > NET R9 PARAM GET output.hop_trill_pulses
+22:34:00 < NET reply from=R9 seq=107 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:34:00 > NET R9 PARAM GET output.trill_swell_pulses
+22:34:00 < NET reply from=R9 seq=108 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:34:00 > NET R9 PARAM GET behavior.call_after_silence_ms
+22:34:00 < NET reply from=R9 seq=109 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:34:00 > NET R9 PARAM GET behavior.call_blocked_after_heard_ms
+22:34:00 < NET reply from=R9 seq=110 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:34:01 > NET R9 PARAM GET behavior.rest_ms
+22:34:01 < NET reply from=R9 seq=111 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:34:01 > NET R9 PARAM GET behavior.start_chance_pct
+22:34:01 < NET reply from=R9 seq=112 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:34:01 > NET R9 PARAM GET behavior.band_range_high_hz
+22:34:01 < NET reply from=R9 seq=113 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:34:01 > NET R9 PARAM GET behavior.band_range_low_hz
+22:34:01 < NET reply from=R9 seq=114 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:34:01 > NET R9 PARAM GET behavior.answer_reach_hz
+22:34:02 < NET reply from=R9 seq=115 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:34:02 > NET R9 PARAM GET behavior.firefly
+22:34:02 < NET reply from=R9 seq=116 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:34:02 R9 round 1: 0 of 11 not confirmed 
+22:34:02 > NET R10 PARAM SET output.silent 1
+22:34:02 < NET reply from=R10 seq=117 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:34:02 > NET R10 PARAM SET output.hop_trill_pulses 4
+22:34:02 < NET reply from=R10 seq=118 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:34:03 > NET R10 PARAM SET output.trill_swell_pulses 0
+22:34:03 < NET reply from=R10 seq=119 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:34:03 > NET R10 PARAM SET behavior.call_after_silence_ms 30000
+22:34:03 < NET reply from=R10 seq=120 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:34:03 > NET R10 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:34:03 < NET reply from=R10 seq=121 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:34:03 > NET R10 PARAM SET behavior.rest_ms 16000
+22:34:03 < NET reply from=R10 seq=122 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:34:04 > NET R10 PARAM SET behavior.start_chance_pct 25
+22:34:04 < NET reply from=R10 seq=123 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:34:04 > NET R10 PARAM SET behavior.band_range_high_hz 2750
+22:34:04 < NET reply from=R10 seq=124 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:34:04 > NET R10 PARAM SET behavior.band_range_low_hz 2750
+22:34:04 < NET reply from=R10 seq=125 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:34:04 > NET R10 PARAM SET behavior.answer_reach_hz 125
+22:34:04 < NET reply from=R10 seq=126 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:34:05 > NET R10 PARAM SET behavior.firefly 1
+22:34:05 < NET reply from=R10 seq=127 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:34:05 > NET R10 PARAM GET output.silent
+22:34:05 < NET reply from=R10 seq=128 part=0 PARAM GET path=output.silent module=output value=1
+22:34:05 > NET R10 PARAM GET output.hop_trill_pulses
+22:34:05 < NET reply from=R10 seq=129 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:34:05 > NET R10 PARAM GET output.trill_swell_pulses
+22:34:05 < NET reply from=R10 seq=130 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:34:05 > NET R10 PARAM GET behavior.call_after_silence_ms
+22:34:06 < NET reply from=R10 seq=131 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:34:06 > NET R10 PARAM GET behavior.call_blocked_after_heard_ms
+22:34:06 < NET reply from=R10 seq=132 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:34:06 > NET R10 PARAM GET behavior.rest_ms
+22:34:06 < NET reply from=R10 seq=133 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:34:06 > NET R10 PARAM GET behavior.start_chance_pct
+22:34:06 < NET reply from=R10 seq=134 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:34:06 > NET R10 PARAM GET behavior.band_range_high_hz
+22:34:07 < NET reply from=R10 seq=135 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:34:07 > NET R10 PARAM GET behavior.band_range_low_hz
+22:34:07 < NET reply from=R10 seq=136 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:34:07 > NET R10 PARAM GET behavior.answer_reach_hz
+22:34:07 < NET reply from=R10 seq=137 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:34:07 > NET R10 PARAM GET behavior.firefly
+22:34:07 < NET reply from=R10 seq=138 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:34:07 R10 round 1: 0 of 11 not confirmed 
+22:34:07 > NET R11 PARAM SET output.silent 1
+22:34:08 < NET reply from=R11 seq=139 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:34:08 > NET R11 PARAM SET output.hop_trill_pulses 4
+22:34:08 < NET reply from=R11 seq=140 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:34:08 > NET R11 PARAM SET output.trill_swell_pulses 0
+22:34:08 < NET reply from=R11 seq=141 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:34:08 > NET R11 PARAM SET behavior.call_after_silence_ms 30000
+22:34:08 < NET reply from=R11 seq=142 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:34:08 > NET R11 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:34:09 < NET reply from=R11 seq=143 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:34:09 > NET R11 PARAM SET behavior.rest_ms 16000
+22:34:09 < NET reply from=R11 seq=144 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:34:09 > NET R11 PARAM SET behavior.start_chance_pct 25
+22:34:09 < NET reply from=R11 seq=145 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:34:09 > NET R11 PARAM SET behavior.band_range_high_hz 2750
+22:34:09 < NET reply from=R11 seq=146 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:34:10 > NET R11 PARAM SET behavior.band_range_low_hz 2750
+22:34:10 < NET reply from=R11 seq=147 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:34:10 > NET R11 PARAM SET behavior.answer_reach_hz 125
+22:34:10 < NET reply from=R11 seq=148 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:34:10 > NET R11 PARAM SET behavior.firefly 1
+22:34:10 < NET reply from=R11 seq=149 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:34:10 > NET R11 PARAM GET output.silent
+22:34:10 < NET reply from=R11 seq=150 part=0 PARAM GET path=output.silent module=output value=1
+22:34:11 > NET R11 PARAM GET output.hop_trill_pulses
+22:34:11 < NET reply from=R11 seq=151 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:34:11 > NET R11 PARAM GET output.trill_swell_pulses
+22:34:11 < NET reply from=R11 seq=152 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:34:11 > NET R11 PARAM GET behavior.call_after_silence_ms
+22:34:11 < NET reply from=R11 seq=153 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:34:11 > NET R11 PARAM GET behavior.call_blocked_after_heard_ms
+22:34:11 < NET reply from=R11 seq=154 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:34:12 > NET R11 PARAM GET behavior.rest_ms
+22:34:12 < NET reply from=R11 seq=155 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:34:12 > NET R11 PARAM GET behavior.start_chance_pct
+22:34:12 < NET reply from=R11 seq=156 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:34:12 > NET R11 PARAM GET behavior.band_range_high_hz
+22:34:12 < NET reply from=R11 seq=157 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:34:12 > NET R11 PARAM GET behavior.band_range_low_hz
+22:34:12 < NET reply from=R11 seq=158 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:34:13 > NET R11 PARAM GET behavior.answer_reach_hz
+22:34:13 < NET reply from=R11 seq=159 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:34:13 > NET R11 PARAM GET behavior.firefly
+22:34:13 < NET reply from=R11 seq=160 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:34:13 R11 round 1: 0 of 11 not confirmed 
+22:34:13 > NET R12 PARAM SET output.silent 1
+22:34:13 < NET reply from=R12 seq=161 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+22:34:13 > NET R12 PARAM SET output.hop_trill_pulses 4
+22:34:13 < NET reply from=R12 seq=162 part=0 PARAM SET path=output.hop_trill_pulses module=output old=10 new=4 status=ok
+22:34:14 > NET R12 PARAM SET output.trill_swell_pulses 0
+22:34:14 < NET reply from=R12 seq=163 part=0 PARAM SET path=output.trill_swell_pulses module=output old=3 new=0 status=ok
+22:34:14 > NET R12 PARAM SET behavior.call_after_silence_ms 30000
+22:34:17 > NET R12 PARAM SET behavior.call_after_silence_ms 30000
+22:34:17 < NET reply from=R12 seq=165 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=8000 new=30000 status=ok
+22:34:17 > NET R12 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:34:20 > NET R12 PARAM SET behavior.call_blocked_after_heard_ms 20000
+22:34:21 < NET reply from=R12 seq=167 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+22:34:21 > NET R12 PARAM SET behavior.rest_ms 16000
+22:34:21 < NET reply from=R12 seq=168 part=0 PARAM SET path=behavior.rest_ms module=behavior old=25000 new=16000 status=ok
+22:34:21 > NET R12 PARAM SET behavior.start_chance_pct 25
+22:34:21 < NET reply from=R12 seq=169 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=100 new=25 status=ok
+22:34:21 > NET R12 PARAM SET behavior.band_range_high_hz 2750
+22:34:21 < NET reply from=R12 seq=170 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+22:34:21 > NET R12 PARAM SET behavior.band_range_low_hz 2750
+22:34:22 < NET reply from=R12 seq=171 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2750 status=ok
+22:34:22 > NET R12 PARAM SET behavior.answer_reach_hz 125
+22:34:22 < NET reply from=R12 seq=172 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+22:34:22 > NET R12 PARAM SET behavior.firefly 1
+22:34:22 < NET reply from=R12 seq=173 part=0 PARAM SET path=behavior.firefly module=behavior old=0 new=1 status=ok
+22:34:22 > NET R12 PARAM GET output.silent
+22:34:22 < NET reply from=R12 seq=174 part=0 PARAM GET path=output.silent module=output value=1
+22:34:23 > NET R12 PARAM GET output.hop_trill_pulses
+22:34:26 > NET R12 PARAM GET output.hop_trill_pulses
+22:34:26 < NET reply from=R12 seq=176 part=0 PARAM GET path=output.hop_trill_pulses module=output value=4
+22:34:26 > NET R12 PARAM GET output.trill_swell_pulses
+22:34:26 < NET reply from=R12 seq=177 part=0 PARAM GET path=output.trill_swell_pulses module=output value=0
+22:34:26 > NET R12 PARAM GET behavior.call_after_silence_ms
+22:34:26 < NET reply from=R12 seq=178 part=0 PARAM GET path=behavior.call_after_silence_ms module=behavior value=30000
+22:34:26 > NET R12 PARAM GET behavior.call_blocked_after_heard_ms
+22:34:26 < NET reply from=R12 seq=179 part=0 PARAM GET path=behavior.call_blocked_after_heard_ms module=behavior value=20000
+22:34:27 > NET R12 PARAM GET behavior.rest_ms
+22:34:27 < NET reply from=R12 seq=180 part=0 PARAM GET path=behavior.rest_ms module=behavior value=16000
+22:34:27 > NET R12 PARAM GET behavior.start_chance_pct
+22:34:27 < NET reply from=R12 seq=181 part=0 PARAM GET path=behavior.start_chance_pct module=behavior value=25
+22:34:27 > NET R12 PARAM GET behavior.band_range_high_hz
+22:34:27 < NET reply from=R12 seq=182 part=0 PARAM GET path=behavior.band_range_high_hz module=behavior value=2750
+22:34:27 > NET R12 PARAM GET behavior.band_range_low_hz
+22:34:27 < NET reply from=R12 seq=183 part=0 PARAM GET path=behavior.band_range_low_hz module=behavior value=2750
+22:34:28 > NET R12 PARAM GET behavior.answer_reach_hz
+22:34:28 < NET reply from=R12 seq=184 part=0 PARAM GET path=behavior.answer_reach_hz module=behavior value=125
+22:34:28 > NET R12 PARAM GET behavior.firefly
+22:34:28 < NET reply from=R12 seq=185 part=0 PARAM GET path=behavior.firefly module=behavior value=1
+22:34:28 R12 round 1: 0 of 11 not confirmed 
+22:34:31 > NET R1 PARAM SET output.silent 0
+22:34:31 < NET reply from=R1 seq=186 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:32 > NET R2 PARAM SET output.silent 0
+22:34:32 < NET reply from=R2 seq=187 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:34 > NET R3 PARAM SET output.silent 0
+22:34:34 < NET reply from=R3 seq=188 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:35 > NET R4 PARAM SET output.silent 0
+22:34:35 < NET reply from=R4 seq=189 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:36 > NET R5 PARAM SET output.silent 0
+22:34:36 < NET reply from=R5 seq=190 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:37 > NET R6 PARAM SET output.silent 0
+22:34:38 < NET reply from=R6 seq=191 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:39 > NET R7 PARAM SET output.silent 0
+22:34:39 < NET reply from=R7 seq=192 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:40 > NET R8 PARAM SET output.silent 0
+22:34:40 < NET reply from=R8 seq=193 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:41 > NET R9 PARAM SET output.silent 0
+22:34:41 < NET reply from=R9 seq=194 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:42 > NET R10 PARAM SET output.silent 0
+22:34:43 < NET reply from=R10 seq=195 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:44 > NET R11 PARAM SET output.silent 0
+22:34:44 < NET reply from=R11 seq=196 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+22:34:45 > NET R12 PARAM SET output.silent 0
+22:34:45 < NET reply from=R12 seq=197 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok

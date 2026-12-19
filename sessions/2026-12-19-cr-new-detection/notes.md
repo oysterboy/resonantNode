@@ -127,3 +127,11 @@ two groups tryout-g-rc6 (split R1 R2 R3 R6 R9 R11 / R4 R5 R7 R8 R10 R12 by outpu
 tryout-f-rc6 (split R2 R3 R6 R10 / R5 R8 R9 R12 / R1 R4 R7 R11, rotation 0 / 1 / 2), fine shift tryout-0-rc6 (roster
 rotation), firefly tryout-firefly-rc1 (prepared, not run). PARAM LOAD brings back only stored values: a live value
 from the setup before stays unless the next preset sets it, so every preset is a full capture.
+Firefly, first room run (22:34, `firefly_join`, `firefly_setup_2026-12-19.log`): tryout-firefly-rc1 on 2750 Hz, clock
+at the firmware defaults (period 2 s +-2 %, coupling 15 %, awake 3 periods, dark 15 s, join wake), short call.
+Owner: "goes to sync really fast, then loses sync and drifts. Doesn't go back to sync. Also doesn't stop." The log:
+12 nodes within 256 ms 8 s after the first call, unison held to about 35 s (spread 75-320 ms), then the beats
+scattered (spread 2-17 s) and the field never fell silent (longest silence 2.0 s in 3.4 min); a looser partial
+resync at 170-200 s (5-9 nodes, 260-420 ms). Reading: the drift (+-2 %) parts the unison, and once apart the nodes
+hear each other again, which keeps every clock awake, but 15 % coupling does not pull them back (the desk model's
+threshold: +-2 % needs about 30 %). Owner's wish: build to sync, then stop, or drift and resync.

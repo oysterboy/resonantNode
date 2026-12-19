@@ -70,11 +70,12 @@ def steps(a, b):
 
 
 def rise_window(tone):
-    """First window whose tone level is RISE_DB over the median of the 30 windows before it, holding for two
-    windows; values are 2 x dB. None when nothing rises."""
-    for i in range(30, len(tone) - 1):
+    """First window whose tone level is RISE_DB over the median of the 30 windows before it, holding for four
+    windows (32 ms); values are 2 x dB. None when nothing rises. Two windows caught a 16 ms click about 1.2 s
+    before the call at R12 (and now and then elsewhere), which read as a 1.1 s onset lag (2026-12-19)."""
+    for i in range(30, len(tone) - 3):
         floor = statistics.median(tone[i - 30:i])
-        if tone[i] >= floor + 2 * RISE_DB and tone[i + 1] >= floor + 2 * RISE_DB:
+        if all(tone[i + k] >= floor + 2 * RISE_DB for k in range(4)):
             return i
     return None
 

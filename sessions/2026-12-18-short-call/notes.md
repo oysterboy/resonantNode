@@ -208,3 +208,25 @@ its false-alarm check with music and speech playback (bench_audio.wav) ran at 45
 The alternative: keep A's 450 / 1500 stored and calibrate the table again under A (one pass per pitch, about 70
 minutes for seven pitches, then a test at 2750 and 3000), accepting fewer neighbours heard by A's day result. Or
 store B now and run the music playback check at 550 on the desk before the next public run.
+
+## R12's 1.1 s onset lag was the measurement (2026-12-19, evening)
+
+Owner checked R12: it looks like the others (a step in the ceiling height, nothing that explains a second). The
+traces show why: at R12 the mic level jumps for two 8 ms windows (16 ms, about 10 dB) about 1.2 s before the call,
+then falls back; the call itself rises some 150 windows later. `onsetlag.py` took the first rise held for two windows
+as the call's arrival, so it caught that click. The same click explains most of the long tails at other listeners.
+What makes the click is not known (the radio command reaching the caller, or the caller's amplifier waking, are the
+suspects; R12 hears it loudest).
+
+Fixed: the rise must hold for four windows (32 ms); six windows give the same numbers. `lag_2026-12-19/report.txt`
+recomputed from the same calls, no boards:
+
+| Call, steps | Onset after arrival, median (p10-p90) ms | Before |
+|---|---|---|
+| L, 1 | 158 (83-211) | 172 (88-1076) |
+| L, 2 | 201 (167-278) | 212 (176-953) |
+| S4flat, 1 | 54 (8-115) | 64 (10-1154) |
+| S4flat, 2 | 49 (7-53) | 50 (7-54) |
+
+R12 as listener: 131 ms, like the others (69-183 ms). For firefly the spread is what counts: with the short call one
+step's onsets fall within about 110 ms (p10-p90), not over a second; the onset jitter for the desk model is that.

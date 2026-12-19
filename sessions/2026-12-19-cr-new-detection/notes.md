@@ -146,3 +146,5 @@ said for the wake: slower convergence; the ending is still missing with both wak
 Firefly, one pitch again (22:58, owner: one more try for quicker / more frequent unison): firefly-rc2 with clock spread
 1 % (log `firefly_join_s1`), then coupling 40 (23:01, `firefly_join_s1_c40`). Saved as tryout-firefly-rc3. Before that, two
 pitches with the random wake (22:54, `firefly_two_random`, split as g-rc6, red / blue), no owner comment recorded.
+Firefly fast clock (owner, for fun): period 800 ms (23:05, `firefly_fast800`), then 600 (23:06, `firefly_fast600`), saved as
+tryout-firefly-fast-rc1.

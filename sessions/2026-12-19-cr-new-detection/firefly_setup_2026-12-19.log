@@ -2250,3 +2250,127 @@
 23:01:54 > NET R12 PARAM GET behavior.firefly_coupling_pct
 23:01:54 < NET reply from=R12 seq=28851 part=0 PARAM GET path=behavior.firefly_coupling_pct module=behavior value=40
 23:01:54 R12 round 1: 0 of 1 not confirmed 
+23:05:21 owner, for fun: fast clock, firefly_period_ms 800
+23:05:21 > NET R1 PARAM SET behavior.firefly_period_ms 800
+23:05:22 < NET reply from=R1 seq=30138 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:22 > NET R1 PARAM GET behavior.firefly_period_ms
+23:05:22 < NET reply from=R1 seq=30139 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:22 R1 round 1: 0 of 1 not confirmed 
+23:05:22 > NET R2 PARAM SET behavior.firefly_period_ms 800
+23:05:22 < NET reply from=R2 seq=30140 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:22 > NET R2 PARAM GET behavior.firefly_period_ms
+23:05:22 < NET reply from=R2 seq=30141 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:22 R2 round 1: 0 of 1 not confirmed 
+23:05:22 > NET R3 PARAM SET behavior.firefly_period_ms 800
+23:05:23 < NET reply from=R3 seq=30142 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:23 > NET R3 PARAM GET behavior.firefly_period_ms
+23:05:23 < NET reply from=R3 seq=30143 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:23 R3 round 1: 0 of 1 not confirmed 
+23:05:23 > NET R4 PARAM SET behavior.firefly_period_ms 800
+23:05:23 < NET reply from=R4 seq=30144 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:23 > NET R4 PARAM GET behavior.firefly_period_ms
+23:05:23 < NET reply from=R4 seq=30145 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:23 R4 round 1: 0 of 1 not confirmed 
+23:05:23 > NET R5 PARAM SET behavior.firefly_period_ms 800
+23:05:24 < NET reply from=R5 seq=30146 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:24 > NET R5 PARAM GET behavior.firefly_period_ms
+23:05:24 < NET reply from=R5 seq=30147 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:24 R5 round 1: 0 of 1 not confirmed 
+23:05:24 > NET R6 PARAM SET behavior.firefly_period_ms 800
+23:05:24 < NET reply from=R6 seq=30148 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:24 > NET R6 PARAM GET behavior.firefly_period_ms
+23:05:24 < NET reply from=R6 seq=30149 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:24 R6 round 1: 0 of 1 not confirmed 
+23:05:24 > NET R7 PARAM SET behavior.firefly_period_ms 800
+23:05:25 < NET reply from=R7 seq=30150 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:25 > NET R7 PARAM GET behavior.firefly_period_ms
+23:05:25 < NET reply from=R7 seq=30151 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:25 R7 round 1: 0 of 1 not confirmed 
+23:05:25 > NET R8 PARAM SET behavior.firefly_period_ms 800
+23:05:25 < NET reply from=R8 seq=30152 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:25 > NET R8 PARAM GET behavior.firefly_period_ms
+23:05:25 < NET reply from=R8 seq=30153 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:25 R8 round 1: 0 of 1 not confirmed 
+23:05:25 > NET R9 PARAM SET behavior.firefly_period_ms 800
+23:05:26 < NET reply from=R9 seq=30154 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:26 > NET R9 PARAM GET behavior.firefly_period_ms
+23:05:26 < NET reply from=R9 seq=30155 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:26 R9 round 1: 0 of 1 not confirmed 
+23:05:26 > NET R10 PARAM SET behavior.firefly_period_ms 800
+23:05:26 < NET reply from=R10 seq=30156 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:26 > NET R10 PARAM GET behavior.firefly_period_ms
+23:05:26 < NET reply from=R10 seq=30157 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:26 R10 round 1: 0 of 1 not confirmed 
+23:05:26 > NET R11 PARAM SET behavior.firefly_period_ms 800
+23:05:27 < NET reply from=R11 seq=30158 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:27 > NET R11 PARAM GET behavior.firefly_period_ms
+23:05:27 < NET reply from=R11 seq=30159 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:27 R11 round 1: 0 of 1 not confirmed 
+23:05:27 > NET R12 PARAM SET behavior.firefly_period_ms 800
+23:05:30 > NET R12 PARAM SET behavior.firefly_period_ms 800
+23:05:33 > NET R12 PARAM SET behavior.firefly_period_ms 800
+23:05:33 < NET reply from=R12 seq=30162 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=2000 new=800 status=ok
+23:05:33 > NET R12 PARAM GET behavior.firefly_period_ms
+23:05:34 < NET reply from=R12 seq=30163 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=800
+23:05:34 R12 round 1: 0 of 1 not confirmed 
+23:06:46 owner: firefly_period_ms 600
+23:06:46 > NET R1 PARAM SET behavior.firefly_period_ms 600
+23:06:46 < NET reply from=R1 seq=30538 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:46 > NET R1 PARAM GET behavior.firefly_period_ms
+23:06:46 < NET reply from=R1 seq=30539 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:46 R1 round 1: 0 of 1 not confirmed 
+23:06:46 > NET R2 PARAM SET behavior.firefly_period_ms 600
+23:06:46 < NET reply from=R2 seq=30540 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:46 > NET R2 PARAM GET behavior.firefly_period_ms
+23:06:47 < NET reply from=R2 seq=30541 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:47 R2 round 1: 0 of 1 not confirmed 
+23:06:47 > NET R3 PARAM SET behavior.firefly_period_ms 600
+23:06:47 < NET reply from=R3 seq=30542 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:47 > NET R3 PARAM GET behavior.firefly_period_ms
+23:06:47 < NET reply from=R3 seq=30543 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:47 R3 round 1: 0 of 1 not confirmed 
+23:06:47 > NET R4 PARAM SET behavior.firefly_period_ms 600
+23:06:47 < NET reply from=R4 seq=30544 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:47 > NET R4 PARAM GET behavior.firefly_period_ms
+23:06:48 < NET reply from=R4 seq=30545 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:48 R4 round 1: 0 of 1 not confirmed 
+23:06:48 > NET R5 PARAM SET behavior.firefly_period_ms 600
+23:06:48 < NET reply from=R5 seq=30546 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:48 > NET R5 PARAM GET behavior.firefly_period_ms
+23:06:48 < NET reply from=R5 seq=30547 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:48 R5 round 1: 0 of 1 not confirmed 
+23:06:48 > NET R6 PARAM SET behavior.firefly_period_ms 600
+23:06:48 < NET reply from=R6 seq=30548 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:48 > NET R6 PARAM GET behavior.firefly_period_ms
+23:06:49 < NET reply from=R6 seq=30549 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:49 R6 round 1: 0 of 1 not confirmed 
+23:06:49 > NET R7 PARAM SET behavior.firefly_period_ms 600
+23:06:49 < NET reply from=R7 seq=30550 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:49 > NET R7 PARAM GET behavior.firefly_period_ms
+23:06:49 < NET reply from=R7 seq=30551 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:49 R7 round 1: 0 of 1 not confirmed 
+23:06:49 > NET R8 PARAM SET behavior.firefly_period_ms 600
+23:06:49 < NET reply from=R8 seq=30552 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:49 > NET R8 PARAM GET behavior.firefly_period_ms
+23:06:50 < NET reply from=R8 seq=30553 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:50 R8 round 1: 0 of 1 not confirmed 
+23:06:50 > NET R9 PARAM SET behavior.firefly_period_ms 600
+23:06:50 < NET reply from=R9 seq=30554 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:50 > NET R9 PARAM GET behavior.firefly_period_ms
+23:06:50 < NET reply from=R9 seq=30555 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:50 R9 round 1: 0 of 1 not confirmed 
+23:06:50 > NET R10 PARAM SET behavior.firefly_period_ms 600
+23:06:50 < NET reply from=R10 seq=30556 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:50 > NET R10 PARAM GET behavior.firefly_period_ms
+23:06:51 < NET reply from=R10 seq=30557 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:51 R10 round 1: 0 of 1 not confirmed 
+23:06:51 > NET R11 PARAM SET behavior.firefly_period_ms 600
+23:06:51 < NET reply from=R11 seq=30558 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:51 > NET R11 PARAM GET behavior.firefly_period_ms
+23:06:51 < NET reply from=R11 seq=30559 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:51 R11 round 1: 0 of 1 not confirmed 
+23:06:51 > NET R12 PARAM SET behavior.firefly_period_ms 600
+23:06:51 < NET reply from=R12 seq=30560 part=0 PARAM SET path=behavior.firefly_period_ms module=behavior old=800 new=600 status=ok
+23:06:51 > NET R12 PARAM GET behavior.firefly_period_ms
+23:06:52 < NET reply from=R12 seq=30561 part=0 PARAM GET path=behavior.firefly_period_ms module=behavior value=600
+23:06:52 R12 round 1: 0 of 1 not confirmed 

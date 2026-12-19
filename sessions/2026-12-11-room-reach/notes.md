@@ -776,3 +776,10 @@ Same as pcal_ (B, 2 passes), about an hour later. Per pair median level, first r
 2250 and 2750 Hz 100 % of 90 pairs within 1 dB, 3250 Hz 96 % within 1 dB, all within 2 dB; neighbour pairs all within
 1 dB. Thresholds (calthr, median) per node within -5..+8 % (R6 at 3250 +8 %, R3 at 2750 +6 %); no pair flagged. The
 calibration repeats: the levels are the room and the nodes, not noise or the hour.
+
+## R7 against R6 by ear (2026-12-19, evening)
+
+Owner in the room, R6 and R7 alternating by radio (each unmuted only for its call): the stored short call every 2 s,
+then the long call (hop_trill_pulses 10, swell 3) on one pitch, 2750 Hz, every 1.5 s. Owner: "No real difference."
+R7's speaker, noted as weak earlier, sounds like R6's now. R7 stayed on 161f15e7 after the OTA (all nodes restarted
+together about 14 min before, a power cycle, not R7 alone). Restored with PARAM LOAD and mute.

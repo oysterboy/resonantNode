@@ -612,7 +612,8 @@ same exchange, `tools/bench/netparams.py`: a radio reply can come late or not at
 from a node once counted a late reply for the next value. Nothing is saved: a reboot or `PARAM LOAD` brings back the
 stored setup. `nodepreset.py --capture <name> --gateway E0=COM12 --from R1 --what "..."` (or `--boards R1=COM3`)
 writes every detection.*, behavior.*, output.* and light.* value a board holds, without its rotation, silent switch and
-`light.max_ma`, as a new preset: capture the running setup before trying another. A preset that needs a newer image says
+`light.max_ma` (each node's onset table is kept apart, `tools/bench/presets/onset-tables-<date>.json`), as a
+new preset: capture the running setup before trying another. A preset that needs a newer image says
 so in its description.
 
 Save whole, apply whole or in part: `--only <segments>` (comma-separated) sends only those parts of a preset, so one

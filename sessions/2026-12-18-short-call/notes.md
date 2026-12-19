@@ -144,3 +144,35 @@ Plan (for the owner):
    first, one pass per call and pitch: about 1 h 15 min with sound.
 4. Test each call with its own table, as short_ (2750 / 3000): ~40 min. Both tables within ~10 % of each other: one
    set serves both calls.
+
+## Calibrated on the held level (2026-12-19, 10:17-12:00)
+
+Firmware 01d3e3f0 (R2-R12 except R7, which stayed on cea7dd63 and is skipped). Run:
+`../2026-12-11-room-reach/scripts/heldcal_2026-12-19.sh`, log `heldcal_2026-12-19.log` there. One pass per pitch
+(8 calls per pair), `calthr.py --held --one-pass`, tables `heldcal_S4flat_thr.json` and `heldcal_L_thr.json` (in
+`2026-12-11-room-reach/`). S4flat ran with minimums 30/30, L with the tryout minimums. Nothing stored.
+
+**Two tables or one?** Per node and pitch S4flat/L: median ratio 1.00, 21 of 30 within 10 %, the rest within
+-16..+19 % with no sign either way (one pass of 8 calls; the repeat spread is about that size). One table serves both
+calls; the difference is the duration, not the level.
+
+Heard at 1 / 2 / 3+ steps (each call with its own table, against the peak tables):
+
+| Call, pitch | Peak table | Held table |
+|---|---|---|
+| S4flat 2750 (30/30) | 83 / 25 / 9 | 92 / 65 / 24 |
+| L 2750 | 96 / 44 / 9 | 96 / 88 / 22 |
+| S4flat 3000 | 68 / 12 / 4 | 74 / 36 / 6 |
+| L 3000 | 81 / 22 / 2 | 81 / 28 / 10 |
+
+- At 2750 the held table fixes the near neighbours (S4flat lost only R11->R10 and partly R9->R11), but 3+ steps rise
+  to 22-24 %: against the reach goal (clearly 0 beyond 1-2 steps) the thresholds are now too low. The held level sits
+  4.5-6.5 dB under the peak, and taking 0.9 of it moves every threshold down by that much for far pairs too.
+- At 3000 the same neighbours stay lost with either table: R3->R8, R8->R6, R10->R12, R11->R10, R12->R10. Their
+  listeners already sit at the onset floor 2000; the call arrives in pieces (islands 4-9 ms, gaps up to 20 ms,
+  rejects duration_too_short / coverage_too_low / longest_island_too_short). Not a threshold problem: room nulls at
+  3000 for those pairs.
+
+Next, for the owner: either keep the held measure but set the threshold nearer the held level (1.0 instead of 0.9,
+or the midpoint to the 3+ p90 always), or stay with the peak tables and the 30/30 minimums for S4flat. 3000 Hz loses
+five neighbour pairs to the room whatever the table.

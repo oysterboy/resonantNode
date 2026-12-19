@@ -135,3 +135,5 @@ scattered (spread 2-17 s) and the field never fell silent (longest silence 2.0 s
 resync at 170-200 s (5-9 nodes, 260-420 ms). Reading: the drift (+-2 %) parts the unison, and once apart the nodes
 hear each other again, which keeps every clock awake, but 15 % coupling does not pull them back (the desk model's
 threshold: +-2 % needs about 30 %). Owner's wish: build to sync, then stop, or drift and resync.
+Owner 22:38: "coming back to sync now" (same run, nothing changed): the drift-and-resync cycle happens on its own
+at 15 % coupling, slowly.

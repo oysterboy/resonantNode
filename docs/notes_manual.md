@@ -201,7 +201,8 @@ table). Paths renamed on 2026-11-06 are mapped in `docs/decisions/2026-11-06-par
 `detection.*` is tuning, a pass of its own: `scalar_onset_threshold` and `scalar_release_threshold` (a sound starts
 above, ends below), `scalar_onset_2000` / `_2250` / ... / `_3500` (a node's own onset at that pitch, one per 250 Hz bin, a straight
 line between the set ones, 0 = not set, the shared onset when none is; calibrated in the room,
-decisions/2026-12-18-onset-per-pitch.md; `RB level` prints `hz=` and `onset_at=`), `scalar_cooldown_ms`, `scalar_min_duration_ms` / `scalar_max_duration_ms` (allowed length, 0 =
+decisions/2026-12-18-onset-per-pitch.md; `RB level` prints `hz=` and `onset_at=`, and `held=` / `held_ms=`: the level the input stayed at or above for
+`scalar_min_release_coverage_ms` that second, for a calibration on what a call holds), `scalar_cooldown_ms`, `scalar_min_duration_ms` / `scalar_max_duration_ms` (allowed length, 0 =
 no limit), `scalar_release_debounce_ms`, `scalar_max_gap_ms`, `scalar_min_release_coverage_ms` and
 `scalar_min_longest_island_ms` (time above release, summed and longest), `scalar_min_peak_strength`, the two
 switches `scalar_require_min_strength` and `scalar_require_carrier_quality` (each turns its limits on), `band_low_hz`

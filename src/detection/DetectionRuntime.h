@@ -6,6 +6,7 @@
 #include "../audio/AudioSignal.h"
 #include "DetectionDiagnostics.h"
 #include "DetectionProfile.h"
+#include "LevelHeld.h"
 #include "detectors/scalar/ScalarTransientDetector.h"
 #include "evaluation/OccurrenceVerdict.h"
 #include "features/FeatureExtractor.h"
@@ -77,11 +78,17 @@ public:
     // The loudest detector input since the last call, then reset: the Node's RB level line, so a call that opened
     // no candidate still shows how loud it arrived against the onset threshold. peakHz gets the strongest band bin
     // at that peak (0 outside band mode): the onset per pitch is calibrated from it.
-    float takeInputPeak(unsigned long* peakHz = nullptr) {
+    // held / heldMs: the level the input stayed at or above for heldMs since the last call (LevelHeld), for a
+    // calibration on what a call holds rather than its peak.
+    float takeInputPeak(unsigned long* peakHz = nullptr, float* held = nullptr, uint32_t heldMs = 0) {
         const float peak = _inputPeak;
         if (peakHz != nullptr) {
             *peakHz = _inputPeakHz;
         }
+        if (held != nullptr) {
+            *held = _inputHeld.held(heldMs);
+        }
+        _inputHeld.reset();
         _inputPeak = 0.0f;
         _inputPeakHz = 0;
         return peak;
@@ -131,6 +138,8 @@ private:
     InspectionFacts _lastInspectionFacts = {};
     float _inputPeak = 0.0f;
     unsigned long _inputPeakHz = 0;
+    LevelHeld _inputHeld;
+    unsigned long _inputLastMs = 0;
 
     RingQueue<OccurrenceVerdict, kResultQueueCapacity> _verdictQueue;
     bool _verdictQueueEnabled = true;

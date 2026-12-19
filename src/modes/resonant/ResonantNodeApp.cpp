@@ -1016,9 +1016,11 @@ void Node::processDetectionFrame(const AudioSamplePacket& audioSamplePacket, uns
     if (timing::elapsedSince(now, _rbLevelLastMs, 1000UL)) {
         _rbLevelLastMs = now;
         unsigned long peakHz = 0;
-        const float peak = _detection.takeInputPeak(&peakHz);
+        float held = 0.0f;
+        const auto& sc = _detection.scalarTransientConfig();
+        const uint32_t heldMs = sc.minCoverageAboveReleaseMs > 0 ? sc.minCoverageAboveReleaseMs : 60;
+        const float peak = _detection.takeInputPeak(&peakHz, &held, heldMs);
         if (rbShouldLogDetail()) {
-            const auto& sc = _detection.scalarTransientConfig();
             serialOut().print("RB level peak=");
             serialOut().print(static_cast<unsigned long>(peak + 0.5f));
             serialOut().print(" onset=");
@@ -1029,7 +1031,12 @@ void Node::processDetectionFrame(const AudioSamplePacket& audioSamplePacket, uns
             serialOut().print(" hz=");
             serialOut().print(peakHz);
             serialOut().print(" onset_at=");
-            serialOut().println(static_cast<unsigned long>(detection::onsetThresholdAt(sc, peakHz) + 0.5f));
+            serialOut().print(static_cast<unsigned long>(detection::onsetThresholdAt(sc, peakHz) + 0.5f));
+            // The level the input held for the detector's coverage time this second (LevelHeld).
+            serialOut().print(" held=");
+            serialOut().print(static_cast<unsigned long>(held + 0.5f));
+            serialOut().print(" held_ms=");
+            serialOut().println(heldMs);
         }
     }
 

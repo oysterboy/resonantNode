@@ -160,6 +160,8 @@ void IRAM_ATTR DetectionRuntime::observeFrame(const AudioSamplePacket& audioSamp
             _inputPeak = input;
             _inputPeakHz = frequencyEvidence.peakBinHz;
         }
+        _inputHeld.add(input, static_cast<uint32_t>(nowMs - _inputLastMs));
+        _inputLastMs = nowMs;
         _scalarDetector.update(audioSamplePacket, input, frequencyEvidence.peakBinHz);
         detectorInputProcessed = true;
         _diagnostics.onFreshDetectorInput();

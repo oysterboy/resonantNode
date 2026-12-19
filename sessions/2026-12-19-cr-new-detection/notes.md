@@ -45,3 +45,20 @@ across a reset. Then PARAM RESET, tryout-0-rc1, the new detection values, the sh
 Consequence: R1 must only get DIO images (a QIO image by OTA brings the dropped writes back, and probably explains its
 OTA rollbacks since 2026-12-15). The other boards stay on QIO 80 (decisions/2026-10-09-flash-qio80-and-i2s-sample-clock.md)
 unless they show the same.
+
+## Two groups (2026-12-19 evening)
+
+tryout-g-rc3's pitch values (2500 / 2750 Hz, base step 250, widen 3, idle after 20 s +- 5) on rc5's timing (long
+call, wait 150, spread 1200, chain 15, rest 16 s, plateau 15); G's chain 50 not taken. Then start_chance_pct 25 ->
+100 (owner). All twelve set and unmuted one by one. Log `two_s100/`. Then G's light (owner: "blue and red look better"; crsetup sends no light.*): hue_low 20 -> 0, hue_high 200 -> 180, sat_pct 80 -> 100, floor_pct 15 -> 30, idle_top_pct 25 -> 33. Log `two_s100_light/`.
+
+**tryout-g-rc5 captured 2026-12-19 from R6** (owner: "name it g rc5"; there is no g-rc4), read back from all twelve,
+19 key values each: 228 checked, 0 mismatches (R1 included, on its DIO image).
+
+Then, toward a switch that reads as "exhausted, now I switch" (owner's observation: the pitch changes land "in the
+middle of mayhem"). In this setup a node keeps its pitch through a chain (reach 125: it answers only its own pitch, so
+the glide toward the heard base never moves it); the only change is the jump at its rest, which starts at its own
+chain's peak while the others are still going, and with base_scatter_bins 0 lands on the same pitch half the time.
+Live on all twelve: behavior.base_scatter_bins 0 -> 1 (with two pitches the jump folds at the edge, so it always lands
+on the other pitch; ResonantBehavior::enterRest), behavior.rest_ms 16000 -> 25000 (back on the new pitch once the
+field has calmed). Log `two_switch/`.

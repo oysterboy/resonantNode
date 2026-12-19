@@ -88,3 +88,5 @@ is on (network 2, 192.168.1.x). Network 1 is not in range for either, so its `no
 updates are its 12 dB weaker link on network 2. Both kept their firmware and kept playing.
 R7 back on the two-group switch-rule setup live after its USB flash; log restarted as `two_switch_rule_c`
 (`two_switch_rule_b` ran 20 min until the gateway's USB dropped).
+R7 probed again at 21:35 (after the owner's change at its spot): rssi -65, as good as R6's -64. Log restarted as
+`two_switch_rule_d` (`_c` ran about 10 min).

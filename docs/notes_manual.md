@@ -606,7 +606,10 @@ and `timeline.html` (a row per node, calls as dots coloured by note).
 `tools/bench/presets/<name>.preset` holds a setup as Node commands, one per line (`PARAM SET <path> <value>`; `#`
 lines are comments, the first is the one-line description). `python tools/bench/nodepreset.py --list` lists them;
 `nodepreset.py <name> --boards R1=COM3,...` applies one by USB, `--gateway E0=COM12 --targets R1,E2,E3` by radio,
-and reports per board which PARAM SET did not answer ok. Nothing is saved: a reboot or `PARAM LOAD` brings back the
+reads every value back and sends again what differs (`--rounds`, default 3), then reports per board what is still
+not confirmed; `--log <file>` keeps every line sent and every reply. Bench scripts that set params by radio use the
+same exchange, `tools/bench/netparams.py`: a radio reply can come late or not at all, and a check that took any ok
+from a node once counted a late reply for the next value. Nothing is saved: a reboot or `PARAM LOAD` brings back the
 stored setup. `nodepreset.py --capture <name> --gateway E0=COM12 --from R1 --what "..."` (or `--boards R1=COM3`)
 writes every detection.*, behavior.*, output.* and light.* value a board holds, without its rotation, silent switch and
 `light.max_ma`, as a new preset: capture the running setup before trying another. A preset that needs a newer image says

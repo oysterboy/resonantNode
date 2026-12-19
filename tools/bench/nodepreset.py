@@ -9,7 +9,8 @@
 
 A preset file is plain text: '#' lines are comments (the first one is the preset's one-line description), every other
 line is a Node command, usually `PARAM SET <path> <value>`. Applying sends them in order and checks each PARAM SET
-reply (status=ok) per board. Nothing is saved: the boards keep the values until a reboot or PARAM LOAD, so a preset
+reply and reads every value back, sending again what differs (tools/bench/netparams.py; --rounds, --log).
+Nothing is saved: the boards keep the values until a reboot or PARAM LOAD, so a preset
 never replaces the stored setup (send PARAM SAVE yourself if a preset should survive a reboot).
 
 A setup is saved whole and may be applied in part: --only takes a comma-separated list of segments (SEGMENTS, segment()
@@ -30,6 +31,8 @@ import re
 import time
 
 import serial
+
+import netparams
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRESET_DIR = os.path.join(HERE, "presets")
@@ -136,38 +139,41 @@ def path_of(cmd):
     return parts[2] if len(parts) >= 4 and parts[0] == "PARAM" and parts[1] == "SET" else None
 
 
-def set_ok(lines, path):
-    return any(("path=%s " % path) in l and ("status=ok" in l or "unchanged" in l) for l in lines)
-
-
-def apply_usb(boards, cmds):
-    for name, port in boards:
-        s = open_port(port)
-        bad = []
-        for c in cmds:
-            s.write((c + "\n").encode())
-            lines = read_lines(s, 0.4)
-            p = path_of(c)
-            if p and not set_ok(lines, p):
-                bad.append(p)
-        s.close()
-        print("%s: %s" % (name, "ok" if not bad else "check " + ", ".join(bad)))
-
-
-def apply_radio(gateway, targets, cmds):
-    s = open_port(gateway[1])
-    bad = {t: [] for t in targets}
+def split_cmds(cmds):
+    """The PARAM SET lines as {path: value} in file order, and the other commands."""
+    values, other = {}, []
     for c in cmds:
         p = path_of(c)
-        for t in targets:
-            s.write(("NET %s %s\n" % (t, c)).encode())
-            lines = read_lines(s, 1.5, until=lambda l, t=t: l.startswith("NET reply from=%s " % t) and " done " in l)
-            mine = [l for l in lines if l.startswith("NET reply from=%s " % t)]
-            if p and not set_ok(mine, p):
-                bad[t].append(p)
-    s.close()
+        if p:
+            values[p] = c.split(None, 3)[3]
+        else:
+            other.append(c)
+    return values, other
+
+
+def apply_link(link, name, cmds, rounds):
+    """Send the preset to one board through netparams (each SET matched to its path, read back, sent again)."""
+    values, other = split_cmds(cmds)
+    for c in other:
+        link.command(name, c, r"(?!)", 1.0)  # no reply to wait for: give it a second
+    wrong = link.apply(name, values, rounds)
+    print("%s: %s" % (name, "ok, %d read back" % len(values) if not wrong else "check " + netparams.describe(wrong, values)),
+          flush=True)
+
+
+def apply_usb(boards, cmds, rounds=3, log=None):
+    for name, port in boards:
+        s = open_port(port)
+        apply_link(netparams.Link(s, radio=False, log=log), name, cmds, rounds)
+        s.close()
+
+
+def apply_radio(gateway, targets, cmds, rounds=3, log=None):
+    s = open_port(gateway[1])
+    link = netparams.Link(s, radio=True, log=log)
     for t in targets:
-        print("%s: %s" % (t, "ok" if not bad[t] else "check " + ", ".join(bad[t])))
+        apply_link(link, t, cmds, rounds)
+    s.close()
 
 
 VALUE = re.compile(r"PARAM path=(\S+) module=\S+ type=(\S+) value=(\S+)")
@@ -239,6 +245,8 @@ def main():
     ap.add_argument("--from", dest="from_", default="", help="the board to capture from, through --gateway")
     ap.add_argument("--what", default="", help="the captured preset's one-line description")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--rounds", type=int, default=3, help="read-back rounds when applying")
+    ap.add_argument("--log", default="", help="append every line sent and every reply to this file")
     a = ap.parse_args()
     if a.capture:
         capture(a)
@@ -250,15 +258,16 @@ def main():
                 print("%-10s %3d lines  %s" % (f[:-7], len(cmds), what))
         return
     what, cmds = read_preset(a.preset)
+    log = open(a.log, "a", encoding="utf-8") if a.log else None
     if a.only is not None:
         cmds = only(cmds, [g.strip() for g in a.only.split(",") if g.strip()])
         what = "only %s (%d params) of: %s" % (a.only, len(cmds), what)
     if a.gateway:
         if not a.targets:
             raise SystemExit("--targets R1,E2,... is needed with --gateway")
-        apply_radio(parse(a.gateway)[0], [t for t in a.targets.split(",") if t], cmds)
+        apply_radio(parse(a.gateway)[0], [t for t in a.targets.split(",") if t], cmds, a.rounds, log)
     else:
-        apply_usb(parse(a.boards), cmds)
+        apply_usb(parse(a.boards), cmds, a.rounds, log)
     print(what)
 
 

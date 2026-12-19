@@ -100,6 +100,8 @@ jobs:
       - run: pio test -e native-test-diag
       # The bench tools' parsers (step 11g A: shapesurvey's shape_fields over a recorded replay).
       - run: python3 tools/bench/test_shapesurvey.py
+      # The bench's param exchange (netparams.py) against a fake node that loses and delays replies.
+      - run: python3 tools/bench/test_netparams.py
 
   include-direction:
     runs-on: ubuntu-24.04

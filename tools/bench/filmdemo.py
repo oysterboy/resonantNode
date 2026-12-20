@@ -1,7 +1,7 @@
 """Film takes: each preset in turn on a few nodes, the rest of the room muted, one foreground node starting every take.
 
   python tools/bench/filmdemo.py --nodes R6,R7,R8,R11 --first R6 [--seconds 180] [--gap 10] [--gateway COM14]
-                                 [--takes one,shift,firefly-fast,firefly-r] [--dry]
+                                 [--takes one,firefly-fast,firefly-r,shift] [--dry]
 
 First every node is muted. Then per take: roomsetup sets only the filmed nodes (mute, PARAM LOAD, the whole preset,
 their start pitches from the setup's split, read back) with idle calls off, unmutes them a second apart into a silent
@@ -61,8 +61,8 @@ def main(argv=None):
     ap.add_argument("--first", default="R6")
     ap.add_argument("--seconds", type=int, default=180)
     ap.add_argument("--gap", type=int, default=10)
-    ap.add_argument("--takes", default="one,shift,firefly-fast,firefly-r",
-                    help="the takes in order (owner 2026-12-20: one pitch, fine shift, firefly fast, firefly random); "
+    ap.add_argument("--takes", default="one,firefly-fast,firefly-r,shift",
+                    help="the takes in order (owner 2026-12-20: one pitch, firefly fast, firefly random, fine shift); "
                     "more: two, three, firefly, firefly-rc3")
     ap.add_argument("--gateway", default="COM14")
     ap.add_argument("--log", default="")

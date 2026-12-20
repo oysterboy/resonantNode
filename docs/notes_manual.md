@@ -759,10 +759,14 @@ nodes. Rise calls keep the shape check (3 bins, 2 rising, 20 ms stretch); trill-
 Two numbers = two nights. The glide costs 10-15 points at 2 m; the rise keeps loud noise out. In the room: listen to a
 call for a few minutes with the room's noise, count false calls (chains nobody started), then `NET * PARAM LOAD`.
 
-Back to the safe fallback (new code in the room, step 30.4): the tag `fallback-tryout` marks the checked image, its
-build is kept as fallback.bin on the lab PC. `python tools/bench/otaserve.py --dir <that folder>`, then
-`NET * OTA url=http://<pc>:8070/fallback.bin token=<t>` (and `OTA ...` on the gateway's USB node, if it is one), then
-`NET * PARAM LOAD`. Stop otaserve afterwards.
+Back to the safe fallback (new code in the room, owner 2026-12-07): the tag `fallback-tryout` marks the checked image,
+its build is kept as fallback.bin on the lab PC, outside the repo (it holds the WiFi password). In one terminal
+`python tools/bench/otaserve.py --dir <that folder>`; in another
+`python tools/bench/otaeach.py COMx --nodes <all> --url http://<pc>:8070/fallback.bin --build <the tag's hash>`, one
+node at a time (`NET * OTA` failed on 11 of 12 at the room's router, 2026-12-12; otaserve's printed `NET * OTA` line
+is not the way), and `OTA ...` on the gateway's USB node if it is one; then `NET * PARAM LOAD`. With `--dir`, otaserve
+serves whatever is in that folder without its lr2 check: put only the lr2 fallback image there. Stop otaserve
+afterwards.
 
 A node that reboots while a preset runs live comes back on the stored state (the short call, `PARAM LOAD`'s values),
 not on the preset: its calls and the others' may no longer match; send the preset again with `--targets <that node>`,

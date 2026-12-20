@@ -1,7 +1,7 @@
 # Firefly sync is a Behavior rule set in the Node, chosen by a param, not a firmware mode
 
 ```text
-Status       decided; built 2026-12-19 on the host (BEH-013), the room pending
+Status       decided; built 2026-12-19 (BEH-013), run in the room the same evening (bench sessions/2026-12-19-cr-new-detection)
 Date         2026-12-19
 ```
 

@@ -1,11 +1,20 @@
 # Firefly sync: a Node that advances its clock when it hears a neighbour, instead of answering
 
 ```text
-Status:  exploring (2026-12-18: desk model run)
+Status:  promoted (2026-12-20: built and run in the room)
+Became:  BEH-013 (roadmap archive/roadmap-changelog.md), decisions/2026-12-19-firefly-a-behavior-in-the-node.md,
+         step 31 (closed 2026-12-20)
 Lab:     bench/sessions/2026-12-11-room-reach (neighbours heard 100 %, three or more steps 2-12 % with the onset
-         per listener); docs/lab/experiments/E003_simultaneous_answers.md (chords); tools/sim/firefly.py (desk model,
-         nothing measured)
+         per listener); docs/lab/experiments/E003_simultaneous_answers.md (chords); tools/sim/firefly.py (desk
+         model); bench/sessions/2026-12-19-cr-new-detection (the room: firefly_* logs)
 ```
+
+The room, 2026-12-19 (added 2026-12-20; the text below is the note as it stood before the build): with the firmware
+defaults all twelve locked within 8 s and held unison about 35 s, then the beats scattered and the field never fell
+silent (longest silence 2.0 s in 3.4 min). The coupling threshold held (+-2 % spread needs about 30 % coupling); the
+excited clock (join wake, K 3, dark 15 s) did not end the chains as the desk model said it would. Owner: "goes to sync
+really fast, then loses sync and drifts ... also doesn't stop"; wish: build to sync, then stop, or drift and resync.
+Details and presets: the archived step 31 (roadmap archive/roadmap-0-steps-2.md).
 
 Research only (owner 2026-12-18, reading Strogatz's *Sync*: "given we have more discerning detection now, model a sync
 behavior; use its main findings re fireflies; no code, just the applicable concept"). The code as it stands is

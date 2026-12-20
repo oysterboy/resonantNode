@@ -73,8 +73,12 @@ def plan(setup, nodes, extras, preset=None):
     return out
 
 
-def run(link, setup, nodes, extras=None, rounds=3, muted=False, unmute_gap_s=1.0, say=print, preset=None):
-    """Set every node up; returns the nodes left muted because a value was not confirmed."""
+def run(link, setup, nodes, extras=None, rounds=3, muted=False, unmute_gap_s=1.0, say=print, preset=None, first=None):
+    """Set every node up; returns the nodes left muted because a value was not confirmed.
+
+    first: a node that starts the field. Every node is set up with idle calls off (behavior.call_enabled 0), so the
+    field stays silent after the unmute; then `first` plays one call (RB CALL) and each node gets its preset's
+    call_enabled back, one by one, while that chain runs. Runs start the same way and compare (owner 2026-12-20)."""
     bad = []
     if setup == "mute":
         for n in nodes:
@@ -83,7 +87,13 @@ def run(link, setup, nodes, extras=None, rounds=3, muted=False, unmute_gap_s=1.0
             if wrong:
                 bad.append(n)
         return bad
-    for n, values in plan(setup, nodes, extras or {}, preset).items():
+    planned = plan(setup, nodes, extras or {}, preset)
+    restore = {}
+    if first and not muted:
+        for n, values in planned.items():
+            restore[n] = int(values.get("behavior.call_enabled", 1))
+            values["behavior.call_enabled"] = 0
+    for n, values in planned.items():
         muted_ok = link.set(n, "output.silent", 1)
         if not link.load(n):
             if not muted_ok:
@@ -109,7 +119,26 @@ def run(link, setup, nodes, extras=None, rounds=3, muted=False, unmute_gap_s=1.0
                 say("%s unmute not confirmed" % n)
                 bad.append(n)
             time.sleep(unmute_gap_s)
+        if first:
+            kick(link, first, restore, bad, rounds, say)
     return bad
+
+
+def kick(link, first, restore, bad, rounds, say):
+    if first in bad:
+        say("%s was not set up: no first call; idle calls go back on anyway" % first)
+    else:
+        got = link.command(first, "RB CALL", "RB CALL", timeout=3.0)
+        say("%s %s first call (RB CALL)%s" % (time.strftime("%H:%M:%S"), first,
+                                              "" if got else " NOT CONFIRMED"))
+        link.note("first call %s %s" % (first, "ok" if got else "not confirmed"))
+    order = [first] + [n for n in restore if n != first] if first in restore else list(restore)
+    for n in order:
+        if n in bad:
+            continue
+        if link.apply(n, {"behavior.call_enabled": restore[n]}, rounds):
+            say("%s idle call back NOT CONFIRMED" % n)
+            bad.append(n)
 
 
 def newest_session():
@@ -128,6 +157,7 @@ def main():
     ap.add_argument("--set", default="", help="live values on top, a=b,c=d")
     ap.add_argument("--preset", default="", help="another preset in the setup's place, with the setup's start pitches")
     ap.add_argument("--muted", action="store_true", help="leave every node muted")
+    ap.add_argument("--first", default="", help="a node that starts the field: idle calls off until it called once")
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--log", default="")
     ap.add_argument("--dry", action="store_true")
@@ -144,13 +174,16 @@ def main():
         for n in nodes:
             print("  %-4s output.hop_rotation %s" % (n, p[n].get("output.hop_rotation", "(not set)")))
         print("then unmute one per second" if not a.muted else "left muted")
+        if a.first and not a.muted:
+            print("idle calls off on all, %s calls once, then each node's call_enabled back" % a.first)
         return
     logpath = a.log or os.path.join(newest_session(), "roomsetup_%s_%s.log" % (a.setup, time.strftime("%Y-%m-%d-%H%M%S")))
     log = open(logpath, "a", encoding="utf-8")
     link = netparams.Link(netparams.open_port(a.gateway), radio=True, log=log)
-    link.note("roomsetup %s preset=%s nodes=%s set=%s muted=%s"
-              % (a.setup, a.preset or SETUPS.get(a.setup, ("-",))[0], ",".join(nodes), extras, a.muted))
-    bad = run(link, a.setup, nodes, extras, a.rounds, a.muted, say=lambda t: print(t, flush=True), preset=a.preset or None)
+    link.note("roomsetup %s preset=%s nodes=%s set=%s muted=%s first=%s"
+              % (a.setup, a.preset or SETUPS.get(a.setup, ("-",))[0], ",".join(nodes), extras, a.muted, a.first or "-"))
+    bad = run(link, a.setup, nodes, extras, a.rounds, a.muted, say=lambda t: print(t, flush=True), preset=a.preset or None,
+              first=a.first or None)
     print("%s %s done; not confirmed (left muted): %s; log %s"
           % (time.strftime("%H:%M:%S"), a.setup, ",".join(bad) or "-", logpath))
     link.note("done, not confirmed: %s" % (",".join(bad) or "-"))

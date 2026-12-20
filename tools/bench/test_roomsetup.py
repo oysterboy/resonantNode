@@ -65,6 +65,23 @@ link = netparams.Link(room, radio=True, timeout=0.01)
 check("mute: every node muted", not roomsetup.run(link, "mute", NODES, say=lambda t: None)
       and all(g.values.get("output.silent") == "1" for g in room.nodes.values()))
 
+# --first: the field silent until the named node called once, then each node's preset value of call_enabled back.
+room = FakeRoom(NODES, stored=STORED)
+link = netparams.Link(room, radio=True, timeout=0.01)
+said = []
+bad = roomsetup.run(link, "one", NODES, rounds=3, unmute_gap_s=0, say=said.append, first="R6")
+want = {n: str(roomsetup.plan("one", NODES, {})[n].get("behavior.call_enabled", 1)) for n in NODES}
+check("first: all confirmed", not bad)
+check("first: R6 called once, with idle calls still off",
+      getattr(room.nodes["R6"], "calls", 0) == 1 and room.nodes["R6"].call_enabled_at_call == "0")
+check("first: no other node was kicked", all(getattr(room.nodes[n], "calls", 0) == 0 for n in NODES if n != "R6"))
+check("first: call_enabled back to the preset's value on every node",
+      all(room.nodes[n].values.get("behavior.call_enabled") == want[n] for n in NODES))
+calls = [i for i, d in enumerate(room.log) if b"RB CALL" in d]
+unmute = [i for i, d in enumerate(room.log) if b"output.silent 0" in d]
+check("first: the call comes after every unmute", calls and unmute and calls[0] > max(unmute))
+check("first: reported", any("R6 first call" in t for t in said))
+
 # Every setup's preset exists and plans a full set for every node.
 for name in roomsetup.SETUPS:
     p = roomsetup.plan(name, NODES, {})

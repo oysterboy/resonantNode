@@ -73,6 +73,11 @@ class FakeGateway:
         elif w[:2] == ["PARAM", "SAVE"]:
             self.stored = dict(self.values)
             text = "PARAM SAVE written=%d unchanged=0 removed=0 failed=0 status=ok" % len(self.stored)
+        elif w[:2] == ["RB", "CALL"]:
+            self.calls = getattr(self, "calls", 0) + 1
+            self.call_enabled_at_call = self.values.get("behavior.call_enabled")
+            text = ("RB CALL ignored silent=1" if self.values.get("output.silent") == "1"
+                    else "RB CALL queued resting=0 state=listening")
         else:
             text = "unknown command"
         r = self.reply(text)

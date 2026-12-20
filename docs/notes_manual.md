@@ -642,7 +642,7 @@ unmuted one per second. Setups: `one` (tryout-b-rc5), `two` (tryout-g-rc6), `thr
 (tryout-0-rc6), `firefly` (tryout-firefly-rc2, join wake), `firefly-r` (tryout-firefly-r-rc1, random wake), `mute`.
 The two- and three-group splits are in the script, mixed so every node has a same-pitch neighbour; the others start
 on the roster's rotation. `--set a=b,...` adds live values, `--preset <name>` runs another preset with a setup's
-start pitches, `--muted` leaves the room muted, `--dry` prints the plan without opening the port. A node that is
+start pitches, `--muted` leaves the room muted, `--first R6` starts the field from one node (idle calls off during the setup, so the room stays silent after the unmute; then that node plays one call and each node gets its preset's `behavior.call_enabled` back; a recording after it needs `fieldtimeline.py record --backlog` to hold that first chain), `--dry` prints the plan without opening the port. A node that is
 not confirmed stays muted, one that does not answer at all is listed as unreachable; the log goes to the newest
 bench session. The onset tables are not sent: they are stored on each node.
 

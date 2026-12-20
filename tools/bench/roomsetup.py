@@ -73,12 +73,14 @@ def plan(setup, nodes, extras, preset=None):
     return out
 
 
-def run(link, setup, nodes, extras=None, rounds=3, muted=False, unmute_gap_s=1.0, say=print, preset=None, first=None):
+def run(link, setup, nodes, extras=None, rounds=3, muted=False, unmute_gap_s=1.0, say=print, preset=None, first=None,
+        hold=None):
     """Set every node up; returns the nodes left muted because a value was not confirmed.
 
     first: a node that starts the field. Every node is set up with idle calls off (behavior.call_enabled 0), so the
     field stays silent after the unmute; then `first` plays one call (RB CALL) and each node gets its preset's
-    call_enabled back, one by one, while that chain runs. Runs start the same way and compare (owner 2026-12-20)."""
+    call_enabled back, one by one, while that chain runs. Runs start the same way and compare (owner 2026-12-20).
+    hold: called once every node is set and still muted, before the unmute (a film take waits for its go there)."""
     bad = []
     if setup == "mute":
         for n in nodes:
@@ -111,6 +113,8 @@ def run(link, setup, nodes, extras=None, rounds=3, muted=False, unmute_gap_s=1.0
         say("%s %s" % (n, "ok (%d values)" % len(values) if not wrong else "LEFT MUTED " + netparams.describe(wrong, values)))
         if wrong:
             bad.append(n)
+    if hold and not muted:
+        hold()
     if not muted:
         for n in nodes:  # one by one, a second apart: no all-node unison start
             if n in bad:

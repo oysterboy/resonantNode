@@ -148,3 +148,25 @@ Firefly, one pitch again (22:58, owner: one more try for quicker / more frequent
 pitches with the random wake (22:54, `firefly_two_random`, split as g-rc6, red / blue), no owner comment recorded.
 Firefly fast clock (owner, for fun): period 800 ms (23:05, `firefly_fast800`), then 600 (23:06, `firefly_fast600`), saved as
 tryout-firefly-fast-rc1.
+Firefly figures from a kept script (2026-12-20, main `tools/bench/fireflysync.py`, output `fireflysync.txt` here;
+the hand-read figures above stand as first reads). Unison = every awake node in one beat within 256 ms (a node beats
+3 periods past the last train and goes dark, so the awake set moves); order r = 1 all at one instant. Clock alignment
+of the timeline is a few tens of ms.
+
+| Run | Setting | Min | Unison longest / total s | Unison beats % | Longest silence s |
+|---|---|---|---|---|---|
+| firefly_join | coupling 15 | 4.6 | 13.9 / 37.7 | 10 | 2.0 |
+| firefly_join_c30 | coupling 30 | 3.4 | 17.9 / 55.5 | 25 | 2.0 |
+| firefly_c30_a2 | awake 2 | 2.8 | 43.6 / 103.1 | 60 | 1.9 |
+| firefly_c30_a3 | awake 3 | - | (events.csv empty) | - | - |
+| firefly_random_c30 (+ _b) | random wake | 0.8 + 3.1 | 7.9 / 11.9; 7.9 / 41.7 | 18; 17 | 2.0; 1.9 |
+| firefly_join_s1 | spread 1 % | 2.9 | 99.5 / 159.2 | 91 | 2.0 |
+| firefly_join_s1_c40 (+ _b) | + coupling 40 | 1.4 + 1.7 | 55.7 / 75.6; 85.6 / 95.6 | 84; 92 | 1.9 |
+| firefly_fast800 | period 800 | 1.1 | 19.9 / 30.3 | 70 | 26.0 |
+| firefly_fast600 (+ _b) | period 600 | 0.8 + 0.5 | 16.7 / 16.7; 15.7 / 28.3 | 68; 84 | 21.2; 0.6 |
+| firefly_two_random | two pitches, random | 1.4 | 2.0 / 4.0 (only the 2500 group called, 7 nodes) | 4 | 2.0 |
+
+Readings (Claude's): coupling 15: r 0.96-0.98 to 30 s, 0.3 from 50 to 170 s, back to 0.9-0.97 at 190-250 s: the
+owner's "coming back to sync" is in the data. The clock spread is the lever: 1 % holds unison in 84-92 % of beats
+against 10-25 % at 2 %. Random wake stays near 17 %. Only the fast clocks fell silent (21-26 s): at 600-800 ms,
+3 awake periods are short against the 15 s dark, so the chorus can run out; at 2 s it relays and never does.

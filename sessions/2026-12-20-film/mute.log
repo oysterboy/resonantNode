@@ -1,0 +1,62 @@
+13:03:31 roomsetup mute preset=- nodes=R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 set={} muted=False first=-
+13:03:31 > NET R1 PARAM SET output.silent 1
+13:03:31 < NET reply from=R1 seq=6888 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:03:31 > NET R1 PARAM GET output.silent
+13:03:32 < NET reply from=R1 seq=6889 part=0 PARAM GET path=output.silent module=output value=1
+13:03:32 R1 round 1: 0 of 1 not confirmed 
+13:03:32 > NET R2 PARAM SET output.silent 1
+13:03:32 < NET reply from=R2 seq=6890 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:32 > NET R2 PARAM GET output.silent
+13:03:32 < NET reply from=R2 seq=6891 part=0 PARAM GET path=output.silent module=output value=1
+13:03:32 R2 round 1: 0 of 1 not confirmed 
+13:03:32 > NET R3 PARAM SET output.silent 1
+13:03:32 < NET reply from=R3 seq=6892 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:32 > NET R3 PARAM GET output.silent
+13:03:33 < NET reply from=R3 seq=6893 part=0 PARAM GET path=output.silent module=output value=1
+13:03:33 R3 round 1: 0 of 1 not confirmed 
+13:03:33 > NET R4 PARAM SET output.silent 1
+13:03:33 < NET reply from=R4 seq=6894 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:33 > NET R4 PARAM GET output.silent
+13:03:33 < NET reply from=R4 seq=6895 part=0 PARAM GET path=output.silent module=output value=1
+13:03:33 R4 round 1: 0 of 1 not confirmed 
+13:03:33 > NET R5 PARAM SET output.silent 1
+13:03:33 < NET reply from=R5 seq=6896 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:34 > NET R5 PARAM GET output.silent
+13:03:34 < NET reply from=R5 seq=6897 part=0 PARAM GET path=output.silent module=output value=1
+13:03:34 R5 round 1: 0 of 1 not confirmed 
+13:03:34 > NET R6 PARAM SET output.silent 1
+13:03:34 < NET reply from=R6 seq=6898 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:34 > NET R6 PARAM GET output.silent
+13:03:34 < NET reply from=R6 seq=6899 part=0 PARAM GET path=output.silent module=output value=1
+13:03:34 R6 round 1: 0 of 1 not confirmed 
+13:03:34 > NET R7 PARAM SET output.silent 1
+13:03:34 < NET reply from=R7 seq=6900 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:34 > NET R7 PARAM GET output.silent
+13:03:35 < NET reply from=R7 seq=6901 part=0 PARAM GET path=output.silent module=output value=1
+13:03:35 R7 round 1: 0 of 1 not confirmed 
+13:03:35 > NET R8 PARAM SET output.silent 1
+13:03:35 < NET reply from=R8 seq=6902 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:35 > NET R8 PARAM GET output.silent
+13:03:35 < NET reply from=R8 seq=6903 part=0 PARAM GET path=output.silent module=output value=1
+13:03:35 R8 round 1: 0 of 1 not confirmed 
+13:03:35 > NET R9 PARAM SET output.silent 1
+13:03:35 < NET reply from=R9 seq=6904 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:36 > NET R9 PARAM GET output.silent
+13:03:36 < NET reply from=R9 seq=6905 part=0 PARAM GET path=output.silent module=output value=1
+13:03:36 R9 round 1: 0 of 1 not confirmed 
+13:03:36 > NET R10 PARAM SET output.silent 1
+13:03:36 < NET reply from=R10 seq=6906 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:36 > NET R10 PARAM GET output.silent
+13:03:36 < NET reply from=R10 seq=6907 part=0 PARAM GET path=output.silent module=output value=1
+13:03:36 R10 round 1: 0 of 1 not confirmed 
+13:03:36 > NET R11 PARAM SET output.silent 1
+13:03:36 < NET reply from=R11 seq=6908 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:37 > NET R11 PARAM GET output.silent
+13:03:37 < NET reply from=R11 seq=6909 part=0 PARAM GET path=output.silent module=output value=1
+13:03:37 R11 round 1: 0 of 1 not confirmed 
+13:03:37 > NET R12 PARAM SET output.silent 1
+13:03:37 < NET reply from=R12 seq=6910 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:03:37 > NET R12 PARAM GET output.silent
+13:03:37 < NET reply from=R12 seq=6911 part=0 PARAM GET path=output.silent module=output value=1
+13:03:37 R12 round 1: 0 of 1 not confirmed 
+13:03:37 done, not confirmed: -

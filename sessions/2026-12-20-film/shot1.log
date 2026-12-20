@@ -1,0 +1,910 @@
+12:54:24 muting all twelve
+12:54:24 > NET R1 PARAM SET output.silent 1
+12:54:24 < NET reply from=R1 seq=6448 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:24 > NET R1 PARAM GET output.silent
+12:54:24 < NET reply from=R1 seq=6449 part=0 PARAM GET path=output.silent module=output value=1
+12:54:24 R1 round 1: 0 of 1 not confirmed 
+12:54:24 > NET R2 PARAM SET output.silent 1
+12:54:24 < NET reply from=R2 seq=6450 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:25 > NET R2 PARAM GET output.silent
+12:54:25 < NET reply from=R2 seq=6451 part=0 PARAM GET path=output.silent module=output value=1
+12:54:25 R2 round 1: 0 of 1 not confirmed 
+12:54:25 > NET R3 PARAM SET output.silent 1
+12:54:25 < NET reply from=R3 seq=6452 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:25 > NET R3 PARAM GET output.silent
+12:54:25 < NET reply from=R3 seq=6453 part=0 PARAM GET path=output.silent module=output value=1
+12:54:25 R3 round 1: 0 of 1 not confirmed 
+12:54:25 > NET R4 PARAM SET output.silent 1
+12:54:25 < NET reply from=R4 seq=6454 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:26 > NET R4 PARAM GET output.silent
+12:54:26 < NET reply from=R4 seq=6455 part=0 PARAM GET path=output.silent module=output value=1
+12:54:26 R4 round 1: 0 of 1 not confirmed 
+12:54:26 > NET R5 PARAM SET output.silent 1
+12:54:29 > NET R5 PARAM SET output.silent 1
+12:54:29 < NET reply from=R5 seq=6457 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:29 > NET R5 PARAM GET output.silent
+12:54:29 < NET reply from=R5 seq=6458 part=0 PARAM GET path=output.silent module=output value=1
+12:54:29 R5 round 1: 0 of 1 not confirmed 
+12:54:30 > NET R6 PARAM SET output.silent 1
+12:54:30 < NET reply from=R6 seq=6459 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:30 > NET R6 PARAM GET output.silent
+12:54:30 < NET reply from=R6 seq=6460 part=0 PARAM GET path=output.silent module=output value=1
+12:54:30 R6 round 1: 0 of 1 not confirmed 
+12:54:30 > NET R7 PARAM SET output.silent 1
+12:54:30 < NET reply from=R7 seq=6461 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:30 > NET R7 PARAM GET output.silent
+12:54:30 < NET reply from=R7 seq=6462 part=0 PARAM GET path=output.silent module=output value=1
+12:54:30 R7 round 1: 0 of 1 not confirmed 
+12:54:31 > NET R8 PARAM SET output.silent 1
+12:54:31 < NET reply from=R8 seq=6463 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:31 > NET R8 PARAM GET output.silent
+12:54:31 < NET reply from=R8 seq=6464 part=0 PARAM GET path=output.silent module=output value=1
+12:54:31 R8 round 1: 0 of 1 not confirmed 
+12:54:31 > NET R9 PARAM SET output.silent 1
+12:54:31 < NET reply from=R9 seq=6465 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:31 > NET R9 PARAM GET output.silent
+12:54:31 < NET reply from=R9 seq=6466 part=0 PARAM GET path=output.silent module=output value=1
+12:54:31 R9 round 1: 0 of 1 not confirmed 
+12:54:32 > NET R10 PARAM SET output.silent 1
+12:54:32 < NET reply from=R10 seq=6467 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:32 > NET R10 PARAM GET output.silent
+12:54:32 < NET reply from=R10 seq=6468 part=0 PARAM GET path=output.silent module=output value=1
+12:54:32 R10 round 1: 0 of 1 not confirmed 
+12:54:32 > NET R11 PARAM SET output.silent 1
+12:54:32 < NET reply from=R11 seq=6469 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:32 > NET R11 PARAM GET output.silent
+12:54:32 < NET reply from=R11 seq=6470 part=0 PARAM GET path=output.silent module=output value=1
+12:54:32 R11 round 1: 0 of 1 not confirmed 
+12:54:33 > NET R12 PARAM SET output.silent 1
+12:54:33 < NET reply from=R12 seq=6471 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:33 > NET R12 PARAM GET output.silent
+12:54:33 < NET reply from=R12 seq=6472 part=0 PARAM GET path=output.silent module=output value=1
+12:54:33 R12 round 1: 0 of 1 not confirmed 
+12:54:33 SETUP  one (tryout-b-rc5) on R7 R6 R8 R4 R3 R5 R1 R2
+12:54:33 > NET R7 PARAM SET output.silent 1
+12:54:33 < NET reply from=R7 seq=6473 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:33 > NET R7 PARAM LOAD
+12:54:34 < NET reply from=R7 seq=6474 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+12:54:34 < NET reply from=R7 seq=6474 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+12:54:34 < NET reply from=R7 seq=6474 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+12:54:34 < NET reply from=R7 seq=6474 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+12:54:34 < NET reply from=R7 seq=6474 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+12:54:34 < NET reply from=R7 seq=6474 part=1 PARAM load path=detection.scalar_onset_2000 value=3815.000 default=0.000
+12:54:34 < NET reply from=R7 seq=6474 part=2 PARAM load path=detection.scalar_onset_2250 value=5079.000 default=0.000
+12:54:34 < NET reply from=R7 seq=6474 part=2 PARAM load path=detection.scalar_onset_2500 value=4365.000 default=0.000
+12:54:34 < NET reply from=R7 seq=6474 part=2 PARAM load path=detection.scalar_onset_2750 value=5052.000 default=0.000
+12:54:34 < NET reply from=R7 seq=6474 part=3 PARAM load path=detection.scalar_onset_3000 value=3032.000 default=0.000
+12:54:34 < NET reply from=R7 seq=6474 part=3 PARAM load path=detection.scalar_onset_3250 value=2942.000 default=0.000
+12:54:34 < NET reply from=R7 seq=6474 part=3 PARAM load path=detection.scalar_onset_3500 value=3369.000 default=0.000
+12:54:34 < NET reply from=R7 seq=6474 part=3 PARAM load path=output.hop_rotation value=17 default=0
+12:54:34 < NET reply from=R7 seq=6474 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+12:54:34 < NET reply from=R7 seq=6474 part=4 PARAM load path=output.hop_steps value=1 default=5
+12:54:34 < NET reply from=R7 seq=6474 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+12:54:34 < NET reply from=R7 seq=6474 part=4 PARAM load path=output.broadband_level value=15 default=0
+12:54:34 < NET reply from=R7 seq=6474 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+12:54:34 < NET reply from=R7 seq=6474 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+12:54:34 < NET reply from=R7 seq=6474 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+12:54:34 < NET reply from=R7 seq=6474 part=5 PARAM load path=behavior.chain_length value=100 default=200
+12:54:34 < NET reply from=R7 seq=6474 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+12:54:34 < NET reply from=R7 seq=6474 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+12:54:34 < NET reply from=R7 seq=6474 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+12:54:35 < NET reply from=R7 seq=6474 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+12:54:35 < NET reply from=R7 seq=6474 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+12:54:35 < NET reply from=R7 seq=6474 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+12:54:35 < NET reply from=R7 seq=6474 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+12:54:35 < NET reply from=R7 seq=6474 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+12:54:35 < NET reply from=R7 seq=6474 part=8 PARAM load path=light.floor_pct value=15 default=35
+12:54:35 < NET reply from=R7 seq=6474 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+12:54:35 < NET reply from=R7 seq=6474 part=8 PARAM load path=light.hue_high value=200 default=220
+12:54:35 < NET reply from=R7 seq=6474 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+12:54:35 < NET reply from=R7 seq=6474 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+12:54:35 > NET R7 PARAM SET output.hop_rotation 1
+12:54:35 < NET reply from=R7 seq=6475 part=0 PARAM SET path=output.hop_rotation module=output old=17 new=1 status=ok
+12:54:35 > NET R7 PARAM DUMP
+12:54:40 < dump R7: 109 values, complete
+12:54:40 R7 dump 1: 15 of 99 differ behavior.answer_reach_hz behavior.answer_spread_ms behavior.band_range_high_hz behavior.band_range_low_hz behavior.call_blocked_after_heard_ms behavior.call_enabled behavior.chain_length behavior.plateau_pct behavior.rest_ms behavior.start_chance_pct behavior.wait_after_heard_ms output.hop_rotation output.hop_trill_pulses output.silent output.trill_swell_pulses
+12:54:41 > NET R7 PARAM SET output.hop_trill_pulses 10
+12:54:41 < NET reply from=R7 seq=6477 part=0 PARAM SET path=output.hop_trill_pulses module=output old=4 new=10 status=ok
+12:54:41 > NET R7 PARAM SET output.trill_swell_pulses 3
+12:54:41 < NET reply from=R7 seq=6478 part=0 PARAM SET path=output.trill_swell_pulses module=output old=0 new=3 status=ok
+12:54:41 > NET R7 PARAM SET behavior.call_enabled 0
+12:54:41 < NET reply from=R7 seq=6479 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+12:54:41 > NET R7 PARAM SET behavior.wait_after_heard_ms 150
+12:54:42 < NET reply from=R7 seq=6480 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=150 status=ok
+12:54:42 > NET R7 PARAM SET behavior.call_blocked_after_heard_ms 20000
+12:54:42 < NET reply from=R7 seq=6481 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+12:54:42 > NET R7 PARAM SET behavior.rest_ms 16000
+12:54:42 < NET reply from=R7 seq=6482 part=0 PARAM SET path=behavior.rest_ms module=behavior old=8000 new=16000 status=ok
+12:54:42 > NET R7 PARAM SET behavior.chain_length 15
+12:54:42 < NET reply from=R7 seq=6483 part=0 PARAM SET path=behavior.chain_length module=behavior old=100 new=15 status=ok
+12:54:42 > NET R7 PARAM SET behavior.answer_spread_ms 1200
+12:54:43 < NET reply from=R7 seq=6484 part=0 PARAM SET path=behavior.answer_spread_ms module=behavior old=1000 new=1200 status=ok
+12:54:43 > NET R7 PARAM SET behavior.start_chance_pct 25
+12:54:43 < NET reply from=R7 seq=6485 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=85 new=25 status=ok
+12:54:43 > NET R7 PARAM SET behavior.plateau_pct 15
+12:54:43 < NET reply from=R7 seq=6486 part=0 PARAM SET path=behavior.plateau_pct module=behavior old=100 new=15 status=ok
+12:54:43 > NET R7 PARAM SET behavior.band_range_low_hz 3000
+12:54:43 < NET reply from=R7 seq=6487 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=3000 status=ok
+12:54:43 > NET R7 PARAM SET behavior.band_range_high_hz 3000
+12:54:44 < NET reply from=R7 seq=6488 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=3000 status=ok
+12:54:44 > NET R7 PARAM SET behavior.answer_reach_hz 125
+12:54:44 < NET reply from=R7 seq=6489 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+12:54:44 > NET R7 PARAM SET output.hop_rotation 0
+12:54:44 < NET reply from=R7 seq=6490 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=0 status=ok
+12:54:44 > NET R7 PARAM SET output.silent 1
+12:54:44 < NET reply from=R7 seq=6491 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+12:54:44 > NET R7 PARAM DUMP
+12:54:50 < dump R7: 109 values, complete
+12:54:50 R7 dump 2: 0 of 99 differ 
+12:54:50        R7 ok (99 values)
+12:54:50 > NET R6 PARAM SET output.silent 1
+12:54:50 < NET reply from=R6 seq=6493 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:54:50 > NET R6 PARAM LOAD
+12:54:50 < NET reply from=R6 seq=6494 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+12:54:50 < NET reply from=R6 seq=6494 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+12:54:50 < NET reply from=R6 seq=6494 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+12:54:50 < NET reply from=R6 seq=6494 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+12:54:50 < NET reply from=R6 seq=6494 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+12:54:50 < NET reply from=R6 seq=6494 part=1 PARAM load path=detection.scalar_onset_2000 value=6187.000 default=0.000
+12:54:51 < NET reply from=R6 seq=6494 part=2 PARAM load path=detection.scalar_onset_2250 value=5193.000 default=0.000
+12:54:51 < NET reply from=R6 seq=6494 part=2 PARAM load path=detection.scalar_onset_2500 value=4385.000 default=0.000
+12:54:51 < NET reply from=R6 seq=6494 part=2 PARAM load path=detection.scalar_onset_2750 value=4686.000 default=0.000
+12:54:51 < NET reply from=R6 seq=6494 part=3 PARAM load path=detection.scalar_onset_3000 value=3152.000 default=0.000
+12:54:51 < NET reply from=R6 seq=6494 part=3 PARAM load path=detection.scalar_onset_3250 value=4931.000 default=0.000
+12:54:51 < NET reply from=R6 seq=6494 part=3 PARAM load path=detection.scalar_onset_3500 value=5095.000 default=0.000
+12:54:51 < NET reply from=R6 seq=6494 part=3 PARAM load path=output.hop_rotation value=6 default=0
+12:54:51 < NET reply from=R6 seq=6494 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+12:54:51 < NET reply from=R6 seq=6494 part=4 PARAM load path=output.hop_steps value=1 default=5
+12:54:51 < NET reply from=R6 seq=6494 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+12:54:51 < NET reply from=R6 seq=6494 part=4 PARAM load path=output.broadband_level value=15 default=0
+12:54:51 < NET reply from=R6 seq=6494 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+12:54:51 < NET reply from=R6 seq=6494 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+12:54:51 < NET reply from=R6 seq=6494 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+12:54:51 < NET reply from=R6 seq=6494 part=5 PARAM load path=behavior.chain_length value=100 default=200
+12:54:51 < NET reply from=R6 seq=6494 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+12:54:51 < NET reply from=R6 seq=6494 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+12:54:51 < NET reply from=R6 seq=6494 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+12:54:51 < NET reply from=R6 seq=6494 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+12:54:51 < NET reply from=R6 seq=6494 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+12:54:51 < NET reply from=R6 seq=6494 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+12:54:51 < NET reply from=R6 seq=6494 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+12:54:51 < NET reply from=R6 seq=6494 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+12:54:51 < NET reply from=R6 seq=6494 part=8 PARAM load path=light.floor_pct value=15 default=35
+12:54:51 < NET reply from=R6 seq=6494 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+12:54:51 < NET reply from=R6 seq=6494 part=8 PARAM load path=light.hue_high value=200 default=220
+12:54:52 < NET reply from=R6 seq=6494 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+12:54:52 < NET reply from=R6 seq=6494 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+12:54:52 > NET R6 PARAM SET output.hop_rotation 4
+12:54:52 < NET reply from=R6 seq=6495 part=0 PARAM SET path=output.hop_rotation module=output old=6 new=4 status=ok
+12:54:52 > NET R6 PARAM DUMP
+12:54:57 < dump R6: 109 values, complete
+12:54:57 R6 dump 1: 15 of 99 differ behavior.answer_reach_hz behavior.answer_spread_ms behavior.band_range_high_hz behavior.band_range_low_hz behavior.call_blocked_after_heard_ms behavior.call_enabled behavior.chain_length behavior.plateau_pct behavior.rest_ms behavior.start_chance_pct behavior.wait_after_heard_ms output.hop_rotation output.hop_trill_pulses output.silent output.trill_swell_pulses
+12:54:57 > NET R6 PARAM SET output.hop_trill_pulses 10
+12:54:57 < NET reply from=R6 seq=6497 part=0 PARAM SET path=output.hop_trill_pulses module=output old=4 new=10 status=ok
+12:54:58 > NET R6 PARAM SET output.trill_swell_pulses 3
+12:54:58 < NET reply from=R6 seq=6498 part=0 PARAM SET path=output.trill_swell_pulses module=output old=0 new=3 status=ok
+12:54:58 > NET R6 PARAM SET behavior.call_enabled 0
+12:54:58 < NET reply from=R6 seq=6499 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+12:54:58 > NET R6 PARAM SET behavior.wait_after_heard_ms 150
+12:54:58 < NET reply from=R6 seq=6500 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=150 status=ok
+12:54:58 > NET R6 PARAM SET behavior.call_blocked_after_heard_ms 20000
+12:54:58 < NET reply from=R6 seq=6501 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+12:54:59 > NET R6 PARAM SET behavior.rest_ms 16000
+12:54:59 < NET reply from=R6 seq=6502 part=0 PARAM SET path=behavior.rest_ms module=behavior old=8000 new=16000 status=ok
+12:54:59 > NET R6 PARAM SET behavior.chain_length 15
+12:54:59 < NET reply from=R6 seq=6503 part=0 PARAM SET path=behavior.chain_length module=behavior old=100 new=15 status=ok
+12:54:59 > NET R6 PARAM SET behavior.answer_spread_ms 1200
+12:54:59 < NET reply from=R6 seq=6504 part=0 PARAM SET path=behavior.answer_spread_ms module=behavior old=1000 new=1200 status=ok
+12:54:59 > NET R6 PARAM SET behavior.start_chance_pct 25
+12:54:59 < NET reply from=R6 seq=6505 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=85 new=25 status=ok
+12:55:00 > NET R6 PARAM SET behavior.plateau_pct 15
+12:55:00 < NET reply from=R6 seq=6506 part=0 PARAM SET path=behavior.plateau_pct module=behavior old=100 new=15 status=ok
+12:55:00 > NET R6 PARAM SET behavior.band_range_low_hz 3000
+12:55:00 < NET reply from=R6 seq=6507 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=3000 status=ok
+12:55:00 > NET R6 PARAM SET behavior.band_range_high_hz 3000
+12:55:00 < NET reply from=R6 seq=6508 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=3000 status=ok
+12:55:00 > NET R6 PARAM SET behavior.answer_reach_hz 125
+12:55:00 < NET reply from=R6 seq=6509 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+12:55:01 > NET R6 PARAM SET output.hop_rotation 3
+12:55:01 < NET reply from=R6 seq=6510 part=0 PARAM SET path=output.hop_rotation module=output old=4 new=3 status=ok
+12:55:01 > NET R6 PARAM SET output.silent 1
+12:55:01 < NET reply from=R6 seq=6511 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+12:55:01 > NET R6 PARAM DUMP
+12:55:06 < dump R6: 109 values, complete
+12:55:06 R6 dump 2: 0 of 99 differ 
+12:55:06        R6 ok (99 values)
+12:55:06 > NET R8 PARAM SET output.silent 1
+12:55:07 < NET reply from=R8 seq=6513 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:55:07 > NET R8 PARAM LOAD
+12:55:07 < NET reply from=R8 seq=6514 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+12:55:07 < NET reply from=R8 seq=6514 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+12:55:07 < NET reply from=R8 seq=6514 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+12:55:07 < NET reply from=R8 seq=6514 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+12:55:07 < NET reply from=R8 seq=6514 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+12:55:07 < NET reply from=R8 seq=6514 part=1 PARAM load path=detection.scalar_onset_2000 value=3297.000 default=0.000
+12:55:07 < NET reply from=R8 seq=6514 part=2 PARAM load path=detection.scalar_onset_2250 value=4133.000 default=0.000
+12:55:07 < NET reply from=R8 seq=6514 part=2 PARAM load path=detection.scalar_onset_2500 value=3465.000 default=0.000
+12:55:07 < NET reply from=R8 seq=6514 part=2 PARAM load path=detection.scalar_onset_2750 value=3133.000 default=0.000
+12:55:07 < NET reply from=R8 seq=6514 part=3 PARAM load path=detection.scalar_onset_3000 value=2961.000 default=0.000
+12:55:07 < NET reply from=R8 seq=6514 part=3 PARAM load path=detection.scalar_onset_3250 value=5431.000 default=0.000
+12:55:07 < NET reply from=R8 seq=6514 part=3 PARAM load path=detection.scalar_onset_3500 value=4839.000 default=0.000
+12:55:07 < NET reply from=R8 seq=6514 part=3 PARAM load path=output.hop_rotation value=8 default=0
+12:55:07 < NET reply from=R8 seq=6514 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+12:55:07 < NET reply from=R8 seq=6514 part=4 PARAM load path=output.hop_steps value=1 default=5
+12:55:07 < NET reply from=R8 seq=6514 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+12:55:07 < NET reply from=R8 seq=6514 part=4 PARAM load path=output.broadband_level value=15 default=0
+12:55:08 < NET reply from=R8 seq=6514 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+12:55:08 < NET reply from=R8 seq=6514 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+12:55:08 < NET reply from=R8 seq=6514 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+12:55:08 < NET reply from=R8 seq=6514 part=5 PARAM load path=behavior.chain_length value=100 default=200
+12:55:08 < NET reply from=R8 seq=6514 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+12:55:08 < NET reply from=R8 seq=6514 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+12:55:08 < NET reply from=R8 seq=6514 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+12:55:08 < NET reply from=R8 seq=6514 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+12:55:08 < NET reply from=R8 seq=6514 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+12:55:08 < NET reply from=R8 seq=6514 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+12:55:08 < NET reply from=R8 seq=6514 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+12:55:08 < NET reply from=R8 seq=6514 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+12:55:08 < NET reply from=R8 seq=6514 part=8 PARAM load path=light.floor_pct value=15 default=35
+12:55:08 < NET reply from=R8 seq=6514 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+12:55:08 < NET reply from=R8 seq=6514 part=8 PARAM load path=light.hue_high value=200 default=220
+12:55:08 < NET reply from=R8 seq=6514 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+12:55:08 < NET reply from=R8 seq=6514 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+12:55:08 > NET R8 PARAM SET output.hop_rotation 2
+12:55:09 < NET reply from=R8 seq=6515 part=0 PARAM SET path=output.hop_rotation module=output old=8 new=2 status=ok
+12:55:09 > NET R8 PARAM DUMP
+12:55:14 < dump R8: 109 values, complete
+12:55:14 R8 dump 1: 15 of 99 differ behavior.answer_reach_hz behavior.answer_spread_ms behavior.band_range_high_hz behavior.band_range_low_hz behavior.call_blocked_after_heard_ms behavior.call_enabled behavior.chain_length behavior.plateau_pct behavior.rest_ms behavior.start_chance_pct behavior.wait_after_heard_ms output.hop_rotation output.hop_trill_pulses output.silent output.trill_swell_pulses
+12:55:14 > NET R8 PARAM SET output.hop_trill_pulses 10
+12:55:14 < NET reply from=R8 seq=6517 part=0 PARAM SET path=output.hop_trill_pulses module=output old=4 new=10 status=ok
+12:55:14 > NET R8 PARAM SET output.trill_swell_pulses 3
+12:55:14 < NET reply from=R8 seq=6518 part=0 PARAM SET path=output.trill_swell_pulses module=output old=0 new=3 status=ok
+12:55:15 > NET R8 PARAM SET behavior.call_enabled 0
+12:55:15 < NET reply from=R8 seq=6519 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+12:55:15 > NET R8 PARAM SET behavior.wait_after_heard_ms 150
+12:55:15 < NET reply from=R8 seq=6520 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=150 status=ok
+12:55:15 > NET R8 PARAM SET behavior.call_blocked_after_heard_ms 20000
+12:55:15 < NET reply from=R8 seq=6521 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+12:55:15 > NET R8 PARAM SET behavior.rest_ms 16000
+12:55:15 < NET reply from=R8 seq=6522 part=0 PARAM SET path=behavior.rest_ms module=behavior old=8000 new=16000 status=ok
+12:55:16 > NET R8 PARAM SET behavior.chain_length 15
+12:55:16 < NET reply from=R8 seq=6523 part=0 PARAM SET path=behavior.chain_length module=behavior old=100 new=15 status=ok
+12:55:16 > NET R8 PARAM SET behavior.answer_spread_ms 1200
+12:55:16 < NET reply from=R8 seq=6524 part=0 PARAM SET path=behavior.answer_spread_ms module=behavior old=1000 new=1200 status=ok
+12:55:16 > NET R8 PARAM SET behavior.start_chance_pct 25
+12:55:16 < NET reply from=R8 seq=6525 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=85 new=25 status=ok
+12:55:16 > NET R8 PARAM SET behavior.plateau_pct 15
+12:55:16 < NET reply from=R8 seq=6526 part=0 PARAM SET path=behavior.plateau_pct module=behavior old=100 new=15 status=ok
+12:55:17 > NET R8 PARAM SET behavior.band_range_low_hz 3000
+12:55:17 < NET reply from=R8 seq=6527 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=3000 status=ok
+12:55:17 > NET R8 PARAM SET behavior.band_range_high_hz 3000
+12:55:17 < NET reply from=R8 seq=6528 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=3000 status=ok
+12:55:17 > NET R8 PARAM SET behavior.answer_reach_hz 125
+12:55:17 < NET reply from=R8 seq=6529 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+12:55:17 > NET R8 PARAM SET output.hop_rotation 1
+12:55:17 < NET reply from=R8 seq=6530 part=0 PARAM SET path=output.hop_rotation module=output old=2 new=1 status=ok
+12:55:18 > NET R8 PARAM SET output.silent 1
+12:55:18 < NET reply from=R8 seq=6531 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+12:55:18 > NET R8 PARAM DUMP
+12:55:23 < dump R8: 109 values, complete
+12:55:23 R8 dump 2: 0 of 99 differ 
+12:55:23        R8 ok (99 values)
+12:55:23 > NET R4 PARAM SET output.silent 1
+12:55:23 < NET reply from=R4 seq=6533 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:55:23 > NET R4 PARAM LOAD
+12:55:24 < NET reply from=R4 seq=6534 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+12:55:24 < NET reply from=R4 seq=6534 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+12:55:24 < NET reply from=R4 seq=6534 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+12:55:24 < NET reply from=R4 seq=6534 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+12:55:24 < NET reply from=R4 seq=6534 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+12:55:24 < NET reply from=R4 seq=6534 part=1 PARAM load path=detection.scalar_onset_2000 value=5403.000 default=0.000
+12:55:24 < NET reply from=R4 seq=6534 part=2 PARAM load path=detection.scalar_onset_2250 value=4563.000 default=0.000
+12:55:24 < NET reply from=R4 seq=6534 part=2 PARAM load path=detection.scalar_onset_2500 value=3986.000 default=0.000
+12:55:24 < NET reply from=R4 seq=6534 part=2 PARAM load path=detection.scalar_onset_2750 value=3808.000 default=0.000
+12:55:24 < NET reply from=R4 seq=6534 part=3 PARAM load path=detection.scalar_onset_3000 value=3525.000 default=0.000
+12:55:24 < NET reply from=R4 seq=6534 part=3 PARAM load path=detection.scalar_onset_3250 value=4491.000 default=0.000
+12:55:24 < NET reply from=R4 seq=6534 part=3 PARAM load path=detection.scalar_onset_3500 value=4359.000 default=0.000
+12:55:24 < NET reply from=R4 seq=6534 part=3 PARAM load path=output.hop_rotation value=10 default=0
+12:55:24 < NET reply from=R4 seq=6534 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+12:55:24 < NET reply from=R4 seq=6534 part=4 PARAM load path=output.hop_steps value=1 default=5
+12:55:24 < NET reply from=R4 seq=6534 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+12:55:24 < NET reply from=R4 seq=6534 part=4 PARAM load path=output.broadband_level value=15 default=0
+12:55:24 < NET reply from=R4 seq=6534 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+12:55:24 < NET reply from=R4 seq=6534 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+12:55:24 < NET reply from=R4 seq=6534 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+12:55:24 < NET reply from=R4 seq=6534 part=5 PARAM load path=behavior.chain_length value=100 default=200
+12:55:24 < NET reply from=R4 seq=6534 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+12:55:24 < NET reply from=R4 seq=6534 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+12:55:24 < NET reply from=R4 seq=6534 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+12:55:25 < NET reply from=R4 seq=6534 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+12:55:25 < NET reply from=R4 seq=6534 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+12:55:25 < NET reply from=R4 seq=6534 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+12:55:25 < NET reply from=R4 seq=6534 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+12:55:25 < NET reply from=R4 seq=6534 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+12:55:25 < NET reply from=R4 seq=6534 part=8 PARAM load path=light.floor_pct value=15 default=35
+12:55:25 < NET reply from=R4 seq=6534 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+12:55:25 < NET reply from=R4 seq=6534 part=8 PARAM load path=light.hue_high value=200 default=220
+12:55:25 < NET reply from=R4 seq=6534 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+12:55:25 < NET reply from=R4 seq=6534 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+12:55:25 > NET R4 PARAM SET output.hop_rotation 2
+12:55:25 < NET reply from=R4 seq=6535 part=0 PARAM SET path=output.hop_rotation module=output old=10 new=2 status=ok
+12:55:25 > NET R4 PARAM DUMP
+12:55:31 < dump R4: 109 values, complete
+12:55:31 R4 dump 1: 15 of 99 differ behavior.answer_reach_hz behavior.answer_spread_ms behavior.band_range_high_hz behavior.band_range_low_hz behavior.call_blocked_after_heard_ms behavior.call_enabled behavior.chain_length behavior.plateau_pct behavior.rest_ms behavior.start_chance_pct behavior.wait_after_heard_ms output.hop_rotation output.hop_trill_pulses output.silent output.trill_swell_pulses
+12:55:31 > NET R4 PARAM SET output.hop_trill_pulses 10
+12:55:31 < NET reply from=R4 seq=6537 part=0 PARAM SET path=output.hop_trill_pulses module=output old=4 new=10 status=ok
+12:55:31 > NET R4 PARAM SET output.trill_swell_pulses 3
+12:55:31 < NET reply from=R4 seq=6538 part=0 PARAM SET path=output.trill_swell_pulses module=output old=0 new=3 status=ok
+12:55:31 > NET R4 PARAM SET behavior.call_enabled 0
+12:55:31 < NET reply from=R4 seq=6539 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+12:55:31 > NET R4 PARAM SET behavior.wait_after_heard_ms 150
+12:55:32 < NET reply from=R4 seq=6540 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=150 status=ok
+12:55:32 > NET R4 PARAM SET behavior.call_blocked_after_heard_ms 20000
+12:55:32 < NET reply from=R4 seq=6541 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+12:55:32 > NET R4 PARAM SET behavior.rest_ms 16000
+12:55:32 < NET reply from=R4 seq=6542 part=0 PARAM SET path=behavior.rest_ms module=behavior old=8000 new=16000 status=ok
+12:55:32 > NET R4 PARAM SET behavior.chain_length 15
+12:55:32 < NET reply from=R4 seq=6543 part=0 PARAM SET path=behavior.chain_length module=behavior old=100 new=15 status=ok
+12:55:32 > NET R4 PARAM SET behavior.answer_spread_ms 1200
+12:55:33 < NET reply from=R4 seq=6544 part=0 PARAM SET path=behavior.answer_spread_ms module=behavior old=1000 new=1200 status=ok
+12:55:33 > NET R4 PARAM SET behavior.start_chance_pct 25
+12:55:33 < NET reply from=R4 seq=6545 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=85 new=25 status=ok
+12:55:33 > NET R4 PARAM SET behavior.plateau_pct 15
+12:55:33 < NET reply from=R4 seq=6546 part=0 PARAM SET path=behavior.plateau_pct module=behavior old=100 new=15 status=ok
+12:55:33 > NET R4 PARAM SET behavior.band_range_low_hz 3000
+12:55:33 < NET reply from=R4 seq=6547 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=3000 status=ok
+12:55:33 > NET R4 PARAM SET behavior.band_range_high_hz 3000
+12:55:34 < NET reply from=R4 seq=6548 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=3000 status=ok
+12:55:34 > NET R4 PARAM SET behavior.answer_reach_hz 125
+12:55:34 < NET reply from=R4 seq=6549 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+12:55:34 > NET R4 PARAM SET output.hop_rotation 1
+12:55:34 < NET reply from=R4 seq=6550 part=0 PARAM SET path=output.hop_rotation module=output old=2 new=1 status=ok
+12:55:34 > NET R4 PARAM SET output.silent 1
+12:55:34 < NET reply from=R4 seq=6551 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+12:55:34 > NET R4 PARAM DUMP
+12:55:40 < dump R4: 109 values, complete
+12:55:40 R4 dump 2: 0 of 99 differ 
+12:55:40        R4 ok (99 values)
+12:55:40 > NET R3 PARAM SET output.silent 1
+12:55:40 < NET reply from=R3 seq=6553 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:55:40 > NET R3 PARAM LOAD
+12:55:40 < NET reply from=R3 seq=6554 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+12:55:40 < NET reply from=R3 seq=6554 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+12:55:40 < NET reply from=R3 seq=6554 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+12:55:40 < NET reply from=R3 seq=6554 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+12:55:40 < NET reply from=R3 seq=6554 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+12:55:40 < NET reply from=R3 seq=6554 part=1 PARAM load path=detection.scalar_onset_2000 value=6730.000 default=0.000
+12:55:41 < NET reply from=R3 seq=6554 part=2 PARAM load path=detection.scalar_onset_2250 value=5188.000 default=0.000
+12:55:41 < NET reply from=R3 seq=6554 part=2 PARAM load path=detection.scalar_onset_2500 value=5361.000 default=0.000
+12:55:41 < NET reply from=R3 seq=6554 part=2 PARAM load path=detection.scalar_onset_2750 value=4072.000 default=0.000
+12:55:41 < NET reply from=R3 seq=6554 part=3 PARAM load path=detection.scalar_onset_3000 value=4011.000 default=0.000
+12:55:41 < NET reply from=R3 seq=6554 part=3 PARAM load path=detection.scalar_onset_3250 value=5292.000 default=0.000
+12:55:41 < NET reply from=R3 seq=6554 part=3 PARAM load path=detection.scalar_onset_3500 value=5197.000 default=0.000
+12:55:41 < NET reply from=R3 seq=6554 part=3 PARAM load path=output.hop_rotation value=11 default=0
+12:55:41 < NET reply from=R3 seq=6554 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+12:55:41 < NET reply from=R3 seq=6554 part=4 PARAM load path=output.hop_steps value=1 default=5
+12:55:41 < NET reply from=R3 seq=6554 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+12:55:41 < NET reply from=R3 seq=6554 part=4 PARAM load path=output.broadband_level value=15 default=0
+12:55:41 < NET reply from=R3 seq=6554 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+12:55:41 < NET reply from=R3 seq=6554 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+12:55:41 < NET reply from=R3 seq=6554 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+12:55:41 < NET reply from=R3 seq=6554 part=5 PARAM load path=behavior.chain_length value=100 default=200
+12:55:41 < NET reply from=R3 seq=6554 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+12:55:41 < NET reply from=R3 seq=6554 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+12:55:41 < NET reply from=R3 seq=6554 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+12:55:41 < NET reply from=R3 seq=6554 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+12:55:41 < NET reply from=R3 seq=6554 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+12:55:41 < NET reply from=R3 seq=6554 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+12:55:41 < NET reply from=R3 seq=6554 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+12:55:41 < NET reply from=R3 seq=6554 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+12:55:41 < NET reply from=R3 seq=6554 part=8 PARAM load path=light.floor_pct value=15 default=35
+12:55:41 < NET reply from=R3 seq=6554 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+12:55:41 < NET reply from=R3 seq=6554 part=8 PARAM load path=light.hue_high value=200 default=220
+12:55:42 < NET reply from=R3 seq=6554 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+12:55:42 < NET reply from=R3 seq=6554 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+12:55:42 > NET R3 PARAM SET output.hop_rotation 1
+12:55:42 < NET reply from=R3 seq=6555 part=0 PARAM SET path=output.hop_rotation module=output old=11 new=1 status=ok
+12:55:42 > NET R3 PARAM DUMP
+12:55:47 < dump R3: 109 values, complete
+12:55:47 R3 dump 1: 15 of 99 differ behavior.answer_reach_hz behavior.answer_spread_ms behavior.band_range_high_hz behavior.band_range_low_hz behavior.call_blocked_after_heard_ms behavior.call_enabled behavior.chain_length behavior.plateau_pct behavior.rest_ms behavior.start_chance_pct behavior.wait_after_heard_ms output.hop_rotation output.hop_trill_pulses output.silent output.trill_swell_pulses
+12:55:47 > NET R3 PARAM SET output.hop_trill_pulses 10
+12:55:47 < NET reply from=R3 seq=6557 part=0 PARAM SET path=output.hop_trill_pulses module=output old=4 new=10 status=ok
+12:55:48 > NET R3 PARAM SET output.trill_swell_pulses 3
+12:55:48 < NET reply from=R3 seq=6558 part=0 PARAM SET path=output.trill_swell_pulses module=output old=0 new=3 status=ok
+12:55:48 > NET R3 PARAM SET behavior.call_enabled 0
+12:55:48 < NET reply from=R3 seq=6559 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+12:55:48 > NET R3 PARAM SET behavior.wait_after_heard_ms 150
+12:55:48 < NET reply from=R3 seq=6560 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=150 status=ok
+12:55:48 > NET R3 PARAM SET behavior.call_blocked_after_heard_ms 20000
+12:55:49 < NET reply from=R3 seq=6561 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+12:55:49 > NET R3 PARAM SET behavior.rest_ms 16000
+12:55:49 < NET reply from=R3 seq=6562 part=0 PARAM SET path=behavior.rest_ms module=behavior old=8000 new=16000 status=ok
+12:55:49 > NET R3 PARAM SET behavior.chain_length 15
+12:55:49 < NET reply from=R3 seq=6563 part=0 PARAM SET path=behavior.chain_length module=behavior old=100 new=15 status=ok
+12:55:49 > NET R3 PARAM SET behavior.answer_spread_ms 1200
+12:55:49 < NET reply from=R3 seq=6564 part=0 PARAM SET path=behavior.answer_spread_ms module=behavior old=1000 new=1200 status=ok
+12:55:49 > NET R3 PARAM SET behavior.start_chance_pct 25
+12:55:50 < NET reply from=R3 seq=6565 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=85 new=25 status=ok
+12:55:50 > NET R3 PARAM SET behavior.plateau_pct 15
+12:55:50 < NET reply from=R3 seq=6566 part=0 PARAM SET path=behavior.plateau_pct module=behavior old=100 new=15 status=ok
+12:55:50 > NET R3 PARAM SET behavior.band_range_low_hz 3000
+12:55:50 < NET reply from=R3 seq=6567 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=3000 status=ok
+12:55:50 > NET R3 PARAM SET behavior.band_range_high_hz 3000
+12:55:50 < NET reply from=R3 seq=6568 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=3000 status=ok
+12:55:50 > NET R3 PARAM SET behavior.answer_reach_hz 125
+12:55:50 < NET reply from=R3 seq=6569 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+12:55:51 > NET R3 PARAM SET output.hop_rotation 0
+12:55:51 < NET reply from=R3 seq=6570 part=0 PARAM SET path=output.hop_rotation module=output old=1 new=0 status=ok
+12:55:51 > NET R3 PARAM SET output.silent 1
+12:55:51 < NET reply from=R3 seq=6571 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+12:55:51 > NET R3 PARAM DUMP
+12:55:56 < dump R3: 109 values, complete
+12:55:56 R3 dump 2: 0 of 99 differ 
+12:55:56        R3 ok (99 values)
+12:55:56 > NET R5 PARAM SET output.silent 1
+12:55:57 < NET reply from=R5 seq=6573 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:55:57 > NET R5 PARAM LOAD
+12:55:57 < NET reply from=R5 seq=6574 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+12:55:57 < NET reply from=R5 seq=6574 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+12:55:57 < NET reply from=R5 seq=6574 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+12:55:57 < NET reply from=R5 seq=6574 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+12:55:57 < NET reply from=R5 seq=6574 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+12:55:57 < NET reply from=R5 seq=6574 part=1 PARAM load path=detection.scalar_onset_2000 value=6192.000 default=0.000
+12:55:57 < NET reply from=R5 seq=6574 part=2 PARAM load path=detection.scalar_onset_2250 value=6014.000 default=0.000
+12:55:57 < NET reply from=R5 seq=6574 part=2 PARAM load path=detection.scalar_onset_2500 value=5352.000 default=0.000
+12:55:57 < NET reply from=R5 seq=6574 part=2 PARAM load path=detection.scalar_onset_2750 value=4049.000 default=0.000
+12:55:57 < NET reply from=R5 seq=6574 part=3 PARAM load path=detection.scalar_onset_3000 value=3666.000 default=0.000
+12:55:57 < NET reply from=R5 seq=6574 part=3 PARAM load path=detection.scalar_onset_3250 value=5907.000 default=0.000
+12:55:57 < NET reply from=R5 seq=6574 part=3 PARAM load path=detection.scalar_onset_3500 value=5301.000 default=0.000
+12:55:57 < NET reply from=R5 seq=6574 part=3 PARAM load path=output.hop_rotation value=6 default=0
+12:55:57 < NET reply from=R5 seq=6574 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+12:55:57 < NET reply from=R5 seq=6574 part=4 PARAM load path=output.hop_steps value=1 default=5
+12:55:57 < NET reply from=R5 seq=6574 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+12:55:57 < NET reply from=R5 seq=6574 part=4 PARAM load path=output.broadband_level value=15 default=0
+12:55:58 < NET reply from=R5 seq=6574 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+12:55:58 < NET reply from=R5 seq=6574 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+12:55:58 < NET reply from=R5 seq=6574 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+12:55:58 < NET reply from=R5 seq=6574 part=5 PARAM load path=behavior.chain_length value=100 default=200
+12:55:58 < NET reply from=R5 seq=6574 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+12:55:58 < NET reply from=R5 seq=6574 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+12:55:58 < NET reply from=R5 seq=6574 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+12:55:58 < NET reply from=R5 seq=6574 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+12:55:58 < NET reply from=R5 seq=6574 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+12:55:58 < NET reply from=R5 seq=6574 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+12:55:58 < NET reply from=R5 seq=6574 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+12:55:58 < NET reply from=R5 seq=6574 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+12:55:58 < NET reply from=R5 seq=6574 part=8 PARAM load path=light.floor_pct value=15 default=35
+12:55:58 < NET reply from=R5 seq=6574 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+12:55:58 < NET reply from=R5 seq=6574 part=8 PARAM load path=light.hue_high value=200 default=220
+12:55:58 < NET reply from=R5 seq=6574 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+12:55:58 < NET reply from=R5 seq=6574 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+12:55:58 > NET R5 PARAM SET output.hop_rotation 3
+12:55:59 < NET reply from=R5 seq=6575 part=0 PARAM SET path=output.hop_rotation module=output old=6 new=3 status=ok
+12:55:59 > NET R5 PARAM DUMP
+12:56:04 < dump R5: 109 values, complete
+12:56:04 R5 dump 1: 15 of 99 differ behavior.answer_reach_hz behavior.answer_spread_ms behavior.band_range_high_hz behavior.band_range_low_hz behavior.call_blocked_after_heard_ms behavior.call_enabled behavior.chain_length behavior.plateau_pct behavior.rest_ms behavior.start_chance_pct behavior.wait_after_heard_ms output.hop_rotation output.hop_trill_pulses output.silent output.trill_swell_pulses
+12:56:04 > NET R5 PARAM SET output.hop_trill_pulses 10
+12:56:04 < NET reply from=R5 seq=6577 part=0 PARAM SET path=output.hop_trill_pulses module=output old=4 new=10 status=ok
+12:56:04 > NET R5 PARAM SET output.trill_swell_pulses 3
+12:56:04 < NET reply from=R5 seq=6578 part=0 PARAM SET path=output.trill_swell_pulses module=output old=0 new=3 status=ok
+12:56:04 > NET R5 PARAM SET behavior.call_enabled 0
+12:56:05 < NET reply from=R5 seq=6579 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+12:56:05 > NET R5 PARAM SET behavior.wait_after_heard_ms 150
+12:56:05 < NET reply from=R5 seq=6580 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=150 status=ok
+12:56:05 > NET R5 PARAM SET behavior.call_blocked_after_heard_ms 20000
+12:56:05 < NET reply from=R5 seq=6581 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+12:56:05 > NET R5 PARAM SET behavior.rest_ms 16000
+12:56:05 < NET reply from=R5 seq=6582 part=0 PARAM SET path=behavior.rest_ms module=behavior old=8000 new=16000 status=ok
+12:56:05 > NET R5 PARAM SET behavior.chain_length 15
+12:56:06 < NET reply from=R5 seq=6583 part=0 PARAM SET path=behavior.chain_length module=behavior old=100 new=15 status=ok
+12:56:06 > NET R5 PARAM SET behavior.answer_spread_ms 1200
+12:56:06 < NET reply from=R5 seq=6584 part=0 PARAM SET path=behavior.answer_spread_ms module=behavior old=1000 new=1200 status=ok
+12:56:06 > NET R5 PARAM SET behavior.start_chance_pct 25
+12:56:06 < NET reply from=R5 seq=6585 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=85 new=25 status=ok
+12:56:06 > NET R5 PARAM SET behavior.plateau_pct 15
+12:56:06 < NET reply from=R5 seq=6586 part=0 PARAM SET path=behavior.plateau_pct module=behavior old=100 new=15 status=ok
+12:56:06 > NET R5 PARAM SET behavior.band_range_low_hz 3000
+12:56:07 < NET reply from=R5 seq=6587 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=3000 status=ok
+12:56:07 > NET R5 PARAM SET behavior.band_range_high_hz 3000
+12:56:07 < NET reply from=R5 seq=6588 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=3000 status=ok
+12:56:07 > NET R5 PARAM SET behavior.answer_reach_hz 125
+12:56:07 < NET reply from=R5 seq=6589 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+12:56:07 > NET R5 PARAM SET output.hop_rotation 2
+12:56:07 < NET reply from=R5 seq=6590 part=0 PARAM SET path=output.hop_rotation module=output old=3 new=2 status=ok
+12:56:07 > NET R5 PARAM SET output.silent 1
+12:56:08 < NET reply from=R5 seq=6591 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+12:56:08 > NET R5 PARAM DUMP
+12:56:13 < dump R5: 109 values, complete
+12:56:13 R5 dump 2: 0 of 99 differ 
+12:56:13        R5 ok (99 values)
+12:56:13 > NET R1 PARAM SET output.silent 1
+12:56:13 < NET reply from=R1 seq=6593 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:56:13 > NET R1 PARAM LOAD
+12:56:14 < NET reply from=R1 seq=6594 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+12:56:14 < NET reply from=R1 seq=6594 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+12:56:14 < NET reply from=R1 seq=6594 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+12:56:14 < NET reply from=R1 seq=6594 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+12:56:14 < NET reply from=R1 seq=6594 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+12:56:14 < NET reply from=R1 seq=6594 part=1 PARAM load path=detection.scalar_onset_2000 value=3647.000 default=0.000
+12:56:14 < NET reply from=R1 seq=6594 part=2 PARAM load path=detection.scalar_onset_2250 value=5211.000 default=0.000
+12:56:14 < NET reply from=R1 seq=6594 part=2 PARAM load path=detection.scalar_onset_2500 value=4024.000 default=0.000
+12:56:14 < NET reply from=R1 seq=6594 part=2 PARAM load path=detection.scalar_onset_2750 value=4426.000 default=0.000
+12:56:14 < NET reply from=R1 seq=6594 part=3 PARAM load path=detection.scalar_onset_3000 value=2597.000 default=0.000
+12:56:14 < NET reply from=R1 seq=6594 part=3 PARAM load path=detection.scalar_onset_3250 value=4652.000 default=0.000
+12:56:14 < NET reply from=R1 seq=6594 part=3 PARAM load path=detection.scalar_onset_3500 value=5229.000 default=0.000
+12:56:14 < NET reply from=R1 seq=6594 part=3 PARAM load path=output.hop_pulse_ms value=25 default=15
+12:56:14 < NET reply from=R1 seq=6594 part=4 PARAM load path=output.hop_steps value=1 default=5
+12:56:14 < NET reply from=R1 seq=6594 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+12:56:14 < NET reply from=R1 seq=6594 part=4 PARAM load path=output.broadband_level value=15 default=0
+12:56:14 < NET reply from=R1 seq=6594 part=4 PARAM load path=output.trill_fade_ms value=4 default=0
+12:56:14 < NET reply from=R1 seq=6594 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+12:56:14 < NET reply from=R1 seq=6594 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+12:56:14 < NET reply from=R1 seq=6594 part=5 PARAM load path=behavior.chain_length value=100 default=200
+12:56:14 < NET reply from=R1 seq=6594 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+12:56:14 < NET reply from=R1 seq=6594 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+12:56:14 < NET reply from=R1 seq=6594 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+12:56:14 < NET reply from=R1 seq=6594 part=6 PARAM load path=behavior.listen_widen_bins value=1 default=0
+12:56:15 < NET reply from=R1 seq=6594 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+12:56:15 < NET reply from=R1 seq=6594 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+12:56:15 < NET reply from=R1 seq=6594 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+12:56:15 < NET reply from=R1 seq=6594 part=7 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+12:56:15 < NET reply from=R1 seq=6594 part=8 PARAM load path=light.floor_pct value=15 default=35
+12:56:15 < NET reply from=R1 seq=6594 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+12:56:15 < NET reply from=R1 seq=6594 part=8 PARAM load path=light.hue_high value=200 default=220
+12:56:15 < NET reply from=R1 seq=6594 part=8 PARAM load path=light.idle_dip_pct value=5 default=10
+12:56:15 < NET reply from=R1 seq=6594 part=9 PARAM load stored=32 applied=32 stale=0 invalid=0
+12:56:15 > NET R1 PARAM SET output.hop_rotation 3
+12:56:15 < NET reply from=R1 seq=6595 part=0 PARAM SET path=output.hop_rotation module=output old=0 new=3 status=ok
+12:56:15 > NET R1 PARAM DUMP
+12:56:20 < dump R1: 109 values, complete
+12:56:20 R1 dump 1: 15 of 99 differ behavior.answer_reach_hz behavior.answer_spread_ms behavior.band_range_high_hz behavior.band_range_low_hz behavior.call_blocked_after_heard_ms behavior.call_enabled behavior.chain_length behavior.plateau_pct behavior.rest_ms behavior.start_chance_pct behavior.wait_after_heard_ms output.hop_rotation output.hop_trill_pulses output.silent output.trill_swell_pulses
+12:56:21 > NET R1 PARAM SET output.hop_trill_pulses 10
+12:56:21 < NET reply from=R1 seq=6597 part=0 PARAM SET path=output.hop_trill_pulses module=output old=4 new=10 status=ok
+12:56:21 > NET R1 PARAM SET output.trill_swell_pulses 3
+12:56:21 < NET reply from=R1 seq=6598 part=0 PARAM SET path=output.trill_swell_pulses module=output old=0 new=3 status=ok
+12:56:21 > NET R1 PARAM SET behavior.call_enabled 0
+12:56:21 < NET reply from=R1 seq=6599 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+12:56:21 > NET R1 PARAM SET behavior.wait_after_heard_ms 150
+12:56:22 < NET reply from=R1 seq=6600 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=150 status=ok
+12:56:22 > NET R1 PARAM SET behavior.call_blocked_after_heard_ms 20000
+12:56:22 < NET reply from=R1 seq=6601 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+12:56:22 > NET R1 PARAM SET behavior.rest_ms 16000
+12:56:22 < NET reply from=R1 seq=6602 part=0 PARAM SET path=behavior.rest_ms module=behavior old=8000 new=16000 status=ok
+12:56:22 > NET R1 PARAM SET behavior.chain_length 15
+12:56:22 < NET reply from=R1 seq=6603 part=0 PARAM SET path=behavior.chain_length module=behavior old=100 new=15 status=ok
+12:56:22 > NET R1 PARAM SET behavior.answer_spread_ms 1200
+12:56:23 < NET reply from=R1 seq=6604 part=0 PARAM SET path=behavior.answer_spread_ms module=behavior old=1000 new=1200 status=ok
+12:56:23 > NET R1 PARAM SET behavior.start_chance_pct 25
+12:56:23 < NET reply from=R1 seq=6605 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=85 new=25 status=ok
+12:56:23 > NET R1 PARAM SET behavior.plateau_pct 15
+12:56:23 < NET reply from=R1 seq=6606 part=0 PARAM SET path=behavior.plateau_pct module=behavior old=100 new=15 status=ok
+12:56:23 > NET R1 PARAM SET behavior.band_range_low_hz 3000
+12:56:23 < NET reply from=R1 seq=6607 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=3000 status=ok
+12:56:23 > NET R1 PARAM SET behavior.band_range_high_hz 3000
+12:56:24 < NET reply from=R1 seq=6608 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=3000 status=ok
+12:56:24 > NET R1 PARAM SET behavior.answer_reach_hz 125
+12:56:24 < NET reply from=R1 seq=6609 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+12:56:24 > NET R1 PARAM SET output.hop_rotation 2
+12:56:24 < NET reply from=R1 seq=6610 part=0 PARAM SET path=output.hop_rotation module=output old=3 new=2 status=ok
+12:56:24 > NET R1 PARAM SET output.silent 1
+12:56:24 < NET reply from=R1 seq=6611 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+12:56:24 > NET R1 PARAM DUMP
+12:56:30 < dump R1: 109 values, complete
+12:56:30 R1 dump 2: 0 of 99 differ 
+12:56:30        R1 ok (99 values)
+12:56:30 > NET R2 PARAM SET output.silent 1
+12:56:30 < NET reply from=R2 seq=6613 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+12:56:30 > NET R2 PARAM LOAD
+12:56:30 < NET reply from=R2 seq=6614 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+12:56:30 < NET reply from=R2 seq=6614 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+12:56:30 < NET reply from=R2 seq=6614 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+12:56:30 < NET reply from=R2 seq=6614 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+12:56:30 < NET reply from=R2 seq=6614 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+12:56:30 < NET reply from=R2 seq=6614 part=1 PARAM load path=detection.scalar_onset_2000 value=5567.000 default=0.000
+12:56:31 < NET reply from=R2 seq=6614 part=2 PARAM load path=detection.scalar_onset_2250 value=5087.000 default=0.000
+12:56:31 < NET reply from=R2 seq=6614 part=2 PARAM load path=detection.scalar_onset_2500 value=5679.000 default=0.000
+12:56:31 < NET reply from=R2 seq=6614 part=2 PARAM load path=detection.scalar_onset_2750 value=5915.000 default=0.000
+12:56:31 < NET reply from=R2 seq=6614 part=3 PARAM load path=detection.scalar_onset_3000 value=4728.000 default=0.000
+12:56:31 < NET reply from=R2 seq=6614 part=3 PARAM load path=detection.scalar_onset_3250 value=5017.000 default=0.000
+12:56:31 < NET reply from=R2 seq=6614 part=3 PARAM load path=detection.scalar_onset_3500 value=5933.000 default=0.000
+12:56:31 < NET reply from=R2 seq=6614 part=3 PARAM load path=output.hop_rotation value=12 default=0
+12:56:31 < NET reply from=R2 seq=6614 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+12:56:31 < NET reply from=R2 seq=6614 part=4 PARAM load path=output.hop_steps value=1 default=5
+12:56:31 < NET reply from=R2 seq=6614 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+12:56:31 < NET reply from=R2 seq=6614 part=4 PARAM load path=output.broadband_level value=15 default=0
+12:56:31 < NET reply from=R2 seq=6614 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+12:56:31 < NET reply from=R2 seq=6614 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+12:56:31 < NET reply from=R2 seq=6614 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+12:56:31 < NET reply from=R2 seq=6614 part=5 PARAM load path=behavior.chain_length value=100 default=200
+12:56:31 < NET reply from=R2 seq=6614 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+12:56:31 < NET reply from=R2 seq=6614 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+12:56:31 < NET reply from=R2 seq=6614 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+12:56:31 < NET reply from=R2 seq=6614 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+12:56:31 < NET reply from=R2 seq=6614 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+12:56:31 < NET reply from=R2 seq=6614 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+12:56:31 < NET reply from=R2 seq=6614 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+12:56:31 < NET reply from=R2 seq=6614 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+12:56:31 < NET reply from=R2 seq=6614 part=8 PARAM load path=light.floor_pct value=15 default=35
+12:56:31 < NET reply from=R2 seq=6614 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+12:56:31 < NET reply from=R2 seq=6614 part=8 PARAM load path=light.hue_high value=200 default=220
+12:56:32 < NET reply from=R2 seq=6614 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+12:56:32 < NET reply from=R2 seq=6614 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+12:56:32 > NET R2 PARAM SET output.hop_rotation 4
+12:56:32 < NET reply from=R2 seq=6615 part=0 PARAM SET path=output.hop_rotation module=output old=12 new=4 status=ok
+12:56:32 > NET R2 PARAM DUMP
+12:56:37 < dump R2: 109 values, complete
+12:56:37 R2 dump 1: 15 of 99 differ behavior.answer_reach_hz behavior.answer_spread_ms behavior.band_range_high_hz behavior.band_range_low_hz behavior.call_blocked_after_heard_ms behavior.call_enabled behavior.chain_length behavior.plateau_pct behavior.rest_ms behavior.start_chance_pct behavior.wait_after_heard_ms output.hop_rotation output.hop_trill_pulses output.silent output.trill_swell_pulses
+12:56:37 > NET R2 PARAM SET output.hop_trill_pulses 10
+12:56:37 < NET reply from=R2 seq=6617 part=0 PARAM SET path=output.hop_trill_pulses module=output old=4 new=10 status=ok
+12:56:38 > NET R2 PARAM SET output.trill_swell_pulses 3
+12:56:38 < NET reply from=R2 seq=6618 part=0 PARAM SET path=output.trill_swell_pulses module=output old=0 new=3 status=ok
+12:56:38 > NET R2 PARAM SET behavior.call_enabled 0
+12:56:38 < NET reply from=R2 seq=6619 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+12:56:38 > NET R2 PARAM SET behavior.wait_after_heard_ms 150
+12:56:38 < NET reply from=R2 seq=6620 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=150 status=ok
+12:56:38 > NET R2 PARAM SET behavior.call_blocked_after_heard_ms 20000
+12:56:38 < NET reply from=R2 seq=6621 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=20000 status=ok
+12:56:39 > NET R2 PARAM SET behavior.rest_ms 16000
+12:56:39 < NET reply from=R2 seq=6622 part=0 PARAM SET path=behavior.rest_ms module=behavior old=8000 new=16000 status=ok
+12:56:39 > NET R2 PARAM SET behavior.chain_length 15
+12:56:39 < NET reply from=R2 seq=6623 part=0 PARAM SET path=behavior.chain_length module=behavior old=100 new=15 status=ok
+12:56:39 > NET R2 PARAM SET behavior.answer_spread_ms 1200
+12:56:39 < NET reply from=R2 seq=6624 part=0 PARAM SET path=behavior.answer_spread_ms module=behavior old=1000 new=1200 status=ok
+12:56:39 > NET R2 PARAM SET behavior.start_chance_pct 25
+12:56:39 < NET reply from=R2 seq=6625 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=85 new=25 status=ok
+12:56:40 > NET R2 PARAM SET behavior.plateau_pct 15
+12:56:40 < NET reply from=R2 seq=6626 part=0 PARAM SET path=behavior.plateau_pct module=behavior old=100 new=15 status=ok
+12:56:40 > NET R2 PARAM SET behavior.band_range_low_hz 3000
+12:56:40 < NET reply from=R2 seq=6627 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=3000 status=ok
+12:56:40 > NET R2 PARAM SET behavior.band_range_high_hz 3000
+12:56:40 < NET reply from=R2 seq=6628 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=3000 status=ok
+12:56:40 > NET R2 PARAM SET behavior.answer_reach_hz 125
+12:56:40 < NET reply from=R2 seq=6629 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+12:56:41 > NET R2 PARAM SET output.hop_rotation 3
+12:56:41 < NET reply from=R2 seq=6630 part=0 PARAM SET path=output.hop_rotation module=output old=4 new=3 status=ok
+12:56:41 > NET R2 PARAM SET output.silent 1
+12:56:41 < NET reply from=R2 seq=6631 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+12:56:41 > NET R2 PARAM DUMP
+12:56:46 < dump R2: 109 values, complete
+12:56:46 R2 dump 2: 0 of 99 differ 
+12:56:46        R2 ok (99 values)
+12:56:46 > NET R7 PARAM SET output.silent 0
+12:56:47 < NET reply from=R7 seq=6633 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+12:56:47 > NET R7 PARAM GET output.silent
+12:56:47 < NET reply from=R7 seq=6634 part=0 PARAM GET path=output.silent module=output value=0
+12:56:47 R7 round 1: 0 of 1 not confirmed 
+12:56:48 > NET R6 PARAM SET output.silent 0
+12:56:48 < NET reply from=R6 seq=6635 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+12:56:48 > NET R6 PARAM GET output.silent
+12:56:48 < NET reply from=R6 seq=6636 part=0 PARAM GET path=output.silent module=output value=0
+12:56:48 R6 round 1: 0 of 1 not confirmed 
+12:56:49 > NET R8 PARAM SET output.silent 0
+12:56:50 < NET reply from=R8 seq=6637 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+12:56:50 > NET R8 PARAM GET output.silent
+12:56:50 < NET reply from=R8 seq=6638 part=0 PARAM GET path=output.silent module=output value=0
+12:56:50 R8 round 1: 0 of 1 not confirmed 
+12:56:51 > NET R4 PARAM SET output.silent 0
+12:56:51 < NET reply from=R4 seq=6639 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+12:56:51 > NET R4 PARAM GET output.silent
+12:56:51 < NET reply from=R4 seq=6640 part=0 PARAM GET path=output.silent module=output value=0
+12:56:51 R4 round 1: 0 of 1 not confirmed 
+12:56:52 > NET R3 PARAM SET output.silent 0
+12:56:53 < NET reply from=R3 seq=6641 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+12:56:53 > NET R3 PARAM GET output.silent
+12:56:53 < NET reply from=R3 seq=6642 part=0 PARAM GET path=output.silent module=output value=0
+12:56:53 R3 round 1: 0 of 1 not confirmed 
+12:56:54 > NET R5 PARAM SET output.silent 0
+12:56:54 < NET reply from=R5 seq=6643 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+12:56:54 > NET R5 PARAM GET output.silent
+12:56:54 < NET reply from=R5 seq=6644 part=0 PARAM GET path=output.silent module=output value=0
+12:56:54 R5 round 1: 0 of 1 not confirmed 
+12:56:55 > NET R1 PARAM SET output.silent 0
+12:56:56 < NET reply from=R1 seq=6645 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+12:56:56 > NET R1 PARAM GET output.silent
+12:56:56 < NET reply from=R1 seq=6646 part=0 PARAM GET path=output.silent module=output value=0
+12:56:56 R1 round 1: 0 of 1 not confirmed 
+12:56:57 > NET R2 PARAM SET output.silent 0
+12:56:57 < NET reply from=R2 seq=6647 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+12:56:57 > NET R2 PARAM GET output.silent
+12:56:57 < NET reply from=R2 seq=6648 part=0 PARAM GET path=output.silent module=output value=0
+12:56:57 R2 round 1: 0 of 1 not confirmed 
+12:56:58 > NET R7 RB CALL
+12:56:59 < NET reply from=R7 seq=6649 part=0 RB CALL queued resting=0 state=Idle
+12:56:59        12:56:59 R7 first call (RB CALL)
+12:56:59 first call R7 ok
+12:56:59 > NET R7 PARAM SET behavior.call_enabled 1
+12:56:59 < NET reply from=R7 seq=6650 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+12:56:59 > NET R7 PARAM GET behavior.call_enabled
+12:56:59 < NET reply from=R7 seq=6651 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+12:56:59 R7 round 1: 0 of 1 not confirmed 
+12:56:59 > NET R6 PARAM SET behavior.call_enabled 1
+12:56:59 < NET reply from=R6 seq=6652 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+12:56:59 > NET R6 PARAM GET behavior.call_enabled
+12:57:00 < NET reply from=R6 seq=6653 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+12:57:00 R6 round 1: 0 of 1 not confirmed 
+12:57:00 > NET R8 PARAM SET behavior.call_enabled 1
+12:57:00 < NET reply from=R8 seq=6654 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+12:57:00 > NET R8 PARAM GET behavior.call_enabled
+12:57:00 < NET reply from=R8 seq=6655 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+12:57:00 R8 round 1: 0 of 1 not confirmed 
+12:57:00 > NET R4 PARAM SET behavior.call_enabled 1
+12:57:00 < NET reply from=R4 seq=6656 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+12:57:00 > NET R4 PARAM GET behavior.call_enabled
+12:57:01 < NET reply from=R4 seq=6657 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+12:57:01 R4 round 1: 0 of 1 not confirmed 
+12:57:01 > NET R3 PARAM SET behavior.call_enabled 1
+12:57:01 < NET reply from=R3 seq=6658 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+12:57:01 > NET R3 PARAM GET behavior.call_enabled
+12:57:01 < NET reply from=R3 seq=6659 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+12:57:01 R3 round 1: 0 of 1 not confirmed 
+12:57:01 > NET R5 PARAM SET behavior.call_enabled 1
+12:57:01 < NET reply from=R5 seq=6660 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+12:57:01 > NET R5 PARAM GET behavior.call_enabled
+12:57:02 < NET reply from=R5 seq=6661 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+12:57:02 R5 round 1: 0 of 1 not confirmed 
+12:57:02 > NET R1 PARAM SET behavior.call_enabled 1
+12:57:02 < NET reply from=R1 seq=6662 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+12:57:02 > NET R1 PARAM GET behavior.call_enabled
+12:57:02 < NET reply from=R1 seq=6663 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+12:57:02 R1 round 1: 0 of 1 not confirmed 
+12:57:02 > NET R2 PARAM SET behavior.call_enabled 1
+12:57:02 < NET reply from=R2 seq=6664 part=0 PARAM SET path=behavior.call_enabled module=behavior old=0 new=1 status=ok
+12:57:02 > NET R2 PARAM GET behavior.call_enabled
+12:57:03 < NET reply from=R2 seq=6665 part=0 PARAM GET path=behavior.call_enabled module=behavior value=1
+12:57:03 R2 round 1: 0 of 1 not confirmed 
+12:57:03 ACTION one, 180 s
+12:57:03        180 s left
+12:57:32        150 s left
+12:58:02        120 s left
+12:58:32         90 s left
+12:59:02         60 s left
+12:59:32         30 s left
+12:59:53          9 s left
+12:59:54          8 s left
+12:59:55          7 s left
+12:59:56          6 s left
+12:59:57          5 s left
+12:59:58          4 s left
+12:59:59          3 s left
+13:00:00          2 s left
+13:00:01          1 s left
+13:00:02          0 s left
+13:00:03 > NET R7 PARAM SET output.silent 1
+13:00:03 < NET reply from=R7 seq=6666 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:00:03 > NET R7 PARAM GET output.silent
+13:00:03 < NET reply from=R7 seq=6667 part=0 PARAM GET path=output.silent module=output value=1
+13:00:03 R7 round 1: 0 of 1 not confirmed 
+13:00:03 > NET R6 PARAM SET output.silent 1
+13:00:03 < NET reply from=R6 seq=6668 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:00:03 > NET R6 PARAM GET output.silent
+13:00:04 < NET reply from=R6 seq=6669 part=0 PARAM GET path=output.silent module=output value=1
+13:00:04 R6 round 1: 0 of 1 not confirmed 
+13:00:04 > NET R8 PARAM SET output.silent 1
+13:00:04 < NET reply from=R8 seq=6670 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:00:04 > NET R8 PARAM GET output.silent
+13:00:04 < NET reply from=R8 seq=6671 part=0 PARAM GET path=output.silent module=output value=1
+13:00:04 R8 round 1: 0 of 1 not confirmed 
+13:00:04 > NET R4 PARAM SET output.silent 1
+13:00:04 < NET reply from=R4 seq=6672 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:00:04 > NET R4 PARAM GET output.silent
+13:00:05 < NET reply from=R4 seq=6673 part=0 PARAM GET path=output.silent module=output value=1
+13:00:05 R4 round 1: 0 of 1 not confirmed 
+13:00:05 > NET R3 PARAM SET output.silent 1
+13:00:05 < NET reply from=R3 seq=6674 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:00:05 > NET R3 PARAM GET output.silent
+13:00:05 < NET reply from=R3 seq=6675 part=0 PARAM GET path=output.silent module=output value=1
+13:00:05 R3 round 1: 0 of 1 not confirmed 
+13:00:05 > NET R5 PARAM SET output.silent 1
+13:00:05 < NET reply from=R5 seq=6676 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:00:05 > NET R5 PARAM GET output.silent
+13:00:06 < NET reply from=R5 seq=6677 part=0 PARAM GET path=output.silent module=output value=1
+13:00:06 R5 round 1: 0 of 1 not confirmed 
+13:00:06 > NET R1 PARAM SET output.silent 1
+13:00:06 < NET reply from=R1 seq=6678 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:00:06 > NET R1 PARAM GET output.silent
+13:00:06 < NET reply from=R1 seq=6679 part=0 PARAM GET path=output.silent module=output value=1
+13:00:06 R1 round 1: 0 of 1 not confirmed 
+13:00:06 > NET R2 PARAM SET output.silent 1
+13:00:06 < NET reply from=R2 seq=6680 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:00:07 > NET R2 PARAM GET output.silent
+13:00:07 < NET reply from=R2 seq=6681 part=0 PARAM GET path=output.silent module=output value=1
+13:00:07 R2 round 1: 0 of 1 not confirmed 
+13:00:07 CUT    one
+13:00:17 SETUP  two (tryout-g-rc6) on R7 R6 R8 R4 R3 R5 R1 R2
+13:00:17 > NET R7 PARAM SET output.silent 1
+13:00:17 < NET reply from=R7 seq=6682 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+13:00:17 > NET R7 PARAM LOAD
+13:00:17 < NET reply from=R7 seq=6683 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+13:00:17 < NET reply from=R7 seq=6683 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+13:00:17 < NET reply from=R7 seq=6683 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+13:00:17 < NET reply from=R7 seq=6683 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+13:00:17 < NET reply from=R7 seq=6683 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+13:00:17 < NET reply from=R7 seq=6683 part=1 PARAM load path=detection.scalar_onset_2000 value=3815.000 default=0.000
+13:00:17 < NET reply from=R7 seq=6683 part=2 PARAM load path=detection.scalar_onset_2250 value=5079.000 default=0.000
+13:00:17 < NET reply from=R7 seq=6683 part=2 PARAM load path=detection.scalar_onset_2500 value=4365.000 default=0.000
+13:00:17 < NET reply from=R7 seq=6683 part=2 PARAM load path=detection.scalar_onset_2750 value=5052.000 default=0.000
+13:00:18 < NET reply from=R7 seq=6683 part=3 PARAM load path=detection.scalar_onset_3000 value=3032.000 default=0.000
+13:00:18 < NET reply from=R7 seq=6683 part=3 PARAM load path=detection.scalar_onset_3250 value=2942.000 default=0.000
+13:00:18 < NET reply from=R7 seq=6683 part=3 PARAM load path=detection.scalar_onset_3500 value=3369.000 default=0.000
+13:00:18 < NET reply from=R7 seq=6683 part=3 PARAM load path=output.hop_rotation value=17 default=0
+13:00:18 < NET reply from=R7 seq=6683 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+13:00:18 < NET reply from=R7 seq=6683 part=4 PARAM load path=output.hop_steps value=1 default=5
+13:00:18 < NET reply from=R7 seq=6683 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+13:00:18 < NET reply from=R7 seq=6683 part=4 PARAM load path=output.broadband_level value=15 default=0
+13:00:18 < NET reply from=R7 seq=6683 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+13:00:18 < NET reply from=R7 seq=6683 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+13:00:18 < NET reply from=R7 seq=6683 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+13:00:18 < NET reply from=R7 seq=6683 part=5 PARAM load path=behavior.chain_length value=100 default=200
+13:00:18 < NET reply from=R7 seq=6683 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+13:00:18 < NET reply from=R7 seq=6683 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+13:00:18 < NET reply from=R7 seq=6683 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+13:00:18 < NET reply from=R7 seq=6683 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+13:00:18 < NET reply from=R7 seq=6683 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+13:00:18 < NET reply from=R7 seq=6683 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+13:00:18 < NET reply from=R7 seq=6683 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+13:00:19 < NET reply from=R7 seq=6683 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+13:00:19 < NET reply from=R7 seq=6683 part=8 PARAM load path=light.floor_pct value=15 default=35
+13:00:19 < NET reply from=R7 seq=6683 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+13:00:19 < NET reply from=R7 seq=6683 part=8 PARAM load path=light.hue_high value=200 default=220
+13:00:19 < NET reply from=R7 seq=6683 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+13:00:19 < NET reply from=R7 seq=6683 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+13:00:19 > NET R7 PARAM SET output.hop_rotation 2
+13:00:19 < NET reply from=R7 seq=6684 part=0 PARAM SET path=output.hop_rotation module=output old=17 new=2 status=ok
+13:00:19 > NET R7 PARAM DUMP
+13:00:24 < dump R7: 109 values, complete
+13:00:24 R7 dump 1: 27 of 99 differ behavior.answer_reach_hz behavior.answer_spread_ms behavior.band_range_high_hz behavior.band_range_low_hz behavior.base_step_hz behavior.call_after_silence_ms behavior.call_after_silence_spread_ms behavior.call_blocked_after_heard_ms behavior.call_enabled behavior.chain_length behavior.listen_widen_bins behavior.plateau_pct behavior.rest_ms behavior.start_chance_pct behavior.switch_after_quiet_ms behavior.switch_chance_pct behavior.switch_on_idle behavior.wait_after_heard_ms light.floor_pct light.hue_high light.hue_low light.idle_top_pct light.sat_pct output.hop_rotation output.hop_trill_pulses output.silent output.trill_swell_pulses
+13:00:24 > NET R7 PARAM SET output.hop_trill_pulses 10
+13:00:24 < NET reply from=R7 seq=6686 part=0 PARAM SET path=output.hop_trill_pulses module=output old=4 new=10 status=ok
+13:00:25 > NET R7 PARAM SET output.trill_swell_pulses 3
+13:00:25 < NET reply from=R7 seq=6687 part=0 PARAM SET path=output.trill_swell_pulses module=output old=0 new=3 status=ok
+13:00:25 > NET R7 PARAM SET behavior.call_enabled 0
+13:00:25 < NET reply from=R7 seq=6688 part=0 PARAM SET path=behavior.call_enabled module=behavior old=1 new=0 status=ok
+13:00:25 > NET R7 PARAM SET behavior.wait_after_heard_ms 150
+13:00:25 < NET reply from=R7 seq=6689 part=0 PARAM SET path=behavior.wait_after_heard_ms module=behavior old=0 new=150 status=ok
+13:00:25 > NET R7 PARAM SET behavior.call_after_silence_ms 8000
+13:00:25 < NET reply from=R7 seq=6690 part=0 PARAM SET path=behavior.call_after_silence_ms module=behavior old=30000 new=8000 status=ok
+13:00:26 > NET R7 PARAM SET behavior.call_after_silence_spread_ms 5000
+13:00:26 < NET reply from=R7 seq=6691 part=0 PARAM SET path=behavior.call_after_silence_spread_ms module=behavior old=10000 new=5000 status=ok
+13:00:26 > NET R7 PARAM SET behavior.call_blocked_after_heard_ms 8000
+13:00:26 < NET reply from=R7 seq=6692 part=0 PARAM SET path=behavior.call_blocked_after_heard_ms module=behavior old=1000 new=8000 status=ok
+13:00:26 > NET R7 PARAM SET behavior.rest_ms 25000
+13:00:26 < NET reply from=R7 seq=6693 part=0 PARAM SET path=behavior.rest_ms module=behavior old=8000 new=25000 status=ok
+13:00:26 > NET R7 PARAM SET behavior.chain_length 15
+13:00:26 < NET reply from=R7 seq=6694 part=0 PARAM SET path=behavior.chain_length module=behavior old=100 new=15 status=ok
+13:00:26 > NET R7 PARAM SET behavior.answer_spread_ms 1200
+13:00:27 < NET reply from=R7 seq=6695 part=0 PARAM SET path=behavior.answer_spread_ms module=behavior old=1000 new=1200 status=ok
+13:00:27 > NET R7 PARAM SET behavior.start_chance_pct 100
+13:00:27 < NET reply from=R7 seq=6696 part=0 PARAM SET path=behavior.start_chance_pct module=behavior old=85 new=100 status=ok
+13:00:27 > NET R7 PARAM SET behavior.plateau_pct 15
+13:00:27 < NET reply from=R7 seq=6697 part=0 PARAM SET path=behavior.plateau_pct module=behavior old=100 new=15 status=ok
+13:00:27 > NET R7 PARAM SET behavior.switch_chance_pct 20
+13:00:27 < NET reply from=R7 seq=6698 part=0 PARAM SET path=behavior.switch_chance_pct module=behavior old=100 new=20 status=ok
+13:00:27 > NET R7 PARAM SET behavior.switch_on_idle 1
+13:00:28 < NET reply from=R7 seq=6699 part=0 PARAM SET path=behavior.switch_on_idle module=behavior old=0 new=1 status=ok
+13:00:28 > NET R7 PARAM SET behavior.switch_after_quiet_ms 30000
+13:00:28 < NET reply from=R7 seq=6700 part=0 PARAM SET path=behavior.switch_after_quiet_ms module=behavior old=0 new=30000 status=ok
+13:00:28 > NET R7 PARAM SET behavior.band_range_low_hz 2500
+13:00:28 < NET reply from=R7 seq=6701 part=0 PARAM SET path=behavior.band_range_low_hz module=behavior old=1850 new=2500 status=ok
+13:00:28 > NET R7 PARAM SET behavior.band_range_high_hz 2750
+13:00:28 < NET reply from=R7 seq=6702 part=0 PARAM SET path=behavior.band_range_high_hz module=behavior old=3150 new=2750 status=ok
+13:00:28 > NET R7 PARAM SET behavior.base_step_hz 250
+13:00:29 < NET reply from=R7 seq=6703 part=0 PARAM SET path=behavior.base_step_hz module=behavior old=50 new=250 status=ok
+13:00:29 > NET R7 PARAM SET behavior.listen_widen_bins 3
+13:00:29 < NET reply from=R7 seq=6704 part=0 PARAM SET path=behavior.listen_widen_bins module=behavior old=1 new=3 status=ok
+13:00:29 > NET R7 PARAM SET behavior.answer_reach_hz 125
+13:00:29 < NET reply from=R7 seq=6705 part=0 PARAM SET path=behavior.answer_reach_hz module=behavior old=0 new=125 status=ok
+13:00:29 > NET R7 PARAM SET light.floor_pct 30
+13:00:29 < NET reply from=R7 seq=6706 part=0 PARAM SET path=light.floor_pct module=light old=15 new=30 status=ok
+13:00:29 > NET R7 PARAM SET light.idle_top_pct 33
+13:00:30 < NET reply from=R7 seq=6707 part=0 PARAM SET path=light.idle_top_pct module=light old=25 new=33 status=ok
+13:00:30 > NET R7 PARAM SET light.hue_low 0
+13:00:30 < NET reply from=R7 seq=6708 part=0 PARAM SET path=light.hue_low module=light old=20 new=0 status=ok
+13:00:30 > NET R7 PARAM SET light.hue_high 180
+13:00:30 < NET reply from=R7 seq=6709 part=0 PARAM SET path=light.hue_high module=light old=200 new=180 status=ok
+13:00:30 > NET R7 PARAM SET light.sat_pct 100
+13:00:30 < NET reply from=R7 seq=6710 part=0 PARAM SET path=light.sat_pct module=light old=80 new=100 status=ok
+13:00:30 > NET R7 PARAM SET output.hop_rotation 1
+13:00:31 < NET reply from=R7 seq=6711 part=0 PARAM SET path=output.hop_rotation module=output old=2 new=1 status=ok
+13:00:31 > NET R7 PARAM SET output.silent 1
+13:00:31 < NET reply from=R7 seq=6712 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+13:00:31 > NET R7 PARAM DUMP

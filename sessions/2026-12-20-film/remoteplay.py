@@ -1,9 +1,10 @@
-"""Remote-controlled play for a close-up: R3 leads, R4 answers, both deaf and passive, every call sent by radio.
+"""Remote-controlled play for a close-up: R3 leads, R4 and R8 answer, all deaf and passive, every call sent by radio.
 The 2026-12-14 trio (room-reach/remote_trio.py) on today's firmware and tools:
 
-  python remoteplay.py [--lead R3] [--answer R4] [--seconds 240] [--cycle 120] [--gateway COM14]
+  python remoteplay.py [--lead R3] [--answer R4,R8] [--setup one] [--seconds 240] [--cycle 120] [--gateway COM14]
 
-Setup: the two nodes muted, g-rc6 on both with the two-group split (R3 on 2500 red, R4 on 2750 blue), then passive:
+Setup: the nodes muted, the setup's preset (default one: b-rc5, every node on one pitch; owner 2026-12-20: R8 joins,
+one pitch), then passive:
 no idle call, no chain (call_enabled 0, chain_length 0) and deaf (every onset point and the shared onset at the
 registry's top, 200000, so they answer nothing of their own); every value read back. Play: the lead calls, a second
 call one round in four, each answerer 85 % of rounds after a gap; the tempo swings slow -> fast -> slow over --cycle
@@ -30,7 +31,8 @@ DEAF.update({"detection.scalar_onset_threshold": 200000, "detection.scalar_relea
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lead", default="R3")
-    ap.add_argument("--answer", default="R4")
+    ap.add_argument("--answer", default="R4,R8")
+    ap.add_argument("--setup", default="one", help="roomsetup setup: one = every node on one pitch (b-rc5)")
     ap.add_argument("--seconds", type=float, default=240)
     ap.add_argument("--cycle", type=float, default=120)
     ap.add_argument("--gateway", default="COM14")
@@ -49,8 +51,8 @@ def main():
         log.write(line + "\n")
         log.flush()
 
-    say("SETUP  g-rc6 on %s, muted" % " ".join(nodes))
-    bad = roomsetup.run(link, "two", nodes, muted=True, say=lambda t: say("       " + t))
+    say("SETUP  %s (%s) on %s, muted" % (a.setup, roomsetup.SETUPS[a.setup][0], " ".join(nodes)))
+    bad = roomsetup.run(link, a.setup, nodes, muted=True, say=lambda t: say("       " + t))
     for n in nodes:
         wrong = link.apply(n, DEAF, 3)
         say("       %s passive and deaf %s" % (n, "ok" if not wrong else "NOT confirmed %s" % sorted(wrong)))

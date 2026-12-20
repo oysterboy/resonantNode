@@ -1,7 +1,7 @@
 """Remote-controlled sounds and pitches for a close-up: R3 and R4 deaf and passive, each call's shape and pitch set by
 radio before it is played, in phrases (owner 2026-12-20, after the remote play):
 
-  python remotesounds.py [--a R3] [--b R4] [--gateway COM14] [--dry]
+  python remotesounds.py [--a R3] [--b R4]   (no --b: R3 plays both parts) [--gateway COM14] [--dry]
 
 Phrases: beeps that answer each other a fifth apart; a ladder 2000 -> 3500 Hz and back, B one step behind; clicks in a
 rhythm; impulses as fast dots; the long and the short call; the trill-taper-rise; a last beep together. A shape or
@@ -68,16 +68,16 @@ def set_pitch(link, n, hz, held):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--a", default="R3")
-    ap.add_argument("--b", default="R4")
+    ap.add_argument("--b", default="", help="a second node; empty: the first plays both parts (owner 2026-12-20: R3 alone)")
     ap.add_argument("--gateway", default="COM14")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
-    sc = score(a.a, a.b)
+    sc = score(a.a, a.b or a.a)
     if a.dry:
         for title, notes in sc:
             print("%-40s %3d calls, ~%.0f s of waits" % (title, len(notes), sum(w for *_, w in notes)))
         return
-    nodes = [a.a, a.b]
+    nodes = [a.a] + ([a.b] if a.b and a.b != a.a else [])
     log = open(os.path.join(HERE, "remotesounds_%s.log" % time.strftime("%Y-%m-%d-%H%M%S")), "a", encoding="utf-8")
     link = netparams.Link(netparams.open_port(a.gateway), radio=True, log=log)
 

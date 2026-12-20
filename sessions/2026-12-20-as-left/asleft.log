@@ -1,0 +1,760 @@
+11:55:13 as-left check 2026-12-20 11:55
+11:55:13 > NET R1 PARAM SET output.silent 1
+11:55:13 < NET reply from=R1 seq=6349 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:13 > NET R2 PARAM SET output.silent 1
+11:55:13 < NET reply from=R2 seq=6350 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:13 > NET R3 PARAM SET output.silent 1
+11:55:13 < NET reply from=R3 seq=6351 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:13 > NET R4 PARAM SET output.silent 1
+11:55:14 < NET reply from=R4 seq=6352 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:14 > NET R5 PARAM SET output.silent 1
+11:55:14 < NET reply from=R5 seq=6353 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:14 > NET R6 PARAM SET output.silent 1
+11:55:14 < NET reply from=R6 seq=6354 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:14 > NET R7 PARAM SET output.silent 1
+11:55:14 < NET reply from=R7 seq=6355 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:15 > NET R8 PARAM SET output.silent 1
+11:55:15 < NET reply from=R8 seq=6356 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:15 > NET R9 PARAM SET output.silent 1
+11:55:15 < NET reply from=R9 seq=6357 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:15 > NET R10 PARAM SET output.silent 1
+11:55:15 < NET reply from=R10 seq=6358 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:15 > NET R11 PARAM SET output.silent 1
+11:55:15 < NET reply from=R11 seq=6359 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:16 > NET R12 PARAM SET output.silent 1
+11:55:16 < NET reply from=R12 seq=6360 part=0 PARAM SET path=output.silent module=output old=1 new=1 status=ok
+11:55:16 > NET R1 NET PING
+11:55:16 < NET reply from=R1 seq=6361 part=0 NET node=R1 started=1 build=f62a763b silent=1 uptime_s=53493 rx=1188052 rejected=779744 queue_full=0 tx=39411 tx_failed=0 outbox_full=0 commands=35187 log=0 log_sent=0 log_dropped=0 channel=1 heap=96972 heap_min=70940
+11:55:16 > NET R1 PARAM LOAD
+11:55:16 < NET reply from=R1 seq=6362 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:55:16 < NET reply from=R1 seq=6362 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:55:16 < NET reply from=R1 seq=6362 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:55:16 < NET reply from=R1 seq=6362 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:55:16 < NET reply from=R1 seq=6362 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:55:16 < NET reply from=R1 seq=6362 part=1 PARAM load path=detection.scalar_onset_2000 value=3647.000 default=0.000
+11:55:17 < NET reply from=R1 seq=6362 part=2 PARAM load path=detection.scalar_onset_2250 value=5211.000 default=0.000
+11:55:17 < NET reply from=R1 seq=6362 part=2 PARAM load path=detection.scalar_onset_2500 value=4024.000 default=0.000
+11:55:17 < NET reply from=R1 seq=6362 part=2 PARAM load path=detection.scalar_onset_2750 value=4426.000 default=0.000
+11:55:17 < NET reply from=R1 seq=6362 part=3 PARAM load path=detection.scalar_onset_3000 value=2597.000 default=0.000
+11:55:17 < NET reply from=R1 seq=6362 part=3 PARAM load path=detection.scalar_onset_3250 value=4652.000 default=0.000
+11:55:17 < NET reply from=R1 seq=6362 part=3 PARAM load path=detection.scalar_onset_3500 value=5229.000 default=0.000
+11:55:17 < NET reply from=R1 seq=6362 part=3 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:55:17 < NET reply from=R1 seq=6362 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:55:17 < NET reply from=R1 seq=6362 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:55:17 < NET reply from=R1 seq=6362 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:55:17 < NET reply from=R1 seq=6362 part=4 PARAM load path=output.trill_fade_ms value=4 default=0
+11:55:17 < NET reply from=R1 seq=6362 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:55:17 < NET reply from=R1 seq=6362 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:55:17 < NET reply from=R1 seq=6362 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:55:17 < NET reply from=R1 seq=6362 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:55:17 < NET reply from=R1 seq=6362 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:55:17 < NET reply from=R1 seq=6362 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:55:17 < NET reply from=R1 seq=6362 part=6 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:55:17 < NET reply from=R1 seq=6362 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:55:17 < NET reply from=R1 seq=6362 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:55:17 < NET reply from=R1 seq=6362 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:55:17 < NET reply from=R1 seq=6362 part=7 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:55:18 < NET reply from=R1 seq=6362 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:55:18 < NET reply from=R1 seq=6362 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:55:18 < NET reply from=R1 seq=6362 part=8 PARAM load path=light.hue_high value=200 default=220
+11:55:18 < NET reply from=R1 seq=6362 part=8 PARAM load path=light.idle_dip_pct value=5 default=10
+11:55:18 < NET reply from=R1 seq=6362 part=9 PARAM load stored=32 applied=32 stale=0 invalid=0
+11:55:18 > NET R1 NET PING
+11:55:18 < NET reply from=R1 seq=6363 part=0 NET node=R1 started=1 build=f62a763b silent=0 uptime_s=53495 rx=1188057 rejected=779747 queue_full=0 tx=39423 tx_failed=0 outbox_full=0 commands=35189 log=0 log_sent=0 log_dropped=0 channel=1 heap=96972 heap_min=70940
+11:55:18 > NET R1 PARAM SET output.silent 1
+11:55:18 < NET reply from=R1 seq=6364 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:55:18 > NET R1 PARAM SET output.silent 0
+11:55:18 < NET reply from=R1 seq=6365 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:55:19 > NET R1 SELFTEST
+11:55:19 < NET reply from=R1 seq=6366 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:55:19 < NET reply from=R1 seq=6366 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:55:26 < NET reply from=R1 seq=6366 part=1 SELFTEST check=board result=PASS mac=c8:2e:18:c0:bd:0c board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=21:02:39 uptime_ms=53496700
+11:55:26 < NET reply from=R1 seq=6366 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=192083 floor_mean=2169 floor_peak=47982 bit8_pct=50.5 framing=ok slot=0
+11:55:26 < NET reply from=R1 seq=6366 part=2 SELFTEST check=quiet_boot result=FAIL reason=no_quiet state=FAILED_NO_QUIET boot=no_quiet last=no_quiet last_at_ms=22296 smooth_at_rebase=624.0 quiet_rebases=1 forced_rebases=0 baseline=-5.4
+11:55:26 < NET reply from=R1 seq=6366 part=2 SELFTEST_AMP n=1 floor=5547 tone=536564 snr_db=39.7 samples=6400 valid=1
+11:55:26 < NET reply from=R1 seq=6366 part=3 SELFTEST_AMP n=2 floor=5840 tone=536026 snr_db=39.3 samples=6400 valid=1
+11:55:26 < NET reply from=R1 seq=6366 part=3 SELFTEST_AMP n=3 floor=3409 tone=534525 snr_db=43.9 samples=6400 valid=1
+11:55:26 < NET reply from=R1 seq=6366 part=3 SELFTEST_AMP n=4 floor=6283 tone=533381 snr_db=38.6 samples=6400 valid=1
+11:55:26 < NET reply from=R1 seq=6366 part=4 SELFTEST_AMP n=5 floor=2257 tone=533828 snr_db=47.5 samples=6400 valid=1
+11:55:36 < NET reply from=R1 seq=6366 part=5 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=534525 floor=5547 snr_db=39.7 snr_min_db=38.6 snr_max_db=47.5 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+11:55:36 < NET reply from=R1 seq=6366 part=5 SELFTEST_RESTORE detection=reset baseline=FAILED_NO_QUIET
+11:55:36 < NET reply from=R1 seq=6366 part=6 SELFTEST check=own_chirp_suppressed result=FAIL reason=own_verdict chirps=5 started=5 verdicts=11 valid=11 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:55:36 < NET reply from=R1 seq=6366 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:55:36 < NET reply from=R1 seq=6366 part=6 SELFTEST_SUMMARY result=FAIL pass=3 fail=2 skip=1 role=node
+11:55:36 > NET R1 PARAM SET output.silent 1
+11:55:36 < NET reply from=R1 seq=6367 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:55:36 > NET R2 NET PING
+11:55:36 < NET reply from=R2 seq=6368 part=0 NET node=R2 started=1 build=f62a763b silent=1 uptime_s=54947 rx=1226660 rejected=809942 queue_full=0 tx=38231 tx_failed=0 outbox_full=0 commands=34692 log=0 log_sent=0 log_dropped=0 channel=1 heap=96500 heap_min=94484
+11:55:36 > NET R2 PARAM LOAD
+11:55:37 < NET reply from=R2 seq=6369 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:55:37 < NET reply from=R2 seq=6369 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:55:37 < NET reply from=R2 seq=6369 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:55:37 < NET reply from=R2 seq=6369 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:55:37 < NET reply from=R2 seq=6369 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:55:37 < NET reply from=R2 seq=6369 part=1 PARAM load path=detection.scalar_onset_2000 value=5567.000 default=0.000
+11:55:37 < NET reply from=R2 seq=6369 part=2 PARAM load path=detection.scalar_onset_2250 value=5087.000 default=0.000
+11:55:37 < NET reply from=R2 seq=6369 part=2 PARAM load path=detection.scalar_onset_2500 value=5679.000 default=0.000
+11:55:37 < NET reply from=R2 seq=6369 part=2 PARAM load path=detection.scalar_onset_2750 value=5915.000 default=0.000
+11:55:37 < NET reply from=R2 seq=6369 part=3 PARAM load path=detection.scalar_onset_3000 value=4728.000 default=0.000
+11:55:37 < NET reply from=R2 seq=6369 part=3 PARAM load path=detection.scalar_onset_3250 value=5017.000 default=0.000
+11:55:37 < NET reply from=R2 seq=6369 part=3 PARAM load path=detection.scalar_onset_3500 value=5933.000 default=0.000
+11:55:37 < NET reply from=R2 seq=6369 part=3 PARAM load path=output.hop_rotation value=12 default=0
+11:55:37 < NET reply from=R2 seq=6369 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:55:37 < NET reply from=R2 seq=6369 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:55:37 < NET reply from=R2 seq=6369 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:55:37 < NET reply from=R2 seq=6369 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:55:37 < NET reply from=R2 seq=6369 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:55:37 < NET reply from=R2 seq=6369 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:55:37 < NET reply from=R2 seq=6369 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:55:37 < NET reply from=R2 seq=6369 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:55:37 < NET reply from=R2 seq=6369 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:55:37 < NET reply from=R2 seq=6369 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:55:37 < NET reply from=R2 seq=6369 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:55:38 < NET reply from=R2 seq=6369 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:55:38 < NET reply from=R2 seq=6369 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:55:38 < NET reply from=R2 seq=6369 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:55:38 < NET reply from=R2 seq=6369 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:55:38 < NET reply from=R2 seq=6369 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:55:38 < NET reply from=R2 seq=6369 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:55:38 < NET reply from=R2 seq=6369 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:55:38 < NET reply from=R2 seq=6369 part=8 PARAM load path=light.hue_high value=200 default=220
+11:55:38 < NET reply from=R2 seq=6369 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:55:38 < NET reply from=R2 seq=6369 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:55:38 > NET R2 NET PING
+11:55:38 < NET reply from=R2 seq=6370 part=0 NET node=R2 started=1 build=f62a763b silent=0 uptime_s=54949 rx=1226665 rejected=809945 queue_full=0 tx=38243 tx_failed=0 outbox_full=0 commands=34694 log=0 log_sent=0 log_dropped=0 channel=1 heap=96500 heap_min=94484
+11:55:38 > NET R2 PARAM SET output.silent 1
+11:55:38 < NET reply from=R2 seq=6371 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:55:39 > NET R2 PARAM SET output.silent 0
+11:55:39 < NET reply from=R2 seq=6372 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:55:39 > NET R2 SELFTEST
+11:55:39 < NET reply from=R2 seq=6373 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:55:39 < NET reply from=R2 seq=6373 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:55:46 < NET reply from=R2 seq=6373 part=1 SELFTEST check=board result=PASS mac=20:50:0d:07:89:38 board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=54950182
+11:55:46 < NET reply from=R2 seq=6373 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=103529 floor_mean=1266 floor_peak=23580 bit8_pct=50.0 framing=ok slot=0
+11:55:46 < NET reply from=R2 seq=6373 part=2 SELFTEST check=quiet_boot result=FAIL reason=no_quiet state=FAILED_NO_QUIET boot=no_quiet last=no_quiet last_at_ms=22300 smooth_at_rebase=419.0 quiet_rebases=1 forced_rebases=0 baseline=74.9
+11:55:46 < NET reply from=R2 seq=6373 part=2 SELFTEST_AMP n=1 floor=3305 tone=573299 snr_db=44.8 samples=6400 valid=1
+11:55:46 < NET reply from=R2 seq=6373 part=3 SELFTEST_AMP n=2 floor=2699 tone=571497 snr_db=46.5 samples=6400 valid=1
+11:55:46 < NET reply from=R2 seq=6373 part=3 SELFTEST_AMP n=3 floor=2973 tone=570679 snr_db=45.7 samples=6400 valid=1
+11:55:46 < NET reply from=R2 seq=6373 part=3 SELFTEST_AMP n=4 floor=3912 tone=569821 snr_db=43.3 samples=6400 valid=1
+11:55:46 < NET reply from=R2 seq=6373 part=4 SELFTEST_AMP n=5 floor=3663 tone=569724 snr_db=43.8 samples=6400 valid=1
+11:55:54 < NET reply from=R2 seq=6373 part=5 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=570679 floor=3305 snr_db=44.8 snr_min_db=43.3 snr_max_db=46.5 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+11:55:54 < NET reply from=R2 seq=6373 part=5 SELFTEST_RESTORE detection=reset baseline=FAILED_NO_QUIET
+11:55:54 < NET reply from=R2 seq=6373 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:55:54 < NET reply from=R2 seq=6373 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:55:54 < NET reply from=R2 seq=6373 part=6 SELFTEST_SUMMARY result=FAIL pass=4 fail=1 skip=1 role=node
+11:55:54 > NET R2 PARAM SET output.silent 1
+11:55:54 < NET reply from=R2 seq=6374 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:55:54 > NET R3 NET PING
+11:55:54 < NET reply from=R3 seq=6375 part=0 NET node=R3 started=1 build=f62a763b silent=1 uptime_s=54955 rx=1245050 rejected=826983 queue_full=0 tx=38278 tx_failed=0 outbox_full=0 commands=34703 log=0 log_sent=0 log_dropped=0 channel=1 heap=96632 heap_min=94616
+11:55:54 > NET R3 PARAM LOAD
+11:55:55 < NET reply from=R3 seq=6376 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:55:55 < NET reply from=R3 seq=6376 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:55:55 < NET reply from=R3 seq=6376 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:55:55 < NET reply from=R3 seq=6376 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:55:55 < NET reply from=R3 seq=6376 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:55:55 < NET reply from=R3 seq=6376 part=1 PARAM load path=detection.scalar_onset_2000 value=6730.000 default=0.000
+11:55:55 < NET reply from=R3 seq=6376 part=2 PARAM load path=detection.scalar_onset_2250 value=5188.000 default=0.000
+11:55:55 < NET reply from=R3 seq=6376 part=2 PARAM load path=detection.scalar_onset_2500 value=5361.000 default=0.000
+11:55:55 < NET reply from=R3 seq=6376 part=2 PARAM load path=detection.scalar_onset_2750 value=4072.000 default=0.000
+11:55:55 < NET reply from=R3 seq=6376 part=3 PARAM load path=detection.scalar_onset_3000 value=4011.000 default=0.000
+11:55:55 < NET reply from=R3 seq=6376 part=3 PARAM load path=detection.scalar_onset_3250 value=5292.000 default=0.000
+11:55:55 < NET reply from=R3 seq=6376 part=3 PARAM load path=detection.scalar_onset_3500 value=5197.000 default=0.000
+11:55:55 < NET reply from=R3 seq=6376 part=3 PARAM load path=output.hop_rotation value=11 default=0
+11:55:55 < NET reply from=R3 seq=6376 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:55:55 < NET reply from=R3 seq=6376 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:55:55 < NET reply from=R3 seq=6376 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:55:55 < NET reply from=R3 seq=6376 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:55:55 < NET reply from=R3 seq=6376 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:55:55 < NET reply from=R3 seq=6376 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:55:55 < NET reply from=R3 seq=6376 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:55:55 < NET reply from=R3 seq=6376 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:55:56 < NET reply from=R3 seq=6376 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:55:56 < NET reply from=R3 seq=6376 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:55:56 < NET reply from=R3 seq=6376 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:55:56 < NET reply from=R3 seq=6376 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:55:56 < NET reply from=R3 seq=6376 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:55:56 < NET reply from=R3 seq=6376 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:55:56 < NET reply from=R3 seq=6376 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:55:56 < NET reply from=R3 seq=6376 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:55:56 < NET reply from=R3 seq=6376 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:55:56 < NET reply from=R3 seq=6376 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:55:56 < NET reply from=R3 seq=6376 part=8 PARAM load path=light.hue_high value=200 default=220
+11:55:56 < NET reply from=R3 seq=6376 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:55:56 < NET reply from=R3 seq=6376 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:55:56 > NET R3 NET PING
+11:55:56 < NET reply from=R3 seq=6377 part=0 NET node=R3 started=1 build=f62a763b silent=0 uptime_s=54956 rx=1245056 rejected=826987 queue_full=0 tx=38290 tx_failed=0 outbox_full=0 commands=34705 log=0 log_sent=0 log_dropped=0 channel=1 heap=96632 heap_min=94616
+11:55:56 > NET R3 PARAM SET output.silent 1
+11:55:57 < NET reply from=R3 seq=6378 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:55:57 > NET R3 PARAM SET output.silent 0
+11:55:57 < NET reply from=R3 seq=6379 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:55:57 > NET R3 SELFTEST
+11:55:57 < NET reply from=R3 seq=6380 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:55:57 < NET reply from=R3 seq=6380 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:56:04 < NET reply from=R3 seq=6380 part=1 SELFTEST check=board result=PASS mac=b8:d6:1a:2b:33:f0 board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=54957693
+11:56:04 < NET reply from=R3 seq=6380 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=437988 floor_mean=5519 floor_peak=31845 bit8_pct=49.9 framing=ok slot=0
+11:56:04 < NET reply from=R3 seq=6380 part=2 SELFTEST check=quiet_boot result=FAIL reason=no_quiet state=FAILED_NO_QUIET boot=no_quiet last=no_quiet last_at_ms=22299 smooth_at_rebase=418.0 quiet_rebases=1 forced_rebases=0 baseline=11.5
+11:56:04 < NET reply from=R3 seq=6380 part=2 SELFTEST_AMP n=1 floor=12714 tone=518347 snr_db=32.2 samples=6400 valid=1
+11:56:04 < NET reply from=R3 seq=6380 part=3 SELFTEST_AMP n=2 floor=30250 tone=513661 snr_db=24.6 samples=6400 valid=1
+11:56:04 < NET reply from=R3 seq=6380 part=3 SELFTEST_AMP n=3 floor=18720 tone=512321 snr_db=28.7 samples=6400 valid=1
+11:56:04 < NET reply from=R3 seq=6380 part=3 SELFTEST_AMP n=4 floor=15338 tone=511722 snr_db=30.5 samples=6400 valid=1
+11:56:04 < NET reply from=R3 seq=6380 part=4 SELFTEST_AMP n=5 floor=16596 tone=512055 snr_db=29.8 samples=6400 valid=1
+11:56:04 < NET reply from=R3 seq=6380 part=5 SELFTEST check=amp result=FAIL reason=low_snr chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=512321 floor=16596 snr_db=29.8 snr_min_db=24.6 snr_max_db=32.2 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+11:56:04 < NET reply from=R3 seq=6380 part=5 SELFTEST_RESTORE detection=reset baseline=FAILED_NO_QUIET
+11:56:04 < NET reply from=R3 seq=6380 part=5 SELFTEST check=own_chirp_suppressed result=SKIP reason=amp_failed
+11:56:04 < NET reply from=R3 seq=6380 part=5 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:56:04 < NET reply from=R3 seq=6380 part=6 SELFTEST_SUMMARY result=FAIL pass=2 fail=2 skip=2 role=node
+11:56:05 > NET R3 PARAM SET output.silent 1
+11:56:05 < NET reply from=R3 seq=6381 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:56:05 > NET R4 NET PING
+11:56:05 < NET reply from=R4 seq=6382 part=0 NET node=R4 started=1 build=f62a763b silent=1 uptime_s=54949 rx=1242410 rejected=824355 queue_full=0 tx=38303 tx_failed=0 outbox_full=0 commands=34699 log=0 log_sent=0 log_dropped=0 channel=1 heap=96492 heap_min=94476
+11:56:05 > NET R4 PARAM LOAD
+11:56:05 < NET reply from=R4 seq=6383 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:56:05 < NET reply from=R4 seq=6383 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:56:05 < NET reply from=R4 seq=6383 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:56:05 < NET reply from=R4 seq=6383 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:56:05 < NET reply from=R4 seq=6383 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:56:05 < NET reply from=R4 seq=6383 part=1 PARAM load path=detection.scalar_onset_2000 value=5403.000 default=0.000
+11:56:06 < NET reply from=R4 seq=6383 part=2 PARAM load path=detection.scalar_onset_2250 value=4563.000 default=0.000
+11:56:06 < NET reply from=R4 seq=6383 part=2 PARAM load path=detection.scalar_onset_2500 value=3986.000 default=0.000
+11:56:06 < NET reply from=R4 seq=6383 part=2 PARAM load path=detection.scalar_onset_2750 value=3808.000 default=0.000
+11:56:06 < NET reply from=R4 seq=6383 part=3 PARAM load path=detection.scalar_onset_3000 value=3525.000 default=0.000
+11:56:06 < NET reply from=R4 seq=6383 part=3 PARAM load path=detection.scalar_onset_3250 value=4491.000 default=0.000
+11:56:06 < NET reply from=R4 seq=6383 part=3 PARAM load path=detection.scalar_onset_3500 value=4359.000 default=0.000
+11:56:06 < NET reply from=R4 seq=6383 part=3 PARAM load path=output.hop_rotation value=10 default=0
+11:56:06 < NET reply from=R4 seq=6383 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:56:06 < NET reply from=R4 seq=6383 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:56:06 < NET reply from=R4 seq=6383 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:56:06 < NET reply from=R4 seq=6383 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:56:06 < NET reply from=R4 seq=6383 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:56:06 < NET reply from=R4 seq=6383 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:56:06 < NET reply from=R4 seq=6383 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:56:06 < NET reply from=R4 seq=6383 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:56:06 < NET reply from=R4 seq=6383 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:56:06 < NET reply from=R4 seq=6383 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:56:06 < NET reply from=R4 seq=6383 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:56:06 < NET reply from=R4 seq=6383 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:56:06 < NET reply from=R4 seq=6383 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:56:06 < NET reply from=R4 seq=6383 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:56:06 < NET reply from=R4 seq=6383 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:56:06 < NET reply from=R4 seq=6383 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:56:06 < NET reply from=R4 seq=6383 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:56:06 < NET reply from=R4 seq=6383 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:56:06 < NET reply from=R4 seq=6383 part=8 PARAM load path=light.hue_high value=200 default=220
+11:56:07 < NET reply from=R4 seq=6383 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:56:07 < NET reply from=R4 seq=6383 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:56:07 > NET R4 NET PING
+11:56:07 < NET reply from=R4 seq=6384 part=0 NET node=R4 started=1 build=f62a763b silent=0 uptime_s=54951 rx=1242416 rejected=824359 queue_full=0 tx=38315 tx_failed=0 outbox_full=0 commands=34701 log=0 log_sent=0 log_dropped=0 channel=1 heap=96492 heap_min=94476
+11:56:07 > NET R4 PARAM SET output.silent 1
+11:56:07 < NET reply from=R4 seq=6385 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:56:07 > NET R4 PARAM SET output.silent 0
+11:56:07 < NET reply from=R4 seq=6386 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:56:08 > NET R4 SELFTEST
+11:56:08 < NET reply from=R4 seq=6387 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:56:08 < NET reply from=R4 seq=6387 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:56:15 < NET reply from=R4 seq=6387 part=1 SELFTEST check=board result=PASS mac=b8:d6:1a:14:53:14 board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=54952396
+11:56:15 < NET reply from=R4 seq=6387 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=192051 floor_mean=4616 floor_peak=21984 bit8_pct=49.7 framing=ok slot=0
+11:56:15 < NET reply from=R4 seq=6387 part=2 SELFTEST check=quiet_boot result=FAIL reason=no_quiet state=FAILED_NO_QUIET boot=no_quiet last=no_quiet last_at_ms=22330 smooth_at_rebase=422.0 quiet_rebases=1 forced_rebases=0 baseline=-34.1
+11:56:15 < NET reply from=R4 seq=6387 part=2 SELFTEST_AMP n=1 floor=9226 tone=401131 snr_db=32.8 samples=6400 valid=1
+11:56:15 < NET reply from=R4 seq=6387 part=3 SELFTEST_AMP n=2 floor=17727 tone=402250 snr_db=27.1 samples=6400 valid=1
+11:56:15 < NET reply from=R4 seq=6387 part=3 SELFTEST_AMP n=3 floor=12521 tone=404083 snr_db=30.2 samples=6400 valid=1
+11:56:15 < NET reply from=R4 seq=6387 part=3 SELFTEST_AMP n=4 floor=17621 tone=406441 snr_db=27.3 samples=6400 valid=1
+11:56:15 < NET reply from=R4 seq=6387 part=4 SELFTEST_AMP n=5 floor=12141 tone=403934 snr_db=30.4 samples=6400 valid=1
+11:56:22 < NET reply from=R4 seq=6387 part=5 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=403934 floor=12521 snr_db=30.2 snr_min_db=27.1 snr_max_db=32.8 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+11:56:22 < NET reply from=R4 seq=6387 part=5 SELFTEST_RESTORE detection=reset baseline=FAILED_NO_QUIET
+11:56:23 < NET reply from=R4 seq=6387 part=6 SELFTEST check=own_chirp_suppressed result=FAIL reason=own_verdict chirps=5 started=5 verdicts=5 valid=5 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:56:23 < NET reply from=R4 seq=6387 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:56:23 < NET reply from=R4 seq=6387 part=6 SELFTEST_SUMMARY result=FAIL pass=3 fail=2 skip=1 role=node
+11:56:23 > NET R4 PARAM SET output.silent 1
+11:56:23 < NET reply from=R4 seq=6388 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:56:23 > NET R5 NET PING
+11:56:23 < NET reply from=R5 seq=6389 part=0 NET node=R5 started=1 build=f62a763b silent=1 uptime_s=54959 rx=1221295 rejected=803508 queue_full=0 tx=38153 tx_failed=0 outbox_full=0 commands=34559 log=0 log_sent=0 log_dropped=0 channel=1 heap=96488 heap_min=94472
+11:56:23 > NET R5 PARAM LOAD
+11:56:24 < NET reply from=R5 seq=6390 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:56:24 < NET reply from=R5 seq=6390 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:56:24 < NET reply from=R5 seq=6390 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:56:24 < NET reply from=R5 seq=6390 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:56:24 < NET reply from=R5 seq=6390 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:56:24 < NET reply from=R5 seq=6390 part=1 PARAM load path=detection.scalar_onset_2000 value=6192.000 default=0.000
+11:56:24 < NET reply from=R5 seq=6390 part=2 PARAM load path=detection.scalar_onset_2250 value=6014.000 default=0.000
+11:56:24 < NET reply from=R5 seq=6390 part=2 PARAM load path=detection.scalar_onset_2500 value=5352.000 default=0.000
+11:56:24 < NET reply from=R5 seq=6390 part=2 PARAM load path=detection.scalar_onset_2750 value=4049.000 default=0.000
+11:56:24 < NET reply from=R5 seq=6390 part=3 PARAM load path=detection.scalar_onset_3000 value=3666.000 default=0.000
+11:56:24 < NET reply from=R5 seq=6390 part=3 PARAM load path=detection.scalar_onset_3250 value=5907.000 default=0.000
+11:56:24 < NET reply from=R5 seq=6390 part=3 PARAM load path=detection.scalar_onset_3500 value=5301.000 default=0.000
+11:56:24 < NET reply from=R5 seq=6390 part=3 PARAM load path=output.hop_rotation value=6 default=0
+11:56:24 < NET reply from=R5 seq=6390 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:56:24 < NET reply from=R5 seq=6390 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:56:24 < NET reply from=R5 seq=6390 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:56:24 < NET reply from=R5 seq=6390 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:56:24 < NET reply from=R5 seq=6390 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:56:24 < NET reply from=R5 seq=6390 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:56:24 < NET reply from=R5 seq=6390 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:56:24 < NET reply from=R5 seq=6390 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:56:24 < NET reply from=R5 seq=6390 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:56:24 < NET reply from=R5 seq=6390 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:56:24 < NET reply from=R5 seq=6390 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:56:24 < NET reply from=R5 seq=6390 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:56:24 < NET reply from=R5 seq=6390 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:56:24 < NET reply from=R5 seq=6390 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:56:24 < NET reply from=R5 seq=6390 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:56:25 < NET reply from=R5 seq=6390 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:56:25 < NET reply from=R5 seq=6390 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:56:25 < NET reply from=R5 seq=6390 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:56:25 < NET reply from=R5 seq=6390 part=8 PARAM load path=light.hue_high value=200 default=220
+11:56:25 < NET reply from=R5 seq=6390 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:56:25 < NET reply from=R5 seq=6390 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:56:25 > NET R5 NET PING
+11:56:25 < NET reply from=R5 seq=6391 part=0 NET node=R5 started=1 build=f62a763b silent=0 uptime_s=54961 rx=1221301 rejected=803512 queue_full=0 tx=38165 tx_failed=0 outbox_full=0 commands=34561 log=0 log_sent=0 log_dropped=0 channel=1 heap=96488 heap_min=94472
+11:56:25 > NET R5 PARAM SET output.silent 1
+11:56:25 < NET reply from=R5 seq=6392 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:56:25 > NET R5 PARAM SET output.silent 0
+11:56:26 < NET reply from=R5 seq=6393 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:56:26 > NET R5 SELFTEST
+11:56:26 < NET reply from=R5 seq=6394 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:56:26 < NET reply from=R5 seq=6394 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:56:33 < NET reply from=R5 seq=6394 part=1 SELFTEST check=board result=PASS mac=10:52:1c:9c:3d:fc board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=54962356
+11:56:33 < NET reply from=R5 seq=6394 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=150054 floor_mean=2468 floor_peak=28784 bit8_pct=50.2 framing=ok slot=0
+11:56:33 < NET reply from=R5 seq=6394 part=2 SELFTEST check=quiet_boot result=FAIL reason=no_quiet state=FAILED_NO_QUIET boot=no_quiet last=no_quiet last_at_ms=22311 smooth_at_rebase=427.0 quiet_rebases=1 forced_rebases=0 baseline=89.1
+11:56:33 < NET reply from=R5 seq=6394 part=2 SELFTEST_AMP n=1 floor=7376 tone=331679 snr_db=33.1 samples=6400 valid=1
+11:56:33 < NET reply from=R5 seq=6394 part=3 SELFTEST_AMP n=2 floor=5078 tone=337337 snr_db=36.4 samples=6400 valid=1
+11:56:33 < NET reply from=R5 seq=6394 part=3 SELFTEST_AMP n=3 floor=3361 tone=336549 snr_db=40.0 samples=6400 valid=1
+11:56:33 < NET reply from=R5 seq=6394 part=3 SELFTEST_AMP n=4 floor=3703 tone=335049 snr_db=39.1 samples=6400 valid=1
+11:56:33 < NET reply from=R5 seq=6394 part=4 SELFTEST_AMP n=5 floor=4277 tone=333837 snr_db=37.8 samples=6400 valid=1
+11:56:41 < NET reply from=R5 seq=6394 part=5 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=335049 floor=4277 snr_db=37.8 snr_min_db=33.1 snr_max_db=40.0 tone_spread=1.02 pass_db=30.0 max_spread=1.30
+11:56:41 < NET reply from=R5 seq=6394 part=5 SELFTEST_RESTORE detection=reset baseline=FAILED_NO_QUIET
+11:56:41 < NET reply from=R5 seq=6394 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:56:41 < NET reply from=R5 seq=6394 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:56:41 < NET reply from=R5 seq=6394 part=6 SELFTEST_SUMMARY result=FAIL pass=4 fail=1 skip=1 role=node
+11:56:41 > NET R5 PARAM SET output.silent 1
+11:56:41 < NET reply from=R5 seq=6395 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:56:41 > NET R6 NET PING
+11:56:41 < NET reply from=R6 seq=6396 part=0 NET node=R6 started=1 build=f62a763b silent=1 uptime_s=54975 rx=1203375 rejected=786041 queue_full=0 tx=40141 tx_failed=0 outbox_full=0 commands=35676 log=0 log_sent=0 log_dropped=0 channel=1 heap=95792 heap_min=69700
+11:56:41 > NET R6 PARAM LOAD
+11:56:42 < NET reply from=R6 seq=6397 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:56:42 < NET reply from=R6 seq=6397 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:56:42 < NET reply from=R6 seq=6397 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:56:42 < NET reply from=R6 seq=6397 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:56:42 < NET reply from=R6 seq=6397 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:56:42 < NET reply from=R6 seq=6397 part=1 PARAM load path=detection.scalar_onset_2000 value=6187.000 default=0.000
+11:56:42 < NET reply from=R6 seq=6397 part=2 PARAM load path=detection.scalar_onset_2250 value=5193.000 default=0.000
+11:56:42 < NET reply from=R6 seq=6397 part=2 PARAM load path=detection.scalar_onset_2500 value=4385.000 default=0.000
+11:56:42 < NET reply from=R6 seq=6397 part=2 PARAM load path=detection.scalar_onset_2750 value=4686.000 default=0.000
+11:56:42 < NET reply from=R6 seq=6397 part=3 PARAM load path=detection.scalar_onset_3000 value=3152.000 default=0.000
+11:56:42 < NET reply from=R6 seq=6397 part=3 PARAM load path=detection.scalar_onset_3250 value=4931.000 default=0.000
+11:56:42 < NET reply from=R6 seq=6397 part=3 PARAM load path=detection.scalar_onset_3500 value=5095.000 default=0.000
+11:56:42 < NET reply from=R6 seq=6397 part=3 PARAM load path=output.hop_rotation value=6 default=0
+11:56:42 < NET reply from=R6 seq=6397 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:56:42 < NET reply from=R6 seq=6397 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:56:42 < NET reply from=R6 seq=6397 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:56:42 < NET reply from=R6 seq=6397 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:56:42 < NET reply from=R6 seq=6397 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:56:42 < NET reply from=R6 seq=6397 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:56:42 < NET reply from=R6 seq=6397 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:56:42 < NET reply from=R6 seq=6397 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:56:42 < NET reply from=R6 seq=6397 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:56:42 < NET reply from=R6 seq=6397 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:56:42 < NET reply from=R6 seq=6397 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:56:43 < NET reply from=R6 seq=6397 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:56:43 < NET reply from=R6 seq=6397 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:56:43 < NET reply from=R6 seq=6397 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:56:43 < NET reply from=R6 seq=6397 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:56:43 < NET reply from=R6 seq=6397 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:56:43 < NET reply from=R6 seq=6397 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:56:43 < NET reply from=R6 seq=6397 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:56:43 < NET reply from=R6 seq=6397 part=8 PARAM load path=light.hue_high value=200 default=220
+11:56:43 < NET reply from=R6 seq=6397 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:56:43 < NET reply from=R6 seq=6397 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:56:43 > NET R6 NET PING
+11:56:43 < NET reply from=R6 seq=6398 part=0 NET node=R6 started=1 build=f62a763b silent=0 uptime_s=54977 rx=1203381 rejected=786045 queue_full=0 tx=40153 tx_failed=0 outbox_full=0 commands=35678 log=0 log_sent=0 log_dropped=0 channel=1 heap=95792 heap_min=69700
+11:56:43 > NET R6 PARAM SET output.silent 1
+11:56:44 < NET reply from=R6 seq=6399 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:56:44 > NET R6 PARAM SET output.silent 0
+11:56:44 < NET reply from=R6 seq=6400 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:56:44 > NET R6 SELFTEST
+11:56:44 < NET reply from=R6 seq=6401 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:56:44 < NET reply from=R6 seq=6401 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:56:51 < NET reply from=R6 seq=6401 part=1 SELFTEST check=board result=PASS mac=b8:d6:1a:2b:7e:d8 board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=54977877
+11:56:51 < NET reply from=R6 seq=6401 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=90387 floor_mean=1276 floor_peak=19623 bit8_pct=50.2 framing=ok slot=0
+11:56:51 < NET reply from=R6 seq=6401 part=2 SELFTEST check=quiet_boot result=FAIL reason=no_quiet state=FAILED_NO_QUIET boot=no_quiet last=no_quiet last_at_ms=22299 smooth_at_rebase=1614.0 quiet_rebases=1 forced_rebases=0 baseline=10.4
+11:56:51 < NET reply from=R6 seq=6401 part=2 SELFTEST_AMP n=1 floor=2906 tone=587515 snr_db=46.1 samples=6400 valid=1
+11:56:51 < NET reply from=R6 seq=6401 part=3 SELFTEST_AMP n=2 floor=3525 tone=589633 snr_db=44.5 samples=6400 valid=1
+11:56:51 < NET reply from=R6 seq=6401 part=3 SELFTEST_AMP n=3 floor=4810 tone=590895 snr_db=41.8 samples=6400 valid=1
+11:56:51 < NET reply from=R6 seq=6401 part=3 SELFTEST_AMP n=4 floor=5927 tone=591369 snr_db=40.0 samples=6400 valid=1
+11:56:51 < NET reply from=R6 seq=6401 part=4 SELFTEST_AMP n=5 floor=3109 tone=591548 snr_db=45.6 samples=6400 valid=1
+11:56:59 < NET reply from=R6 seq=6401 part=5 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=590895 floor=3525 snr_db=44.5 snr_min_db=40.0 snr_max_db=46.1 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+11:56:59 < NET reply from=R6 seq=6401 part=5 SELFTEST_RESTORE detection=reset baseline=FAILED_NO_QUIET
+11:56:59 < NET reply from=R6 seq=6401 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:56:59 < NET reply from=R6 seq=6401 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:56:59 < NET reply from=R6 seq=6401 part=6 SELFTEST_SUMMARY result=FAIL pass=4 fail=1 skip=1 role=node
+11:56:59 > NET R6 PARAM SET output.silent 1
+11:56:59 < NET reply from=R6 seq=6402 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:56:59 > NET R7 NET PING
+11:57:00 < NET reply from=R7 seq=6403 part=0 NET node=R7 started=1 build=f62a763b silent=1 uptime_s=52120 rx=1162392 rejected=767686 queue_full=0 tx=36339 tx_failed=0 outbox_full=0 commands=32808 log=0 log_sent=0 log_dropped=0 channel=1 heap=95688 heap_min=90500
+11:57:00 > NET R7 PARAM LOAD
+11:57:00 < NET reply from=R7 seq=6404 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:57:00 < NET reply from=R7 seq=6404 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:57:00 < NET reply from=R7 seq=6404 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:57:00 < NET reply from=R7 seq=6404 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:57:00 < NET reply from=R7 seq=6404 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:57:00 < NET reply from=R7 seq=6404 part=1 PARAM load path=detection.scalar_onset_2000 value=3815.000 default=0.000
+11:57:00 < NET reply from=R7 seq=6404 part=2 PARAM load path=detection.scalar_onset_2250 value=5079.000 default=0.000
+11:57:00 < NET reply from=R7 seq=6404 part=2 PARAM load path=detection.scalar_onset_2500 value=4365.000 default=0.000
+11:57:00 < NET reply from=R7 seq=6404 part=2 PARAM load path=detection.scalar_onset_2750 value=5052.000 default=0.000
+11:57:00 < NET reply from=R7 seq=6404 part=3 PARAM load path=detection.scalar_onset_3000 value=3032.000 default=0.000
+11:57:00 < NET reply from=R7 seq=6404 part=3 PARAM load path=detection.scalar_onset_3250 value=2942.000 default=0.000
+11:57:00 < NET reply from=R7 seq=6404 part=3 PARAM load path=detection.scalar_onset_3500 value=3369.000 default=0.000
+11:57:00 < NET reply from=R7 seq=6404 part=3 PARAM load path=output.hop_rotation value=17 default=0
+11:57:00 < NET reply from=R7 seq=6404 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:57:00 < NET reply from=R7 seq=6404 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:57:00 < NET reply from=R7 seq=6404 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:57:00 < NET reply from=R7 seq=6404 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:57:01 < NET reply from=R7 seq=6404 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:57:01 < NET reply from=R7 seq=6404 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:57:01 < NET reply from=R7 seq=6404 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:57:01 < NET reply from=R7 seq=6404 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:57:01 < NET reply from=R7 seq=6404 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:57:01 < NET reply from=R7 seq=6404 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:57:01 < NET reply from=R7 seq=6404 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:57:01 < NET reply from=R7 seq=6404 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:57:01 < NET reply from=R7 seq=6404 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:57:01 < NET reply from=R7 seq=6404 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:57:01 < NET reply from=R7 seq=6404 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:57:01 < NET reply from=R7 seq=6404 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:57:01 < NET reply from=R7 seq=6404 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:57:01 < NET reply from=R7 seq=6404 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:57:01 < NET reply from=R7 seq=6404 part=8 PARAM load path=light.hue_high value=200 default=220
+11:57:01 < NET reply from=R7 seq=6404 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:57:01 < NET reply from=R7 seq=6404 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:57:01 > NET R7 NET PING
+11:57:01 < NET reply from=R7 seq=6405 part=0 NET node=R7 started=1 build=f62a763b silent=0 uptime_s=52122 rx=1162398 rejected=767690 queue_full=0 tx=36351 tx_failed=0 outbox_full=0 commands=32810 log=0 log_sent=0 log_dropped=0 channel=1 heap=95688 heap_min=90500
+11:57:02 > NET R7 PARAM SET output.silent 1
+11:57:02 < NET reply from=R7 seq=6406 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:57:02 > NET R7 PARAM SET output.silent 0
+11:57:02 < NET reply from=R7 seq=6407 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:57:02 > NET R7 SELFTEST
+11:57:02 < NET reply from=R7 seq=6408 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:57:02 < NET reply from=R7 seq=6408 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:57:09 < NET reply from=R7 seq=6408 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4b:7d:74 board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=52122982
+11:57:09 < NET reply from=R7 seq=6408 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=385918 floor_mean=1562 floor_peak=49171 bit8_pct=50.2 framing=ok slot=0
+11:57:09 < NET reply from=R7 seq=6408 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=22297 smooth_at_rebase=54.0 quiet_rebases=1 forced_rebases=0 baseline=30.8
+11:57:09 < NET reply from=R7 seq=6408 part=2 SELFTEST_AMP n=1 floor=2514 tone=913727 snr_db=51.2 samples=6400 valid=1
+11:57:09 < NET reply from=R7 seq=6408 part=3 SELFTEST_AMP n=2 floor=2438 tone=909686 snr_db=51.4 samples=6400 valid=1
+11:57:09 < NET reply from=R7 seq=6408 part=3 SELFTEST_AMP n=3 floor=2866 tone=909198 snr_db=50.0 samples=6400 valid=1
+11:57:09 < NET reply from=R7 seq=6408 part=3 SELFTEST_AMP n=4 floor=2821 tone=905741 snr_db=50.1 samples=6400 valid=1
+11:57:09 < NET reply from=R7 seq=6408 part=4 SELFTEST_AMP n=5 floor=2533 tone=904625 snr_db=51.1 samples=6400 valid=1
+11:57:09 < NET reply from=R7 seq=6408 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=909198 floor=2533 snr_db=51.1 snr_min_db=50.0 snr_max_db=51.4 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+11:57:18 < NET reply from=R7 seq=6408 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+11:57:18 < NET reply from=R7 seq=6408 part=5 RB baseline active
+11:57:18 < NET reply from=R7 seq=6408 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:57:18 < NET reply from=R7 seq=6408 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:57:18 < NET reply from=R7 seq=6408 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+11:57:18 > NET R7 PARAM SET output.silent 1
+11:57:18 < NET reply from=R7 seq=6409 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:57:18 > NET R8 NET PING
+11:57:18 < NET reply from=R8 seq=6410 part=0 NET node=R8 started=1 build=f62a763b silent=1 uptime_s=54996 rx=1250341 rejected=832245 queue_full=0 tx=40656 tx_failed=0 outbox_full=0 commands=34997 log=0 log_sent=0 log_dropped=0 channel=1 heap=96628 heap_min=70596
+11:57:18 > NET R8 PARAM LOAD
+11:57:19 < NET reply from=R8 seq=6411 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:57:19 < NET reply from=R8 seq=6411 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:57:19 < NET reply from=R8 seq=6411 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:57:19 < NET reply from=R8 seq=6411 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:57:19 < NET reply from=R8 seq=6411 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:57:19 < NET reply from=R8 seq=6411 part=1 PARAM load path=detection.scalar_onset_2000 value=3297.000 default=0.000
+11:57:19 < NET reply from=R8 seq=6411 part=2 PARAM load path=detection.scalar_onset_2250 value=4133.000 default=0.000
+11:57:19 < NET reply from=R8 seq=6411 part=2 PARAM load path=detection.scalar_onset_2500 value=3465.000 default=0.000
+11:57:19 < NET reply from=R8 seq=6411 part=2 PARAM load path=detection.scalar_onset_2750 value=3133.000 default=0.000
+11:57:19 < NET reply from=R8 seq=6411 part=3 PARAM load path=detection.scalar_onset_3000 value=2961.000 default=0.000
+11:57:19 < NET reply from=R8 seq=6411 part=3 PARAM load path=detection.scalar_onset_3250 value=5431.000 default=0.000
+11:57:19 < NET reply from=R8 seq=6411 part=3 PARAM load path=detection.scalar_onset_3500 value=4839.000 default=0.000
+11:57:19 < NET reply from=R8 seq=6411 part=3 PARAM load path=output.hop_rotation value=8 default=0
+11:57:19 < NET reply from=R8 seq=6411 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:57:19 < NET reply from=R8 seq=6411 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:57:19 < NET reply from=R8 seq=6411 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:57:19 < NET reply from=R8 seq=6411 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:57:19 < NET reply from=R8 seq=6411 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:57:19 < NET reply from=R8 seq=6411 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:57:19 < NET reply from=R8 seq=6411 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:57:19 < NET reply from=R8 seq=6411 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:57:19 < NET reply from=R8 seq=6411 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:57:19 < NET reply from=R8 seq=6411 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:57:19 < NET reply from=R8 seq=6411 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:57:20 < NET reply from=R8 seq=6411 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:57:20 < NET reply from=R8 seq=6411 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:57:20 < NET reply from=R8 seq=6411 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:57:20 < NET reply from=R8 seq=6411 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:57:20 < NET reply from=R8 seq=6411 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:57:20 < NET reply from=R8 seq=6411 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:57:20 < NET reply from=R8 seq=6411 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:57:20 < NET reply from=R8 seq=6411 part=8 PARAM load path=light.hue_high value=200 default=220
+11:57:20 < NET reply from=R8 seq=6411 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:57:20 < NET reply from=R8 seq=6411 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:57:20 > NET R8 NET PING
+11:57:20 < NET reply from=R8 seq=6412 part=0 NET node=R8 started=1 build=f62a763b silent=0 uptime_s=54998 rx=1250347 rejected=832249 queue_full=0 tx=40668 tx_failed=0 outbox_full=0 commands=34999 log=0 log_sent=0 log_dropped=0 channel=1 heap=96628 heap_min=70596
+11:57:20 > NET R8 PARAM SET output.silent 1
+11:57:20 < NET reply from=R8 seq=6413 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:57:21 > NET R8 PARAM SET output.silent 0
+11:57:21 < NET reply from=R8 seq=6414 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:57:21 > NET R8 SELFTEST
+11:57:21 < NET reply from=R8 seq=6415 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:57:21 < NET reply from=R8 seq=6415 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:57:28 < NET reply from=R8 seq=6415 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4a:ef:58 board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=54999145
+11:57:28 < NET reply from=R8 seq=6415 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=87512 floor_mean=1251 floor_peak=21911 bit8_pct=49.8 framing=ok slot=0
+11:57:28 < NET reply from=R8 seq=6415 part=2 SELFTEST check=quiet_boot result=FAIL reason=no_quiet state=FAILED_NO_QUIET boot=no_quiet last=no_quiet last_at_ms=22290 smooth_at_rebase=2202.0 quiet_rebases=1 forced_rebases=0 baseline=76.5
+11:57:28 < NET reply from=R8 seq=6415 part=2 SELFTEST_AMP n=1 floor=3166 tone=598258 snr_db=45.5 samples=6400 valid=1
+11:57:28 < NET reply from=R8 seq=6415 part=3 SELFTEST_AMP n=2 floor=2357 tone=600852 snr_db=48.1 samples=6400 valid=1
+11:57:28 < NET reply from=R8 seq=6415 part=3 SELFTEST_AMP n=3 floor=2843 tone=600733 snr_db=46.5 samples=6400 valid=1
+11:57:28 < NET reply from=R8 seq=6415 part=3 SELFTEST_AMP n=4 floor=3375 tone=599528 snr_db=45.0 samples=6400 valid=1
+11:57:28 < NET reply from=R8 seq=6415 part=4 SELFTEST_AMP n=5 floor=2820 tone=598869 snr_db=46.5 samples=6400 valid=1
+11:57:36 < NET reply from=R8 seq=6415 part=5 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=599528 floor=2843 snr_db=46.5 snr_min_db=45.0 snr_max_db=48.1 tone_spread=1.00 pass_db=30.0 max_spread=1.30
+11:57:36 < NET reply from=R8 seq=6415 part=5 SELFTEST_RESTORE detection=reset baseline=FAILED_NO_QUIET
+11:57:36 < NET reply from=R8 seq=6415 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:57:36 < NET reply from=R8 seq=6415 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:57:36 < NET reply from=R8 seq=6415 part=6 SELFTEST_SUMMARY result=FAIL pass=4 fail=1 skip=1 role=node
+11:57:36 > NET R8 PARAM SET output.silent 1
+11:57:36 < NET reply from=R8 seq=6416 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:57:36 > NET R9 NET PING
+11:57:36 < NET reply from=R9 seq=6417 part=0 NET node=R9 started=1 build=f62a763b silent=1 uptime_s=55015 rx=1237487 rejected=819610 queue_full=0 tx=38223 tx_failed=0 outbox_full=0 commands=34680 log=0 log_sent=0 log_dropped=0 channel=1 heap=96628 heap_min=94612
+11:57:36 > NET R9 PARAM LOAD
+11:57:37 < NET reply from=R9 seq=6418 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:57:37 < NET reply from=R9 seq=6418 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:57:37 < NET reply from=R9 seq=6418 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:57:37 < NET reply from=R9 seq=6418 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:57:37 < NET reply from=R9 seq=6418 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:57:37 < NET reply from=R9 seq=6418 part=1 PARAM load path=detection.scalar_onset_2000 value=4244.000 default=0.000
+11:57:37 < NET reply from=R9 seq=6418 part=2 PARAM load path=detection.scalar_onset_2250 value=5302.000 default=0.000
+11:57:37 < NET reply from=R9 seq=6418 part=2 PARAM load path=detection.scalar_onset_2500 value=4792.000 default=0.000
+11:57:37 < NET reply from=R9 seq=6418 part=2 PARAM load path=detection.scalar_onset_2750 value=4510.000 default=0.000
+11:57:37 < NET reply from=R9 seq=6418 part=3 PARAM load path=detection.scalar_onset_3000 value=3256.000 default=0.000
+11:57:37 < NET reply from=R9 seq=6418 part=3 PARAM load path=detection.scalar_onset_3250 value=4310.000 default=0.000
+11:57:37 < NET reply from=R9 seq=6418 part=3 PARAM load path=detection.scalar_onset_3500 value=5347.000 default=0.000
+11:57:37 < NET reply from=R9 seq=6418 part=3 PARAM load path=output.hop_rotation value=1 default=0
+11:57:37 < NET reply from=R9 seq=6418 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:57:37 < NET reply from=R9 seq=6418 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:57:37 < NET reply from=R9 seq=6418 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:57:37 < NET reply from=R9 seq=6418 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:57:37 < NET reply from=R9 seq=6418 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:57:37 < NET reply from=R9 seq=6418 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:57:37 < NET reply from=R9 seq=6418 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:57:37 < NET reply from=R9 seq=6418 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:57:38 < NET reply from=R9 seq=6418 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:57:38 < NET reply from=R9 seq=6418 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:57:38 < NET reply from=R9 seq=6418 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:57:38 < NET reply from=R9 seq=6418 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:57:38 < NET reply from=R9 seq=6418 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:57:38 < NET reply from=R9 seq=6418 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:57:38 < NET reply from=R9 seq=6418 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:57:38 < NET reply from=R9 seq=6418 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:57:38 < NET reply from=R9 seq=6418 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:57:38 < NET reply from=R9 seq=6418 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:57:38 < NET reply from=R9 seq=6418 part=8 PARAM load path=light.hue_high value=200 default=220
+11:57:38 < NET reply from=R9 seq=6418 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:57:38 < NET reply from=R9 seq=6418 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:57:38 > NET R9 NET PING
+11:57:38 < NET reply from=R9 seq=6419 part=0 NET node=R9 started=1 build=f62a763b silent=0 uptime_s=55017 rx=1237493 rejected=819614 queue_full=0 tx=38235 tx_failed=0 outbox_full=0 commands=34682 log=0 log_sent=0 log_dropped=0 channel=1 heap=96628 heap_min=94612
+11:57:38 > NET R9 PARAM SET output.silent 1
+11:57:39 < NET reply from=R9 seq=6420 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:57:39 > NET R9 PARAM SET output.silent 0
+11:57:39 < NET reply from=R9 seq=6421 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:57:39 > NET R9 SELFTEST
+11:57:39 < NET reply from=R9 seq=6422 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:57:39 < NET reply from=R9 seq=6422 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:57:46 < NET reply from=R9 seq=6422 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4a:f8:fc board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=55018089
+11:57:46 < NET reply from=R9 seq=6422 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=131652 floor_mean=3058 floor_peak=22268 bit8_pct=50.0 framing=ok slot=0
+11:57:46 < NET reply from=R9 seq=6422 part=2 SELFTEST check=quiet_boot result=FAIL reason=no_quiet state=FAILED_NO_QUIET boot=no_quiet last=no_quiet last_at_ms=22323 smooth_at_rebase=485.0 quiet_rebases=1 forced_rebases=0 baseline=9.9
+11:57:46 < NET reply from=R9 seq=6422 part=2 SELFTEST_AMP n=1 floor=6289 tone=687194 snr_db=40.8 samples=6400 valid=1
+11:57:46 < NET reply from=R9 seq=6422 part=3 SELFTEST_AMP n=2 floor=6131 tone=686907 snr_db=41.0 samples=6400 valid=1
+11:57:46 < NET reply from=R9 seq=6422 part=3 SELFTEST_AMP n=3 floor=4341 tone=686552 snr_db=44.0 samples=6400 valid=1
+11:57:46 < NET reply from=R9 seq=6422 part=3 SELFTEST_AMP n=4 floor=3756 tone=685795 snr_db=45.2 samples=6400 valid=1
+11:57:46 < NET reply from=R9 seq=6422 part=4 SELFTEST_AMP n=5 floor=3043 tone=686087 snr_db=47.1 samples=6400 valid=1
+11:57:54 < NET reply from=R9 seq=6422 part=5 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=686552 floor=4341 snr_db=44.0 snr_min_db=40.8 snr_max_db=47.1 tone_spread=1.00 pass_db=30.0 max_spread=1.30
+11:57:54 < NET reply from=R9 seq=6422 part=5 SELFTEST_RESTORE detection=reset baseline=FAILED_NO_QUIET
+11:57:54 < NET reply from=R9 seq=6422 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:57:54 < NET reply from=R9 seq=6422 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:57:54 < NET reply from=R9 seq=6422 part=6 SELFTEST_SUMMARY result=FAIL pass=4 fail=1 skip=1 role=node
+11:57:54 > NET R9 PARAM SET output.silent 1
+11:57:54 < NET reply from=R9 seq=6423 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:57:54 > NET R10 NET PING
+11:57:55 < NET reply from=R10 seq=6424 part=0 NET node=R10 started=1 build=f62a763b silent=1 uptime_s=55031 rx=1233721 rejected=815863 queue_full=0 tx=40522 tx_failed=0 outbox_full=0 commands=34969 log=0 log_sent=0 log_dropped=0 channel=1 heap=96628 heap_min=70596
+11:57:55 > NET R10 PARAM LOAD
+11:57:55 < NET reply from=R10 seq=6425 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:57:55 < NET reply from=R10 seq=6425 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:57:55 < NET reply from=R10 seq=6425 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:57:55 < NET reply from=R10 seq=6425 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:57:55 < NET reply from=R10 seq=6425 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:57:55 < NET reply from=R10 seq=6425 part=1 PARAM load path=detection.scalar_onset_2000 value=3490.000 default=0.000
+11:57:55 < NET reply from=R10 seq=6425 part=2 PARAM load path=detection.scalar_onset_2250 value=3760.000 default=0.000
+11:57:55 < NET reply from=R10 seq=6425 part=2 PARAM load path=detection.scalar_onset_2500 value=3413.000 default=0.000
+11:57:55 < NET reply from=R10 seq=6425 part=2 PARAM load path=detection.scalar_onset_2750 value=4030.000 default=0.000
+11:57:55 < NET reply from=R10 seq=6425 part=3 PARAM load path=detection.scalar_onset_3000 value=3208.000 default=0.000
+11:57:55 < NET reply from=R10 seq=6425 part=3 PARAM load path=detection.scalar_onset_3250 value=3243.000 default=0.000
+11:57:55 < NET reply from=R10 seq=6425 part=3 PARAM load path=detection.scalar_onset_3500 value=4619.000 default=0.000
+11:57:55 < NET reply from=R10 seq=6425 part=3 PARAM load path=output.hop_rotation value=5 default=0
+11:57:55 < NET reply from=R10 seq=6425 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:57:55 < NET reply from=R10 seq=6425 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:57:55 < NET reply from=R10 seq=6425 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:57:55 < NET reply from=R10 seq=6425 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:57:56 < NET reply from=R10 seq=6425 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:57:56 < NET reply from=R10 seq=6425 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:57:56 < NET reply from=R10 seq=6425 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:57:56 < NET reply from=R10 seq=6425 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:57:56 < NET reply from=R10 seq=6425 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:57:56 < NET reply from=R10 seq=6425 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:57:56 < NET reply from=R10 seq=6425 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:57:56 < NET reply from=R10 seq=6425 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:57:56 < NET reply from=R10 seq=6425 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:57:56 < NET reply from=R10 seq=6425 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:57:56 < NET reply from=R10 seq=6425 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:57:56 < NET reply from=R10 seq=6425 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:57:56 < NET reply from=R10 seq=6425 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:57:56 < NET reply from=R10 seq=6425 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:57:56 < NET reply from=R10 seq=6425 part=8 PARAM load path=light.hue_high value=200 default=220
+11:57:56 < NET reply from=R10 seq=6425 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:57:56 < NET reply from=R10 seq=6425 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:57:56 > NET R10 NET PING
+11:57:56 < NET reply from=R10 seq=6426 part=0 NET node=R10 started=1 build=f62a763b silent=0 uptime_s=55033 rx=1233727 rejected=815867 queue_full=0 tx=40534 tx_failed=0 outbox_full=0 commands=34971 log=0 log_sent=0 log_dropped=0 channel=1 heap=96628 heap_min=70596
+11:57:57 > NET R10 PARAM SET output.silent 1
+11:57:57 < NET reply from=R10 seq=6427 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:57:57 > NET R10 PARAM SET output.silent 0
+11:57:57 < NET reply from=R10 seq=6428 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:57:57 > NET R10 SELFTEST
+11:57:57 < NET reply from=R10 seq=6429 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:57:57 < NET reply from=R10 seq=6429 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:58:04 < NET reply from=R10 seq=6429 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4b:4c:90 board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=55033909
+11:58:04 < NET reply from=R10 seq=6429 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=129756 floor_mean=1161 floor_peak=22006 bit8_pct=49.7 framing=ok slot=0
+11:58:04 < NET reply from=R10 seq=6429 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=4050 smooth_at_rebase=67.0 quiet_rebases=1 forced_rebases=0 baseline=40.5
+11:58:04 < NET reply from=R10 seq=6429 part=2 SELFTEST_AMP n=1 floor=2401 tone=717422 snr_db=49.5 samples=6400 valid=1
+11:58:04 < NET reply from=R10 seq=6429 part=3 SELFTEST_AMP n=2 floor=3531 tone=714495 snr_db=46.1 samples=6400 valid=1
+11:58:04 < NET reply from=R10 seq=6429 part=3 SELFTEST_AMP n=3 floor=3680 tone=712166 snr_db=45.7 samples=6400 valid=1
+11:58:04 < NET reply from=R10 seq=6429 part=3 SELFTEST_AMP n=4 floor=6405 tone=712708 snr_db=40.9 samples=6400 valid=1
+11:58:04 < NET reply from=R10 seq=6429 part=4 SELFTEST_AMP n=5 floor=9451 tone=711750 snr_db=37.5 samples=6400 valid=1
+11:58:04 < NET reply from=R10 seq=6429 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=712708 floor=3680 snr_db=45.7 snr_min_db=37.5 snr_max_db=49.5 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+11:58:13 < NET reply from=R10 seq=6429 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+11:58:13 < NET reply from=R10 seq=6429 part=5 RB baseline active
+11:58:13 < NET reply from=R10 seq=6429 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:58:13 < NET reply from=R10 seq=6429 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:58:13 < NET reply from=R10 seq=6429 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+11:58:13 > NET R10 PARAM SET output.silent 1
+11:58:13 < NET reply from=R10 seq=6430 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:58:13 > NET R11 NET PING
+11:58:13 < NET reply from=R11 seq=6431 part=0 NET node=R11 started=1 build=f62a763b silent=1 uptime_s=55048 rx=1248979 rejected=830864 queue_full=0 tx=38274 tx_failed=0 outbox_full=0 commands=34693 log=0 log_sent=0 log_dropped=0 channel=1 heap=96632 heap_min=94616
+11:58:13 > NET R11 PARAM LOAD
+11:58:14 < NET reply from=R11 seq=6432 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:58:14 < NET reply from=R11 seq=6432 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:58:14 < NET reply from=R11 seq=6432 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:58:14 < NET reply from=R11 seq=6432 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:58:14 < NET reply from=R11 seq=6432 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:58:14 < NET reply from=R11 seq=6432 part=1 PARAM load path=detection.scalar_onset_2000 value=3681.000 default=0.000
+11:58:14 < NET reply from=R11 seq=6432 part=2 PARAM load path=detection.scalar_onset_2250 value=4459.000 default=0.000
+11:58:14 < NET reply from=R11 seq=6432 part=2 PARAM load path=detection.scalar_onset_2500 value=3989.000 default=0.000
+11:58:14 < NET reply from=R11 seq=6432 part=2 PARAM load path=detection.scalar_onset_2750 value=3028.000 default=0.000
+11:58:14 < NET reply from=R11 seq=6432 part=3 PARAM load path=detection.scalar_onset_3000 value=3859.000 default=0.000
+11:58:14 < NET reply from=R11 seq=6432 part=3 PARAM load path=detection.scalar_onset_3250 value=4025.000 default=0.000
+11:58:14 < NET reply from=R11 seq=6432 part=3 PARAM load path=detection.scalar_onset_3500 value=3938.000 default=0.000
+11:58:14 < NET reply from=R11 seq=6432 part=3 PARAM load path=output.hop_rotation value=2 default=0
+11:58:14 < NET reply from=R11 seq=6432 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:58:14 < NET reply from=R11 seq=6432 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:58:14 < NET reply from=R11 seq=6432 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:58:14 < NET reply from=R11 seq=6432 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:58:14 < NET reply from=R11 seq=6432 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:58:14 < NET reply from=R11 seq=6432 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:58:14 < NET reply from=R11 seq=6432 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:58:14 < NET reply from=R11 seq=6432 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:58:14 < NET reply from=R11 seq=6432 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:58:14 < NET reply from=R11 seq=6432 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:58:14 < NET reply from=R11 seq=6432 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:58:15 < NET reply from=R11 seq=6432 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:58:15 < NET reply from=R11 seq=6432 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:58:15 < NET reply from=R11 seq=6432 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:58:15 < NET reply from=R11 seq=6432 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:58:15 < NET reply from=R11 seq=6432 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:58:15 < NET reply from=R11 seq=6432 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:58:15 < NET reply from=R11 seq=6432 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:58:15 < NET reply from=R11 seq=6432 part=8 PARAM load path=light.hue_high value=200 default=220
+11:58:15 < NET reply from=R11 seq=6432 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:58:15 < NET reply from=R11 seq=6432 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:58:15 > NET R11 NET PING
+11:58:15 < NET reply from=R11 seq=6433 part=0 NET node=R11 started=1 build=f62a763b silent=0 uptime_s=55050 rx=1248985 rejected=830868 queue_full=0 tx=38286 tx_failed=0 outbox_full=0 commands=34695 log=0 log_sent=0 log_dropped=0 channel=1 heap=96632 heap_min=94616
+11:58:15 > NET R11 PARAM SET output.silent 1
+11:58:15 < NET reply from=R11 seq=6434 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:58:16 > NET R11 PARAM SET output.silent 0
+11:58:16 < NET reply from=R11 seq=6435 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:58:16 > NET R11 SELFTEST
+11:58:16 < NET reply from=R11 seq=6436 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:58:16 < NET reply from=R11 seq=6436 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:58:23 < NET reply from=R11 seq=6436 part=1 SELFTEST check=board result=PASS mac=20:50:0d:07:82:58 board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=55051438
+11:58:23 < NET reply from=R11 seq=6436 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=300616 floor_mean=1530 floor_peak=75175 bit8_pct=49.6 framing=ok slot=0
+11:58:23 < NET reply from=R11 seq=6436 part=2 SELFTEST check=quiet_boot result=PASS state=ACTIVE boot=done last=done last_at_ms=5489 smooth_at_rebase=27.0 quiet_rebases=1 forced_rebases=0 baseline=134.9
+11:58:23 < NET reply from=R11 seq=6436 part=2 SELFTEST_AMP n=1 floor=2557 tone=515525 snr_db=46.1 samples=6400 valid=1
+11:58:23 < NET reply from=R11 seq=6436 part=3 SELFTEST_AMP n=2 floor=2344 tone=518195 snr_db=46.9 samples=6400 valid=1
+11:58:23 < NET reply from=R11 seq=6436 part=3 SELFTEST_AMP n=3 floor=3122 tone=517682 snr_db=44.4 samples=6400 valid=1
+11:58:23 < NET reply from=R11 seq=6436 part=3 SELFTEST_AMP n=4 floor=2510 tone=516777 snr_db=46.3 samples=6400 valid=1
+11:58:23 < NET reply from=R11 seq=6436 part=4 SELFTEST_AMP n=5 floor=2946 tone=516148 snr_db=44.9 samples=6400 valid=1
+11:58:23 < NET reply from=R11 seq=6436 part=4 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=516777 floor=2557 snr_db=46.1 snr_min_db=44.4 snr_max_db=46.9 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+11:58:31 < NET reply from=R11 seq=6436 part=5 SELFTEST_RESTORE detection=reset baseline=SETTLE
+11:58:31 < NET reply from=R11 seq=6436 part=5 RB baseline active
+11:58:31 < NET reply from=R11 seq=6436 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:58:31 < NET reply from=R11 seq=6436 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:58:31 < NET reply from=R11 seq=6436 part=6 SELFTEST_SUMMARY result=PASS pass=5 fail=0 skip=1 role=node
+11:58:31 > NET R11 PARAM SET output.silent 1
+11:58:32 < NET reply from=R11 seq=6437 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:58:32 > NET R12 NET PING
+11:58:32 < NET reply from=R12 seq=6438 part=0 NET node=R12 started=1 build=f62a763b silent=1 uptime_s=55066 rx=964776 rejected=559193 queue_full=0 tx=39290 tx_failed=3 outbox_full=0 commands=34984 log=0 log_sent=0 log_dropped=0 channel=1 heap=96628 heap_min=70596
+11:58:32 > NET R12 PARAM LOAD
+11:58:32 < NET reply from=R12 seq=6439 part=0 PARAM load path=detection.scalar_min_duration_ms value=30 default=70
+11:58:32 < NET reply from=R12 seq=6439 part=0 PARAM load path=detection.scalar_max_duration_ms value=550 default=450
+11:58:32 < NET reply from=R12 seq=6439 part=0 PARAM load path=detection.scalar_release_debounce_ms value=20 default=10
+11:58:32 < NET reply from=R12 seq=6439 part=1 PARAM load path=detection.scalar_min_release_coverage_ms value=30 default=60
+11:58:32 < NET reply from=R12 seq=6439 part=1 PARAM load path=detection.scalar_min_longest_island_ms value=12 default=20
+11:58:32 < NET reply from=R12 seq=6439 part=1 PARAM load path=detection.scalar_onset_2000 value=3371.000 default=0.000
+11:58:32 < NET reply from=R12 seq=6439 part=2 PARAM load path=detection.scalar_onset_2250 value=5276.000 default=0.000
+11:58:32 < NET reply from=R12 seq=6439 part=2 PARAM load path=detection.scalar_onset_2500 value=3521.000 default=0.000
+11:58:32 < NET reply from=R12 seq=6439 part=2 PARAM load path=detection.scalar_onset_2750 value=4079.000 default=0.000
+11:58:33 < NET reply from=R12 seq=6439 part=3 PARAM load path=detection.scalar_onset_3000 value=2722.000 default=0.000
+11:58:33 < NET reply from=R12 seq=6439 part=3 PARAM load path=detection.scalar_onset_3250 value=4829.000 default=0.000
+11:58:33 < NET reply from=R12 seq=6439 part=3 PARAM load path=detection.scalar_onset_3500 value=4138.000 default=0.000
+11:58:33 < NET reply from=R12 seq=6439 part=3 PARAM load path=output.hop_rotation value=9 default=0
+11:58:33 < NET reply from=R12 seq=6439 part=4 PARAM load path=output.hop_pulse_ms value=25 default=15
+11:58:33 < NET reply from=R12 seq=6439 part=4 PARAM load path=output.hop_steps value=1 default=5
+11:58:33 < NET reply from=R12 seq=6439 part=4 PARAM load path=output.hop_trill_pulses value=4 default=0
+11:58:33 < NET reply from=R12 seq=6439 part=4 PARAM load path=output.broadband_level value=15 default=0
+11:58:33 < NET reply from=R12 seq=6439 part=5 PARAM load path=output.trill_fade_ms value=4 default=0
+11:58:33 < NET reply from=R12 seq=6439 part=5 PARAM load path=output.trill_droop_hz value=150 default=0
+11:58:33 < NET reply from=R12 seq=6439 part=5 PARAM load path=output.trill_pulse_end_ms value=15 default=0
+11:58:33 < NET reply from=R12 seq=6439 part=5 PARAM load path=behavior.chain_length value=100 default=200
+11:58:33 < NET reply from=R12 seq=6439 part=6 PARAM load path=behavior.band_range_low_hz value=1850 default=2500
+11:58:33 < NET reply from=R12 seq=6439 part=6 PARAM load path=behavior.band_range_high_hz value=3150 default=3500
+11:58:33 < NET reply from=R12 seq=6439 part=6 PARAM load path=behavior.base_step_hz value=50 default=250
+11:58:33 < NET reply from=R12 seq=6439 part=7 PARAM load path=behavior.listen_widen_bins value=1 default=0
+11:58:33 < NET reply from=R12 seq=6439 part=7 PARAM load path=behavior.drift_step_hz value=50 default=250
+11:58:33 < NET reply from=R12 seq=6439 part=7 PARAM load path=detection.amp_medium value=1200.000 default=1500.000
+11:58:33 < NET reply from=R12 seq=6439 part=7 PARAM load path=detection.shape_medium_min_bins value=1 default=3
+11:58:33 < NET reply from=R12 seq=6439 part=8 PARAM load path=detection.shape_medium_min_rising_steps value=0 default=2
+11:58:33 < NET reply from=R12 seq=6439 part=8 PARAM load path=light.floor_pct value=15 default=35
+11:58:33 < NET reply from=R12 seq=6439 part=8 PARAM load path=light.idle_top_pct value=25 default=40
+11:58:33 < NET reply from=R12 seq=6439 part=8 PARAM load path=light.hue_high value=200 default=220
+11:58:33 < NET reply from=R12 seq=6439 part=9 PARAM load path=light.idle_dip_pct value=5 default=10
+11:58:33 < NET reply from=R12 seq=6439 part=9 PARAM load stored=33 applied=33 stale=0 invalid=0
+11:58:34 > NET R12 NET PING
+11:58:34 < NET reply from=R12 seq=6440 part=0 NET node=R12 started=1 build=f62a763b silent=0 uptime_s=55067 rx=964781 rejected=559196 queue_full=0 tx=39302 tx_failed=3 outbox_full=0 commands=34986 log=0 log_sent=0 log_dropped=0 channel=1 heap=96628 heap_min=70596
+11:58:34 > NET R12 PARAM SET output.silent 1
+11:58:34 < NET reply from=R12 seq=6441 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:58:34 > NET R12 PARAM SET output.silent 0
+11:58:34 < NET reply from=R12 seq=6442 part=0 PARAM SET path=output.silent module=output old=1 new=0 status=ok
+11:58:34 > NET R12 SELFTEST
+11:58:35 < NET reply from=R12 seq=6443 part=0 NET note=selftest_by_radio rule=one_node_at_a_time_others_silent
+11:58:35 < NET reply from=R12 seq=6443 part=0 SELFTEST_BEGIN role=node mode=full board=lochraster_v2
+11:58:42 < NET reply from=R12 seq=6443 part=1 SELFTEST check=board result=PASS mac=24:dc:c3:4a:b0:50 board=lochraster_v2 role=node version=0.4.0 git=f62a763b built=Dec_19_2026 built_time=20:38:54 uptime_ms=55068758
+11:58:42 < NET reply from=R12 seq=6443 part=1 SELFTEST check=mic result=PASS frames=12000 nonzero_pct=100.0 span=157836 floor_mean=1069 floor_peak=16738 bit8_pct=49.5 framing=ok slot=0
+11:58:42 < NET reply from=R12 seq=6443 part=2 SELFTEST check=quiet_boot result=FAIL reason=no_quiet state=FAILED_NO_QUIET boot=no_quiet last=no_quiet last_at_ms=22296 smooth_at_rebase=435.0 quiet_rebases=1 forced_rebases=0 baseline=34.7
+11:58:42 < NET reply from=R12 seq=6443 part=2 SELFTEST_AMP n=1 floor=2320 tone=512178 snr_db=46.9 samples=6400 valid=1
+11:58:42 < NET reply from=R12 seq=6443 part=3 SELFTEST_AMP n=2 floor=2033 tone=509314 snr_db=48.0 samples=6400 valid=1
+11:58:42 < NET reply from=R12 seq=6443 part=3 SELFTEST_AMP n=3 floor=1932 tone=509374 snr_db=48.4 samples=6400 valid=1
+11:58:42 < NET reply from=R12 seq=6443 part=3 SELFTEST_AMP n=4 floor=1677 tone=510247 snr_db=49.7 samples=6400 valid=1
+11:58:42 < NET reply from=R12 seq=6443 part=4 SELFTEST_AMP n=5 floor=2007 tone=510631 snr_db=48.1 samples=6400 valid=1
+11:58:49 < NET reply from=R12 seq=6443 part=5 SELFTEST check=amp result=PASS chirps=5 valid=5 freq_hz=3200 tone_ms=100 path=i2s tone=510247 floor=2007 snr_db=48.1 snr_min_db=46.9 snr_max_db=49.7 tone_spread=1.01 pass_db=30.0 max_spread=1.30
+11:58:49 < NET reply from=R12 seq=6443 part=5 SELFTEST_RESTORE detection=reset baseline=FAILED_NO_QUIET
+11:58:49 < NET reply from=R12 seq=6443 part=5 SELFTEST check=own_chirp_suppressed result=PASS chirps=5 started=5 verdicts=0 valid=0 other_verdicts=0 other_valid=0 echo_window_ms=300 suppress_tail_ms=60
+11:58:49 < NET reply from=R12 seq=6443 part=6 SELFTEST check=external_chirp result=SKIP reason=not_requested
+11:58:49 < NET reply from=R12 seq=6443 part=6 SELFTEST_SUMMARY result=FAIL pass=4 fail=1 skip=1 role=node
+11:58:50 > NET R12 PARAM SET output.silent 1
+11:58:50 < NET reply from=R12 seq=6444 part=0 PARAM SET path=output.silent module=output old=0 new=1 status=ok
+11:58:51 gateway: NET node=E0 role=gateway started=1 build=6f4775c7 uptime_s=47520 rx=423870 rejected=0 queue_full=0 tx=1124382 tx_failed=0 outbox_full=0 channel=1 heap=189064 heap_min=188276 reset=sw

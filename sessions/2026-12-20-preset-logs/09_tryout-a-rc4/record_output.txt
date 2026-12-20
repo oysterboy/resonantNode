@@ -1,0 +1,30 @@
+recording R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 for 40 min into C:\+ DATA\Nodes\resonantNode\bench\sessions\2026-12-20-preset-logs\09_tryout-a-rc4
+R1 asks=2184 ok=2184 events=1007 lost=0 offset=1797710622.440
+R2 asks=2184 ok=2183 events=880 lost=0 offset=1797709189.027
+R3 asks=2184 ok=2184 events=878 lost=0 offset=1797709199.702
+R4 asks=2184 ok=2184 events=1171 lost=0 offset=1797709215.558
+R5 asks=2184 ok=2172 events=955 lost=0 offset=1797709223.876
+R6 asks=2184 ok=2168 events=384 lost=0 offset=1797709226.614
+R7 asks=2184 ok=2175 events=548 lost=0 offset=1797712099.466
+R8 asks=2184 ok=2184 events=1224 lost=0 offset=1797709241.774
+R9 asks=2184 ok=2184 events=899 lost=0 offset=1797709241.137
+R10 asks=2184 ok=2183 events=965 lost=0 offset=1797709243.419
+R11 asks=2184 ok=2184 events=1129 lost=0 offset=1797709244.771
+R12 asks=2184 ok=2159 events=859 lost=0 offset=1797709245.935
+
+10899 events, 4058 calls (370 idle, 3688 answers) over 40.0 min, 12 nodes
+chains (calls < 3.0 s apart): 108; calls per chain median 12 max 799; nodes per chain median 7 max 12; length median 4.8 s max 228.4 s
+answers within 2 s of a call: mean 4.40; share of calls with 0 / 1 / 2+ answers: 4 / 4 / 90 %
+R1: idle 34, answers 302, heard 664 (c303 d36 f23 o294 w7 y1), rests 1, moves s1 w5
+R10: idle 11, answers 252, heard 700 (c253 d29 f1 o402 r6 w8 y1), rests 1, moves s1
+R11: idle 19, answers 359, heard 743 (c359 d22 f3 o342 r7 w10), rests 2, moves s2 w4
+R12: idle 33, answers 190, heard 620 (c190 d22 f3 o393 r2 w9 y1), rests 1, moves s1 w14
+R2: idle 42, answers 341, heard 487 (c341 d36 o102 r1 w7), rests 1, moves s1 w8
+R3: idle 36, answers 344, heard 492 (c346 d29 o111 w4 y2), rests 0, moves w6
+R4: idle 22, answers 455, heard 685 (c456 d35 o184 r2 w6 y2), rests 2, moves g1 s2 w4
+R5: idle 25, answers 367, heard 557 (c367 d34 o147 w9), rests 1, moves s1 w4
+R6: idle 52, answers 38, heard 283 (c38 d10 o235), rests 0, moves w11
+R7: idle 50, answers 157, heard 335 (c157 d21 f25 o130 w1 y1), rests 0, moves g1 w5
+R8: idle 15, answers 503, heard 703 (c503 d56 f2 o135 r1 w6), rests 1, moves s1 w1
+R9: idle 31, answers 380, heard 484 (c381 d36 f3 o60 w3 y1), rests 0, moves w4
+C:\+ DATA\Nodes\resonantNode\bench\sessions\2026-12-20-preset-logs\09_tryout-a-rc4\timeline.html

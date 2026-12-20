@@ -1,6 +1,6 @@
 # tryout-d-rc1 (2026-12-12, owner): the echo room's settings for D, tuned by ear on R4 in the tryout room. Only for a board running the echo image (esp32dev-lr2-echo); the Node image refuses echo.* paths. Send it whole, not with --only.
 # Changed from the echo defaults: start_chance_pct 100 (was 50: every clap answered), attack_ms 30 (20: this mic's claps rise slower), chain_length 20 (4) and rest_ms 1500 (4000): fewer and shorter rests, after_own_tail_ms 400 (150: the own loud replay's ring-down is not heard as a clap), pre_ms 80 (30: the replay starts before the clap). Session bench/sessions/2026-12-11-room-reach.
-# The light as the echo image runs it (light.max_ma per build, not here). light.release_ms (the flash per replay) exists only from the echo build with the replay light on; at its default 300 ms it needs no line.
+# The light as the echo image runs it (light.max_ma per build, not here). light.release_ms (the flash per replay) is registered on every echo build and used only where something plays through the light (Whispernet); at its default 300 ms it needs no line.
 PARAM SET echo.onset 1000
 PARAM SET echo.release 700
 PARAM SET echo.floor 300

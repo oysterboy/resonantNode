@@ -2,7 +2,7 @@
 # THE REFERENCE SETUP (decisions/2026-11-17-sound-layer-may-set-detection-params.md): complete, every detection, behavior and output value; apply it to put a board back after another preset. Change it with the code defaults, in the same commit.
 # captured 2026-11-16 17:20 from R1 by radio through E0, 50 params (detection, behavior, output; not rotation or silent)
 # 2026-11-16: trill off added by hand (the capture predates output.hop_trill_*), so applying glide undoes cricket.
-# 2026-12-08: the idle lead-in off with its sweep values, output.fine_*, and BEH-010's behavior.base_step_hz / listen_widen_bins / drift_step_hz BEH-011's answer_reach_hz and BEH-012's hold_off_pct at their code defaults, by hand; light.* is not in any preset.
+# 2026-12-08: the idle lead-in off with its sweep values, output.fine_*, and BEH-010's behavior.base_step_hz / listen_widen_bins / drift_step_hz BEH-011's answer_reach_hz and BEH-012's hold_off_pct at their code defaults, by hand. Not in it: light.* (the captures since 2026-12-10 carry it; PARAM LOAD brings the stored light back), behavior.firefly* and behavior.switch_* (2026-12-19; a live value stays when glide is applied).
 PARAM SET detection.scalar_onset_threshold 2000
 PARAM SET detection.scalar_release_threshold 1500
 PARAM SET detection.scalar_cooldown_ms 50

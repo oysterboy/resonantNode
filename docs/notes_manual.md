@@ -569,13 +569,21 @@ Rules that follow:
 - To make a preset the stored setup: `PARAM RESET`, the preset, the per-node values, `PARAM SAVE` (the lines in "The
   tryout setup"). `PARAM SAVE` without the reset also keeps whatever else was live.
 
-On the tryout nodes (R1 to R7 since 2026-12-08, R8 to R12 since 2026-12-10;
-decisions/2026-12-08-grain15-stored-rise-fallback.md), layer 3 holds
-`pretryout_trill-taper-glide-grain15`, `light.hue_high 200`, `behavior.base_step_hz 50`, `behavior.drift_step_hz 50`,
-`behavior.listen_widen_bins 1` and a random `output.hop_rotation` per node (14 values each). The safety fallback
-`pretryout_trill-taper-rise` is a layer-4 preset away; `PARAM LOAD` goes back to the grain call. Stored as well
-since 2026-12-10: `behavior.chain_length 100`; since 2026-12-11 the range 1850-3150 Hz (chosen by ear in the room) and the idle light at floor 15, top 25, dip 5; the
-whole stored state is the preset `tryout-0-rc1`.
+On the room's nodes since 2026-12-19 (R1 to R12), layer 3 holds 33 values each (R1 32: no stored `output.hop_rotation`; bench
+`sessions/2026-12-19-as-left/asleft.md`): the preset `tryout-0-rc1` (the base call, the range 1850-3150 Hz, the
+idle light at floor 15, top 25, dip 5), then on top of it the short call (`output.hop_trill_pulses 4`,
+`output.trill_swell_pulses 0`), its minimums (`detection.scalar_min_duration_ms 30`,
+`detection.scalar_min_release_coverage_ms 30`), preset B's two values (`detection.scalar_max_duration_ms 550`,
+`detection.amp_medium 1200`), the node's own onset table (seven `detection.scalar_onset_<hz>` points,
+`tools/bench/presets/onset-tables-2026-12-19.json`; decisions/2026-12-18-onset-per-pitch.md) and its random
+`output.hop_rotation`; `behavior.firefly` 0. Owner 2026-12-19, why B goes with the table: bench
+`sessions/2026-12-18-short-call/notes.md`, "What gets stored". No preset holds this state whole: `tryout-0-rc1`
+is its base, the rest is in that file and the notes. `PARAM LOAD` goes back to it; every tryout preset of 2026-12-19
+(`tryout-b-rc5`, `-g-rc6`, `-f-rc6`, `-0-rc6`, `tryout-firefly-*`) is sent live on top of it and stores nothing.
+
+Earlier stored states, for reading older sessions: grain15 with its 50 Hz positions from 2026-12-08
+(decisions/2026-12-08-grain15-stored-rise-fallback.md, 14 values), chain length 100 from 2026-12-10, `tryout-0-rc1`
+from 2026-12-11, the short call, minimums, B and the onset tables on top from 2026-12-19.
 
 ## The field timeline: every node's events on one clock (2026-12-08)
 
@@ -659,7 +667,7 @@ last changed first). Edit this line when the room's choice changes.
   `pretryout_glide`); older docs, decisions and bench sessions use the old names.
 - Since 2026-12-14 the newest of A, B, F and G (`tryout-a-rc4`, `tryout-b-rc4`, `tryout-f-rc4`, `tryout-g-rc3`) are
   the versions before them with the idle light set by eye in the room: floor 30, top 33.
-- In play: `pretryout_trill-taper-glide-grain15` (stored on the tryout nodes), `tryout-0-rc1` (the room's stored state, the base of a, b, c; tryout_chirp_rc2 until 2026-12-12)
+- In play: `pretryout_trill-taper-glide-grain15` (stored on the tryout nodes 2026-12-08 .. 12-11), `tryout-0-rc1` (the base of the room's stored state since 2026-12-11, "Where a value comes from"; the base of a, b, c; tryout_chirp_rc2 until 2026-12-12)
   2026-12-11: `pretryout_tryout_chirp_rc1` with the range 1850-3150 Hz and a darker idle light: floor 15, idle top 25,
   dip 5), `tryout-a-rc1` (2026-12-12, tryout-0-rc1 with the field split: listening 750 Hz each side, answers only within the
   own 250 Hz slot, the idle call only after 30 s without a heard train; `tryout-0-rc1` and `tryout-b-rc1` set
@@ -698,29 +706,32 @@ keep the param reference's order.
 ## The tryout setup (2026-12-12 / 12-13)
 
 Owner 2026-12-07 (issue #102): every node on the one `esp32dev-lr2` image, one call stored on every board, the
-other calls tried live by radio. Since 2026-12-08 the stored call is `pretryout_trill-taper-glide-grain15` and
-`pretryout_trill-taper-rise` the safety fallback (decisions/2026-12-08-grain15-stored-rise-fallback.md). All lines
+other calls tried live by radio. The stored call was `pretryout_trill-taper-glide-grain15` from 2026-12-08, with
+`pretryout_trill-taper-rise` the safety fallback (decisions/2026-12-08-grain15-stored-rise-fallback.md); since
+2026-12-19 the stored state is the one in "Where a value comes from" above (`tryout-0-rc1`, the short call, B, the onset table). All lines
 below go through the gateway (E0) on USB; `<all>` is every node's roster name, comma-separated (named, so a node that
 does not answer shows; a board not in `src/app/NodeRoster.h` has no name and is reached only by `*`).
 
-Storing the call, once per board, outside a session (`PARAM SAVE` costs each node a few audio buffers):
+Storing the state, once per board, outside a session (`PARAM SAVE` costs each node a few audio buffers). As it was
+done 2026-12-19, on top of the stored `tryout-0-rc1`; from a reset, the same with the preset first:
 
 ```text
-NET * PARAM RESET                                         clears every store: no stray output.silent or old path
-python tools/bench/nodepreset.py pretryout_trill-taper-glide-grain15 --gateway E0=COMx --targets <all>
-NET * PARAM SET light.hue_high 200                        the field's settings stored with it on 2026-12-08
-NET * PARAM SET behavior.base_step_hz 50
-NET * PARAM SET behavior.drift_step_hz 50
-NET * PARAM SET behavior.listen_widen_bins 1
-NET <name> PARAM SET output.hop_rotation <0-1023>         per node, a random start position (it wraps)
-NET <name> PARAM SET output.silent 1                      only for a board kept silent on purpose (E3 had it saved)
-NET <name> PARAM SAVE                                     one node at a time; every reply PARAM SAVE ... status=ok
+NET * PARAM RESET                                         only from scratch: clears every store, no stray output.silent
+python tools/bench/nodepreset.py tryout-0-rc1 --gateway E0=COMx --targets <all>       the base (from scratch only)
+NET <name> PARAM SET output.hop_rotation <0-1023>         per node, a random start position (from scratch only)
+python bench/sessions/2026-12-18-short-call/scripts/storeall.py COMx tools/bench/presets/onset-tables-2026-12-19.json
+    --nodes <all> --common output.hop_trill_pulses=4,output.trill_swell_pulses=0,detection.scalar_min_duration_ms=30,
+    detection.scalar_min_release_coverage_ms=30,detection.scalar_max_duration_ms=550,detection.amp_medium=1200,
+    behavior.firefly=0                                    each node's table and the common values, read back, then
+                                                          PARAM SAVE per node; a node not confirmed is not saved
 NET * PARAM LOAD                                          every reply PARAM load stored=N applied=N stale=0 invalid=0
 ```
 
-The check per board is the last line: `stored=` 14 on every node (13 on one whose random start is its roster
-position), `stale=0 invalid=0`. `NET *` replies can collide; a missing one is asked again by name. A board that boots
-prints the same line. `PARAM RESET` afterwards brings back the code's defaults, not this call: store it again.
+storeall.py lives on the bench branch (one line, `--common` without the breaks); a node missing from the table is
+skipped (R7 on 2026-12-19: stored in a second run with its own calibration). The check per board is the last line: `stored=` 33
+on every node (32 on R1), `stale=0 invalid=0`. `NET *` replies can collide; a missing one is asked again by name. A
+board that boots prints the same line. `PARAM RESET` afterwards brings back the code's defaults, not this state: store
+it again.
 
 Switching in the room (live, nothing saved; a preset sets detection params too, so every node must take it, and
 nodepreset names a node whose PARAM SET did not answer ok):
@@ -728,7 +739,7 @@ nodepreset names a node whose PARAM SET did not answer ok):
 ```text
 python tools/bench/nodepreset.py pretryout_trill-taper-rise --gateway E0=COMx --targets <all>     the safety fallback
 python tools/bench/nodepreset.py pretryout_trill-taper-glide-risefall --gateway E0=COMx --targets <all>
-NET * PARAM LOAD                                          back to the stored grain15, on every node
+NET * PARAM LOAD                                          back to the stored state, on every node
 ```
 
 The calls to choose from at the setup. Heard = the share
@@ -753,8 +764,9 @@ build is kept as fallback.bin on the lab PC. `python tools/bench/otaserve.py --d
 `NET * OTA url=http://<pc>:8070/fallback.bin token=<t>` (and `OTA ...` on the gateway's USB node, if it is one), then
 `NET * PARAM LOAD`. Stop otaserve afterwards.
 
-A node that reboots while another call runs comes back on trill-taper-rise; with a trill-only call (shape check off,
-12 ms rule) on the others its calls and theirs no longer match: send the preset again with `--targets <that node>`.
+A node that reboots while a preset runs live comes back on the stored state (the short call, `PARAM LOAD`'s values),
+not on the preset: its calls and the others' may no longer match; send the preset again with `--targets <that node>`,
+or the setup again with `tools/bench/roomsetup.py`, which starts from `PARAM LOAD`.
 
 ## Hearing test: the Analyzer over radio (2026-11-18)
 

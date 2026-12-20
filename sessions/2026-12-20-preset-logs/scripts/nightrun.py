@@ -10,7 +10,7 @@ not in any preset; it stays as stored (tools/bench/presets/onset-tables-2026-12-
 
 usage: nightrun.py <gateway port> [--minutes 40] [--until 10:30] [--only 3,4] [--dry]
 """
-import argparse, datetime, os, re, subprocess, sys, time
+import argparse, csv, datetime, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SESSION = os.path.dirname(HERE)
@@ -45,6 +45,8 @@ ap.add_argument("port")
 ap.add_argument("--minutes", type=int, default=40)
 ap.add_argument("--until", default="10:30", help="no run starts that would end after this (HH:MM, next day if past)")
 ap.add_argument("--only", default="", help="run numbers, 1-based, comma-separated")
+ap.add_argument("--first", default="", help="a node that starts every run (roomsetup --first); the recording then takes "
+               "each node's log from before its start (--backlog) and drops what came before that first call")
 ap.add_argument("--dry", action="store_true")
 a = ap.parse_args()
 
@@ -54,6 +56,18 @@ deadline = now.replace(hour=h, minute=m, second=0, microsecond=0)
 if deadline <= now:
     deadline += datetime.timedelta(days=1)
 only = {int(x) for x in a.only.split(",") if x}
+
+
+def trim_before(path, stamp):
+    """Drop the events before the first call (the backlog reaches into the setup and the run before), 2 s margin."""
+    t = time.mktime(time.strptime(stamp, "%Y-%m-%d %H:%M:%S")) - 2
+    rows = list(csv.reader(open(path, encoding="utf-8")))
+    keep = [rows[0]] + [r for r in rows[1:] if float(r[0]) >= t]
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(keep)
+    subprocess.run([PY, "tools/bench/fieldtimeline.py", "report", os.path.dirname(path)], cwd=REPO,
+                            capture_output=True, text=True)
+    return len(rows) - len(keep)
 
 
 def sh(cmd, cwd=REPO, timeout=None):
@@ -106,6 +120,8 @@ for i, (preset, setup, use_preset, old, after) in enumerate(RUNS, 1):
         cmd += ["--preset", preset]
     if old:
         cmd += ["--set", DEFAULTS]
+    if a.first:
+        cmd += ["--first", a.first]
     print("%s %s: %s" % (time.strftime("%H:%M:%S"), name, " ".join(cmd[2:])), flush=True)
     if a.dry:
         continue
@@ -124,8 +140,11 @@ for i, (preset, setup, use_preset, old, after) in enumerate(RUNS, 1):
         extra = "; %s on %s: %s" % (after[0], after[1], "ok" if not w else "NOT confirmed %s" % sorted(w))
     t1 = time.strftime("%Y-%m-%d %H:%M:%S")
     rc2, rec = sh([PY, "-u", "tools/bench/fieldtimeline.py", "record", "--gateway", "E0=" + a.port, "--nodes",
-                   ",".join("R%d" % k for k in range(1, 13)), "--minutes", str(a.minutes), "--out", d],
-                  timeout=a.minutes * 60 + 900)
+                   ",".join("R%d" % k for k in range(1, 13)), "--minutes", str(a.minutes), "--out", d]
+                  + (["--backlog"] if a.first else []), timeout=a.minutes * 60 + 900)
+    kick = re.search(r"(\d\d:\d\d:\d\d) %s first call\b" % re.escape(a.first), out) if a.first else None
+    if kick:
+        trim_before(os.path.join(d, "events.csv"), t0[:10] + " " + kick.group(1))
     open(os.path.join(d, "record_output.txt"), "w", encoding="utf-8").write(rec)
     t2 = time.strftime("%Y-%m-%d %H:%M:%S")
     report = open(os.path.join(d, "report.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(d, "report.txt")) else "(no report)"

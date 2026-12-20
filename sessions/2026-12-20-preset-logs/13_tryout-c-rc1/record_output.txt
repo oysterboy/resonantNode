@@ -1,0 +1,30 @@
+recording R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 for 40 min into C:\+ DATA\Nodes\resonantNode\bench\sessions\2026-12-20-preset-logs\13_tryout-c-rc1
+R1 asks=2153 ok=2153 events=399 lost=0 offset=1797710622.445
+R2 asks=2153 ok=2153 events=496 lost=0 offset=1797709189.084
+R3 asks=2153 ok=2153 events=366 lost=0 offset=1797709199.740
+R4 asks=2153 ok=2153 events=625 lost=0 offset=1797709215.612
+R5 asks=2153 ok=2143 events=265 lost=0 offset=1797709223.889
+R6 asks=2153 ok=2147 events=256 lost=0 offset=1797709226.637
+R7 asks=2153 ok=2152 events=686 lost=0 offset=1797712099.564
+R8 asks=2153 ok=2153 events=603 lost=0 offset=1797709241.957
+R9 asks=2153 ok=2152 events=605 lost=0 offset=1797709241.289
+R10 asks=2153 ok=2152 events=364 lost=0 offset=1797709243.581
+R11 asks=2153 ok=2153 events=633 lost=0 offset=1797709244.829
+R12 asks=2153 ok=2086 events=624 lost=0 offset=1797709246.058
+
+5922 events, 2464 calls (247 idle, 2217 answers) over 39.6 min, 12 nodes
+chains (calls < 3.0 s apart): 94; calls per chain median 18 max 177; nodes per chain median 9 max 12; length median 7.6 s max 68.5 s
+answers within 2 s of a call: mean 3.87; share of calls with 0 / 1 / 2+ answers: 5 / 5 / 89 %
+R1: idle 20, answers 165, heard 212 (c165 d29 o15 w3), rests 0, moves w2
+R10: idle 30, answers 16, heard 316 (c16 d5 o294 w1), rests 0, moves w2
+R11: idle 10, answers 266, heard 357 (c268 d61 o15 w11 y2), rests 0, moves 0
+R12: idle 14, answers 275, heard 335 (c277 d39 o2 w15 y2), rests 0, moves 0
+R2: idle 15, answers 212, heard 267 (c214 d37 o11 w3 y2), rests 0, moves w2
+R3: idle 30, answers 140, heard 191 (c140 d29 o18 w4), rests 0, moves w5
+R4: idle 17, answers 274, heard 334 (c278 d33 o8 w11 y4), rests 0, moves 0
+R5: idle 34, answers 51, heard 173 (c51 d3 o118 w1), rests 0, moves w7
+R6: idle 34, answers 2, heard 215 (c2 d1 o212), rests 0, moves w5
+R7: idle 8, answers 298, heard 380 (c298 d52 o17 w13), rests 0, moves 0
+R8: idle 13, answers 257, heard 333 (c260 d36 f2 o18 w14 y3), rests 0, moves 0
+R9: idle 22, answers 261, heard 320 (c263 d43 o5 w7 y2), rests 0, moves w2
+C:\+ DATA\Nodes\resonantNode\bench\sessions\2026-12-20-preset-logs\13_tryout-c-rc1\timeline.html

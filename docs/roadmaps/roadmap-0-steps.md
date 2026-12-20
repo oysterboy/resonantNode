@@ -650,34 +650,11 @@ substeps marked "on site" wait for those days.
    Gate: every node in the roster on esp32dev-lr2, `PARAM load stored=` the same on every board, both switches and
    the way back heard in the room; then 18 and 25.
 
-31. [RUNNING 2026-12-19: the host build] Build BEH-013: firefly sync, a clock per node that heard trains advance. (issue #103) PC,
-   then the room by OTA.
-   Where: a Behavior rule set in the Node, picked by behavior.firefly, not a mode
-   (decisions/2026-12-19-firefly-a-behavior-in-the-node.md). Design and the desk model: docs/research/firefly-sync.md.
-   Evidence before the build (bench/sessions/2026-12-18-short-call/notes.md): the short call S4flat
-   (output.hop_trill_pulses 4, output.trill_swell_pulses 0, ~165 ms) reaches neighbours 83 / 25 / 9 % at 1 / 2 / 3+
-   steps with minimums 30 / 30 ms, at 2750 Hz; its onset lag is 64 ms median at one step (the long call 172 ms); one
-   peak onset table (2026-12-11-room-reach/pitchcal7_thr.json) serves both calls; a held-level calibration was tried
-   and ruled out.
-   31.1 FireflyClock in src/behavior/ with host tests; ResonantBehavior drives its calls from it when
-        behavior.firefly is 1; the behavior.firefly_* params (the registry's limit raised); 0 leaves the answer
-        automaton unchanged. Every env builds, the host suites pass.
-        Built 2026-12-19 (744a42b7): src/behavior/FireflyClock.h (header-only, the desk model's pulse, wake and excited
-        clock), ResonantBehavior picks it by behavior.firefly; seven params appended (behavior.firefly,
-        firefly_period_ms 2000, firefly_spread_pct 2, firefly_coupling_pct 15, firefly_awake_periods 3,
-        firefly_dark_ms 15000, firefly_wake 0 join); kMaxParams 96 -> 112, which also brings back the three
-        light.idle_dip_* params the cap had refused since the onset table's seven points (the Node registers 106
-        now; test_param_commands checks the fit). Host suite test_firefly_clock (15 cases). RB STATUS firefly.*,
-        RB verdict clock= / phase=, decisions clock_woken / clock_advanced / clock_aligned / clock_dark, calls
-        source=firefly. Choices left to the room: the clock's call glides the base like an answer; the idle call that
-        starts an asleep clock is the idle call as configured (with an announcement, if on, the train comes
-        announce + gap after the clock's zero); a clock completion while the node is busy is skipped, the beat kept.
-        2026-12-19: 161f15e7 (31.1 plus the static-DRAM fix) on R2-R12 by OTA, R7 included and up past 5 min; stored on
-        each (owner 2026-12-19, firefly off): the short call, minimums 30 / 30, preset B's 550 / 1200, the onset table
-        (R7 none: left out of the calibrations); bench/sessions/2026-12-18-short-call/storeall_2026-12-19.log.
-   31.2 In the room: the Node image by OTA on R2-R12, the short call and the clock live (nothing stored), chains
-        watched with the field timeline. Targets come from watching it (research note, "Targets").
-   Gate: 31.1 green on CI; in the room the clock locks neighbours and every chain ends, logged in a bench session.
+31. [DONE 2026-12-20, closed on the room runs of 2026-12-19 (owner)] Build BEH-013: firefly sync, a clock per node that heard trains advance. (issue #103) PC,
+   Result: the firefly clock built (FireflyClock, behavior.firefly*) and run in the room 2026-12-19: all twelve lock
+   within 8 s and hold unison about 35 s, but the field never falls silent; closed on those runs by the owner, an
+   ending is for a later step (bench sessions/2026-12-19-cr-new-detection).
+   Full text: roadmap archive/roadmap-0-steps-2.md, step 31.
 
 ## After the performance (2026-12-13), tentative
 

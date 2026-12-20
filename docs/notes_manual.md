@@ -603,6 +603,12 @@ and nodes per chain, seconds to the 5th call (how fast a train builds), answers 
 rests and moves per node and hour, groups (notes within 250 Hz) and their changes per hour, and with a layout in metres
 the mean distance between consecutive callers and how far a chain reaches from its first caller.
 
+A firefly run's `report.txt` is not its result: the Node logs every clock beat as an answer (`A`), so the report reads
+one endless chain. `python tools/bench/fireflysync.py <dir> [<dir> ...] [--period ms] [--tight 256]` reads the same
+`events.csv` as beats: when all nodes first fall within `--tight` ms, the unison stretches (every awake node in one beat;
+a node beats `firefly_awake_periods` times and goes dark, so the awake set changes), an order value per 10 s (1 = all at
+one instant), and the silences. Spreads under ~50 ms are below the timeline's clock alignment.
+
 `record` asks one node at a time through the gateway (a live log stream from seven nodes lost most radio frames) and
 asks again from the same seq when a reply came incomplete. It holds the gateway's port: stop it before other runs
 that need it. It writes `events.csv` on the PC's clock (each node's offset from its `now=`), `report.txt` (chains:

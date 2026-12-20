@@ -1,8 +1,9 @@
 # Drift review, 2026-12-20
 
 ```text
-Status:  exploring (2026-12-20); nothing promoted yet. The tryout's wrap-up (issue #104) runs first and is not
-         touched by anything here
+Status:  exploring (2026-12-20). Done the same day (PR #105 and after): P1, P5, B2's guide half; step 31
+         closed on the room runs (O4). Owner answers 2026-12-20 under B2, O4 and X2. The tryout's wrap-up
+         (issue #104) runs first and is not touched by anything here
 Lab:     four read-only reviews at main 267c1d9 and bench 5850a36, one area each (architecture: spec, decisions,
          roadmaps and status vs src/; bench scripts: tools/ and the session scripts on the bench branch vs the guide
          and the firmware; presets: tools/bench/presets vs the param registry, the docs and what the boards store;
@@ -89,6 +90,8 @@ Nothing here goes onto a board during #104: the room runs f62a763b and stays on 
   158 ms, `short-call/notes.md:222-229`), and its gate "every chain ends" against the note's own "Targets" (a chorus
   that never ends is a finding). Step 30 [NEXT] with grain15 stored, 18 and 25 TODO with past dates, 28 "by 11-30",
   the status log's last entry 2026-12-07. The wrap-up's to close; the gate of 31 needs the owner's word.
+  Owner 2026-12-20: close step 31 on the 2026-12-19 room runs; what follows is a new step after the takedown (done
+  2026-12-20, issue #103).
 - O5 (medium, for #104 B) Material that is only in session notes and commits, with its sources:
   R1's Puya flash drops NVS writes in QIO, DIO images only (`cr-new-detection/notes.md`, "R1 fixed by USB"; not in
   decisions/2026-10-09-flash-qio80-and-i2s-sample-clock.md); the as-left SELFTEST (quiet_boot after OTA boots,
@@ -120,6 +123,8 @@ Nothing here goes onto a board during #104: the room runs f62a763b and stays on 
   `notes_manual.md:752` (30.4's way back) prescribes `--dir` plus `NET * OTA`, against the guide's one-node-at-a-time
   lesson (`:315`, 11 of 12 failed with `NET *`). Print the otaeach line instead, warn in `--dir` mode, rewrite the
   fallback lines with otaeach.
+  Owner 2026-12-20: the guide now (done 2026-12-20: the fallback goes through otaeach.py), otaserve.py after the
+  takedown.
 - B3 (medium) `asleft.py:61` (bench branch) asks `NET Rn NET STATUS`; `RemoteCommandPolicy.h:28-35` allows only
   `NET PING` by radio, so no reply (`asleft.log:62`) and the table's radio column was not filled by the script.
   `NET PING` returns the counters. Fix before promoting.
@@ -196,6 +201,8 @@ Nothing here goes onto a board during #104: the room runs f62a763b and stays on 
   Unlikely at 30 s idle against 15 s dark. Fix: and the clock asleep.
 - X2 A held switch and a wander in one idle call. `ResonantBehavior.cpp:458-462`: with `switch_on_idle` and
   `band_per_node`, `scatterBase()` is followed at once by `wanderBase()`, which redraws the bin if no train was heard
-  since the last idle call; two moves counted, the switch's pitch lost. Maybe intended; the owner's call.
+  since the last idle call; two moves counted, the switch's pitch lost.
+  Owner 2026-12-20: a bug; the held switch is the only move on that call. Fix after the takedown, as a firmware step
+  of its own.
 - X3 `switchPending` survives `resetState()` and turning `switch_on_idle` back to 0; harmless while the idle call is
   off.

@@ -1,0 +1,30 @@
+recording R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 for 40 min into C:\+ DATA\Nodes\resonantNode\bench\sessions\2026-12-21-preset-logs\07_tryout-firefly-rc3
+R1 asks=2131 ok=2105 events=1556 lost=30656 offset=1797710622.449
+R2 asks=2131 ok=2131 events=1734 lost=28546 offset=1797709189.352
+R3 asks=2131 ok=2131 events=2631 lost=36611 offset=1797709199.899
+R4 asks=2131 ok=2130 events=2542 lost=38876 offset=1797709215.880
+R5 asks=2131 ok=2128 events=2553 lost=34964 offset=1797709223.910
+R6 asks=2131 ok=2131 events=1784 lost=31317 offset=1797709226.721
+R7 asks=2131 ok=2129 events=2256 lost=33209 offset=1797712100.101
+R8 asks=2131 ok=2131 events=2678 lost=44410 offset=1797709242.901
+R9 asks=2131 ok=2130 events=1807 lost=31856 offset=1797709242.051
+R10 asks=2131 ok=2131 events=2175 lost=34540 offset=1797709244.413
+R11 asks=2131 ok=2131 events=2238 lost=39550 offset=1797709245.082
+R12 asks=2131 ok=2127 events=2253 lost=35098 offset=1797709246.682
+
+26207 events, 11059 calls (3 idle, 11056 answers) over 49.5 min, 12 nodes
+chains (calls < 3.0 s apart): 14; calls per chain median 12 max 10022; nodes per chain median 2 max 12; length median 13.9 s max 2406.0 s
+answers within 2 s of a call: mean 7.51; share of calls with 0 / 1 / 2+ answers: 0 / 0 / 99 %
+R1: idle 0, answers 493, heard 1059 (-32 f112 j47 p11 u107 x750), rests 0, moves e4
+R10: idle 0, answers 824, heard 1347 (-6 f661 j157 p26 u54 x443), rests 0, moves e4
+R11: idle 0, answers 958, heard 1276 (f770 j136 o1 p28 u41 x300), rests 0, moves e4
+R12: idle 2, answers 1033, heard 1214 (f801 j50 p34 u40 x289), rests 0, moves e4
+R2: idle 0, answers 655, heard 1074 (-23 c1 d1 f282 j44 o1 p17 u88 x617), rests 0, moves e4 g1
+R3: idle 0, answers 1201, heard 1425 (-29 c1 f1138 j175 p40 u6 x36), rests 0, moves e4 g1
+R4: idle 0, answers 1161, heard 1377 (-17 f1056 j146 o1 p47 u13 x97), rests 0, moves e4
+R5: idle 0, answers 1184, heard 1365 (-7 f1063 j189 o2 p33 u8 x63), rests 0, moves e4
+R6: idle 0, answers 641, heard 1139 (-11 f310 j98 o2 p28 u84 x606), rests 0, moves e4
+R7: idle 0, answers 1040, heard 1212 (-5 f798 j121 p31 u32 x225), rests 0, moves e4
+R8: idle 0, answers 1194, heard 1480 (-5 f1167 j238 o2 p50 u3 x15), rests 0, moves e4
+R9: idle 1, answers 672, heard 1130 (f338 j59 o1 p18 u83 x631), rests 0, moves e4
+C:\+ DATA\Nodes\resonantNode\bench\sessions\2026-12-21-preset-logs\07_tryout-firefly-rc3\timeline.html

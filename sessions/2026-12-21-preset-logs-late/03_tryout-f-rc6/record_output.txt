@@ -1,0 +1,30 @@
+recording R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 for 40 min into C:\+ DATA\Nodes\resonantNode\bench\sessions\2026-12-21-preset-logs-late\03_tryout-f-rc6
+R1 asks=2185 ok=2151 events=1259 lost=36859 offset=1797710622.471
+R2 asks=2185 ok=2185 events=1067 lost=34636 offset=1797709189.478
+R3 asks=2185 ok=2185 events=1199 lost=44455 offset=1797709199.986
+R4 asks=2185 ok=2183 events=1614 lost=47001 offset=1797709216.005
+R5 asks=2185 ok=2183 events=1220 lost=42891 offset=1797709223.951
+R6 asks=2185 ok=2185 events=1289 lost=37667 offset=1797709226.785
+R7 asks=2185 ok=2184 events=1149 lost=40513 offset=1797712100.297
+R8 asks=2185 ok=2185 events=1720 lost=52958 offset=1797709243.233
+R9 asks=2185 ok=2183 events=996 lost=38028 offset=1797709242.334
+R10 asks=2185 ok=2185 events=1186 lost=41331 offset=1797709244.722
+R11 asks=2185 ok=2185 events=1332 lost=47007 offset=1797709245.198
+R12 asks=2185 ok=2182 events=1198 lost=42256 offset=1797709246.913
+
+15229 events, 3453 calls (1030 idle, 2423 answers) over 50.8 min, 12 nodes
+chains (calls < 3.0 s apart): 248; calls per chain median 9 max 63; nodes per chain median 5 max 12; length median 4.9 s max 26.1 s
+answers within 2 s of a call: mean 2.55; share of calls with 0 / 1 / 2+ answers: 16 / 20 / 62 %
+R1: idle 80, answers 136, heard 1007 (-30 c136 f55 o506 r266 w14), rests 31, moves e5
+R10: idle 82, answers 111, heard 959 (-2 c112 f3 o611 r212 w19), rests 26, moves e5 g3
+R11: idle 45, answers 115, heard 1129 (c114 f3 o659 r346 w7), rests 37, moves e5 g1
+R12: idle 104, answers 127, heard 928 (c127 f1 o583 r212 w5), rests 29, moves e5 g2 w3
+R2: idle 144, answers 289, heard 608 (-9 c288 o170 r132 w9), rests 20, moves e5 g1
+R3: idle 99, answers 170, heard 900 (-41 c170 f1 o462 r213 w13), rests 23, moves e5 g2
+R4: idle 36, answers 248, heard 1275 (-18 c248 f5 o466 r516 w22), rests 46, moves e5 g4
+R5: idle 76, answers 209, heard 901 (-7 c208 f2 o446 r230 w8), rests 28, moves e5 g1
+R6: idle 85, answers 314, heard 852 (-16 c313 f8 o229 r266 w20), rests 33, moves e5
+R7: idle 92, answers 138, heard 890 (-5 c137 d1 f5 o561 r172 w9), rests 23, moves e5 g1
+R8: idle 30, answers 302, heard 1326 (-4 c303 f8 o374 r595 w42), rests 55, moves e5 g2
+R9: idle 157, answers 264, heard 552 (-5 c264 f5 o179 r89 w10), rests 16, moves e5 g1 w1
+C:\+ DATA\Nodes\resonantNode\bench\sessions\2026-12-21-preset-logs-late\03_tryout-f-rc6\timeline.html

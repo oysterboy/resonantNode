@@ -24,7 +24,8 @@ namespace node_events {
 
 // What happened. The letters go on the wire as they are.
 enum class Kind : char {
-    Answer = 'A',  // played an answer: hz = its note, ref = the note of the train it answered (0 unknown)
+    Answer = 'A',  // played an answer: hz = its note, ref = the note of the train it answered (0 unknown);
+                   // how = a: its own call again, nobody passed it on (BEH-014)
     Idle = 'I',    // played an idle call: hz = its note
     Heard = 'H',   // heard a valid train: hz = its lowest bin, how = Behavior's decision (decisionLetter)
     Rest = 'R',    // entered a rest

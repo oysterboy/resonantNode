@@ -404,6 +404,142 @@ void test_hold_off_drops_a_waiting_answer() {
     TEST_ASSERT_TRUE(c.shouldStartChirp());
 }
 
+// BEH-014, call again. A node on 3000 Hz (reach 125) that passes a call on once and rests: chain length 2.
+constexpr unsigned long kCallMs = 375;
+
+BehaviorGateConfig passOnOnce(uint32_t callAgain) {
+    BehaviorGateConfig cfg = answerEvery();
+    cfg.levelMax = 2;
+    cfg.startChancePct = 100;
+    cfg.answerJitterMs = 0;
+    cfg.restMs = 16000;
+    cfg.bandPerNode = true;
+    cfg.baseStepHz = 50;
+    cfg.listenWidenBins = 1;
+    cfg.answerReachHz = 125;
+    cfg.callAgain = callAgain;
+    cfg.callAgainAfterMs = 1200;
+    return cfg;
+}
+
+ResonantBehavior makePassOn(const BehaviorGateConfig& cfg) {
+    ResonantBehavior b = make(cfg, 0);
+    b.setBaseGrid(2500, 50, 21, 1, 250, 1);
+    b.seedBaseBin(10);
+    return b;
+}
+
+// Runs from `from` to `to` in 10 ms steps and plays what is asked for; returns how many calls, the last one's start.
+int playUntil(ResonantBehavior& b, unsigned long from, unsigned long to, unsigned long* lastStart = nullptr) {
+    int calls = 0;
+    for (unsigned long t = from; t <= to; t += 10) {
+        b.update(t);
+        if (b.shouldStartChirp()) {
+            ++calls;
+            if (lastStart != nullptr) {
+                *lastStart = t;
+            }
+            b.notifyChirpStarted(t, kCallMs);
+            b.notifyChirpFinished(t + kCallMs);
+            t += kCallMs / 10 * 10;
+        }
+    }
+    return calls;
+}
+
+void test_call_again_is_off_by_default() {
+    TEST_ASSERT_EQUAL_UINT32(0, BehaviorGateConfig().callAgain);
+    TEST_ASSERT_EQUAL_UINT32(0, shippedNodeBehavior().callAgain);
+    ResonantBehavior b = makePassOn(passOnOnce(0));
+    b.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    TEST_ASSERT_EQUAL(1, playUntil(b, 1000, 15000));
+    TEST_ASSERT_EQUAL_UINT32(0, b.status(15000).calledAgain);
+}
+
+// Nobody heard after the own call: once more, although the node rests by then, and not a third time.
+void test_call_again_when_nobody_passed_it_on() {
+    ResonantBehavior b = makePassOn(passOnOnce(1));
+    b.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    unsigned long first = 0;
+    TEST_ASSERT_EQUAL(1, playUntil(b, 1000, 2000, &first));
+    TEST_ASSERT_TRUE(b.resting(2000));
+    const unsigned long due = first + kCallMs + 1200;
+    TEST_ASSERT_EQUAL(0, playUntil(b, 2010, due - 10));
+    b.update(due);
+    TEST_ASSERT_TRUE(b.shouldStartChirp());
+    TEST_ASSERT_EQUAL_STRING("again", b.chirpRequestSourceName());
+    TEST_ASSERT_EQUAL(static_cast<int>(ResonantBehavior::SignalShape::NetworkSignal),
+                      static_cast<int>(b.signalShape()));
+    b.notifyChirpStarted(due, kCallMs);
+    b.notifyChirpFinished(due + kCallMs);
+    TEST_ASSERT_EQUAL(0, playUntil(b, due + kCallMs, 15000));
+    TEST_ASSERT_EQUAL_UINT32(1, b.status(15000).calledAgain);
+}
+
+void test_call_again_twice() {
+    ResonantBehavior b = makePassOn(passOnOnce(2));
+    b.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    TEST_ASSERT_EQUAL(3, playUntil(b, 1000, 15000));
+}
+
+// A train within reach after the own call is the call passed on: no repeat, though the node rests and ignores it
+// otherwise. One on another pitch, or one that began before the own call ended, is not.
+void test_call_again_dropped_when_passed_on() {
+    ResonantBehavior b = makePassOn(passOnOnce(1));
+    b.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    playUntil(b, 1000, 2000);
+    b.handleOccurrenceVerdict(train(2100, 3000), 2100);
+    TEST_ASSERT_EQUAL(0, playUntil(b, 2110, 15000));
+
+    ResonantBehavior other = makePassOn(passOnOnce(1));
+    other.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    playUntil(other, 1000, 2000);
+    other.handleOccurrenceVerdict(train(2100, 3250), 2100);
+    TEST_ASSERT_EQUAL(1, playUntil(other, 2110, 15000));
+
+    ResonantBehavior early = makePassOn(passOnOnce(1));
+    early.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    unsigned long start = 0;
+    playUntil(early, 1000, 2000, &start);
+    const unsigned long heardAt = start + kCallMs + 100;  // began 115 ms before the own call's end
+    early.handleOccurrenceVerdict(train(heardAt, 3000), heardAt);
+    TEST_ASSERT_EQUAL(1, playUntil(early, 2010, 15000));
+}
+
+// The rest's pitch move waits for the repeat: the node listens for its call, and repeats it, on the pitch it went out
+// on, and moves after that.
+void test_call_again_holds_the_rests_pitch_move() {
+    ResonantBehavior b = makePassOn(passOnOnce(1));
+    script({3});
+    b.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    playUntil(b, 1000, 2000);
+    TEST_ASSERT_TRUE(b.resting(2000));
+    TEST_ASSERT_EQUAL_UINT32(3000, b.baseHz());
+    TEST_ASSERT_EQUAL(1, playUntil(b, 2010, 15000));
+    TEST_ASSERT_EQUAL_UINT32(1, b.status(15000).baseScatters);
+
+    ResonantBehavior passed = makePassOn(passOnOnce(1));
+    script({3});
+    passed.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    playUntil(passed, 1000, 2000);
+    passed.handleOccurrenceVerdict(train(2100, 3000), 2100);
+    TEST_ASSERT_EQUAL_UINT32(1, passed.status(2100).baseScatters);
+}
+
+// Muted while a repeat waits: it does not come late once the outputs are back. A self-test's chirp is not repeated.
+void test_call_again_not_after_a_mute_nor_a_self_test() {
+    ResonantBehavior b = makePassOn(passOnOnce(1));
+    b.handleOccurrenceVerdict(train(1000, 3000), 1000);
+    playUntil(b, 1000, 2000);
+    b.setOutputsEnabled(false);
+    b.setOutputsEnabled(true);
+    TEST_ASSERT_EQUAL(0, playUntil(b, 2010, 15000));
+
+    ResonantBehavior s = makePassOn(passOnOnce(1));
+    s.requestTestChirp();
+    TEST_ASSERT_EQUAL(1, playUntil(s, 1000, 15000));
+}
+
 void test_fine_positions_drift_a_step_toward_the_heard_call() {
     ResonantBehavior b = makeFine(50, 1, 5);  // 2750, window 2500-3000
     TEST_ASSERT_EQUAL_UINT32(2750, b.baseHz());
@@ -442,6 +578,12 @@ int main(int, char**) {
     RUN_TEST(test_out_of_reach_is_counted_not_answered);
     RUN_TEST(test_reach_zero_answers_the_whole_window);
     RUN_TEST(test_hold_off_drops_a_waiting_answer);
+    RUN_TEST(test_call_again_is_off_by_default);
+    RUN_TEST(test_call_again_when_nobody_passed_it_on);
+    RUN_TEST(test_call_again_twice);
+    RUN_TEST(test_call_again_dropped_when_passed_on);
+    RUN_TEST(test_call_again_holds_the_rests_pitch_move);
+    RUN_TEST(test_call_again_not_after_a_mute_nor_a_self_test);
     RUN_TEST(test_fine_positions_drift_a_step_toward_the_heard_call);
     RUN_TEST(test_fine_drift_size_and_off);
     RUN_TEST(test_fine_defaults_are_the_bin_grid);

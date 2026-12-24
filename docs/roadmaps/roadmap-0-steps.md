@@ -130,8 +130,9 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
      heard and 2 % of the calls missed, and in 15 % when one neighbour pair in ten is deaf. b-rc5's chains come out close to
      the logged ones. docs/research/travelling-call.md. Open: the probe's hearing in place of the assumed one.
      2026-12-24, later: a repeat rule tried in the simulator only (a node that hears nobody after its call calls once
-     more): 45 -> 96 % reach the end at 5 % missed, no help for a deaf pair. Into the firmware or not: the owner's.
-   - 36.2 On the desk: the four params on a few nodes in a line. Not started.
+     more): 45 -> 94 % reach the end at 5 % missed, no help for a deaf pair. Then into the firmware, off by default
+     (`behavior.call_again`; decisions/2026-12-24-call-again-when-nobody-passes-it-on.md): host tests, no board yet.
+   - 36.2 On the desk: the four params on a few nodes in a line, `behavior.call_again` 0 and 1. Not started.
    - Gate: in most chains started at one end the call reaches the other end in order, with one or two nodes sounding at a
      time, and a person who does not know the piece can point to where it is going.
 

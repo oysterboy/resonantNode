@@ -82,6 +82,10 @@ inline void describeParams(ParamRegistry& registry, BehaviorGateConfig& b) {
     // BEH-012: the chance a waiting answer is dropped when another node answers first (0 = off).
     registry.addUInt32(ParamId::Behavior_HoldOffPct, ModuleId::Behavior, "behavior.hold_off_pct", &b.holdOffPct, 0U,
                        100U);
+    // BEH-014: call again when nobody passed the own call on: how often (0 = off), and how long after its end.
+    registry.addUInt32(ParamId::Behavior_CallAgain, ModuleId::Behavior, "behavior.call_again", &b.callAgain, 0U, 5U);
+    registry.addUInt32(ParamId::Behavior_CallAgainAfterMs, ModuleId::Behavior, "behavior.call_again_after_ms",
+                       &b.callAgainAfterMs, 100U, 60000U);
     // BEH-013, the firefly clock (FireflyClock.h): on / off, period, spread, coupling, K, dark, wake rule.
     registry.addBool(ParamId::Behavior_Firefly, ModuleId::Behavior, "behavior.firefly", &b.firefly);
     registry.addUInt32(ParamId::Behavior_FireflyPeriodMs, ModuleId::Behavior, "behavior.firefly_period_ms",

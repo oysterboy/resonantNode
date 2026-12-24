@@ -283,6 +283,9 @@ enum class ParamId : uint16_t {
     Behavior_SwitchChancePct,
     Behavior_SwitchOnIdle,
     Behavior_SwitchAfterQuietMs,
+    // BEH-014: call again when nobody passed the own call on, and the wait before it. Appended.
+    Behavior_CallAgain,
+    Behavior_CallAgainAfterMs,
 };
 
 }  // namespace param

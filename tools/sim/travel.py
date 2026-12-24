@@ -154,7 +154,7 @@ def travels(a):
         a.layout, a.nodes, a.rooms, a.hours, a.miss, "node 1 starts every %d s" % a.kick if a.kick else "any node starts"))
     print("%-20s %-10s %7s %7s %7s %9s %10s %9s %8s %7s" % (
         "setting", "hears", "chains", "to end", "nodes", "reach", "stepwise", "calls/node", "crowded", "s"))
-    extra = ["--repeat", str(a.repeat), "--repeat-after", str(a.repeat_after)] if a.repeat else []
+    extra = ["--set", "call_again=%d" % a.repeat, "--set", "call_again_after_ms=%d" % a.repeat_after] if a.repeat else []
     if a.spells:
         extra += ["--spells", "%d:%d" % (a.miss, a.spells)]
     jobs, keys = [], []
@@ -184,8 +184,8 @@ def main():
     p.add_argument("--hours", type=float, default=1.0)
     p.add_argument("--miss", type=int, default=2)
     p.add_argument("--kick", type=int, default=0)
-    p.add_argument("--repeat", type=int, default=0, help="call again up to N times if no call was heard after the own")
-    p.add_argument("--repeat-after", type=int, default=1200, help="ms after the own call's end")
+    p.add_argument("--repeat", type=int, default=0, help="behavior.call_again: again up to N times if no call was heard after the own")
+    p.add_argument("--repeat-after", type=int, default=1200, help="behavior.call_again_after_ms")
     p.add_argument("--spells", type=int, default=0, help="the missed share comes in deaf spells of about this many ms")
     p.add_argument("--hears", nargs="*", default=[])
     p.add_argument("--set", nargs="*", default=[])

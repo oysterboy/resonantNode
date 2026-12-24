@@ -56,6 +56,8 @@ struct BehaviorStatus {
     unsigned long outOfReach = 0;
     // BEH-012: answers dropped because another train within reach came while they waited (part of yielded).
     unsigned long heldOff = 0;
+    // BEH-014: own calls repeated because nobody was heard after them.
+    unsigned long calledAgain = 0;
     // BEH-009: the base bin played, the base last heard (-1 none), glides and scatters so far.
     unsigned long baseBin = 0;
     long baseHeard = -1;

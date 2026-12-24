@@ -131,6 +131,7 @@ what replaced it.
 | 2026-12-19 | [Firefly sync is a Behavior rule set in the Node, chosen by a param, not a firmware mode](2026-12-19-firefly-a-behavior-in-the-node.md) |
 | 2026-12-24 | [The next phase: the field in any room in a day, and a call that travels](2026-12-24-next-phase-any-room-travelling-call.md) |
 | 2026-12-24 | [The calibration per node and room is a stopgap, strict, and nothing may depend on it](2026-12-24-calibration-per-node-is-a-stopgap.md) |
+| 2026-12-24 | [A node calls again when nobody passes its call on: a param in the firmware, off by default](2026-12-24-call-again-when-nobody-passes-it-on.md) |
 
 ## Open
 

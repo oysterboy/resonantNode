@@ -13,7 +13,8 @@ so the events land on the PC's clock within a few tens of ms.
 
 Writes events.csv (t = PC seconds, node, seq, node_ms, kind, how, hz, ref), report.txt (chains and answers per call)
 and timeline.html (one row per node, a dot per call coloured by its note, heard trains as ticks, rests and moves
-marked). Needs a Node image with RB EVENTS (2026-12-08). Kinds: A answer (ref = the note it answered), I idle call,
+marked). Needs a Node image with RB EVENTS (2026-12-08). Kinds: A answer (ref = the note it answered; how = a: its own
+call again, nobody was heard after it), I idle call,
 H heard (how = Behavior's decision: c answered, o out of reach, y yielded, d declined, r rest, b busy, f refractory,
 w an answer already waiting, s self-suppressed), R rest, M move (how = g glide, w wander, s scatter, e seed).
 """

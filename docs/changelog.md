@@ -12,10 +12,12 @@ docs/lab/2026-12-21-tryout.md; radio, firmware and power: docs/lab/2026-12-21-ra
 - HW-001 to HW-004 and OUT-007 to the roadmap archive. New items: BEH-014, BEH-015, BEH-016, NODE-022, NODE-023, HW-006.
 - Decisions: the next phase (decisions/2026-12-24-next-phase-any-room-travelling-call.md), the calibration as a stopgap
   (decisions/2026-12-24-calibration-per-node-is-a-stopgap.md).
+- Behavior: `behavior.call_again` and `behavior.call_again_after_ms`, off by default
+  (decisions/2026-12-24-call-again-when-nobody-passes-it-on.md).
 
 ### Verification
 
-Docs only. Not done: the final state's git tag (issue #104, step 32).
+The rule by host tests and the field simulation; not run on a board. The rest is docs. Not done: the final state's git tag (issue #104, step 32).
 
 # 2026-11-06 - Steps 16, 17, 19 and 22 closed (level automaton, base bin, bands per node, band update 16); docs pass: comments, roadmap archive, rules
 

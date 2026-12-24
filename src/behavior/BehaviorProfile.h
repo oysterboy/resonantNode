@@ -95,6 +95,12 @@ struct BehaviorGateConfig {
     // BEH-012: the chance in % that a waiting answer is dropped when another train within reach is heard (another
     // node answered first). 0 = only the level's yield, as before; 100 = always.
     uint32_t holdOffPct = 0;
+    // BEH-014, call again: a node that hears no train within reach within callAgainAfterMs after the end of its own
+    // call calls once more, up to callAgain times; a rest does not hold it back, since a node that passed a call on
+    // is resting. 0 = off. The delay counts: too close to the next node's own call the repeats overlap it
+    // (docs/research/travelling-call.md, "Call again if nobody passes it on").
+    uint32_t callAgain = 0;
+    uint32_t callAgainAfterMs = 1200;
     // BEH-013, the firefly rule set (decisions/2026-12-19-firefly-a-behavior-in-the-node.md): on, a clock per node
     // decides when to call (FireflyClock.h) instead of the answer automaton; off, the answer automaton as before.
     // The values are the desk model's (docs/research/firefly-sync.md, "The excited clock": K 3 and a dark of 15 s

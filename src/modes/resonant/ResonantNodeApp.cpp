@@ -915,7 +915,8 @@ void Node::startEmission(unsigned long now) {
     if (chirpPattern == ChirpPattern::Idle) {
         _events.add(node_events::Kind::Idle, now, _behavior.baseHz());
     } else {
-        _events.add(node_events::Kind::Answer, now, _behavior.baseHz(), _eventHeardHz);
+        const bool again = strcmp(sourceName, "again") == 0;  // the own call repeated (BEH-014): it answers no train
+        _events.add(node_events::Kind::Answer, now, _behavior.baseHz(), again ? 0 : _eventHeardHz, again ? 'a' : '-');
     }
     // The request from Behavior's ask, the band grid and output.* (NodeSignalComposer): a heard
     // pattern is answered with the hop train, the idle call is announcement, gap, then the call. SoundOutput plays

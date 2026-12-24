@@ -149,6 +149,7 @@ void ResonantBehavior::resetState() {
     _level = {};
     _firefly.reset();
     _fireflyCallMs = 0;
+    _again = {};
 }
 
 void ResonantBehavior::configure(const BehaviorGateConfig& profile) {
@@ -160,6 +161,9 @@ void ResonantBehavior::configure(const BehaviorGateConfig& profile) {
         profile.idleTimeoutMs != _config.idleTimeoutMs || profile.idleTimeVariationMs != _config.idleTimeVariationMs;
     const bool fireflyChanged = profile.firefly != _config.firefly;
     _config = profile;
+    if (_config.callAgain == 0 || _config.firefly) {
+        endCallAgain();
+    }
     if (idleChanged) {
         rescheduleIdleFromWaitStart();
     }
@@ -227,6 +231,7 @@ ResonantBehavior::BehaviorDecision ResonantBehavior::handleOccurrenceVerdict(con
         // path (blocked verdicts must count too, or an idle call could follow one at once).
         _timing.lastHeardPatternMs = result.primaryAcceptedMs != 0 ? result.primaryAcceptedMs : now;
         noteHeardBase(result);
+        noteCallPassedOn(result, now);
     }
     if (!result.valid) {
         _last.behaviorEligible = false;
@@ -440,6 +445,18 @@ void ResonantBehavior::update(unsigned long now) {
                 _request.pattern = ChirpPattern::Single;
                 _timing.lastEmitMs = now;
                 _state = State::Chirping;
+            } else if (_again.waiting && timing::atOrAfter(now, _again.atMs)) {
+                _again.waiting = false;
+                _again.left--;
+                _last.wouldEmit = true;
+                setDecision(BehaviorDecision::WouldEmit);
+                _request.requested = true;
+                _request.source = ChirpRequestSource::Again;
+                _request.pattern = ChirpPattern::Single;
+                _timing.lastEmitMs = now;
+                _state = State::Chirping;
+                _counts.wouldEmit++;
+                _counts.calledAgain++;
             } else if (_config.firefly && clock.call) {
                 _last.wouldEmit = true;
                 setDecision(BehaviorDecision::WouldEmit);
@@ -539,6 +556,8 @@ const char* ResonantBehavior::chirpRequestSourceName() const {
             return "call";
         case ChirpRequestSource::Firefly:
             return "firefly";
+        case ChirpRequestSource::Again:
+            return "again";
     }
 
     return "unknown";
@@ -587,7 +606,8 @@ ResonantBehavior::SignalShape ResonantBehavior::signalShape() const {
     // The self-test's chirps are the network signal too: with hop-train-only detection (DET-015) another node's
     // SELFTEST external would not hear a plain chirp.
     return (_request.source == ChirpRequestSource::HeardPattern || _request.source == ChirpRequestSource::Call ||
-            _request.source == ChirpRequestSource::SelfTest || _request.source == ChirpRequestSource::Firefly)
+            _request.source == ChirpRequestSource::SelfTest || _request.source == ChirpRequestSource::Firefly ||
+            _request.source == ChirpRequestSource::Again)
         ? SignalShape::NetworkSignal
         : SignalShape::Chirp;
 }
@@ -616,6 +636,12 @@ void ResonantBehavior::notifyChirpStarted(unsigned long now, unsigned long emitS
         }
         return;
     }
+    // BEH-014: a call of its own may be repeated; a repeat uses up what is left, a self-test's chirp asks nobody.
+    if (_request.source == ChirpRequestSource::SelfTest) {
+        endCallAgain();
+    } else if (_request.source != ChirpRequestSource::Again) {
+        _again.left = _config.callAgain;
+    }
     // The level automaton: an own emission is one event; at the top the node rests from the end of this emission.
     if (_config.levelMax > 0 && raiseLevel(now, 1)) {
         enterRest(now + emitSpanMs + _config.restMs, BehaviorDecision::RestLevel);
@@ -635,6 +661,8 @@ void ResonantBehavior::enterRest(unsigned long untilMs, BehaviorDecision reason)
         const bool move = _config.switchChancePct >= 100 || _random(100) < _config.switchChancePct;
         if (move && _config.switchOnIdle) {
             _base.switchPending = true;
+        } else if (move && (_again.left > 0 || _again.waiting)) {
+            _again.moveHeld = true;
         } else if (move) {
             scatterBase();
         }
@@ -673,6 +701,33 @@ void ResonantBehavior::notifyChirpFinished(unsigned long now) {
 
         const unsigned long suppressUntilMs = now + _config.detectionSuppressTailMsOwnEmit;
         extendBehaviorSuppress(suppressUntilMs);
+
+        _again.waiting = _again.left > 0;
+        _again.callEndMs = now;
+        _again.atMs = now + _config.callAgainAfterMs;
+        if (!_again.waiting) {
+            endCallAgain();
+        }
+    }
+}
+
+// BEH-014: a train within reach that began after the own call ended is taken as the call passed on. One that began
+// before it was another's call the own one overlapped, no answer to it.
+void ResonantBehavior::noteCallPassedOn(const detection::OccurrenceVerdict& verdict, unsigned long now) {
+    if (!_again.waiting || !withinReach(verdict)) {
+        return;
+    }
+    const unsigned long startMs = verdict.primaryStartMs != 0 ? verdict.primaryStartMs : now;
+    if (timing::atOrAfter(startMs, _again.callEndMs)) {
+        endCallAgain();
+    }
+}
+
+void ResonantBehavior::endCallAgain() {
+    const bool move = _again.moveHeld;
+    _again = {};
+    if (move) {
+        scatterBase();
     }
 }
 
@@ -1073,6 +1128,7 @@ BehaviorStatus ResonantBehavior::status(unsigned long now) const {
     st.yielded = _counts.yielded;
     st.outOfReach = _counts.outOfReach;
     st.heldOff = _counts.heldOff;
+    st.calledAgain = _counts.calledAgain;
     st.lastRestReasonName = behaviorDecisionName(_rest.lastReason);
     st.blockedResting = _counts.blockedResting;
     st.patternsReceived = _counts.patternsReceived;

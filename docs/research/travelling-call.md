@@ -64,15 +64,17 @@ hears, 2 % are missed at random (an assumption). "Crowded": more than two calls 
 
 ## Call again if nobody passes it on
 
-Tried in the simulator only; the firmware does not have it. A node that hears no call within a set time after its own
+In the firmware since 2026-12-24, off by default and not yet run on a board (`behavior.call_again`,
+`behavior.call_again_after_ms`; decisions/2026-12-24-call-again-when-nobody-passes-it-on.md). The simulation runs the
+firmware's own code. A node that hears no call within a set time after its own
 ended calls once more. The line of 16, started at one end, every neighbour able to hear, nobody further:
 
 | Calls missed | Reaches the end, no repeat | One repeat | Two repeats |
 |---|---|---|---|
-| 2 % | 74 % | 100 % | 98 % |
-| 5 % | 45 % | 96 % | 97 % |
-| 10 % | 18 % | 78 % | 84 % |
-| 20 % | 4 % | 43 % | 59 % |
+| 2 % | 74 % | 99 % | 99 % |
+| 5 % | 45 % | 94 % | 95 % |
+| 10 % | 18 % | 79 % | 89 % |
+| 20 % | 4 % | 43 % | 63 % |
 | 5 %, in deaf spells of about 0.5 s | 48 % | 95 % | 96 % |
 | 5 %, in deaf spells of about 3 s | 45 % | 70 % | 84 % |
 
@@ -83,11 +85,12 @@ ended calls once more. The line of 16, started at one end, every neighbour able 
 - **It fails by false repeats.** A node that misses the answer to its call repeats although the call went on. The node at
   the front can take that repeat for its own call being passed on, and gives up.
 - **So the delay matters.** At 5 % missed (552 calls each), a repeat 700-800 or 1200-2000 ms after the own call's end brings
-  93-95 % to the end, 900-1100 ms only 86 %: there the false repeats land on the next calls and set off more of them. The
+  92-95 % to the end, 900-1100 ms only 85-86 %: there the false repeats land on the next calls and set off more of them. The
   bad window moves with the call's length and the wait. The table uses 1200 ms.
 - In the hall it adds nothing but calls: every node is reached without it.
 
-It would be one small rule in Behavior with a count and a delay as params, off by default.
+The two rows with deaf spells, the pair that never hears, the hall and most of the delays are from the simulator's
+prototype of the rule, which gave the same results within 1-5 points.
 
 ## The hall, 4 x 4
 
@@ -104,4 +107,4 @@ above suggests. The corridor's own hearing, which only the probe can tell.
 
 1. Put the probe's hearing into `travel.py` in place of the assumed shares.
 2. The line on the desk: a few nodes, near-field level, the four params. Is the order audible?
-3. The repeat rule in the firmware, if the owner wants it: a decision first, then the rule with host tests, off by default.
+3. The same line with `behavior.call_again` 1 and 0: does the repeat help, and does it sound like one call or two?

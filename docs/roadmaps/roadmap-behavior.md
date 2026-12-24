@@ -262,7 +262,9 @@ Status: PARTIAL (owner 2026-12-24; the simulation first). Sequenced in roadmap-0
 What: a node passes a heard call on once and stays quiet until it has moved on, so the call runs through the field
 with a direction, instead of the whole field answering at once. Why: the thing to observe at the next setup, and the
 clearer pattern the tryout's visitors asked for (decisions/2026-12-24-next-phase-any-room-travelling-call.md).
-Params first (the chain length, the rest, the hold-off, the spread); a new rule only where they are shown to fail.
+Params first (the chain length, the rest, the hold-off, the spread); a new rule only where they are shown to fail. The
+one so far: a node calls again when nobody passes its call on, off by default
+(decisions/2026-12-24-call-again-when-nobody-passes-it-on.md).
 
 ### BEH-015 - pitch groups that live side by side
 

@@ -113,7 +113,12 @@ public:
     // (output.silent, the baseline's Settle / ListenForQuiet) handed in. While off, update() does nothing,
     // shouldStartChirp() is false, and a verdict goes to notePatternHeardWhileOutputsOff() (decision None, the
     // field state not taken). resetState() keeps it; default on.
-    void setOutputsEnabled(bool enabled) { _outputsEnabled = enabled; }
+    void setOutputsEnabled(bool enabled) {
+        _outputsEnabled = enabled;
+        if (!enabled) {
+            endCallAgain();  // a repeat due while muted must not come late, once on
+        }
+    }
     bool outputsEnabled() const { return _outputsEnabled; }
 
     // One snapshot of the state, decisions, deadlines, rest and counters at `now`, for printing (BehaviorStatus.h).
@@ -306,7 +311,8 @@ private:
         Idle,
         SelfTest,
         Call,
-        Firefly  // BEH-013: the firefly clock completed
+        Firefly,  // BEH-013: the firefly clock completed
+        Again  // BEH-014: nobody was heard after the own call
     };
     struct ChirpRequest {
         bool requested = false;
@@ -333,9 +339,24 @@ private:
         unsigned long yielded = 0;
         unsigned long outOfReach = 0;
         unsigned long heldOff = 0;
+        unsigned long calledAgain = 0;
         unsigned long fireflySkipped = 0;  // the clock completed while not Idle (a test chirp, a call): no call
     };
     Counters _counts = {};
+
+    // --- call again (BEH-014): the repeats left for the last own call, and the one waiting ---
+    struct CallAgain {
+        uint32_t left = 0;
+        bool waiting = false;  // from the own call's end until a train is heard or the repeat goes out
+        unsigned long callEndMs = 0;
+        unsigned long atMs = 0;
+        // The rest's pitch move (scatterBase) held until the repeat is settled: listening for the call passed on, and
+        // the repeat itself, belong on the pitch the call went out on.
+        bool moveHeld = false;
+    };
+    CallAgain _again = {};
+    void endCallAgain();
+    void noteCallPassedOn(const detection::OccurrenceVerdict& verdict, unsigned long now);
 
     // --- the level automaton (BEH-008) ---
     struct Level {

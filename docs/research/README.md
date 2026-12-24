@@ -158,7 +158,6 @@ firefly-sync.md                sync after Strogatz's fireflies: a phase oscillat
                                rest) instead of answering; on the neighbour-only hearing
                                and pitch per verdict; desk model tools/sim/firefly.py
                                (exploring, 2026-12-18)
-next-phase-2026-12-24.md       after the tryout: a draft of the next phase (calibration per
-                               node as a tool, a setup kit, groups side by side) and what
-                               to do with the old open steps (draft, for the owner)
+next-phase-2026-12-24.md       after the tryout: the plan of the next phase (became
+                               roadmap-0-steps.md, steps 32-39)
 ```

@@ -452,6 +452,54 @@ Gate: host tests of the clock (free run, advance, refractory, back-dating, excit
 every env builds; then in the room: chains that lock and end, watched with the field timeline (own targets, research
 note "Targets").
 
+### OUT-007 - the light: a dimmed ring on the Aux port
+
+Status: DONE 2026-12-24 (ran on all twelve; the 5 V rail at the cap in the case is HW-006's). Before: TODO (owner 2026-11-11: its own step before the code freeze, roadmap-0-steps.md step 28, by 2026-11-30;
+issue #94). The cap: decisions/2026-10-13-light-half-amp-on-board-5v.md. Where the cap and the curve sit, and the
+level the effects use (one scalar 0..1, 1.0 = the cap, perceived): decisions/2026-11-13-light-level-scalar-cap-in-hal.md;
+the WS2812 driver and that curve are built (src/hal/PixelStrip, src/hal/LightCurve.h). The light is a 14-pixel (28 until 2026-11-18) RGB
+WS2812 strip, and what it shows per mode and state (HSB): decisions/2026-11-13-light-colour-model-and-states.md
+(owner 2026-11-13; the PWM ring below is no longer the V1); the Node's part since 2026-11-15 one colour per node, a
+floor and the emission as the biggest gesture: decisions/2026-11-15-node-light-one-colour-and-floor.md.
+
+```text
+What: the node's light, which the case design needs ("Licht ist Pflicht" for the video; Case V1: the light shows
+the node's state, e.g. listening / waiting / playing). A LightOutput beside SoundOutput: Behavior decides, the
+Node composes what the light shows from Behavior's state, LightOutput performs it. It reads no detector internals,
+and detection never reads the light. The state-to-level mapping and the current cap are pure code, host-tested;
+the pin driver sits in src/hal/. Params under light.*. The status LED (STATUS_LED_PIN) stays the debug indicator.
+
+V1 hardware (owner 2026-11-11: "probably"): a PWM-dimmed ring, one channel, on an Aux pin of the stripboard
+(Aux S2, GPIO 18), through a logic-level N-MOSFET (gate pull-down, so the ring stays dark while the pin floats at
+boot). WS2812 stays possible later behind the same LightOutput (a per-pixel current model, RMT only: I2S port 0
+is the audio).
+Owner 2026-11-11: the ring is a one-wire one (WS2812) or a MOSFET-switched PWM one, the choice by about 2026-11-18
+so the light is on every board before 21.4's checks. The kind is a board-config constant (LIGHT_KIND none / pwm /
+ws2812, default none), never a param: both hang on the same pin, and PWM into a WS2812 reads as all-ones, every
+LED full white (0.85-1.7 A), past the cap; a saved param would survive a reflash. Built first: the shared part
+(state to level, the cap) and the PWM driver, which the offboard COB fallback needs too (its 24 V current is not
+the board's, its PWM frequency may have to be lower); the WS2812 driver (a pinned RMT library, the per-pixel
+model) only if that ring is chosen.
+Open with the owner: the ring (which kind, LED count), what the light shows (states, colours, fades).
+
+The cap (the decision above): a hard ceiling set at build time from the ring's measured full-on current, a param
+that lowers it (a low saved value for the bench on USB, where the DevKit's diode gives about 0.5 A to everything).
+Proposed 2026-11-11, for the owner: the 0.5 A is the light's own ceiling; no ducking while the amp plays (a dip
+would show exactly when the light should say "playing"). Instead the whole 5 V rail is measured once: light at its
+cap + the hop train at the shipped level + the radio, in the closed case. Estimate: ~0.5 + ~0.3 + ~0.3 A, about
+1.1 A on the MP1584; if the buck does not hold it, the cap goes down.
+
+Noise: the light switches up to 0.5 A on the rail the amp and (through the ESP's regulator) the mic share, and its
+return can run through the mic's ground strip. PWM well above the band and above the mic's Nyquist (a build-time
+frequency, ~20-25 kHz on LEDC; an offboard COB driver may want less, its input level is still open), Aux 5V / GND
+wired straight to the buck output. Checked on the bench, not tuned: the mic's floor in the band with the light off
+and at its cap (DetectionProfile / BehaviorProfile stay as they are).
+
+Gate: the cap host-tested (no level and no param exceeds it); on the bench the ring at its cap measured <= the
+ceiling, the 5 V rail as above, the floor in the band with the light off and at its cap compared, each in a bench
+session cited; the light runs on every node in the room from 2026-12-07.
+```
+
 ## Params / Config
 
 ```text
@@ -1152,6 +1200,69 @@ the amp check's floor is a raw broadband peak, so a single high value is room so
 4. Only then a choice, if needed: the radio reply held until the amp check ends; radio quiet while the
    performance plays; a bulk capacitor at the ESP or the mic cable away from the antenna in the batch (HW-002).
 Gate: both comparisons in a bench session; if traffic raises false detections, a decisions file on the remedy.
+```
+
+### HW-001 - the prototype board
+
+Status: DONE 2026-12-24 (R1, in the field since 2026-12-07). Before: TODO (owner 2026-10-30)
+
+```text
+1. One stripboard: the DevKit on headers, the amp and mic breakouts, on the stripboard's own pinout (owner
+   2026-10-30, pins of 2026-11-11; decisions/2026-11-11-stripboard-board-variant.md): the same amp, mic and I2S
+   framing as E1-E5 on other pins, so the firmware builds it as a board variant (BOARD_LOCHRASTER_V1, the
+   esp32dev-lr1* envs, built and pin-checked at compile time since 2026-11-11, not yet on a board). E1-E5 stay the
+   acoustic references; their images do not go onto a stripboard. PCB RC2 (under test since 2026-11-12) runs the
+   lochraster_v1 image (`esp32dev-lr1`); the relation need not be 1:1, so RC2 differences get their own note or
+   board variant when found. On RC2 GPIO 32 and 33 are not connected to anything.
+2. Room left for the second mic breakout, unpopulated (docs/research/second-mic-diversity.md, parked): costs
+   nothing now, saves a rebuild later.
+3. Power in (USB), the LED, the programming header (OTA means it is needed once per board); the button, the Aux
+   header (the light, OUT-007) and UART2 on its own header.
+4. Mic and speaker placement fixed with the case (HW-003) so every node has the same geometry; that geometry is
+   what steps 15 and 18 measure in the room.
+Effort: 1-2 days. Gate: the proto runs the Node image, passes nodecheck.py, and its strip layout is on paper (a
+photo or a drawing in bench/, cited) so the batch is a repeat.
+2026-11-13: board 1 (R1) runs the Node image (`esp32dev-lr2`, ba8bcac2) and passes nodecheck_one.py 24/24
+(bench/sessions/2026-11-13-nodecheck-one-r1); the layout is the RC2 drawing listed in docs/hardware/boards.md (an
+artifact, not in bench/). Gate met unless the owner wants the drawing in bench/ as well.
+```
+
+### HW-002 - ten boards
+
+Status: DONE 2026-12-24 (twelve boards). Before: TODO (owner 2026-10-30); by 2026-11-30, with a checked breadboard node as the fallback for a board not done by
+then (decisions/2026-11-06-ten-stripboard-nodes-breadboard-fallback.md). Since 2026-11-12: five boards in batch 1
+(week of 11-23), a second batch only if it fits (decisions/2026-11-12-five-stripboard-nodes.md); the prototype's
+build notes in docs/lab/2026-11-12-hw-001-first-board.md, the layout RCs in docs/hardware/boards.md.
+
+```text
+1. Parts for ten ordered now (the breakouts are the only wait); the layout from HW-001 repeated.
+2. Each board runs the Node image and passes nodecheck_one.py (one board on USB) before it goes into a case; its eFuse MAC goes into
+   the roster (HW-004).
+Effort: 3-5 days of soldering, any week. Gate: ten boards, each checked, listed in the roster, a bench session
+citing the check.
+```
+
+### HW-003 - ten cases
+
+Status: DONE 2026-12-24 (the cases in use at the tryout). Before: TODO (owner 2026-10-30; method open: printed or cut)
+
+```text
+1. One case design that fixes the mic and speaker placement (HW-001 item 4); made while the boards are soldered.
+2. The LED visible, the USB reachable, the mic port and the speaker opening as the geometry needs.
+Effort: depends on the method. Gate: ten cases, the geometry the same on every node.
+```
+
+### HW-004 - ten nodes in the firmware
+
+Status: DONE 2026-12-24 (twelve in the roster). Before: TODO (owner 2026-10-30)
+
+```text
+1. The roster (`src/app/NodeRoster.h`) lists E1-E5 with a hop rotation each; ten boards need ten entries, and
+   the rotation scheme (BEH-009's base bin per node, 4 bins) has to say what rotation nodes 6-10 play.
+2. Every pacing number (the level automaton, the rest, the idle rate, the chain metrics, the pass marks of step
+   6) was measured on five nodes. Ten is twice the field. Step 18 says whether it measures five or ten; the
+   native-fieldsim can run ten before the room does.
+Gate: ten entries; the fieldsim at ten; step 18's text names its node count.
 ```
 
 ## Procedure

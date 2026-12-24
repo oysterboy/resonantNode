@@ -255,6 +255,31 @@ hold-off 100 takes answers per call from 2.97 to 2.08 and overlapping calls 43 -
 train is heard only after it ends (~0.4 s), so closer waits collide. Next: a wider flat spread (4-5 s), and with
 BEH-011's reach.
 
+### BEH-014 - a call that travels from neighbour to neighbour
+
+Status: PARTIAL (owner 2026-12-24; the simulation first). Sequenced in roadmap-0-steps.md.
+
+What: a node passes a heard call on once and stays quiet until it has moved on, so the call runs through the field
+with a direction, instead of the whole field answering at once. Why: the thing to observe at the next setup, and the
+clearer pattern the tryout's visitors asked for (decisions/2026-12-24-next-phase-any-room-travelling-call.md).
+Params first (the chain length, the rest, the hold-off, the spread); a new rule only where they are shown to fail.
+
+### BEH-015 - pitch groups that live side by side
+
+Status: TODO (owner 2026-12-24: explore it as an option, off by default)
+
+What: the level counts, and the idle call waits for, calls near the node's own pitch only, as an option beside
+BEH-011's "count wide, answer narrow". Why: a busy group sends the others to rest and holds their idle calls back
+(docs/lab/2026-12-21-tryout.md, "Pitch groups").
+
+### BEH-016 - firefly in and out of sync
+
+Status: TODO (owner 2026-12-24)
+
+What: the firefly field drifts in and out of sync with a shape of its own: sync builds, holds and dissolves. Today
+the drift is chance and the clock spread sets how much is in unison (docs/lab/2026-12-21-tryout.md, the firefly table;
+BEH-013).
+
 ## Current focus
 
 ```text
@@ -265,7 +290,8 @@ busy mirror (D2.9) goes with step 11g batch D.
 2026-10-29: BEH-008 (the level automaton) is decided and is the first candidate for step 12 at the
 cut-over; BEH-009 (the base frequency per node: the band widens to 8 bins, a base bin per node, then the
 range experiments) is decided after it. Both move the field baseline and get their own field sessions.
-Now (2026-10-29, 12.3): D2.9 done (11g D); BEH-008 is step 16, BEH-009 parts 1-2 step 17, part 3 step 19;
+Now (2026-12-24): BEH-014 first, in the simulation; then BEH-015 and BEH-016.
+Then (2026-10-29, 12.3): D2.9 done (11g D); BEH-008 is step 16, BEH-009 parts 1-2 step 17, part 3 step 19;
 BEH-003 / BEH-004 / BEH-007 are in roadmap-0-steps.md "After the performance".
 ```
 

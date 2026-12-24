@@ -1,3 +1,22 @@
+# 2026-12-24 - The tryout phase closed (steps 12-31); the next phase opened (steps 32-39)
+
+### Context
+
+Twelve nodes ran as one field in the Samtweberei room from 2026-12-07 to 12-21, public on 12-12 and 12-13. The analysis:
+docs/lab/2026-12-21-tryout.md; radio, firmware and power: docs/lab/2026-12-21-radio-firmware-power.md.
+
+### Changed
+
+- Steps 13, 15, 18, 21, 24, 25, 28, 29 and 30 closed, with the open parts of their gates named in the phase archive
+  (`roadmap archive/roadmap-0-steps-2.md`, "The phase's end"); 20, 26 and 27 stay deferred, 23's rest is in step 33.
+- HW-001 to HW-004 and OUT-007 to the roadmap archive. New items: BEH-014, BEH-015, BEH-016, NODE-022, NODE-023, HW-006.
+- Decisions: the next phase (decisions/2026-12-24-next-phase-any-room-travelling-call.md), the calibration as a stopgap
+  (decisions/2026-12-24-calibration-per-node-is-a-stopgap.md).
+
+### Verification
+
+Docs only. Not done: the final state's git tag (issue #104, step 32).
+
 # 2026-11-06 - Steps 16, 17, 19 and 22 closed (level automaton, base bin, bands per node, band update 16); docs pass: comments, roadmap archive, rules
 
 ### Context

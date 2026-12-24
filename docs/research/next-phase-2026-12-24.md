@@ -1,7 +1,7 @@
-# After the tryout: a draft for the next phase
+# After the tryout: the plan for the next phase
 
-Status: DRAFT 2026-12-24, for the owner to decide. Nothing here is ordered or decided yet; the order in force is
-`docs/roadmaps/roadmap-0-steps.md`.
+Status: taken by the owner on 2026-12-24.
+Became: docs/roadmaps/roadmap-0-steps.md, steps 32-39, which holds the current text; the plan below is as it was taken.
 Purpose: what the tryout showed, turned into proposed steps, and what to do with the old open ones.
 Sources: docs/lab/2026-12-21-tryout.md, docs/lab/2026-12-21-radio-firmware-power.md,
 docs/research/drift-review-2026-12-20.md (its labels O1, B2, X2, ... are used below), issue #104.
@@ -154,7 +154,7 @@ The order follows the April plan above. If time runs short, 38 is dropped first,
 | 29 The floors | shrink to one line in 35 (rebase once the room is quiet) | the nodes' floors lay within a few dB of each other, and detection has no adaptive floor |
 | 30 The tryout's minimum | close, with the tag from issue #104 | done, except the `fallback-tryout` tag |
 
-"Close" still means the checklist in `docs/README.md`, with the gate's open parts named. None of it is done here.
+Closed on 2026-12-24 with the gates' open parts named: `docs/roadmaps/roadmap archive/roadmap-0-steps-2.md`.
 
 ## Not proposed now
 

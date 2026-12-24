@@ -129,6 +129,8 @@ what replaced it.
 | 2026-12-08 | [The idle call is announced by a light dip, not a sound](2026-12-08-idle-call-announced-by-light.md) |
 | 2026-12-08 | [The tryout's stored call is trill-taper-glide-grain15; trill-taper-rise is the safety fallback](2026-12-08-grain15-stored-rise-fallback.md) |
 | 2026-12-19 | [Firefly sync is a Behavior rule set in the Node, chosen by a param, not a firmware mode](2026-12-19-firefly-a-behavior-in-the-node.md) |
+| 2026-12-24 | [The next phase: the field in any room in a day, and a call that travels](2026-12-24-next-phase-any-room-travelling-call.md) |
+| 2026-12-24 | [The calibration per node and room is a stopgap, strict, and nothing may depend on it](2026-12-24-calibration-per-node-is-a-stopgap.md) |
 
 ## Open
 

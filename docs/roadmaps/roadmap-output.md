@@ -69,7 +69,7 @@ Connect later to ResonantProgram.
 
 ### OUT-006 - two-layer signal: aesthetic layer + detection layer
 
-Status: TODO; sequenced 2026-11-06 as the sound layer before the performance (roadmap-0-steps.md step 24,
+Status: TODO; partly built as the tryout's call (the phase archive roadmap-0-steps-2.md, step 24,
 2026-12-01 .. 12-06): the aesthetic layer only, detection unchanged (decisions/2026-11-06-sound-layer-before-the-
 performance.md)
 
@@ -82,54 +82,6 @@ minimum duration or forms a pulse train. Bench first: leak of the low
 layer into the band (Hann window in DET-013 if needed). Ultrasound as
 detection layer considered and dropped 2026-10-15.
 Source: docs/research/frequency-drift-detection.md (Two-layer signal).
-```
-
-### OUT-007 - the light: a dimmed ring on the Aux port
-
-Status: TODO (owner 2026-11-11: its own step before the code freeze, roadmap-0-steps.md step 28, by 2026-11-30;
-issue #94). The cap: decisions/2026-10-13-light-half-amp-on-board-5v.md. Where the cap and the curve sit, and the
-level the effects use (one scalar 0..1, 1.0 = the cap, perceived): decisions/2026-11-13-light-level-scalar-cap-in-hal.md;
-the WS2812 driver and that curve are built (src/hal/PixelStrip, src/hal/LightCurve.h). The light is a 14-pixel (28 until 2026-11-18) RGB
-WS2812 strip, and what it shows per mode and state (HSB): decisions/2026-11-13-light-colour-model-and-states.md
-(owner 2026-11-13; the PWM ring below is no longer the V1); the Node's part since 2026-11-15 one colour per node, a
-floor and the emission as the biggest gesture: decisions/2026-11-15-node-light-one-colour-and-floor.md.
-
-```text
-What: the node's light, which the case design needs ("Licht ist Pflicht" for the video; Case V1: the light shows
-the node's state, e.g. listening / waiting / playing). A LightOutput beside SoundOutput: Behavior decides, the
-Node composes what the light shows from Behavior's state, LightOutput performs it. It reads no detector internals,
-and detection never reads the light. The state-to-level mapping and the current cap are pure code, host-tested;
-the pin driver sits in src/hal/. Params under light.*. The status LED (STATUS_LED_PIN) stays the debug indicator.
-
-V1 hardware (owner 2026-11-11: "probably"): a PWM-dimmed ring, one channel, on an Aux pin of the stripboard
-(Aux S2, GPIO 18), through a logic-level N-MOSFET (gate pull-down, so the ring stays dark while the pin floats at
-boot). WS2812 stays possible later behind the same LightOutput (a per-pixel current model, RMT only: I2S port 0
-is the audio).
-Owner 2026-11-11: the ring is a one-wire one (WS2812) or a MOSFET-switched PWM one, the choice by about 2026-11-18
-so the light is on every board before 21.4's checks. The kind is a board-config constant (LIGHT_KIND none / pwm /
-ws2812, default none), never a param: both hang on the same pin, and PWM into a WS2812 reads as all-ones, every
-LED full white (0.85-1.7 A), past the cap; a saved param would survive a reflash. Built first: the shared part
-(state to level, the cap) and the PWM driver, which the offboard COB fallback needs too (its 24 V current is not
-the board's, its PWM frequency may have to be lower); the WS2812 driver (a pinned RMT library, the per-pixel
-model) only if that ring is chosen.
-Open with the owner: the ring (which kind, LED count), what the light shows (states, colours, fades).
-
-The cap (the decision above): a hard ceiling set at build time from the ring's measured full-on current, a param
-that lowers it (a low saved value for the bench on USB, where the DevKit's diode gives about 0.5 A to everything).
-Proposed 2026-11-11, for the owner: the 0.5 A is the light's own ceiling; no ducking while the amp plays (a dip
-would show exactly when the light should say "playing"). Instead the whole 5 V rail is measured once: light at its
-cap + the hop train at the shipped level + the radio, in the closed case. Estimate: ~0.5 + ~0.3 + ~0.3 A, about
-1.1 A on the MP1584; if the buck does not hold it, the cap goes down.
-
-Noise: the light switches up to 0.5 A on the rail the amp and (through the ESP's regulator) the mic share, and its
-return can run through the mic's ground strip. PWM well above the band and above the mic's Nyquist (a build-time
-frequency, ~20-25 kHz on LEDC; an offboard COB driver may want less, its input level is still open), Aux 5V / GND
-wired straight to the buck output. Checked on the bench, not tuned: the mic's floor in the band with the light off
-and at its cap (DetectionProfile / BehaviorProfile stay as they are).
-
-Gate: the cap host-tested (no level and no param exceeds it); on the bench the ring at its cap measured <= the
-ceiling, the 5 V rail as above, the floor in the band with the light off and at its cap compared, each in a bench
-session cited; the light runs on every node in the room from 2026-12-07.
 ```
 
 ### OUT-008 - the idle announcement: a light dip instead of a sound
@@ -187,8 +139,7 @@ over I2S) is NODE-009, step 2: hardware, not output architecture.
 Now (2026-10-26): no output step is sequenced; OUT-006 waits on step 8a, OUT-004 on step 11.
 Now (2026-10-29, 12.3): OUT-005 done (5b); OUT-004 and OUT-006 (8a, after step 19's decision) are in
 roadmap-0-steps.md "After the performance".
-Now (2026-11-11): OUT-006's aesthetic layer is step 24 (2026-12-01 .. 12-06); OUT-007, the light, is step 28,
-before it (by 2026-11-30).
+Now (2026-12-24): no output step before April; OUT-006's rest is in roadmap-0-steps.md "After the April setup".
 ```
 
 ## Spec candidates

@@ -206,6 +206,21 @@ Gate: the spread of audio.baseline over the nodes, measured and dated; the rebas
 (bench workflow) with its result; no threshold changed (CLAUDE.md, "Tuning").
 ```
 
+### NODE-022 - the calibration per node as one tool
+
+Status: TODO (owner 2026-12-24: a stopgap, needed for the next setup)
+
+What: one command measures who hears whom per pitch, writes the onset table of every node, stores it and reads it back,
+from a layout file. Why and what it may not become: decisions/2026-12-24-calibration-per-node-is-a-stopgap.md. How the
+tryout's tables were made: docs/lab/2026-12-21-tryout.md, "Calibration per node".
+
+### NODE-023 - the setup kit: a runbook for an unknown room
+
+Status: TODO (owner 2026-12-24)
+
+What: one guide from packing to takedown, and the scripts it needs in tools/bench/ without one room's port and layout
+in them (drift review B3, B6, B7). It carries NODE-020's rebase in a quiet room.
+
 ## Current focus
 
 ```text
@@ -217,7 +232,8 @@ next loop-timing pass.
 Steps 2-10 are done. Order (2026-10-27, owner): 11c unattended bench runs (running),
 then 11h the frequency sweep, then 11g batch D (the Node: boot baseline, RB debug
 dropped, with A7's next NODE-004 cut), then 11d OTA firmware.
-Now (2026-10-29, 12.3): steps 11a-11j are done (NODE-004 by 11i; OTA firmware 11d); the order is
+Now (2026-12-24): NODE-022 and NODE-023, for the setup in April; NODE-020 rides in the runbook.
+Then (2026-10-29, 12.3): steps 11a-11j are done (NODE-004 by 11i; OTA firmware 11d); the order is
 roadmap-0-steps.md from step 12; NODE-012's next cell is step 15; NODE-005 and NODE-019 are carried over.
 ```
 

@@ -56,7 +56,7 @@ a sentence, is in `docs/roadmaps/README.md`, "Spec, guide, roadmap". Two consequ
 1. The gate results go into the step's text in `roadmap-0-steps.md`, dated, with a `bench/sessions/...` path for
    anything a board did; the header becomes `[DONE <date>]`.
    Then the step's whole text moves, unchanged, to the phase archive (`docs/roadmaps/roadmap archive/
-   roadmap-0-steps-<phase>.md`, today `-2`), and the steps file keeps the header, a `Result:` line and
+   roadmap-0-steps-<phase>.md`, today `-3`, created with the first step it takes), and the steps file keeps the header, a `Result:` line and
    `Full text: roadmap archive/roadmap-0-steps-<phase>.md, step N.` (`tools/ci/roadmap_ids.py` fails on a longer
    finished step; docs/decisions/2026-11-06-finished-steps-fold-to-a-line.md).
 2. Every roadmap item the step finished moves whole to `docs/roadmaps/roadmap archive/roadmap-changelog.md`

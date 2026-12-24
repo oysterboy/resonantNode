@@ -19,6 +19,31 @@ Three things stand between here and there:
 2. **The setup lives in heads and session folders.** Stored state, tools and lessons are spread over the bench branch.
 3. **Groups do not live side by side.** The busy one sends the others to rest.
 
+## The next setup: April 2027 (owner 2026-12-24, an aim)
+
+The sputnic storage basement: either a hall of about 15 x 15 m, 5 m high, or a corridor of about 40 x 3 m. Possibly one
+more batch of four boards, so 16 nodes. The tryout room for comparison: twelve nodes, neighbours about 1.9 m apart.
+
+| | Hall 15 x 15 m | Corridor 40 x 3 m |
+|---|---|---|
+| Spacing with 16 nodes | 4 x 4, about 4-5 m | a line, about 2.5 m |
+| Neighbours per node | 2-4 | 2 (1 at the ends) |
+| What it shows | groups, a field around the visitor | a call that travels, with a direction |
+| Main risk | neighbours twice as far apart as anything tested | sound carried far along the walls; radio, WiFi and 12 V over 40 m |
+
+Claude's reading: the corridor suits near-neighbour behavior better, the hall is the harder case for hearing. Neither can
+be judged from the tryout's numbers, so a probe decides: four nodes and the gateway in both rooms for a few hours,
+before the boards are ordered if possible. It measures the reverberation, level against distance along 2, 4, 8 and 16 m,
+the radio and WiFi reach, and who hears whom with the stored thresholds. In the tryout room far nodes already lost
+radio commands 8-11.5 m from the gateway; in the corridor the ends are 20 m from the middle.
+
+```text
+January     32 and 33; the probe in both rooms; the room chosen; the batch of four decided, parts ordered
+February    34, the calibration tool; 36 in the simulation; power and radio for the chosen room (38)
+March       the four boards built and checked; 35, the guide, tried in a dry run
+April       the setup: baseline, calibration, then the behavior
+```
+
 ## Proposed steps, in order
 
 Numbers are proposals; an item gets its roadmap ID when the owner takes the step.
@@ -55,7 +80,7 @@ setup needs, keep it in the tools and the stored params, and let no behavior rel
 - Open question: the rule. 0.9 of the quietest neighbour keeps far nodes out but leaves 0.9 dB. A lower factor hears
   neighbours more safely and lets more far calls in. The logged peaks allow trying this on the PC first.
 - What replaces it, as research beside this step: a node that finds its own threshold. Tried on the tryout's data, a node
-  told only its neighbour count heard 81-90 % of its neighbours (2-22 % of the far nodes). An untried idea (Claude's): the node
+  told only its neighbour count heard 81-90 % of its neighbours (2-22 % of the far nodes). An untried idea: the node
   moves its threshold slowly until it hears calls about as often as it wants to, with no PC, layout or caller names. The
   calibrated field is then the reference to judge it against.
 - Gate: a fresh table for all nodes in under 30 min for a one-pitch preset, stored and read back; repeated an hour later
@@ -93,8 +118,7 @@ setup needs, keep it in the tools and the stored params, and let no behavior rel
 - Spares: at least one complete checked node, a mic, an amp, a buck converter.
 - Gate: numbers in a lab note, the spare in the roster.
 
-Suggested order: 32, 33, 34 and 35 together, then 36. 37 and 38 fit beside them. If a date for the next room comes,
-34 and 35 go first and 36 and 37 are the ones to drop.
+The order follows the April plan above. If time runs short, 37 goes first, then 36; 34 and 35 stay.
 
 ## The old open steps
 
@@ -122,7 +146,10 @@ performance". The tryout gave no new reason to pull one forward. The Jingle mode
 
 ## For the owner to decide
 
-1. Is the goal right: any room, in a day? Is there a next place and date?
-2. Steps 34 and 35 first, or the behavior (36, 37)?
-3. Firefly: end, breathe, or run on?
-4. For the stopgap calibration, how strict should neighbours be? All neighbours heard and some far ones too, or a sparser field that misses a few?
+1. Hall or corridor, after the probe. When is the basement free for it?
+2. What should be observed there? Proposed: a call that travels from neighbour to neighbour.
+3. Four more boards: yes or no, by the end of January.
+4. For the stopgap calibration, how strict should neighbours be? All of them heard and some far ones too, or a sparser
+   field that misses a few?
+5. Should pitch groups ignore each other (36), or is one group silencing another part of the piece?
+6. Firefly: end, breathe, or run on?

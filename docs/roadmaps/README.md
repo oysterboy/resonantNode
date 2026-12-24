@@ -97,6 +97,9 @@ roadmap-hardware.md
     The installation's nodes as built objects: a stripboard prototype, ten
     boards, ten cases, and ten nodes in the firmware (HW).
 
+known-problems.md
+  faults and oddities of nodes, radio, updates and tools: open first, then fixed
+
 implementation-status.md
     Live status table. Current state only, never dated history.
 ```

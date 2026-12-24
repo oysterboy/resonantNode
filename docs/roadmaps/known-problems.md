@@ -1,0 +1,66 @@
+# Known problems
+
+Purpose: every fault and oddity of the nodes, the radio, the updates and the tools, in one list. What is open comes
+first, what is fixed after it, so a symptom seen again can be looked up.
+Last updated: 2026-12-24, from the tryout (2026-12-07 .. 12-21).
+
+How it is kept: one line per problem, here; the full story stays in the note it points at. A new problem is added when
+it is seen, even without a cause. A fixed one moves to "Fixed" with its fix and date. The work itself is a step in
+`roadmap-0-steps.md` or a roadmap item. Letters: W wireless (R is a node), U update, P params, N node hardware, D detection and
+behavior, L light and power, T tools and lab PC. A number is never used again.
+
+Sources, short: **radio note** = docs/lab/2026-12-21-radio-firmware-power.md, **tryout note** =
+docs/lab/2026-12-21-tryout.md, **drift review** = docs/research/drift-review-2026-12-20.md.
+
+## Open: seen on the boards
+
+| No. | Problem | Seen | Cause | Until it is fixed | Where to |
+|---|---|---|---|---|---|
+| W1 | Far nodes miss commands sent to all (`NET *`) | 2026-12-17, R12, R11, then five nodes | broadcasts carry no radio retry; three repeats a few ms apart are lost together | gateway in the middle of the room; send to one node and read back | no step yet |
+| W2 | Radio dropouts, no node rebooted | 2026-12-15 19:42-21:30, 23:58 | unknown; outside traffic suspected | none | no step yet |
+| W3 | The gateway's radio hung, nearly every node silent | 2026-12-17 23:12-23:27 | suspected: the radio's state | since 2026-12-18 it restarts itself; a restart at about 22:46 on 12-19 may have been that | watch; its serial log of that evening |
+| W4 | R8 sent about 15,000 log frames while idle | 2026-12-17 11:35-15:45 | unknown; `node.radio_log` read 0 | none | watch |
+| P1 | R2 loses values when many are set quickly by radio | 2026-12-19 21:41, three times | unknown | one value per second, read back | no step yet |
+| U1 | A single node does not fetch an update | R5, R8 12-12; R11 12-15; R12 12-17; the gateway 12-15 | unknown, no pattern | try that node again alone; the gateway by USB | watch |
+| U2 | R1 fell back to its old image, five times | 2026-12-15, 12-18 | probably its flash chip (fixed as P2); the crash was never read | R1 only gets the DIO image | read the crash by USB if it returns |
+| U3 | R7 rebooted once more a minute after an update | 2026-12-18 | unknown | none | watch |
+| N1 | R3 hears a high noise floor (about 22,000, others 2,000-4,500) | 2026-12-07 | room noise suspected; mic or wiring not ruled out | none | a quiet retest on the desk |
+| N2 | Cables come loose, mostly at the mic | 2026-12-10 | the plugs | check the mic cable first | step 39, the new boards |
+| N3 | A mic can pass the check with half its data missing (R12, wrong slot) | 2026-12-10 | the check looks at PASS only | read `nonzero_pct` (100) and `bit8_pct` (about 50) as well | no step yet |
+| D1 | R1, R4, R9 hear their own call, within 300 ms after it | 2026-12-19 | room echo suspected, at the lower thresholds | none | its own tuning pass. Matters for `behavior.call_again`: an own echo counts as the call passed on, so no repeat comes |
+| L1 | R8 stopped answering, R7-R9 hung in the jingle's drum solo | 2026-12-15 | suspected: all lights and amps at once, 7-8 A estimated on a 6 A supply | stagger the hits, `JINGLE VOL 70` | measure the strand's current |
+| T1 | The lab PC's remote session dropped | during the tryout; the day is not recorded | unknown | none | note the day, the time and what was running if it returns |
+| T2 | The gateway's USB dropped, a log run ended after 20 min | 2026-12-19 | unknown | none | watch; the same evening as W3's restart |
+
+## Open: found by reading the code
+
+| No. | Problem | Effect | Where to |
+|---|---|---|---|
+| D2 | A held pitch switch and a wander on the same idle call | two moves, the switch's pitch is lost; g-rc6 and f-rc6 ran with it | step 33 (drift review X2) |
+| D3 | `switchPending` survives a reset and `switch_on_idle` 0 | none while the idle call is off | step 33 (drift review X3) |
+| L2 | The light can stay dipped under firefly | dim until the clock sleeps | step 33 (drift review X1) |
+| T3 | Firefly beats are logged as answers | the timeline reads one endless chain | step 33 (drift review O1) |
+| T4 | `otaserve.py --dir` serves any image and prints a `NET *` line | a wrong image could go to every board, and the firmware itself does not check the board either | step 33 (drift review B2) |
+| P3 | One param slot left (111 of 112); a full registry only says so at boot | the next params may not fit, and go missing | step 33 (drift review A1) |
+
+The tools' smaller faults (dead syntax, fixed ports, labels) stay in the drift review, Part 3.
+
+## Fixed
+
+| No. | Problem | Seen | Fix |
+|---|---|---|---|
+| P2 | R1 did not keep its saved params | 2026-12-15, 12-19 | its flash chip (Puya) drops writes in QIO mode: the DIO image, `esp32dev-lr2-dio`, 2026-12-19 |
+| P4 | Params missing: the registry was full | 2026-12-07 | limit raised to 96, then 112 |
+| U4 | `NET * OTA` reached 1 of 12 nodes | 2026-12-12 | twelve WiFi joins at once: `otaeach.py`, one node at a time |
+| U5 | R7 failed most update rounds | 2026-12-15, 12-19 | weak WiFi at its spot; better since it was put back differently |
+| U6 | Nodes refused updates (`no_credentials`) | 2026-12-07 | built without `wifi_secrets.h`; flashed again |
+| U7 | The image no longer fitted in the static memory | 2026-12-19 | profile values moved to the heap |
+| N4 | Dead mic on R4, perhaps a second one on R5 | 2026-12-07 | swapped |
+| N5 | R11: noise, then a garbled tone | 2026-12-10 | faulty amp, replaced |
+| N6 | R8: 3V3 shorted to ground. R12: a bad joint, mic in the wrong slot | 2026-12-10 | gone over |
+| N7 | R9's mic silent, with two different mics | 2026-12-10 | gone over; which joint was not recorded |
+| N8 | R7's speaker 4-8 dB quieter | 2026-12-15 | placement, not a part (owner 2026-12-20) |
+| L3 | R6 stalled on USB power, an endless tone; the amp check failed on R7 and R8 | 2026-12-08, 12-10 | 12 V on for every check; a watchdog restarts a stuck node after 15 s |
+
+`quiet_boot` FAIL on 9 of 12 (2026-12-19) is no fault: the check reports the last boot, an update with the room playing.
+A dead buck converter was mentioned once; no note names one.

@@ -20,6 +20,7 @@ What exactly is item X?         the domain roadmap that owns its ID; once the it
 How is a big item executed?     its pass / plan doc in docs/refactors/
 Why was it built this way?      docs/decisions/ (forks taken, and open ones)
 How could X be done?            docs/research/ (options, designs; marks what got promoted)
+What is broken or odd?          docs/roadmaps/known-problems.md (open first, then fixed)
 What did we observe?            docs/lab/ and the bench/ sessions
 Which board, which layout RC?   docs/hardware/boards.md (drawings in the layout artifacts)
 What happened?                  docs/changelog.md (by pass), CHANGELOG.md (by firmware version), git log
@@ -45,7 +46,8 @@ a sentence, is in `docs/roadmaps/README.md`, "Spec, guide, roadmap". Two consequ
    and gate results, and points at the IDs or research notes it serves. Substeps (13.1, 13.2) split it.
 3. A step too big for that gets a pass doc in `docs/refactors/` (below).
 4. While the step runs, each new fact goes to its place: a board run to `bench/sessions/...`, an observation to
-   `docs/lab/`, a choice to `docs/decisions/`, a new problem to a new roadmap item, the reason for a value to a
+   `docs/lab/`, a choice to `docs/decisions/`, a new problem to a new roadmap item (a fault or an
+   oddity first to `docs/roadmaps/known-problems.md`), the reason for a value to a
    code comment that cites an ID or a decisions file.
 5. The step closes (below): its full text moves to the phase archive, and the steps file keeps a header, a
    Result line and a pointer. When the phase ends, the rest of the steps file joins the phase archive and the

@@ -9,7 +9,8 @@ Status: draft 2026-12-20 for the owner's review (Claude, from the sources above;
 "Claude's reading" are not the owner's).
 
 What ran in the room, the presets and the field results are in the separate note `docs/lab/2026-12-21-tryout.md`. This
-one is the plumbing: what broke, why, what fixed it, what stays open.
+one is the plumbing: what broke, why, what fixed it, what stays open. The current state of each fault is kept in
+docs/roadmaps/known-problems.md.
 
 ## In short
 

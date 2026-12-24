@@ -74,10 +74,11 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    - Gate: no step in the steps file has a date in the past; the lab notes accepted by the owner.
 
 33. [TODO] Firmware fixes from the tryout (PC, then one update round).
+   All known faults, with or without a step: known-problems.md.
    Item: the drift review's list (docs/research/drift-review-2026-12-20.md), and step 23's board parts (issue #89).
    - X2, the double pitch move (owner 2026-12-20: a bug). X1, the light that can stay dipped under firefly.
    - O1: firefly beats logged as their own kind, so the timeline reads them right.
-   - A1: three param slots left, and a full registry must be loud.
+   - A1: one param slot left, and a full registry must be loud.
    - B2: `otaserve.py` must not offer an unchecked image to every board.
    - Step 23's rest: the Analyzer's refused OTA mid-run, the whisper replay's synthetic set on the host.
    - Gate: host tests for each; one update round on the desk boards; the field unchanged with the stored state.

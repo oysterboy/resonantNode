@@ -185,13 +185,13 @@ software restart; the gateway's serial log of that hour would tell.
 
 ## Open
 
-1. **The dead buck.** No source in the period names one (searched the bench sessions, the lab notes and step 30).
+1. **The dead buck** (the owner does not remember, 2026-12-20). No source in the period names one (searched the bench sessions, the lab notes and step 30).
    Which board, when, and what replaced it, for the owner to add. (R11's amp is the one dead power-side part on
    record; if that is what was meant, say so.)
-2. **One dead mic or two** on 2026-12-07 (R4's, and R5's removed one).
+2. **One dead mic or two** on 2026-12-07 (R4's, and R5's removed one); the owner does not know (2026-12-20).
 3. **R1:** the crash behind the rollbacks was never read; the DIO env and image live outside git; a decision file
    or a guide line for "R1 only DIO" (drift review O5) is not written. Do the other boards carry Puya flash?
-4. **R7:** what changed at its spot on 2026-12-19 (rssi -76 -> -65; the speaker heard normal again the same day).
+4. **R7:** answered (owner 2026-12-20): moved or turned when it went back after the USB flash; placement, not a part.
 5. **The gateway's self-restart:** has it fired? (The as-left `reset=sw` at ~22:46, above.) A stall with only absent
    nodes does not trip it by design.
 6. **Broadcast losses at range** (command broadcasts without MAC retry) and the R2 burst losses: not fixed in

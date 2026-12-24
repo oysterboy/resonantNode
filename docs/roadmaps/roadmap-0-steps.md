@@ -733,6 +733,8 @@ parallel.
 
 ## Status log
 
+Status update 2026-12-24: the tryout is over; its analysis is in docs/lab/2026-12-21-tryout.md. The next phase is a
+draft for the owner, docs/research/next-phase-2026-12-24.md; until it is decided, no step below is closed or reordered.
 Status update 2026-12-07: the owner's reduced plan after illness (issue #102): the tryout public on 2026-12-12 and
 12-13, 11-17 h, the move into the room on 2026-12-10; step 30 the minimum (one lr2 image, trill-taper-rise stored,
 the switch by radio), later the same day no code freeze but a marked fallback (30.4); 20, 26, 27, 29 and the rest of 24 deferred to after it. The tool paths

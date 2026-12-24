@@ -614,6 +614,12 @@ one endless chain. `python tools/bench/fireflysync.py <dir> [<dir> ...] [--perio
 a node beats `firefly_awake_periods` times and goes dark, so the awake set changes), an order value per 10 s (1 = all at
 one instant), and the silences. Spreads under ~50 ms are below the timeline's clock alignment.
 
+Pitch groups in the same events: `python tools/bench/pitchgroups.py --rest-s <the preset's rest, s> <dir> [<dir> ...]`
+prints per pitch the calls, the time at rest and how many rests followed mostly other-pitch calls. A room baseline
+(`traces.jsonl` of bench `sessions/2026-12-20-room-baseline`): `python tools/bench/roomdecay.py <pass dir> [...]` gives
+the reverberation time, level against distance and the change between passes; it holds that room's layout, and needs
+numpy. Do not quote the decay in that session's own `table.md`: it reads far too short.
+
 `record` asks one node at a time through the gateway (a live log stream from seven nodes lost most radio frames) and
 asks again from the same seq when a reply came incomplete. It holds the gateway's port: stop it before other runs
 that need it. It writes `events.csv` on the PC's clock (each node's offset from its `now=`), `report.txt` (chains:

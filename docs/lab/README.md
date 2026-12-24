@@ -77,7 +77,8 @@ experiments/E005_margin.md            headroom of the hop train: level
 current-state-2026-06-24.md           checkpoint snapshot
 2026-12-07-rc2-batch-boards.md        R2-R7 first flash and audio check
 2026-12-10-second-batch-r8-r12.md     R8-R12: setup faults, what to check in the room
-2026-12-21-tryout.md                  the tryout room 12-07..12-21: presets, firmware, field results (draft)
+2026-12-21-tryout.md                  the tryout room 12-07..12-21: presets, firmware, calibration per node,
+                                      pitch groups, room baseline (draft)
 2026-12-21-radio-firmware-power.md    the room's OTA, radio, power and board failures (draft)
 notes_lab.md                          running notebook (2026-05..)
 ```

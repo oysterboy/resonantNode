@@ -16,7 +16,6 @@ When you find a stale name here, fix the pointer, do not add another table of va
 
 ```text
 platformio run -e esp32dev-lr2        Node on the stripboard RC2 pinout: every node's image since 2026-12-07 (default env)
-platformio run -e esp32dev-lr2-dio    the same Node in DIO flash mode: R1's image since 2026-12-19 (its Puya flash drops writes in QIO)
 platformio run -e esp32dev            Node (RB, the field firmware)
 platformio run -e esp32dev-analyzer   Analyzer
 platformio run -e esp32dev-emitter    Emitter (signal source only)
@@ -26,11 +25,10 @@ platformio run -e esp32dev-whisper    the same shell as Whispernet at 24 kHz (D-
 
 For the tryout every node runs `esp32dev-lr2`: the RC2 stripboards and the breadboard nodes rewired to the RC2
 pinout alike (owner 2026-12-07, issue #102). `otaserve.py` serves only lr2 and gateway images unless
-`--allow-any-board`, `qualify.py` flashes `esp32dev-lr2` unless `--env`. R1 is the exception: it takes only
-`esp32dev-lr2-dio` (by USB, or by `otaeach.py --nodes R1` with that image served on its own), because its flash keeps
-no write from a QIO image: saved params read back empty (bench
-sessions/2026-12-19-cr-new-detection). An OTA of the QIO image rolled R1 back to its old image on 2026-12-15 and 12-18
-(the flash suspected, the crash not read), so leave R1 out of a round with the QIO image. An explicit `pio run -e esp32dev -t upload`
+`--allow-any-board`, `qualify.py` flashes `esp32dev-lr2` unless `--env`. The image runs its flash in DIO mode since 2026-12-24, because R1's flash
+keeps no write in QIO mode (saved params read back empty; an OTA of a QIO image rolled R1 back on 2026-12-15 and 12-18).
+**Not yet for a round over all nodes:** the desk check in decisions/2026-12-24-one-dio-build-for-every-node.md comes first.
+The other modes' lr2 images (Analyzer, emitter, echo, whisper) are still QIO: keep them off R1. An explicit `pio run -e esp32dev -t upload`
 and the firmware itself (no board check at boot or before an OTA) do not stop a D-AMP image.
 
 The envs without `lr` build the D-AMP breadboard board (MAX98357A amp and I2S mic on one full-duplex port), the node

@@ -22,9 +22,9 @@ docs/lab/2026-12-21-tryout.md, **drift review** = docs/research/drift-review-202
 | W4 | R8 sent about 15,000 log frames while idle | 2026-12-17 11:35-15:45 | unknown; `node.radio_log` read 0 | none | watch |
 | P1 | R2 loses values when many are set quickly by radio | 2026-12-19 21:41, three times | unknown | one value per second, read back | step 33 |
 | U1 | A single node does not fetch an update | R5, R8 12-12; R11 12-15; R12 12-17; the gateway 12-15 | unknown, no pattern | try that node again alone; the gateway by USB | watch |
-| U2 | R1 fell back to its old image, five times | 2026-12-15, 12-18 | probably its flash chip (P2); the crash was never read | R1 only gets the DIO image | read the crash by USB if it returns |
+| U2 | R1 fell back to its old image, five times | 2026-12-15, 12-18 | probably its flash chip (P2); the crash was never read | the Node image is DIO now (P2) | read the crash by USB if it returns |
 | U3 | R7 rebooted once more a minute after an update | 2026-12-18 | unknown | none | watch |
-| P2 | R1's flash drops the firmware's writes in the normal (QIO) build; saves still say `ok` | 2026-12-15, 12-19 | not proven, below | R1 only gets `esp32dev-lr2-dio`, a second build | one DIO build for every node, after a desk check |
+| P2 | R1's flash drops the firmware's writes in the normal (QIO) build; saves still say `ok` | 2026-12-15, 12-19 | not proven, below | the Node image is DIO for every node since 2026-12-24, not yet tried on the others; no QIO image of another mode on R1 | step 33, the desk check |
 | N9 | The nodes' ESP32 boards carry different flash chips | 2026-12-19: R1 Puya (0x85 / 0x2016), R7 another maker (0x68 / 0x4016); the other ten never read | the twelve boards have five different address prefixes (`src/app/NodeRoster.h`), so probably came from several batches; R1 is the only one with its prefix, below | none | read the chip of every node, and of each new board before it is built in (step 39) |
 | N1 | R3 hears a high noise floor (about 22,000, others 2,000-4,500) | 2026-12-07 | room noise suspected; mic or wiring not ruled out | none | a quiet retest on the desk |
 | N2 | Cables come loose, mostly at the mic | 2026-12-10 | the plugs | check the mic cable first | step 39, the new boards |
@@ -42,9 +42,8 @@ cause is likely, not shown.
 
 QIO was chosen on 2026-10-09 because the Analyzer of that day lost audio in DIO
 (docs/decisions/2026-10-09-flash-qio80-and-i2s-sample-clock.md). The Node took about 14 of 62.5 us per sample on
-2026-12-11 (bench/sessions/2026-12-11-room-reach), so one DIO build for every node looks possible. To check on the desk
-first: the time per sample and lost audio in DIO, and a normal node moved to DIO by radio, which keeps its QIO
-bootloader.
+2026-12-11 (bench/sessions/2026-12-11-room-reach), so the Node is one DIO build for every node now. The desk check
+before a round: docs/decisions/2026-12-24-one-dio-build-for-every-node.md.
 
 **N9, the batches by address prefix** (`src/app/NodeRoster.h`): `24:dc:c3` R7, R8, R9, R10, R12; `b8:d6:1a` R3, R4, R6;
 `20:50:0d` R2, R11; `10:52:1c` R5; `c8:2e:18` R1. A prefix is given to the ESP32's maker, so it hints at the batch and

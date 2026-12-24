@@ -82,6 +82,8 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    - B2: `otaserve.py` must not offer an unchecked image to every board.
    - W1, far nodes miss commands sent to all (known-problems.md): make a missed one show, or send it again.
    - P1, R2 loses values when many are set quickly by radio (known-problems.md): find the cause, then fix it.
+   - P2, one DIO image for every node: prepared 2026-12-24; its desk check comes before any round
+     (decisions/2026-12-24-one-dio-build-for-every-node.md).
    - Step 23's rest: the Analyzer's refused OTA mid-run, the whisper replay's synthetic set on the host.
    - Gate: host tests for each; one update round on the desk boards; the field unchanged with the stored state; for W1
      and P1, a full set of values sent to every node by radio reads back complete, or names what is missing.
@@ -114,7 +116,7 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    Item: NODE-023, NODE-020.
    - One guide, in order: before leaving (spares, images, credentials), placing the nodes and the gateway, power, radio
      check, updates one node at a time, room baseline, calibration (34), preset, listening, fallback, takedown.
-   - With the lessons in it: 12 V on for every check; gateway in the middle; R1 only with DIO images; never all nodes at
+   - With the lessons in it: 12 V on for every check; gateway in the middle; R1 never with a QIO image; never all nodes at
      once by OTA; calibrate after the last node has its place; measure the current at full white.
    - The scripts it needs move from the bench branch to `tools/bench/` without this room's port and layout: as-left check,
      room baseline, night runner, restoring the tables (B3, B6, B7).

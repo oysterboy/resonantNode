@@ -2,6 +2,7 @@
 
 Status: decided, implemented (`464b8fc`, `ce2e3e8`).
 Date: 2026-10-09.
+Since 2026-12-24 the stripboard Node is DIO (2026-12-24-one-dio-build-for-every-node.md); the rest holds.
 
 ## Decision
 

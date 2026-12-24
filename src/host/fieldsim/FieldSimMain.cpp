@@ -21,6 +21,13 @@
 //
 //   program --matrix all|line|line2 --nodes 5 --hours 4 --seed 1 [--offset 0|1] [--jitter MS] [--levels L] [--old]
 //           [--no-glide] [--bands on|none] [--range-low HZ] [--scatter BINS] [--emissions out.csv]
+//
+// A measured or assumed room (BEH-014, a call that travels): --hear FILE replaces the matrix with a chance per pair, N
+// lines of N percentages, line = listener, column = speaker. --preset FILE takes the behavior.* lines of a
+// tools/bench/presets file, --set NAME=VALUE one of them (the names without "behavior."). --train-ms MS is a longer
+// call, --max-duration MS drops an occurrence longer than that as the detector does: two overlapping long calls are
+// then not heard at all. --kick S lets only node 0 call, every S seconds, with every idle call off. With --train-ms an
+// idle call has no announcement (the light announces it). tools/sim/travel.py drives these.
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -37,10 +44,10 @@
 namespace {
 
 // The hop train as shipped (output.hop_* defaults: 15 ms x 5, gap 0 = the 75 ms glide).
-constexpr unsigned long kTrainMs = runtime::kDefaultHopSteps * runtime::kDefaultHopPulseMs +
+constexpr unsigned long kShippedTrainMs = runtime::kDefaultHopSteps * runtime::kDefaultHopPulseMs +
     (runtime::kDefaultHopSteps - 1) * runtime::kDefaultHopGapMs;
-constexpr unsigned long kAnnounceMs = 500;     // output.idle_announce_ms
-constexpr unsigned long kAnnounceGapMs = 200;  // the idle call's gap before its train (approximate)
+unsigned long gTrainMs = kShippedTrainMs;
+unsigned long gLeadInMs = 500 + 200;  // output.idle_announce_ms and the gap before the train (approximate)
 constexpr unsigned long kTailMs = detection::kHopRoomTailMarginMs;  // a train reads this much longer as a verdict
 constexpr unsigned long kVerdictLagMs = 20;    // release debounce + inspection
 constexpr unsigned long kMergeMs = 230;        // starts closer than this merge into one occurrence
@@ -108,6 +115,73 @@ bool heard(const std::string& matrix, int listener, int speaker) {
     return false;
 }
 
+// The behavior.* params the simulation can take, by their registry names (src/app/ParamBindings.h).
+bool setBehavior(BehaviorGateConfig& c, const std::string& name, uint32_t v) {
+    struct Entry {
+        const char* name;
+        uint32_t BehaviorGateConfig::*field;
+    };
+    static const Entry kEntries[] = {
+        {"wait_after_heard_ms", &BehaviorGateConfig::waitAfterHeardMs},
+        {"after_own_no_answer_ms", &BehaviorGateConfig::refractoryAfterEmitMs},
+        {"after_own_deaf_ms", &BehaviorGateConfig::behaviorSuppressSelfChirpMs},
+        {"after_own_tail_ms", &BehaviorGateConfig::detectionSuppressTailMsOwnEmit},
+        {"call_after_silence_ms", &BehaviorGateConfig::idleTimeoutMs},
+        {"call_after_silence_spread_ms", &BehaviorGateConfig::idleTimeVariationMs},
+        {"call_blocked_after_heard_ms", &BehaviorGateConfig::idleBlockedAfterHeardMs},
+        {"call_blocked_after_own_ms", &BehaviorGateConfig::idleBlockedAfterOwnEmitMs},
+        {"rest_ms", &BehaviorGateConfig::restMs},
+        {"chain_length", &BehaviorGateConfig::levelMax},
+        {"level_fall_ms", &BehaviorGateConfig::levelDecayMs},
+        {"answer_spread_ms", &BehaviorGateConfig::answerJitterMs},
+        {"start_chance_pct", &BehaviorGateConfig::startChancePct},
+        {"plateau_pct", &BehaviorGateConfig::plateauPct},
+        {"hold_off_pct", &BehaviorGateConfig::holdOffPct},
+    };
+    if (name == "spread_shrinks") {
+        c.answerJitterShrinks = v != 0;
+        return true;
+    }
+    for (const Entry& e : kEntries) {
+        if (name == e.name) {
+            c.*(e.field) = v;
+            return true;
+        }
+    }
+    return false;
+}
+
+// The behavior.* lines of a preset; the ones the simulation does not model (pitch, firefly) are left out.
+bool loadPreset(BehaviorGateConfig& c, const char* path) {
+    FILE* f = fopen(path, "r");
+    if (f == nullptr) {
+        return false;
+    }
+    char line[512], name[64];
+    unsigned long v = 0;
+    while (fgets(line, sizeof(line), f) != nullptr) {
+        if (sscanf(line, "PARAM SET behavior.%63s %lu", name, &v) == 2) {
+            setBehavior(c, name, static_cast<uint32_t>(v));
+        }
+    }
+    fclose(f);
+    return true;
+}
+
+bool loadHearing(std::vector<int>& pct, int n, const char* path) {
+    FILE* f = fopen(path, "r");
+    if (f == nullptr) {
+        return false;
+    }
+    pct.assign(static_cast<size_t>(n) * static_cast<size_t>(n), 0);
+    size_t got = 0;
+    while (got < pct.size() && fscanf(f, "%d%*[ ,\n]", &pct[got]) == 1) {
+        ++got;
+    }
+    fclose(f);
+    return got == pct.size();
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -125,6 +199,12 @@ int main(int argc, char** argv) {
     long rangeLow = 2200;  // --bands: the range's low edge (its top stays 4950)
     long scatter = -1;  // the scatter's range in bins (0 = anywhere); -1: the firmware's default
     const char* emissionsPath = nullptr;
+    const char* hearPath = nullptr;
+    const char* presetPath = nullptr;
+    std::vector<std::string> sets;
+    long trainMs = -1;
+    unsigned long maxDurationMs = 0;  // 0: no limit
+    unsigned long kickMs = 0;
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
         if (a == "--matrix" && i + 1 < argc) {
@@ -155,13 +235,26 @@ int main(int argc, char** argv) {
             glide = false;
         } else if (a == "--old") {
             old = true;
+        } else if (a == "--hear" && i + 1 < argc) {
+            hearPath = argv[++i];
+        } else if (a == "--preset" && i + 1 < argc) {
+            presetPath = argv[++i];
+        } else if (a == "--set" && i + 1 < argc) {
+            sets.push_back(argv[++i]);
+        } else if (a == "--train-ms" && i + 1 < argc) {
+            trainMs = atol(argv[++i]);
+        } else if (a == "--max-duration" && i + 1 < argc) {
+            maxDurationMs = strtoul(argv[++i], nullptr, 10);
+        } else if (a == "--kick" && i + 1 < argc) {
+            kickMs = strtoul(argv[++i], nullptr, 10) * 1000UL;
         } else if (a == "--emissions" && i + 1 < argc) {
             emissionsPath = argv[++i];
         } else {
             fprintf(stderr,
                     "usage: %s --matrix all|line|line2 --nodes N --hours H --seed S [--offset 0|1] [--jitter MS] "
                     "[--levels L] [--no-glide] [--bands on|none] [--range-low HZ] [--scatter BINS] [--old] "
-                    "[--emissions out.csv]\n",
+                    "[--emissions out.csv] [--hear FILE] [--preset FILE] [--set NAME=VALUE] [--train-ms MS] "
+                    "[--max-duration MS] [--kick S]\n",
                     argv[0]);
             return 2;
         }
@@ -189,6 +282,31 @@ int main(int argc, char** argv) {
         cfg.levelMax = 0;
         cfg.restMs = 5000;
     }
+    if (presetPath != nullptr && !loadPreset(cfg, presetPath)) {
+        fprintf(stderr, "cannot read %s\n", presetPath);
+        return 2;
+    }
+    for (const std::string& kv : sets) {
+        const size_t eq = kv.find('=');
+        if (eq == std::string::npos ||
+            !setBehavior(cfg, kv.substr(0, eq), static_cast<uint32_t>(strtoul(kv.c_str() + eq + 1, nullptr, 10)))) {
+            fprintf(stderr, "--set %s: not a behavior param the simulation takes\n", kv.c_str());
+            return 2;
+        }
+    }
+    std::vector<int> hearPct;  // empty: the matrix by name
+    if (hearPath != nullptr && !loadHearing(hearPct, n, hearPath)) {
+        fprintf(stderr, "cannot read %d x %d percentages from %s\n", n, n, hearPath);
+        return 2;
+    }
+    const bool longTrain = trainMs > 0;
+    if (longTrain) {
+        gTrainMs = static_cast<unsigned long>(trainMs);
+        gLeadInMs = 0;
+    }
+    if (kickMs > 0) {
+        cfg.idleEnabled = false;
+    }
     if (!bands.empty()) {
         gBandLowHz = static_cast<uint32_t>(rangeLow);
         gBases = (4950U - gBandLowHz) / kBinHz + 1U - (kTrainBins - 1U);
@@ -197,7 +315,7 @@ int main(int argc, char** argv) {
     std::vector<Node> nodes(static_cast<size_t>(n));
     for (Node& node : nodes) {
         node.behavior.configure(cfg);
-        node.behavior.setHeardTrainMs(static_cast<uint32_t>(kTrainMs + kTailMs));  // as the Node hands it in
+        node.behavior.setHeardTrainMs(static_cast<uint32_t>(gTrainMs + kTailMs));  // as the Node hands it in
         node.behavior.resetState();
         node.behavior.setRandomSource(&simRandom);
         node.behavior.seedIdleSchedule(0);
@@ -220,6 +338,7 @@ int main(int argc, char** argv) {
     };
     std::vector<Delivery> deliveries;
     unsigned long restsBefore = 0;
+    unsigned long tooLong = 0;  // occurrences dropped by --max-duration
     unsigned long pairsSampled = 0, pairsInReach = 0;  // --bands: acoustic pairs whose windows are within the radius
 
     for (unsigned long t = 1; t < endMs; ++t) {
@@ -248,7 +367,18 @@ int main(int argc, char** argv) {
         // 2. close occurrences that no further train can join
         for (int i = 0; i < n; ++i) {
             Occurrence& o = nodes[static_cast<size_t>(i)].occ;
-            if (o.open && t >= o.endMs + kVerdictLagMs && t - o.startMs >= kMergeMs) {
+            bool joining = false;  // a long call still sounding that began inside this occurrence
+            if (longTrain && o.open) {
+                for (const HeardTrain& tr : nodes[static_cast<size_t>(i)].heardTrains) {
+                    joining = joining || tr.startMs < o.endMs + kTailMs;
+                }
+            }
+            if (o.open && !joining && t >= o.endMs + kVerdictLagMs && t - o.startMs >= kMergeMs) {
+                if (maxDurationMs > 0 && (o.endMs - o.startMs) + kTailMs > maxDurationMs) {
+                    ++tooLong;
+                    o.open = false;
+                    continue;
+                }
                 deliveries.push_back({t, i, o.startMs, (o.endMs - o.startMs) + kTailMs, o.lowestBase, o.highestBase});
                 o.open = false;
             }
@@ -260,19 +390,25 @@ int main(int argc, char** argv) {
                 node.sounding = false;
                 node.behavior.notifyChirpFinished(t);
             }
+            if (kickMs > 0 && i == 0 && t % kickMs == 0) {
+                node.behavior.requestNetworkCall();
+            }
             node.behavior.update(t);
             if (!node.sounding && node.behavior.shouldStartChirp()) {
-                const bool idle = strcmp(node.behavior.chirpRequestSourceName(), "idle") == 0;
-                const unsigned long span = idle ? kAnnounceMs + kAnnounceGapMs + kTrainMs : kTrainMs;
+                const bool idle = strcmp(node.behavior.chirpRequestSourceName(), "idle") == 0 ||
+                    strcmp(node.behavior.chirpRequestSourceName(), "call") == 0;  // --kick's call
+                const unsigned long span = idle ? gLeadInMs + gTrainMs : gTrainMs;
                 node.behavior.notifyChirpStarted(t, span);
                 node.sounding = true;
                 node.soundingUntil = t + span;
-                const unsigned long trainStart = t + span - kTrainMs;
+                const unsigned long trainStart = t + span - gTrainMs;
                 const uint32_t base = node.behavior.baseBin();  // after update(): an answer's glide is in it
                 emissions.push_back({trainStart, i, idle, base});
                 // every listener that hears it, unless sounding or suppressed while the train plays
                 for (int j = 0; j < n; ++j) {
-                    if (!heard(matrix, j, i)) {
+                    if (hearPct.empty() ? !heard(matrix, j, i)
+                                        : simRandom(100) >=
+                                static_cast<uint32_t>(hearPct[static_cast<size_t>(j) * nodes.size() + i])) {
                         continue;
                     }
                     Node& l = nodes[static_cast<size_t>(j)];
@@ -286,7 +422,7 @@ int main(int argc, char** argv) {
                         lowest = std::max(lowest, mine);  // only the part inside the window is seen
                         highest = std::min(highest, mine + kTrainBins - 1);
                     }
-                    l.heardTrains.push_back({trainStart, trainStart + kTrainMs, lowest, highest});
+                    l.heardTrains.push_back({trainStart, trainStart + gTrainMs, lowest, highest});
                 }
             }
         }
@@ -321,12 +457,14 @@ int main(int argc, char** argv) {
                     continue;
                 }
                 Occurrence& o = l.occ;
-                if (o.open && tr.startMs - o.startMs < kMergeMs) {
+                if (o.open && (tr.startMs - o.startMs < kMergeMs || (longTrain && tr.startMs < o.endMs + kTailMs))) {
                     o.endMs = std::max(o.endMs, tr.endMs);
                     o.lowestBase = std::min(o.lowestBase, tr.lowest);
                     o.highestBase = std::max(o.highestBase, tr.highest);
                 } else {
-                    if (o.open) {
+                    if (o.open && maxDurationMs > 0 && (o.endMs - o.startMs) + kTailMs > maxDurationMs) {
+                        ++tooLong;
+                    } else if (o.open) {
                         deliveries.push_back(
                             {t, j, o.startMs, (o.endMs - o.startMs) + kTailMs, o.lowestBase, o.highestBase});
                     }
@@ -387,7 +525,7 @@ int main(int argc, char** argv) {
             if (len >= 2) {
                 ++ignited;
                 ++firstAnswers;
-                if (emissions[c.first + 1].startMs - (emissions[c.first].startMs + kTrainMs) > 1000) {
+                if (emissions[c.first + 1].startMs - (emissions[c.first].startMs + gTrainMs) > 1000) {
                     ++lateFirst;
                 }
             }
@@ -446,6 +584,9 @@ int main(int argc, char** argv) {
            cfg.answerJitterShrinks ? " shrinking" : "");
     printf("  emissions %zu  chains %zu  mean %.1f  max %zu  rests %lu\n", emissions.size(), chains.size(),
            chains.empty() ? 0.0 : sumLen / chains.size(), maxLen, rests);
+    if (maxDurationMs > 0) {
+        printf("  occurrences longer than %lu ms, not heard: %lu\n", maxDurationMs, tooLong);
+    }
     printf("  idle calls igniting %.0f %% (%zu / %zu)\n", pct(ignited, idleStarts), ignited, idleStarts);
     printf("  gate: chains ending within 30 s %.0f %% (>= 80)  max per minute %zu (<= 100)\n",
            pct(ended30, chains.size()), maxMinute);

@@ -16,11 +16,11 @@ docs/lab/2026-12-21-tryout.md, **drift review** = docs/research/drift-review-202
 
 | No. | Problem | Seen | Cause | Until it is fixed | Where to |
 |---|---|---|---|---|---|
-| W1 | Far nodes miss commands sent to all (`NET *`) | 2026-12-17, R12, R11, then five nodes | broadcasts carry no radio retry; three repeats a few ms apart are lost together | gateway in the middle of the room; send to one node and read back | no step yet |
+| W1 | Far nodes miss commands sent to all (`NET *`) | 2026-12-17, R12, R11, then five nodes | broadcasts carry no radio retry; three repeats a few ms apart are lost together | gateway in the middle of the room; send to one node and read back | step 33 |
 | W2 | Radio dropouts, no node rebooted | 2026-12-15 19:42-21:30, 23:58 | unknown; outside traffic suspected | none | no step yet |
 | W3 | The gateway's radio hung, nearly every node silent | 2026-12-17 23:12-23:27 | suspected: the radio's state | since 2026-12-18 it restarts itself; a restart at about 22:46 on 12-19 may have been that | watch; its serial log of that evening |
 | W4 | R8 sent about 15,000 log frames while idle | 2026-12-17 11:35-15:45 | unknown; `node.radio_log` read 0 | none | watch |
-| P1 | R2 loses values when many are set quickly by radio | 2026-12-19 21:41, three times | unknown | one value per second, read back | no step yet |
+| P1 | R2 loses values when many are set quickly by radio | 2026-12-19 21:41, three times | unknown | one value per second, read back | step 33 |
 | U1 | A single node does not fetch an update | R5, R8 12-12; R11 12-15; R12 12-17; the gateway 12-15 | unknown, no pattern | try that node again alone; the gateway by USB | watch |
 | U2 | R1 fell back to its old image, five times | 2026-12-15, 12-18 | probably its flash chip (fixed as P2); the crash was never read | R1 only gets the DIO image | read the crash by USB if it returns |
 | U3 | R7 rebooted once more a minute after an update | 2026-12-18 | unknown | none | watch |

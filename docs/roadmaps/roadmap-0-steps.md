@@ -80,8 +80,11 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    - O1: firefly beats logged as their own kind, so the timeline reads them right.
    - A1: one param slot left, and a full registry must be loud.
    - B2: `otaserve.py` must not offer an unchecked image to every board.
+   - W1, far nodes miss commands sent to all (known-problems.md): make a missed one show, or send it again.
+   - P1, R2 loses values when many are set quickly by radio (known-problems.md): find the cause, then fix it.
    - Step 23's rest: the Analyzer's refused OTA mid-run, the whisper replay's synthetic set on the host.
-   - Gate: host tests for each; one update round on the desk boards; the field unchanged with the stored state.
+   - Gate: host tests for each; one update round on the desk boards; the field unchanged with the stored state; for W1
+     and P1, a full set of values sent to every node by radio reads back complete, or names what is missing.
 
 34. [TODO] Calibration per node, as a tool (PC, then the desk, then a room).
    Item: NODE-022.

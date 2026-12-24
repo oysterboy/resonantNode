@@ -22,8 +22,10 @@ docs/lab/2026-12-21-tryout.md, **drift review** = docs/research/drift-review-202
 | W4 | R8 sent about 15,000 log frames while idle | 2026-12-17 11:35-15:45 | unknown; `node.radio_log` read 0 | none | watch |
 | P1 | R2 loses values when many are set quickly by radio | 2026-12-19 21:41, three times | unknown | one value per second, read back | step 33 |
 | U1 | A single node does not fetch an update | R5, R8 12-12; R11 12-15; R12 12-17; the gateway 12-15 | unknown, no pattern | try that node again alone; the gateway by USB | watch |
-| U2 | R1 fell back to its old image, five times | 2026-12-15, 12-18 | probably its flash chip (fixed as P2); the crash was never read | R1 only gets the DIO image | read the crash by USB if it returns |
+| U2 | R1 fell back to its old image, five times | 2026-12-15, 12-18 | probably its flash chip (P2); the crash was never read | R1 only gets the DIO image | read the crash by USB if it returns |
 | U3 | R7 rebooted once more a minute after an update | 2026-12-18 | unknown | none | watch |
+| P2 | R1's flash drops the firmware's writes in the normal (QIO) build; saves still say `ok` | 2026-12-15, 12-19 | not proven, below | R1 only gets `esp32dev-lr2-dio`, a second build | one DIO build for every node, after a desk check |
+| N9 | The nodes' ESP32 boards carry different flash chips | 2026-12-19: R1 Puya (0x85 / 0x2016), R7 another maker (0x68 / 0x4016); the other ten never read | not known; board sellers change parts without saying so, and which boards were bought when is not recorded | none | read the chip of every node, and of each new board before it is built in (step 39) |
 | N1 | R3 hears a high noise floor (about 22,000, others 2,000-4,500) | 2026-12-07 | room noise suspected; mic or wiring not ruled out | none | a quiet retest on the desk |
 | N2 | Cables come loose, mostly at the mic | 2026-12-10 | the plugs | check the mic cable first | step 39, the new boards |
 | N3 | A mic can pass the check with half its data missing (R12, wrong slot) | 2026-12-10 | the check looks at PASS only | read `nonzero_pct` (100) and `bit8_pct` (about 50) as well | no step yet |
@@ -31,6 +33,18 @@ docs/lab/2026-12-21-tryout.md, **drift review** = docs/research/drift-review-202
 | L1 | R8 stopped answering, R7-R9 hung in the jingle's drum solo | 2026-12-15 | suspected: all lights and amps at once, 7-8 A estimated on a 6 A supply | stagger the hits, `JINGLE VOL 70` | measure the strand's current |
 | T1 | The lab PC's remote session dropped | during the tryout; the day is not recorded | unknown | none | note the day, the time and what was running if it returns |
 | T2 | The gateway's USB dropped, a log run ended after 20 min | 2026-12-19 | unknown | none | watch; the same evening as W3's restart |
+
+**P2, what is known (2026-12-24).** Known: in QIO nothing the firmware wrote reached the chip, while esptool's writes did;
+in DIO the same firmware saves. QIO uses four data lines and needs a switch set in the chip; esptool read that status as
+0x0000, so off. Read in ESP-IDF 4.4.7: it has no driver for Puya and uses the generic one, and writes are not read back.
+So probably the firmware used a mode the chip had not taken. Not tested. That the failed updates (U2) have the same
+cause is likely, not shown.
+
+QIO was chosen on 2026-10-09 because the Analyzer of that day lost audio in DIO
+(docs/decisions/2026-10-09-flash-qio80-and-i2s-sample-clock.md). The Node took about 14 of 62.5 us per sample on
+2026-12-11 (bench/sessions/2026-12-11-room-reach), so one DIO build for every node looks possible. To check on the desk
+first: the time per sample and lost audio in DIO, and a normal node moved to DIO by radio, which keeps its QIO
+bootloader.
 
 ## Open: found by reading the code
 
@@ -49,7 +63,6 @@ The tools' smaller faults (dead syntax, fixed ports, labels) stay in the drift r
 
 | No. | Problem | Seen | Fix |
 |---|---|---|---|
-| P2 | R1 did not keep its saved params | 2026-12-15, 12-19 | its flash chip (Puya) drops writes in QIO mode: the DIO image, `esp32dev-lr2-dio`, 2026-12-19 |
 | P4 | Params missing: the registry was full | 2026-12-07 | limit raised to 96, then 112 |
 | U4 | `NET * OTA` reached 1 of 12 nodes | 2026-12-12 | twelve WiFi joins at once: `otaeach.py`, one node at a time |
 | U5 | R7 failed most update rounds | 2026-12-15, 12-19 | weak WiFi at its spot; better since it was put back differently |

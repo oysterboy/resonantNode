@@ -159,7 +159,7 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
 39. [TODO] Hardware for travel (owner's bench).
    Item: HW-006.
    - Current and voltage at the far end of the strand at full white, never measured in the room; then a cap for flashes.
-   - Does any other board carry R1's flash type? A check in the self-test or the roster.
+   - Does any other board carry R1's flash type (known-problems.md, P2 and N9)? A check in the self-test or the roster.
    - Spares: at least one complete checked node, a mic, an amp, a buck converter.
    - Gate: numbers in a lab note, the spare in the roster.
 

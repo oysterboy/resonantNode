@@ -11,8 +11,8 @@ docs/research/drift-review-2026-12-20.md (its labels O1, B2, X2, ... are used be
 **The field can be set up in an unknown room in a day, and sounds as intended there.** The tryout proved the field in
 one room, after nine days of measuring in it. The next room will not give nine days.
 
-What should be observed there (owner 2026-12-24): a call that travels from neighbour to neighbour. The visitors' reactions
-ask for the same: "a clearer pattern should be observable".
+What should be observed there (owner 2026-12-24): a call that travels from neighbour to neighbour. The visitors'
+reactions ask for the same: "a clearer pattern should be observable".
 
 Three things stand between here and there:
 
@@ -34,15 +34,16 @@ more batch of four boards, so 16 nodes. The tryout room for comparison: twelve n
 | What it shows | groups, a field around the visitor | a call that travels, with a direction |
 | Main risk | neighbours twice as far apart as anything tested | sound carried far along the walls; radio, WiFi and 12 V over 40 m |
 
-Claude's reading: the corridor suits near-neighbour behavior better, the hall is the harder case for hearing. Neither can
-be judged from the tryout's numbers, so a probe decides: four nodes and the gateway in both rooms for a few hours,
-before the boards are ordered if possible. It measures the reverberation, level against distance along 2, 4, 8 and 16 m,
-the radio and WiFi reach, and who hears whom with the stored thresholds. In the tryout room far nodes already lost
+Claude's reading: the corridor suits near-neighbour behavior better, the hall is the harder case for hearing. Neither
+can be judged from the tryout's numbers, so a probe decides: four nodes and the gateway in both rooms for a few hours,
+before the boards are ordered if possible. It measures the reverberation, level against distance along 2, 4, 8 and 16
+m, the radio and WiFi reach, and who hears whom with the stored thresholds. In the tryout room far nodes already lost
 radio commands 8-11.5 m from the gateway; in the corridor the ends are 20 m from the middle.
 
 ```text
 January     32 and 33; the probe in both rooms; the room chosen; the batch of four decided, parts ordered
-February    34, the calibration tool; 36 in the simulation, 37 as an option there; power and radio for the chosen room (39)
+February    34, the calibration tool; 36 in the simulation, 37 as an option there; power and radio for the
+            chosen room (39)
 March       the four boards built and checked; 35, the guide, tried in a dry run
 April       the setup: baseline, calibration, then the behavior
 ```
@@ -80,14 +81,15 @@ setup needs, keep it in the tools and the stored params, and let no behavior rel
 - Tells what is wrong: a pair measured too few times, a neighbour with under 2 dB of margin, a node that needs a
   better spot. Today a node is only found by reading tables.
 - A short re-check (one call per node and pitch) that says which nodes moved since the calibration.
-- The rule: the owner leans toward strict (2026-12-24), which 0.9 of the quietest neighbour is. It leaves 0.9 dB; a lower
-  factor hears neighbours more safely and lets more far calls in. The logged peaks allow trying this on the PC first.
-- What replaces it, as research beside this step: a node that finds its own threshold. Tried on the tryout's data, a node
-  told only its neighbour count heard 81-90 % of its neighbours (2-22 % of the far nodes). An untried idea: the node
-  moves its threshold slowly until it hears calls about as often as it wants to, with no PC, layout or caller names. The
-  calibrated field is then the reference to judge it against.
-- Gate: a fresh table for all nodes in under 30 min for a one-pitch preset, stored and read back; repeated an hour later
-  within 2 dB; a moved node found by the re-check.
+- The rule: the owner leans toward strict (2026-12-24), which 0.9 of the quietest neighbour is. It leaves 0.9 dB; a
+  lower factor hears neighbours more safely and lets more far calls in. The logged peaks allow trying this on the PC
+  first.
+- What replaces it, as research beside this step: a node that finds its own threshold. Tried on the tryout's data, a
+  node told only its neighbour count heard 81-90 % of its neighbours (2-22 % of the far nodes). An untried idea: the
+  node moves its threshold slowly until it hears calls about as often as it wants to, with no PC, layout or caller
+  names. The calibrated field is then the reference to judge it against.
+- Gate: a fresh table for all nodes in under 30 min for a one-pitch preset, stored and read back; repeated an hour
+  later within 2 dB; a moved node found by the re-check.
 
 ### 35. The setup kit: a runbook for the next room (PC, then a dry run)
 
@@ -101,8 +103,8 @@ setup needs, keep it in the tools and the stored params, and let no behavior rel
 
 ### 36. A call that travels (PC, then the desk, then the basement)
 
-- The tryout's field does the opposite: in b-rc5 a call gets about 8 answers within 2 s, nearly 80 % of the calls overlap
-  another node's, and a typical chain holds all twelve nodes.
+- The tryout's field does the opposite: in b-rc5 a call gets about 8 answers within 2 s, nearly 80 % of the calls
+  overlap another node's, and a typical chain holds all twelve nodes.
 - Wanted: one node calls, its neighbours pass it on once, and it does not come back at once. A node that answers once
   and then rests longer than the call needs to pass does that. The params exist (`behavior.chain_length`,
   `behavior.rest_ms`, `behavior.hold_off_pct`); whether they are enough is untried.
@@ -113,8 +115,8 @@ setup needs, keep it in the tools and the stored params, and let no behavior rel
 
 ### 37. Groups side by side (PC, then a room or the desk)
 
-- Owner 2026-12-24: explore it as an option. Off by default: the level counts only calls on the node's own pitch; the idle call waits only after its
-  own pitch. Both together, since either alone leaves the other brake on.
+- Owner 2026-12-24: explore it as an option. Off by default: the level counts only calls on the node's own pitch; the
+  idle call waits only after its own pitch. Both together, since either alone leaves the other brake on.
 - The switch rule needs a quiet it can reach: 30 s never comes when idle calls run every 8 s.
 - First in the field simulation, with the tryout's three runs per preset as the baseline.
 - Gate: in g-rc6's setup the quieter group makes at least half as many calls per node as the busier one (it was a
@@ -122,8 +124,8 @@ setup needs, keep it in the tools and the stored params, and let no behavior rel
 
 ### 38. Firefly: in and out of sync (PC, then the nodes)
 
-- Owner 2026-12-24: it should drift in and out of sync, not end. `tryout-firefly-rc3` comes closest: together in 53-59 % of
-  the beats, longest stretches 66-126 s. What it lacks is a shape: the drift is chance.
+- Owner 2026-12-24: it should drift in and out of sync, not end. `tryout-firefly-rc3` comes closest: together in 53 to
+  59 % of the beats, longest stretches 66-126 s. What it lacks is a shape: the drift is chance.
 - Try: the coupling or the clock spread changing slowly by itself, so sync builds, holds and dissolves.
 - Gate: a listener hears both states and the change between them within a few minutes.
 
@@ -134,8 +136,7 @@ setup needs, keep it in the tools and the stored params, and let no behavior rel
 - Spares: at least one complete checked node, a mic, an amp, a buck converter.
 - Gate: numbers in a lab note, the spare in the roster.
 
-The order follows the April plan above. If time runs short, 38 is dropped first, then 37; 34, 35
-and 36 stay.
+The order follows the April plan above. If time runs short, 38 is dropped first, then 37; 34, 35 and 36 stay.
 
 ## The old open steps
 
@@ -165,7 +166,8 @@ performance". The tryout gave no new reason to pull one forward. The Jingle mode
 
 1. Hall or corridor, after the probe. When is the basement free for it, and is there power in both rooms?
 2. Four more boards: yes or no, by the end of January.
-3. Does the draft become the phase? Then the steps go into the steps file and the choices below get their decision files.
+3. Does the draft become the phase? Then the steps go into the steps file and the choices below get their decision
+   files.
 
 Answered by the owner on 2026-12-24: observe a travelling call; lean toward a strict calibration (few far nodes, some
 neighbours missed); groups that ignore each other as an option to explore; firefly in and out of sync; calibration a

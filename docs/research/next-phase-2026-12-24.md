@@ -41,6 +41,10 @@ Numbers are proposals; an item gets its roadmap ID when the owner takes the step
 
 ### 34. Calibration per node, as a tool (PC, then the desk, then a room)
 
+Owner 2026-12-24: a stopgap. It is a centralized setup, not autonomous behavior, so conceptually a bit unclean; but the
+next setup needs it, to observe behavior that depends on near neighbors at all. So: build it only as far as the next
+setup needs, keep it in the tools and the stored params, and let no behavior rely on a table being there.
+
 - One command: measures who hears whom per pitch, writes the table, stores it, reads it back. Layout from a file.
 - Only the pitches a preset uses. b-rc5 needs one pitch (about 11 min), f-rc6 three. All seven take 80 min.
 - Faster reading: the time goes into asking each node by radio. Let a node keep its own peak per caller and send it
@@ -50,7 +54,10 @@ Numbers are proposals; an item gets its roadmap ID when the owner takes the step
 - A short re-check (one call per node and pitch) that says which nodes moved since the calibration.
 - Open question: the rule. 0.9 of the quietest neighbour keeps far nodes out but leaves 0.9 dB. A lower factor hears
   neighbours more safely and lets more far calls in. The logged peaks allow trying this on the PC first.
-- Later, not in this step: a node that calibrates itself. Knowing only its neighbour count it got about 90 % right.
+- What replaces it, as research beside this step: a node that finds its own threshold. Tried on the tryout's data, a node
+  told only its neighbour count heard 81-90 % of its neighbours (2-22 % of the far nodes). An untried idea (Claude's): the node
+  moves its threshold slowly until it hears calls about as often as it wants to, with no PC, layout or caller names. The
+  calibrated field is then the reference to judge it against.
 - Gate: a fresh table for all nodes in under 30 min for a one-pitch preset, stored and read back; repeated an hour later
   within 2 dB; a moved node found by the re-check.
 
@@ -111,12 +118,11 @@ Suggested order: 32, 33, 34 and 35 together, then 36. 37 and 38 fit beside them.
 
 Off Arduino, VEKTOR, the second mic, tonality and polyphony stay where they are in the steps file, "After the
 performance". The tryout gave no new reason to pull one forward. The Jingle mode works but lives on
-`claude/vigilant-thompson-er71qo`; merging it is its own question.
+`claude/vigilant-thompson-er71qo` and stays a side project there (owner 2026-12-24).
 
 ## For the owner to decide
 
 1. Is the goal right: any room, in a day? Is there a next place and date?
 2. Steps 34 and 35 first, or the behavior (36, 37)?
 3. Firefly: end, breathe, or run on?
-4. How strict should neighbours be? All neighbours heard and some far ones too, or a sparser field that misses a few?
-5. Jingle: merge as a mode, or keep it as a tagged side branch?
+4. For the stopgap calibration, how strict should neighbours be? All neighbours heard and some far ones too, or a sparser field that misses a few?

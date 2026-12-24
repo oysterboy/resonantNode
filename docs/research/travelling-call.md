@@ -62,6 +62,33 @@ hears, 2 % are missed at random (an assumption). "Crowded": more than two calls 
 - **Who starts.** If any node may call after 30 s of silence, calls meet and cross (24 % crowded); at 120 s, 13 %. A call
   that starts in the middle runs both ways.
 
+## Call again if nobody passes it on
+
+Tried in the simulator only; the firmware does not have it. A node that hears no call within a set time after its own
+ended calls once more. The line of 16, started at one end, every neighbour able to hear, nobody further:
+
+| Calls missed | Reaches the end, no repeat | One repeat | Two repeats |
+|---|---|---|---|
+| 2 % | 74 % | 100 % | 98 % |
+| 5 % | 45 % | 96 % | 97 % |
+| 10 % | 18 % | 78 % | 84 % |
+| 20 % | 4 % | 43 % | 59 % |
+| 5 %, in deaf spells of about 0.5 s | 48 % | 95 % | 96 % |
+| 5 %, in deaf spells of about 3 s | 45 % | 70 % | 84 % |
+
+- **One repeat is enough up to about 5 % missed.** The call stays in order and is not crowded; a node calls 1.1-1.2 times
+  on average. The last node always calls twice, since nobody follows it.
+- **It does not help a pair that never hears each other:** 9 % against 14 % with one neighbour pair in ten deaf. That stays
+  the calibration's and the placing's job.
+- **It fails by false repeats.** A node that misses the answer to its call repeats although the call went on. The node at
+  the front can take that repeat for its own call being passed on, and gives up.
+- **So the delay matters.** At 5 % missed (552 calls each), a repeat 700-800 or 1200-2000 ms after the own call's end brings
+  93-95 % to the end, 900-1100 ms only 86 %: there the false repeats land on the next calls and set off more of them. The
+  bad window moves with the call's length and the wait. The table uses 1200 ms.
+- In the hall it adds nothing but calls: every node is reached without it.
+
+It would be one small rule in Behavior with a count and a delay as params, off by default.
+
 ## The hall, 4 x 4
 
 The same setting gives a ripple, not a journey: every node reached, in 1.6 s, with most calls crowded. Missed calls
@@ -77,5 +104,4 @@ above suggests. The corridor's own hearing, which only the probe can tell.
 
 1. Put the probe's hearing into `travel.py` in place of the assumed shares.
 2. The line on the desk: a few nodes, near-field level, the four params. Is the order audible?
-3. If calls get lost in the corridor: a node whose call nobody passed on calls once more. That is a new rule in
-   Behavior, not a param, and needs a decision.
+3. The repeat rule in the firmware, if the owner wants it: a decision first, then the rule with host tests, off by default.

@@ -28,6 +28,10 @@
 // call, --max-duration MS drops an occurrence longer than that as the detector does: two overlapping long calls are
 // then not heard at all. --kick S lets only node 0 call, every S seconds, with every idle call off. With --train-ms an
 // idle call has no announcement (the light announces it). tools/sim/travel.py drives these.
+//
+// Not in the firmware, tried here first: --repeat N --repeat-after MS, a node that hears no call within MS after its
+// own ended calls again, up to N times (it goes out as a test chirp, which a rest does not hold back). --spells PCT:MS
+// makes each listener deaf for that share of the time in spells of about MS, for losses that come in a row.
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -96,6 +100,11 @@ struct Node {
     bool sounding = false;
     Occurrence occ;
     std::vector<HeardTrain> heardTrains;  // pending merge per listener
+    unsigned long ownEndMs = 0;           // --repeat: the last own call's end
+    unsigned long repeatAtMs = 0;         // when to call again if nothing was heard; 0 = not waiting
+    int repeatsLeft = 0;
+    unsigned long deafFromMs = 0;  // --spells: the next or running deaf spell
+    unsigned long deafToMs = 0;
 };
 
 bool heard(const std::string& matrix, int listener, int speaker) {
@@ -205,6 +214,9 @@ int main(int argc, char** argv) {
     long trainMs = -1;
     unsigned long maxDurationMs = 0;  // 0: no limit
     unsigned long kickMs = 0;
+    int repeats = 0;
+    unsigned long repeatAfterMs = 1200;
+    unsigned long spellPct = 0, spellMs = 0;
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
         if (a == "--matrix" && i + 1 < argc) {
@@ -245,6 +257,15 @@ int main(int argc, char** argv) {
             trainMs = atol(argv[++i]);
         } else if (a == "--max-duration" && i + 1 < argc) {
             maxDurationMs = strtoul(argv[++i], nullptr, 10);
+        } else if (a == "--repeat" && i + 1 < argc) {
+            repeats = atoi(argv[++i]);
+        } else if (a == "--repeat-after" && i + 1 < argc) {
+            repeatAfterMs = strtoul(argv[++i], nullptr, 10);
+        } else if (a == "--spells" && i + 1 < argc) {
+            if (sscanf(argv[++i], "%lu:%lu", &spellPct, &spellMs) != 2 || spellPct == 0 || spellPct >= 100) {
+                fprintf(stderr, "--spells takes PCT:MS, PCT 1..99\n");
+                return 2;
+            }
         } else if (a == "--kick" && i + 1 < argc) {
             kickMs = strtoul(argv[++i], nullptr, 10) * 1000UL;
         } else if (a == "--emissions" && i + 1 < argc) {
@@ -254,7 +275,7 @@ int main(int argc, char** argv) {
                     "usage: %s --matrix all|line|line2 --nodes N --hours H --seed S [--offset 0|1] [--jitter MS] "
                     "[--levels L] [--no-glide] [--bands on|none] [--range-low HZ] [--scatter BINS] [--old] "
                     "[--emissions out.csv] [--hear FILE] [--preset FILE] [--set NAME=VALUE] [--train-ms MS] "
-                    "[--max-duration MS] [--kick S]\n",
+                    "[--max-duration MS] [--kick S] [--repeat N] [--repeat-after MS] [--spells PCT:MS]\n",
                     argv[0]);
             return 2;
         }
@@ -348,6 +369,9 @@ int main(int argc, char** argv) {
                 const Delivery d = deliveries[k];
                 deliveries.erase(deliveries.begin() + static_cast<long>(k));
                 Node& node = nodes[static_cast<size_t>(d.listener)];
+                if (d.startMs >= node.ownEndMs) {
+                    node.repeatAtMs = 0;  // someone called after this node: passed on
+                }
                 detection::OccurrenceVerdict v;
                 v.type = detection::VerdictType::SinglePulse;
                 v.accepted = v.proposalMatched = v.supportMatched = v.valid = true;
@@ -389,6 +413,18 @@ int main(int argc, char** argv) {
             if (node.sounding && t >= node.soundingUntil) {
                 node.sounding = false;
                 node.behavior.notifyChirpFinished(t);
+                node.ownEndMs = t;
+                node.repeatAtMs = node.repeatsLeft > 0 ? t + repeatAfterMs : 0;
+            }
+            if (spellMs > 0 && t >= node.deafToMs) {  // the next spell: both lengths uniform from 0 to twice the mean
+                const unsigned long gap = spellMs * (100 - spellPct) / spellPct;
+                node.deafFromMs = t + simRandom(static_cast<uint32_t>(2 * gap) + 1U);
+                node.deafToMs = node.deafFromMs + simRandom(static_cast<uint32_t>(2 * spellMs) + 1U);
+            }
+            if (node.repeatAtMs != 0 && t >= node.repeatAtMs && !node.sounding) {
+                node.repeatAtMs = 0;
+                --node.repeatsLeft;
+                node.behavior.requestTestChirp();
             }
             if (kickMs > 0 && i == 0 && t % kickMs == 0) {
                 node.behavior.requestNetworkCall();
@@ -397,6 +433,9 @@ int main(int argc, char** argv) {
             if (!node.sounding && node.behavior.shouldStartChirp()) {
                 const bool idle = strcmp(node.behavior.chirpRequestSourceName(), "idle") == 0 ||
                     strcmp(node.behavior.chirpRequestSourceName(), "call") == 0;  // --kick's call
+                if (strcmp(node.behavior.chirpRequestSourceName(), "selftest") != 0) {
+                    node.repeatsLeft = repeats;  // a call of its own; a repeat uses up what is left
+                }
                 const unsigned long span = idle ? gLeadInMs + gTrainMs : gTrainMs;
                 node.behavior.notifyChirpStarted(t, span);
                 node.sounding = true;
@@ -452,7 +491,8 @@ int main(int argc, char** argv) {
                 l.heardTrains.erase(l.heardTrains.begin() + static_cast<long>(k));
                 const bool deaf = (l.sounding && l.soundingUntil > tr.startMs) ||
                     l.behavior.ownEmitDetectionSuppressed(tr.startMs) ||
-                    l.behavior.ownEmitDetectionSuppressed(tr.endMs);
+                    l.behavior.ownEmitDetectionSuppressed(tr.endMs) ||
+                    (spellMs > 0 && tr.startMs < l.deafToMs && tr.endMs > l.deafFromMs);
                 if (deaf) {
                     continue;
                 }

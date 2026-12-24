@@ -51,7 +51,7 @@ def hearing(pos, unit, shares, miss, rng):
 
 
 def run(job):
-    sim, pos, unit, shares, miss, sets, hours, seed, kick = job
+    sim, pos, unit, shares, miss, sets, hours, seed, kick, extra = job
     rng = random.Random(seed)
     with tempfile.TemporaryDirectory() as d:
         hear, out = os.path.join(d, "hear.txt"), os.path.join(d, "out.csv")
@@ -64,6 +64,7 @@ def run(job):
             cmd += ["--set", s]
         if kick:
             cmd += ["--kick", str(kick)]
+        cmd += extra
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
         with open(out) as f:
             rows = sorted((int(r["ms"]), int(r["node"]), r["idle"] == "1") for r in csv.DictReader(f))
@@ -127,7 +128,7 @@ def check(a):
           "answers in 2 s 8.2-8.3  overlap 79-80 %  quiet 53-56 %")
     for name, shares in (("calibrated 85/26/2", (85, 26, 2)), ("the quiet pairs 65/22/2", (65, 22, 2)),
                          ("everyone hears", (100, 100, 100))):
-        jobs = [(a.sim, pos, 2.0, shares, a.miss, [], 0.67, s, 0) for s in range(1, a.rooms + 1)]
+        jobs = [(a.sim, pos, 2.0, shares, a.miss, [], 0.67, s, 0, []) for s in range(1, a.rooms + 1)]
         f = [field(r, 0.67) for r in pool(jobs)]
         print("%-30s  " % name + "  ".join("%s %.1f" % (k, st.median(x[k] for x in f)) for k in f[0]))
 
@@ -153,12 +154,15 @@ def travels(a):
         a.layout, a.nodes, a.rooms, a.hours, a.miss, "node 1 starts every %d s" % a.kick if a.kick else "any node starts"))
     print("%-20s %-10s %7s %7s %7s %9s %10s %9s %8s %7s" % (
         "setting", "hears", "chains", "to end", "nodes", "reach", "stepwise", "calls/node", "crowded", "s"))
+    extra = ["--repeat", str(a.repeat), "--repeat-after", str(a.repeat_after)] if a.repeat else []
+    if a.spells:
+        extra += ["--spells", "%d:%d" % (a.miss, a.spells)]
     jobs, keys = [], []
     rooms = {h: tuple(map(int, h.split("/"))) for h in a.hears} if a.hears else ROOMS
     for name, sets in settings.items():
         for room, shares in rooms.items():
             keys.append((name, room))
-            jobs += [(a.sim, pos, 1.0, shares, a.miss, sets, a.hours, s, a.kick) for s in range(1, a.rooms + 1)]
+            jobs += [(a.sim, pos, 1.0, shares, 0 if a.spells else a.miss, sets, a.hours, s, a.kick, extra) for s in range(1, a.rooms + 1)]
     runs = pool(jobs)
     for i, (name, room) in enumerate(keys):
         r = [x for rows in runs[i * a.rooms : (i + 1) * a.rooms] for x in travel(rows, pos)]
@@ -180,6 +184,9 @@ def main():
     p.add_argument("--hours", type=float, default=1.0)
     p.add_argument("--miss", type=int, default=2)
     p.add_argument("--kick", type=int, default=0)
+    p.add_argument("--repeat", type=int, default=0, help="call again up to N times if no call was heard after the own")
+    p.add_argument("--repeat-after", type=int, default=1200, help="ms after the own call's end")
+    p.add_argument("--spells", type=int, default=0, help="the missed share comes in deaf spells of about this many ms")
     p.add_argument("--hears", nargs="*", default=[])
     p.add_argument("--set", nargs="*", default=[])
     a = p.parse_args()

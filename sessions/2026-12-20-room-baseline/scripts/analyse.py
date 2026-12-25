@@ -2,7 +2,10 @@
 the listener's floor and the distance, the floor per pitch per node, and a decay per emitter from the impulses.
 
 Trace values are 2 x dB re one LSB of the 24-bit sample, per 8 ms window (docs/notes_manual.md, "Room capture by
-radio"). Floor: the median tone level of the listener's silence holds at that pitch. Level: the highest window of the
+radio"). Floor: the median tone level of the listener's silence holds at that pitch. The `wide` pitches have no silence
+hold; their floor is the median of the same trace before the call arrives (own_floor), which on the beeps agrees with
+the silence holds (median difference 0 to -0.5 dB per pass). Until 2026-12-25 it was the trace's single quietest
+window, which put every `wide` level about 25 dB too high. Level: the highest window of the
 held 2.6 s, minus the floor. Decay: from the impulse's peak window at the listener, the time until the tone level is
 20 dB lower (or back at floor + 3 dB), times 3 as a T60 estimate; the median over listeners and repeats.
 
@@ -27,12 +30,24 @@ fbb = defaultdict(list)
 for r in rows:
     if r["signal"] == "silence" and r["bb"]:
         fbb[r["node"]].append(st.median(r["bb"]))
+
+
+def own_floor(tone):
+    """A trace's floor in dB without a silence hold: the median of the windows before the sound rises to within 20 dB
+    of its peak; of the whole trace when nothing stands 20 dB out or too little lies before the rise."""
+    whole, peak = st.median(tone), max(tone)
+    rise = next(i for i, v in enumerate(tone) if v >= peak - 40)
+    return db(st.median(tone[:rise - 3]) if peak - whole >= 40 and rise >= 33 else whole)
+
+
 level = defaultdict(list)
 decay = defaultdict(list)
 for r in rows:
     if r["signal"] == "silence" or not r["tone"]:
         continue
-    f = fl.get((r["node"], r["pitch"]), db(min(r["tone"])))
+    f = fl.get((r["node"], r["pitch"]))
+    if f is None:
+        f = own_floor(r["tone"])
     peak_i = max(range(len(r["tone"])), key=lambda i: r["tone"][i])
     peak = db(r["tone"][peak_i])
     level[(r["signal"], r["pitch"], r["emitter"], r["node"])].append(peak - f)
@@ -43,7 +58,7 @@ for r in rows:
                 break
 dist = lambda a, b: math.dist(POS[a], POS[b]) * STEP_M if a in POS and b in POS else float("nan")
 with open(os.path.join(d, "table.md"), "w", encoding="utf-8", newline="\n") as out:
-    out.write("# Room baseline table (%s)\n\nFrom `traces.jsonl` by `scripts/analyse.py`. dB above the listener's floor at the pitch; distance from the layout grid.\n\n" % os.path.basename(os.path.abspath(d)))
+    out.write("# Room baseline table (%s)\n\nFrom `traces.jsonl` by `scripts/analyse.py`. dB above the listener's floor at the pitch (`wide`: the same trace before the call); distance from the layout grid.\n\n" % os.path.basename(os.path.abspath(d)))
     out.write("## Floor per node (dB re 1 LSB, median of the silence holds)\n\n| Node | broadband | " + " | ".join(str(p) for p in sorted({k[1] for k in fl})) + " |\n|---|---|" + "---|" * len({k[1] for k in fl}) + "\n")
     for n in sorted({k[0] for k in fl}, key=lambda x: int(x[1:])):
         out.write("| %s | %.1f | %s |\n" % (n, db(st.median(fbb[n])) if fbb[n] else float("nan"),

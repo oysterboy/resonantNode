@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SESSION = os.path.dirname(HERE)
 BENCH = os.path.dirname(os.path.dirname(SESSION))
 REPO = os.path.dirname(BENCH)
+SESSION_PATH = "sessions/" + os.path.basename(SESSION)  # in the bench repo: what is committed and cited on #104
 PY = sys.executable
 GH = r"C:\Program Files\GitHub CLI\gh.exe"
 DEFAULTS = ("behavior.switch_chance_pct=100,behavior.switch_on_idle=0,behavior.switch_after_quiet_ms=0,"
@@ -83,7 +84,7 @@ def describe(preset):
 
 
 def commit(msg):
-    sh(["git", "add", "sessions/2026-12-20-preset-logs"], cwd=BENCH)
+    sh(["git", "add", SESSION_PATH], cwd=BENCH)
     rc, out = sh(["git", "commit", "-qm", msg + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], cwd=BENCH)
     if rc == 0:
         for _ in range(3):
@@ -157,8 +158,8 @@ for i, (preset, setup, use_preset, old, after) in enumerate(RUNS, 1):
         f.write("- Files: setup.log (every radio line), events.csv, report.txt, timeline.html\n\n## report.txt\n\n```text\n%s\n```\n" % report[:6000])
     done.append(name)
     commit("Bench: preset log %s" % name)
-    issue("A2 preset log %d/%d: `%s` recorded %s to %s, left muted: %s%s. Bench `sessions/2026-12-20-preset-logs/%s`." % (
-        i, len(RUNS), preset, t1[11:16], t2[11:16], left, extra, name))
+    issue("A2 preset log %d/%d: `%s` recorded %s to %s, left muted: %s%s. Bench `%s/%s`." % (
+        i, len(RUNS), preset, t1[11:16], t2[11:16], left, extra, SESSION_PATH, name))
 
 if not a.dry and done:
     dirs = [os.path.join(SESSION, n) for n in done]
@@ -166,6 +167,6 @@ if not a.dry and done:
         "R2=0,0;R1=1.9,0;R5=0.95,0.95;R3=0,1.9;R4=1.9,1.9;R8=0.95,2.85;R7=0,3.8;R6=1.9,3.8;R11=0.95,4.75;R9=0,5.7;R10=1.9,5.7;R12=0.95,6.65",
         "--out", os.path.join(SESSION, "summary.txt")])
     commit("Bench: preset logs, summary over %d runs" % len(done))
-    issue("A2 done: %d runs (%s). Skipped for time: %s. Summary: bench `sessions/2026-12-20-preset-logs/summary.txt`." % (
-        len(done), ", ".join(done), ", ".join(skipped) or "-"))
+    issue("A2 done: %d runs (%s). Skipped for time: %s. Summary: bench `%s/summary.txt`." % (
+        len(done), ", ".join(done), ", ".join(skipped) or "-", SESSION_PATH))
 print("done:", done, "skipped:", skipped)

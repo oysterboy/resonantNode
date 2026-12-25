@@ -35,8 +35,12 @@ private:
     static constexpr uint32_t kStallCommands = 5;
     static constexpr unsigned long kStallMs = 30000;
 
+    // Above the installation's 16 nodes, so `NET *` replies from all of them stay whole. The gateway has no audio to
+    // share its heap with.
+    static constexpr size_t kJoinSlots = 20;
+
     NodeNet _net;
-    NetGateway _gateway{_net};
+    NetGateway _gateway{_net, kJoinSlots};
     const char* _nodeName = "unknown";
     uint32_t _stallRxSeen = 0;
     uint32_t _stallCommands = 0;

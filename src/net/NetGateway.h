@@ -5,6 +5,7 @@
 
 #include "NetFrame.h"
 #include "NodeNet.h"
+#include "ReplyJoiner.h"
 
 /*
 NetGateway (docs/refactors/archive/node-split.md; in src/net/ so the echo modes link it too)
@@ -19,9 +20,11 @@ transport. Interim: VEKTOR replaces this layer, NodeNet stays
 */
 class NetGateway {
 public:
-    explicit NetGateway(NodeNet& net)
-        : _net(net) {}
-    ~NetGateway();
+    // joinSlots: how many nodes' replies may interleave (ReplyJoiner, ~2.6 KB of heap each when used). The default is
+    // what a Node or echo board can spare beside its audio; the bare gateway passes room for the whole field.
+    explicit NetGateway(NodeNet& net, size_t joinSlots = 5)
+        : _net(net),
+          _joiner(joinSlots) {}
 
     NetGateway(const NetGateway&) = delete;
     NetGateway& operator=(const NetGateway&) = delete;
@@ -69,7 +72,7 @@ private:
     // cut into frames: a newline travels as net::kLineEnd, a long line (RB STATUS)
     // runs on into the next frame, and the console's 1 KB flushes of one line join
     // up again. A frame is held until the next one fills, so the last frame carries
-    // the "last" flag. The gateway's LineJoiner prints whole lines.
+    // the "last" flag. The gateway's ReplyJoiner makes whole lines of them.
     struct Reply {
         NodeNet* net = nullptr;
         uint8_t mac[6] = {};
@@ -83,19 +86,8 @@ private:
         static void tee(void* ctx, const uint8_t* data, size_t len);
     };
 
-    // The gateway's reassembly, one per replying node (by name).
-    struct JoinSlot {
-        char name[net::kTargetLen + 1] = {};
-        uint16_t seq = 0;
-        unsigned nextPart = 0;  // the part expected next; a jump means lost frames
-        unsigned missing = 0;
-        net::LineJoiner<2560> joiner;
-    };
-    static constexpr size_t kJoinSlots = 5;
-
     void openReply(const uint8_t mac[6], uint16_t seq, const char* name);
     void endReply();
-    JoinSlot* joinSlotFor(const char* name, uint16_t seq);
 
     static void mirrorTee(void* ctx, const uint8_t* data, size_t len);
 
@@ -106,7 +98,5 @@ private:
     net::LogMirror _mirror;
     const char* _mirrorName = nullptr;
     uint32_t _mirrorOutboxFull = 0;
-    // On the heap at the first reply (only a gateway needs them; static RAM is full).
-    JoinSlot* _join = nullptr;
-    size_t _joinNext = 0;
+    net::ReplyJoiner _joiner;  // the gateway's reassembly of other nodes' replies
 };

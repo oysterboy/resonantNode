@@ -2,7 +2,7 @@
 
 Purpose: every fault and oddity of the nodes, the radio, the updates and the tools, in one list. What is open comes
 first, what is fixed after it, so a symptom seen again can be looked up.
-Last updated: 2026-12-24, from the tryout (2026-12-07 .. 12-21).
+Last updated: 2026-12-25, from the tryout (2026-12-07 .. 12-21) and the code review of 2026-12-25.
 
 How it is kept: one line per problem, here; the full story stays in the note it points at. A new problem is added when
 it is seen, even without a cause. A fixed one moves to "Fixed" with its fix and date. The work itself is a step in
@@ -22,7 +22,7 @@ docs/lab/2026-12-21-tryout.md, **drift review** = docs/research/drift-review-202
 | W4 | R8 sent about 15,000 log frames while idle | 2026-12-17 11:35-15:45 | unknown; `node.radio_log` read 0 | none | watch |
 | P1 | R2 loses values when many are set quickly by radio | 2026-12-19 21:41, three times | unknown | one value per second, read back | step 33 |
 | U1 | A single node does not fetch an update | R5, R8 12-12; R11 12-15; R12 12-17; the gateway 12-15 | unknown, no pattern | try that node again alone; the gateway by USB | watch |
-| U2 | R1 fell back to its old image, five times | 2026-12-15, 12-18 | probably its flash chip (P2); the crash was never read | the Node image is DIO now (P2) | read the crash by USB if it returns |
+| U2 | R1 fell back to its old image, five times | 2026-12-15, 12-18 | probably its flash chip (P2); the crash was never read | the Node image is DIO now (P2) | read the crash by USB if it returns; since 2026-12-25 an image says `OTA confirm_failed` when its confirm did not reach the flash |
 | U3 | R7 rebooted once more a minute after an update | 2026-12-18 | unknown | none | watch |
 | P2 | R1's flash drops the firmware's writes in the normal (QIO) build; saves still say `ok` | 2026-12-15, 12-19 | not proven, below | the Node image is DIO for every node since 2026-12-24, not yet tried on the others; no QIO image of another mode on R1 | step 33, the desk check |
 | N9 | The nodes' ESP32 boards carry different flash chips | 2026-12-19: R1 Puya (0x85 / 0x2016), R7 another maker (0x68 / 0x4016); the other ten never read | the twelve boards have five different address prefixes (`src/app/NodeRoster.h`), so probably came from several batches; R1 is the only one with its prefix, below | none | read the chip of every node, and of each new board before it is built in (step 39) |
@@ -59,6 +59,7 @@ does not prove the flash chip. All but R1 kept their saved params in QIO.
 | T3 | Firefly beats are logged as answers | the timeline reads one endless chain | step 33 (drift review O1) |
 | T4 | `otaserve.py --dir` serves any image and prints a `NET *` line | a wrong image could go to every board, and the firmware itself does not check the board either | step 33 (drift review B2) |
 | P3 | One param slot left (111 of 112); a full registry only says so at boot | the next params may not fit, and go missing | step 33 (drift review A1) |
+| D4 | A call's planned length leaves out the trill's end length and jitter (`trainMs()` in `src/output/SoundOutput.cpp`, `hopTrainMs()` in `src/detection/HopGapContract.h`) | the long call counts as 425 ms and plays 375, the short one 185 and 165: the rest, the firefly refractory and the hop-gap check are off by that | no step yet |
 
 The tools' smaller faults (dead syntax, fixed ports, labels) stay in the drift review, Part 3.
 
@@ -77,6 +78,9 @@ The tools' smaller faults (dead syntax, fixed ports, labels) stay in the drift r
 | N7 | R9's mic silent, with two different mics | 2026-12-10 | gone over; which joint was not recorded |
 | N8 | R7's speaker 4-8 dB quieter | 2026-12-15 | placement, not a part (owner 2026-12-20) |
 | L3 | R6 stalled on USB power, an endless tone; the amp check failed on R7 and R8 | 2026-12-08, 12-10 | 12 V on for every check; a watchdog restarts a stuck node after 15 s |
+| W5 | Long replies garbled when more than five nodes answer a `NET *`; a frame that arrived twice counted as lost and spliced into the line | 2026-12-19, the lag run's raw.log (seq 56324, 56755) | 2026-12-25, host-tested, not yet on a board: 20 nodes' replies apart on the gateway, repeats dropped, both ends of a cut line marked |
+| T5 | After a node's reboot the field timeline put its events too early, by the time it had been up | 2026-12-25, in the code | `fieldtimeline.py` starts a new offset and counts the reboots |
+| T6 | The room baseline's `wide` levels read about 25 dB too high | 2026-12-25, in the tables | floor from the same trace before the call; the three `table.md` written again |
 
 `quiet_boot` FAIL on 9 of 12 (2026-12-19) is no fault: the check reports the last boot, an update with the room playing.
 A dead buck converter was mentioned once; no note names one.

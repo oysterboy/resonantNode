@@ -1,26 +1,14 @@
 #include "NetGateway.h"
 
 #include <string.h>
-#include <new>
 
 #include "../app/SerialOut.h"
 #include "../app/TimeBase.h"
 
-NetGateway::~NetGateway() {
-    delete[] _join;
-}
-
 void NetGateway::begin() {
     _openReply = Reply();
     _openReplyActive = false;
-    if (_join != nullptr) {
-        for (size_t i = 0; i < kJoinSlots; ++i) {
-            _join[i].name[0] = '\0';
-            _join[i].seq = 0;
-            _join[i].joiner.reset();
-        }
-    }
-    _joinNext = 0;
+    _joiner.reset();
 }
 
 void NetGateway::Reply::send(bool last) {
@@ -109,81 +97,31 @@ NetGateway::ReplyScope::~ReplyScope() {
     _gateway.endReply();
 }
 
-NetGateway::JoinSlot* NetGateway::joinSlotFor(const char* name, uint16_t seq) {
-    if (_join == nullptr) {
-        _join = new (std::nothrow) JoinSlot[kJoinSlots];
-        if (_join == nullptr) {
-            return nullptr;
-        }
-    }
-    for (size_t i = 0; i < kJoinSlots; ++i) {
-        JoinSlot& s = _join[i];
-        if (strcmp(s.name, name) == 0) {
-            if (s.seq != seq) {
-                s.seq = seq;
-                s.joiner.reset();
-                s.nextPart = 0;
-                s.missing = 0;
-            }
-            return &s;
-        }
-    }
-    JoinSlot& s = _join[_joinNext];
-    _joinNext = (_joinNext + 1) % kJoinSlots;
-    strncpy(s.name, name, net::kTargetLen);
-    s.name[net::kTargetLen] = '\0';
-    s.seq = seq;
-    s.joiner.reset();
-    s.nextPart = 0;
-    s.missing = 0;
-    return &s;
-}
-
 void NetGateway::handleReplyFrame(const net::Frame& f) {
-    JoinSlot* slot = joinSlotFor(f.target, f.seq);
-    if (slot == nullptr) {
-        return;
-    }
-    const unsigned part = static_cast<unsigned>(f.part);
-    if (part != slot->nextPart) {
-        // Lost frames (a full queue or outbox, a failed send): the line in progress is cut there, marked, rather
-        // than spliced onto the next frame's text into one plausible wrong line.
-        slot->missing += part > slot->nextPart ? part - slot->nextPart : 1U;
-        slot->joiner.flush([&](const char* line, size_t n) {
-            serialOut().print("NET reply from=");
-            serialOut().print(f.target);
-            serialOut().print(" seq=");
-            serialOut().print(f.seq);
+    const auto head = [](const char* name, uint16_t seq) {
+        serialOut().print("NET reply from=");
+        serialOut().print(name);
+        serialOut().print(" seq=");
+        serialOut().print(seq);
+    };
+    _joiner.feed(
+        f,
+        [&](const char* name, uint16_t seq, uint8_t part, bool gap, const char* line, size_t n) {
+            head(name, seq);
             serialOut().print(" part=");
-            serialOut().print(slot->nextPart > 0 ? slot->nextPart - 1U : 0U);
-            serialOut().print(" gap=1 ");
+            serialOut().print(static_cast<unsigned>(part));
+            serialOut().print(gap ? " gap=1 " : " ");
             serialOut().write(reinterpret_cast<const uint8_t*>(line), n);
             serialOut().println();
+        },
+        [&](const char* name, uint16_t seq, unsigned parts, unsigned missing) {
+            head(name, seq);
+            serialOut().print(" done parts=");
+            serialOut().print(parts);
+            if (missing > 0) {
+                serialOut().print(" missing=");
+                serialOut().print(missing);
+            }
+            serialOut().println();
         });
-    }
-    slot->nextPart = part + 1U;
-    slot->joiner.feed(f.text, f.textLen, f.last, [&](const char* line, size_t n) {
-        serialOut().print("NET reply from=");
-        serialOut().print(f.target);
-        serialOut().print(" seq=");
-        serialOut().print(f.seq);
-        serialOut().print(" part=");
-        serialOut().print(f.part);
-        serialOut().print(' ');
-        serialOut().write(reinterpret_cast<const uint8_t*>(line), n);
-        serialOut().println();
-    });
-    if (f.last) {
-        serialOut().print("NET reply from=");
-        serialOut().print(f.target);
-        serialOut().print(" seq=");
-        serialOut().print(f.seq);
-        serialOut().print(" done parts=");
-        serialOut().print(part + 1U);
-        if (slot->missing > 0) {
-            serialOut().print(" missing=");
-            serialOut().print(slot->missing);
-        }
-        serialOut().println();
-    }
 }

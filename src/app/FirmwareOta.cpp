@@ -362,7 +362,22 @@ void confirmRunningImage(Print& out, bool ready) {
     gConfirmChecked = true;
     const esp_partition_t* running = nullptr;
     if (runningImagePendingVerify(&running)) {
-        esp_ota_mark_app_valid_cancel_rollback();
+        // Read back: a flash that drops the firmware's writes still answers ESP_OK (docs/roadmaps/known-problems.md,
+        // P2). Unconfirmed, the bootloader falls back at the next reset whatever is printed here, so the deadline stays
+        // armed and brings that reset at a known time.
+        const esp_err_t err = esp_ota_mark_app_valid_cancel_rollback();
+        esp_ota_img_states_t state = ESP_OTA_IMG_UNDEFINED;
+        const esp_err_t readErr = esp_ota_get_state_partition(running, &state);
+        if (err != ESP_OK || readErr != ESP_OK || state != ESP_OTA_IMG_VALID) {
+            out.print("OTA confirm_failed err=");
+            out.print(static_cast<int>(err));
+            out.print(" read_err=");
+            out.print(static_cast<int>(readErr));
+            out.print(" state=");
+            out.print(static_cast<int>(state));
+            out.println(gDeadlineTimer != nullptr ? " rollback=at_deadline" : " rollback=at_next_reset");
+            return;
+        }
         if (gDeadlineTimer != nullptr) {
             esp_timer_stop(gDeadlineTimer);
             esp_timer_delete(gDeadlineTimer);

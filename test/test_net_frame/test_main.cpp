@@ -9,8 +9,12 @@ per boot". Runs in native-test-behavior.
 */
 #include <unity.h>
 
+#include <string>
+#include <vector>
+
 #include "../../src/net/NetFrame.h"
 #include "../../src/net/RemoteCommandPolicy.h"
+#include "../../src/net/ReplyJoiner.h"
 
 void setUp() {}
 void tearDown() {}
@@ -295,6 +299,107 @@ void test_log_mirror_rate() {
     TEST_ASSERT_EQUAL_INT(5, n);  // a long pause refills the burst, not more
 }
 
+// The gateway's reassembly as it would print it, one string per line.
+static std::vector<std::string> gJoined;
+static void feedJoiner(net::ReplyJoiner& j, const char* name, uint16_t seq, unsigned part, bool last,
+                       const std::string& text) {
+    net::Frame f;
+    f.type = net::FrameType::Reply;
+    f.seq = seq;
+    f.part = static_cast<uint8_t>(part);
+    f.last = last;
+    net::setTarget(f, name);
+    net::setText(f, text.c_str(), text.size());
+    j.feed(
+        f,
+        [](const char* n, uint16_t, uint8_t, bool gap, const char* line, size_t len) {
+            gJoined.push_back(std::string(n) + (gap ? " gap " : " ") + std::string(line, len));
+        },
+        [](const char* n, uint16_t, unsigned parts, unsigned missing) {
+            gJoined.push_back(std::string(n) + " done " + std::to_string(parts) + " missing " +
+                              std::to_string(missing));
+        });
+}
+static const std::string kEol(1, net::kLineEnd);
+
+// Every node of the field answers `NET *` at once, one frame each in turn: with a slot per node each line stays whole.
+void test_reply_joiner_interleaved_field() {
+    gJoined.clear();
+    net::ReplyJoiner j(16);
+    for (unsigned part = 0; part < 4; ++part) {
+        for (int node = 1; node <= 16; ++node) {
+            const std::string name = "R" + std::to_string(node);
+            feedJoiner(j, name.c_str(), 7, part, part == 3, "p" + std::to_string(part));
+        }
+    }
+    TEST_ASSERT_EQUAL_UINT32(32, gJoined.size());
+    for (int node = 1; node <= 16; ++node) {
+        const std::string name = "R" + std::to_string(node);
+        TEST_ASSERT_EQUAL_STRING((name + " p0p1p2p3").c_str(), gJoined[2 * (node - 1)].c_str());
+        TEST_ASSERT_EQUAL_STRING((name + " done 4 missing 0").c_str(), gJoined[2 * (node - 1) + 1].c_str());
+    }
+}
+
+// More nodes than slots: finished replies give way first; a reply cut short shows as a gap at both ends.
+void test_reply_joiner_more_nodes_than_slots() {
+    gJoined.clear();
+    net::ReplyJoiner j(2);
+    feedJoiner(j, "R1", 7, 0, false, "one ");
+    feedJoiner(j, "R2", 7, 0, true, "two");
+    feedJoiner(j, "R3", 7, 0, true, "three");  // takes R2's slot, not R1's
+    feedJoiner(j, "R1", 7, 1, true, "whole");
+    TEST_ASSERT_EQUAL_STRING("R1 one whole", gJoined[4].c_str());
+    gJoined.clear();
+    feedJoiner(j, "R1", 8, 0, false, "head");
+    feedJoiner(j, "R2", 8, 0, false, "x");
+    feedJoiner(j, "R3", 8, 0, false, "y");  // both slots busy: one line is cut
+    TEST_ASSERT_EQUAL_UINT32(1, gJoined.size());
+    TEST_ASSERT_EQUAL_STRING("R1 gap head", gJoined[0].c_str());
+    feedJoiner(j, "R1", 8, 1, true, "tail");
+    TEST_ASSERT_EQUAL_STRING("R1 gap tail", gJoined[2].c_str());
+    TEST_ASSERT_EQUAL_STRING("R1 done 2 missing 1", gJoined[3].c_str());
+}
+
+// A frame that arrives twice is no loss (bench/sessions/2026-12-18-short-call/lag_2026-12-19, seq 56324 and 56755).
+void test_reply_joiner_drops_a_repeated_frame() {
+    gJoined.clear();
+    net::ReplyJoiner j(4);
+    feedJoiner(j, "R9", 7, 0, false, "RBT 0 aa");
+    feedJoiner(j, "R9", 7, 1, false, "bb" + kEol + "RBT 1 cc");
+    feedJoiner(j, "R9", 7, 1, false, "bb" + kEol + "RBT 1 cc");
+    feedJoiner(j, "R9", 7, 2, true, "dd" + kEol);
+    feedJoiner(j, "R9", 7, 2, true, "dd" + kEol);
+    TEST_ASSERT_EQUAL_UINT32(3, gJoined.size());
+    TEST_ASSERT_EQUAL_STRING("R9 RBT 0 aabb", gJoined[0].c_str());
+    TEST_ASSERT_EQUAL_STRING("R9 RBT 1 ccdd", gJoined[1].c_str());
+    TEST_ASSERT_EQUAL_STRING("R9 done 3 missing 0", gJoined[2].c_str());
+}
+
+// A lost frame: both pieces of the cut line are marked, the lines after it are whole again.
+void test_reply_joiner_marks_both_sides_of_a_loss() {
+    gJoined.clear();
+    net::ReplyJoiner j(4);
+    feedJoiner(j, "R1", 7, 0, false, "a=1" + kEol + "value=25");
+    feedJoiner(j, "R1", 7, 2, true, "00 b=2" + kEol + "c=3" + kEol);
+    TEST_ASSERT_EQUAL_UINT32(5, gJoined.size());
+    TEST_ASSERT_EQUAL_STRING("R1 a=1", gJoined[0].c_str());
+    TEST_ASSERT_EQUAL_STRING("R1 gap value=25", gJoined[1].c_str());
+    TEST_ASSERT_EQUAL_STRING("R1 gap 00 b=2", gJoined[2].c_str());
+    TEST_ASSERT_EQUAL_STRING("R1 c=3", gJoined[3].c_str());
+    TEST_ASSERT_EQUAL_STRING("R1 done 3 missing 1", gJoined[4].c_str());
+}
+
+// The part number is 8 bits: a reply longer than 256 frames goes on.
+void test_reply_joiner_part_number_wraps() {
+    gJoined.clear();
+    net::ReplyJoiner j(4);
+    for (unsigned part = 0; part < 300; ++part) {
+        feedJoiner(j, "R1", 7, part, part == 299, part % 2 == 0 ? "x" : kEol);
+    }
+    TEST_ASSERT_EQUAL_UINT32(151, gJoined.size());
+    TEST_ASSERT_EQUAL_STRING("R1 done 300 missing 0", gJoined.back().c_str());
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_command_round_trip);
@@ -310,5 +415,10 @@ int main(int, char**) {
     RUN_TEST(test_log_frame_round_trip);
     RUN_TEST(test_log_mirror_lines_and_filters);
     RUN_TEST(test_log_mirror_rate);
+    RUN_TEST(test_reply_joiner_interleaved_field);
+    RUN_TEST(test_reply_joiner_more_nodes_than_slots);
+    RUN_TEST(test_reply_joiner_drops_a_repeated_frame);
+    RUN_TEST(test_reply_joiner_marks_both_sides_of_a_loss);
+    RUN_TEST(test_reply_joiner_part_number_wraps);
     return UNITY_END();
 }

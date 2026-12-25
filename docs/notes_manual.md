@@ -331,6 +331,8 @@ The boards pull a new image over WiFi (decisions/2026-10-28-ota-firmware-pull-ov
    `OTA result=ok rebooting`, boots the new image (`OTA pending_verify confirm_after_ms=20000 reboot_deadline_ms=60000` at boot), and after 20 s of uptime,
    from its mode's loop, `OTA confirmed partition=app0|app1`. A new image that crashes, resets, or has not confirmed
    by 60 s of uptime (a hang: the deadline restarts it) falls back to its previous image (`src/app/FirmwareOta.h`).
+   `OTA confirm_failed err= read_err= state= rollback=at_deadline`: the confirm did not reach the flash; the board
+   restarts at 60 s and falls back.
    `OTA result=download_failed|wifi_timeout` leaves the old image running and the radio on its channel (WiFi joins
    without auto-reconnect and without storing the credentials in NVS). A board that sounds closes its emission
    first; the echo modes free their big buffers before the pull (`ECHO ota largest_block=`, 2026-11-05) and take
@@ -342,8 +344,9 @@ The boards pull a new image over WiFi (decisions/2026-10-28-ota-firmware-pull-ov
 Any Node on USB is the gateway: `NET <target> <command>`, target `*` (all) or a roster name
 (`E1`..`E5`). Every Node command goes (PARAM, RB, SELFTEST, OTA, LIGHT since 2026-12-08) plus `NET PING`; each node answers with
 what it would print on serial, shown as `NET reply from=E3 seq=N part=P <line>` and
-`NET reply from=E3 seq=N done parts=K`. Since 2026-10-30 a lost frame shows: the line it cut is printed with `gap=1`, and the done line
-adds `missing=M`. `NET STATUS` shows the gateway's own radio counters. The
+`NET reply from=E3 seq=N done parts=K`. Since 2026-10-30 a lost frame shows: the line it cut is printed with `gap=1` (since 2026-12-25 both pieces
+of it), and the done line adds `missing=M`. The bare gateway keeps up to 20 nodes' replies apart, a Node on USB 5: ask
+a larger field through the gateway, or one node at a time. `NET STATUS` shows the gateway's own radio counters. The
 radio is on by default; `PARAM SET node.radio_enabled 0`, `PARAM SAVE`, reboot turns it off.
 The gateway prints `NET sent seq=N target=T text=<command>`, or `NET ERR outbox_full (nothing sent)` when the
 radio's outbox is full; in `NET sent` and in the receiver's `NET cmd from=` an OTA `token=` value prints as

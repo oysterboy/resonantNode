@@ -9,7 +9,9 @@ record asks each node in turn `RB EVENTS <next> 64` (NET <node> ...); a reply wh
 again from the same seq, so nothing is lost while a node's log (256 events) holds it. Why not a live stream: seven
 nodes sending their log lines by radio at once lost 6-8 of every 9 frames (2026-12-08). Each reply carries the node's
 clock (`now=`); the smallest PC-minus-node difference seen is taken as that node's offset (the radio only adds delay),
-so the events land on the PC's clock within a few tens of ms.
+so the events land on the PC's clock within a few tens of ms. A node whose clock went back has rebooted: it gets a new
+offset and is read from its first event again (record.txt counts the reboots; events between the last reply and the
+reboot are gone with the node's log).
 
 Writes events.csv (t = PC seconds, node, seq, node_ms, kind, how, hz, ref), report.txt (chains and answers per call)
 and timeline.html (one row per node, a dot per call coloured by its note, heard trains as ticks, rests and moves
@@ -42,7 +44,7 @@ def record(a):
     s.rts = False
     s.open()
     nxt = {n: 0 for n in nodes}  # 0: start from what the node holds now
-    offset = {}
+    offset, last_now = {}, {}
     path = os.path.join(a.out, "events.csv")
     new = not os.path.exists(path)
     f = open(path, "a", newline="", encoding="utf-8")
@@ -50,7 +52,7 @@ def record(a):
     if new:
         w.writerow(FIELDS)
     end = time.time() + a.minutes * 60
-    stats = {n: {"asks": 0, "ok": 0, "events": 0, "lost": 0} for n in nodes}
+    stats = {n: {"asks": 0, "ok": 0, "events": 0, "lost": 0, "reboots": 0} for n in nodes}
     print("recording %s for %.0f min into %s" % (",".join(nodes), a.minutes, a.out), flush=True)
     while time.time() < end:
         for n in nodes:
@@ -83,6 +85,16 @@ def record(a):
             if head is None:
                 continue
             now_node = int(head["now"])
+            if now_node < last_now.get(n, 0):
+                # The node rebooted: its clock and its event count start over. A new offset, and its log from the start.
+                st["reboots"] += 1
+                offset.pop(n, None)
+                last_now[n] = now_node
+                if nxt[n]:
+                    nxt[n] = 1
+                print("%s rebooted, up %.0f s" % (n, now_node / 1000.0), flush=True)
+                continue
+            last_now[n] = now_node
             off = t_head - now_node / 1000.0
             offset[n] = min(offset.get(n, off), off)
             if len(evs) != int(head["count"]):
@@ -104,8 +116,9 @@ def record(a):
     s.close()
     with open(os.path.join(a.out, "record.txt"), "a", encoding="utf-8") as r:
         for n in nodes:
-            r.write("%s asks=%d ok=%d events=%d lost=%d offset=%.3f\n" % (
-                n, stats[n]["asks"], stats[n]["ok"], stats[n]["events"], stats[n]["lost"], offset.get(n, 0)))
+            r.write("%s asks=%d ok=%d events=%d lost=%d reboots=%d offset=%.3f\n" % (
+                n, stats[n]["asks"], stats[n]["ok"], stats[n]["events"], stats[n]["lost"], stats[n]["reboots"],
+                offset.get(n, 0)))
     print(open(os.path.join(a.out, "record.txt"), encoding="utf-8").read())
     report(a.out, a.gap)
 

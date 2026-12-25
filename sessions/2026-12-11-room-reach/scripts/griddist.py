@@ -1,6 +1,6 @@
 """Who-hears-whom rows from reach.py output, sorted by distance in the room layout (layout.txt, 2026-12-11).
 Geometry (owner, 2026-12-25): R2-R1 and R2-R3 are 1.9 m with R5 in the middle, so column and row step are both 0.95 m.
-The grid_by_distance_*.txt files written before that day used 1.645 m rows: their metres and distance bands are too long.
+The grid_by_distance_*.txt files were written again that day; before, they used 1.645 m rows.
 Usage: griddist.py RUN_OUT
 """
 import math

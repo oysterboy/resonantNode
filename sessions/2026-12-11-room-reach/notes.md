@@ -1,7 +1,8 @@
 # Room reach, self-test and who hears whom, 2026-12-11 (tryout room)
 
 Image `2612_tryout-rc2` (`058de11a`, `esp32dev-lr2`) on R1 to R12, preset `tryout_chirp_rc1` stored. Everything ran by
-radio through the gateway E0 on COM14 (CH340). Layout and distances: `layout.txt` (neighbours about 1.9 m).
+radio through the gateway E0 on COM14 (CH340). Layout and distances: `layout.txt` (neighbours 1.3-1.9 m; distances here corrected
+2026-12-25, rows are 0.95 m apart, not 1.645 m).
 Nothing was saved on the boards: every change below is live and a reboot restores the stored params.
 
 ## Radio
@@ -42,15 +43,17 @@ each listener's `heard.valid` counter before and after.
 
 | Distance | Pairs | Heard | Pairs with 0 |
 |---|---|---|---|
-| about 1.9 m (neighbours) | 36 | 228/360 = 63 % | 9 |
-| 2-3.5 m | 18 | 92/180 = 51 % | 5 |
-| 3.5-5.5 m | 32 | 62/320 = 19 % | 23 |
-| > 5.5 m | 46 | 12/460 = 3 % | 43 |
+| up to 1.9 m | 54 | 320/540 = 59 % | 14 |
+| 2-3.5 m | 32 | 62/320 = 19 % | 23 |
+| 3.5-5.5 m | 32 | 12/320 = 4 % | 29 |
+| > 5.5 m | 14 | 0/140 = 0 % | 14 |
 
-Read: reach is about one step (neighbours, sometimes the node two rows along the same column); past ~4 m almost
+Of the first row, the 36 neighbour pairs (one step): 228/360 = 63 %, 9 with 0.
+
+Read: reach is about one step (neighbours, sometimes the node two rows along the same column); past ~2.8 m almost
 nothing. The row pairs hear one way only (R1->R2 10, R2->R1 0; R3->R4 10, R4->R3 0; R7->R6 10, R6->R7 0), the good
-direction differs per row. R1-R5 weak both ways (2 and 3/10). Strong callers: R4 (7 nodes at 10/10, to 3.8 m), R7
-(links the front and back half, to 5 m). R12 reaches R9 10, R10 3, R11 1.
+direction differs per row. R1-R5 weak both ways (2 and 3/10). Strong callers: R4 (7 nodes at 10/10, to 2.7 m), R7
+(links the front and back half, to 3 m). R12 reaches R9 10, R10 3, R11 1.
 
 R9 as a caller: heard by nobody in the run. Rechecked (`r9_recheck.log`, `r9_ear.log`, `scripts/callcheck.py`): the
 unmute read back 0, every RB CALL `queued`, and the owner standing next to it: "sounds fine". Still R10 0/5 then 3/5,
@@ -100,7 +103,7 @@ whole light block from R1 (main d65e1d2a).
 ## Hearing test at 2500 Hz, 2026-12-12
 
 All nodes pinned to 2500 Hz (mid of 1850-3150), live, PARAM LOAD after. `run_2500.out`, `grid_by_distance_2500.txt`.
-Neighbours 84 % (3000 Hz: 63 %), 2-3.5 m 58 % (51 %), 3.5-5.5 m 54 % (19 %), beyond 6 % (3 %): 2500 Hz carries about
+Neighbours 84 % (3000 Hz: 63 %), 2-3.5 m 54 % (19 %), 3.5-5.5 m 8 % (4 %), beyond 0 % (0 %): 2500 Hz carries about
 two steps. R9 heard by R10-R12 9-10/10 (nobody at 3000). One-way still: R5->R2, R4->R5, R12->R9 0/10. Some cells above
 10/10 (a listener counted more trains than calls). The first try passed `R1..R12` as one name and left all muted.
 
@@ -116,7 +119,7 @@ another sound near 2000 Hz in the room (voices, music, work), not the caller. Ne
 the 4-bin rise was cut (owner heard no rise), stopped (`run_rise3000_pinned_aborted.out`). The rise needs the range
 3000-3750 (bins = steps, so 3000 is the only base); R4's emit line 7 x 3000 then 3250, 3500, 3750
 (`rise_shape_R4.log`). Result (`grid_by_distance_rise3000.txt`), grain15 at 3000 Hz in brackets: neighbours 81 % (63),
-2-3.5 m 56 % (51), 3.5-5.5 m 55 % (19), beyond 14 % (3). No count above 10. PARAM LOAD after, all back on 0.
+2-3.5 m 55 % (19), 3.5-5.5 m 20 % (4), beyond 0 % (0). No count above 10. PARAM LOAD after, all back on 0.
 
 ## D: the echo image on R4, 2026-12-12
 
@@ -273,7 +276,7 @@ Folders: `night_2026-12-15/` (stopped by the owner), `night_2026-12-15b/` (main 
 `pretryout_trill-taper-rise`, range pitch..pitch+750, reasons on). Radio dropouts 19:42-21:30 and 23:58 (no node
 rebooted; outside traffic suspected). Self-test of all eleven at 23:20: `selftest_night_2026-12-15.log`.
 Owner: speaker and mic both face up (ceiling) on every node, the mic the highest point. Target (owner): reliable at
-one step (about 1.9 m), clearly 0 beyond one or two steps.
+one step (1.3-1.9 m), clearly 0 beyond one or two steps.
 
 Interim results (before the reasons runs; the morning report follows), share of the 8 calls detected:
 
@@ -296,7 +299,7 @@ Interim results (before the reasons runs; the morning report follows), share of 
 
 ### Morning report (2026-12-16, whole night)
 
-Steps = hops between neighbours in layout.txt (R2-R3, same column, 3.3 m, is two steps). Detected calls capped at the
+Steps = hops between neighbours in layout.txt (R2-R3, same column, 1.9 m, is two steps). Detected calls capped at the
 calls played: at 500-1500 Hz listeners counted more detections than calls (room noise), so those pitches say little.
 Full tables: `night_report_2026-12-16.txt` (`scripts/nightreport.py`), level fit `peakfit_2026-12-16.txt`
 (`scripts/peakfit.py`).
@@ -373,7 +376,7 @@ Dropped or changed:
   levelling (5).
 - Moving nodes because of one-way pairs: these come almost entirely from the node's own loudness and hearing at
   that pitch, not from its position.
-- The dead pairs R4-R12, R5-R12: no fault, 6.6-8.3 m apart; right for the target.
+- The dead pairs R4-R12, R5-R12: no fault, 4.8 and 5.7 m apart; right for the target.
 
 Open:
 
@@ -514,7 +517,7 @@ stays as it is through the whole morning run.
 
 ## Gateway moved from R1 to R8 (owner, 2026-12-17 ~16:20)
 
-At R1 the gateway was ~8-11.5 m from R10-R12, the nodes that dropped first. Near R8 every node is within ~6 m.
+At R1 the gateway was ~5-7 m from R10-R12, the nodes that dropped first. Near R8 every node is within ~4 m.
 - Quiet pings: 177/180.
 - Same run as the diagnosis up to 3000 Hz (setting A, 2000 then 3000 Hz with reasons, day_2026-12-17-radiodiag-gwR8):
   0 failures, every caller 8/8 queued, no node absent; at R1 the same stretch had R12 gone after 2000 Hz and 8

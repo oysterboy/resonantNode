@@ -25,7 +25,6 @@ Ends (or on Ctrl+C) with RB TRACE off, RB log minimal, PARAM LOAD and mute on ev
 import argparse
 import datetime as dt
 import json
-import math
 import os
 import re
 import statistics
@@ -44,17 +43,15 @@ CALL_RESET = [("output.hop_trill_pulses", 10), ("output.trill_swell_pulses", 3)]
 B = [("detection.scalar_max_duration_ms", 550), ("detection.amp_medium", 1200)]
 POS = {"R2": (0, 0), "R1": (2, 0), "R5": (1, 1), "R3": (0, 2), "R4": (2, 2), "R8": (1, 3),
        "R7": (0, 4), "R6": (2, 4), "R11": (1, 5), "R9": (0, 6), "R10": (2, 6), "R12": (1, 7)}
-A_M, B_M = 0.95, 1.645   # layout.txt: column and row step
 WIN_MS = 8
 RISE_DB = 10
 
 
-def dist(a, b):
-    return math.hypot((POS[a][0] - POS[b][0]) * A_M, (POS[a][1] - POS[b][1]) * B_M)
-
-
 def steps(a, b):
-    nb = {n: [m for m in POS if m != n and abs(dist(n, m) - 1.9) < 0.15] for n in POS}
+    # One step: the other node of the same pair, or a middle node and a corner of its square. Counted on the grid, not
+    # in metres: the next node in the same column is as far away as the other of the pair (1.9 m), but two steps.
+    nb = {n: [m for m in POS if (abs(POS[n][0] - POS[m][0]), abs(POS[n][1] - POS[m][1])) in ((2, 0), (1, 1))]
+          for n in POS}
     seen, front, k = {a}, [a], 0
     while front:
         if b in front:

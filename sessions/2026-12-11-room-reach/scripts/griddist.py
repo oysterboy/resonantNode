@@ -1,12 +1,13 @@
 """Who-hears-whom rows from reach.py output, sorted by distance in the room layout (layout.txt, 2026-12-11).
-Geometry assumed: every nearest pair 1.9 m (across a row and corner-to-middle), so column step 0.95 m, row step 1.645 m.
+Geometry (owner, 2026-12-25): R2-R1 and R2-R3 are 1.9 m with R5 in the middle, so column and row step are both 0.95 m.
+The grid_by_distance_*.txt files written before that day used 1.645 m rows: their metres and distance bands are too long.
 Usage: griddist.py RUN_OUT
 """
 import math
 import re
 import sys
 
-A, B = 0.95, 1.645
+A, B = 0.95, 0.95
 POS = {"R2": (0, 0), "R1": (2, 0), "R5": (1, 1), "R3": (0, 2), "R4": (2, 2), "R8": (1, 3),
        "R7": (0, 4), "R6": (2, 4), "R11": (1, 5), "R9": (0, 6), "R10": (2, 6), "R12": (1, 7)}
 
@@ -41,7 +42,7 @@ for caller, (n, cells) in rows.items():
 
 # 2) all pairs pooled by distance band
 print()
-bands = [(0, 2.0, "~1.9 m (neighbours)"), (2.0, 3.5, "2-3.5 m"), (3.5, 5.5, "3.5-5.5 m"), (5.5, 99, "> 5.5 m")]
+bands = [(0, 2.0, "up to 1.9 m"), (2.0, 3.5, "2-3.5 m"), (3.5, 5.5, "3.5-5.5 m"), (5.5, 99, "> 5.5 m")]
 for lo, hi, name in bands:
     heard = tot = pairs = zero = 0
     for caller, (n, cells) in rows.items():

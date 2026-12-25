@@ -39,7 +39,7 @@ ap.add_argument("--until", default="", help="HH:MM: no matrix starts that would 
 ap.add_argument("--passes", type=int, default=99)
 ap.add_argument("--span", type=int, default=0, help="Hz above the pitch for the range top (a rise needs its steps: 750 for four)")
 ap.add_argument("--reasons", default="", help="pitches (Hz, comma-separated) where listeners near the caller log why they refuse")
-ap.add_argument("--reasons-m", type=float, default=3.4, help="listeners closer than this (m, layout.txt) log reasons: 3.4 = one and two steps")
+ap.add_argument("--reasons-m", type=float, default=2.3, help="listeners closer than this (m, layout.txt) log reasons: 2.3 = the neighbours and the next node in the same column (3.4 until 2026-12-25, on rows taken as 1.645 m: the same listeners)")
 ap.add_argument("--extra", default="", help="path=value,...: set on every node before each matrix (a call variant)")
 ap.add_argument("--extra-node", default="", help="JSON file {node: {path: value}}: set per node after --extra (a per-listener threshold)")
 ap.add_argument("--skip", default="", help="nodes left out as caller and listener (comma-separated); they stay as they are, muted after a restore")
@@ -56,7 +56,7 @@ s.port, s.baudrate, s.timeout = a.port, 115200, 0.1
 s.dtr = s.rts = False
 s.open()
 reasons_pitches = {int(p) for p in a.reasons.split(",") if p}
-A_M, B_M = 0.95, 1.645  # layout.txt: column and row step (nearest pairs 1.9 m)
+A_M, B_M = 0.95, 0.95  # layout.txt: column and row step (R2-R1 and R2-R3 1.9 m; owner, 2026-12-25)
 POS = {"R2": (0, 0), "R1": (2, 0), "R5": (1, 1), "R3": (0, 2), "R4": (2, 2), "R8": (1, 3),
        "R7": (0, 4), "R6": (2, 4), "R11": (1, 5), "R9": (0, 6), "R10": (2, 6), "R12": (1, 7)}
 

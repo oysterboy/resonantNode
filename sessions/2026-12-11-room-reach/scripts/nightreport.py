@@ -1,5 +1,5 @@
 """Morning report for the night listening test 2026-12-15/16 (nightreach.py output).
-Steps = hops in the neighbour graph of layout.txt (neighbours 1.9 m apart), so R2-R3 (3.3 m, same column) is 2 steps.
+Steps = hops in the neighbour graph of layout.txt (a pair, or a middle node and its corners), so R2-R3 (1.9 m, same column) is 2 steps.
 Usage: nightreport.py OUT_DIR [OUT_DIR ...]   (each with matrices.jsonl, optional reasons.log)
 """
 import json
@@ -9,17 +9,13 @@ import statistics as st
 import sys
 from collections import defaultdict
 
-A, B = 0.95, 1.645
 POS = {"R2": (0, 0), "R1": (2, 0), "R5": (1, 1), "R3": (0, 2), "R4": (2, 2), "R8": (1, 3),
        "R7": (0, 4), "R6": (2, 4), "R11": (1, 5), "R9": (0, 6), "R10": (2, 6), "R12": (1, 7)}
 
 
-def dist(a, b):
-    (x1, y1), (x2, y2) = POS[a], POS[b]
-    return math.hypot((x1 - x2) * A, (y1 - y2) * B)
-
-
-NB = {a: [b for b in POS if b != a and dist(a, b) < 2.0] for a in POS}
+# One step: the other node of the same pair, or a middle node and a corner of its square. Counted on the grid, not in
+# metres: the next node in the same column is as far away as the other of the pair (1.9 m), but two steps.
+NB = {a: [b for b in POS if (abs(POS[a][0] - POS[b][0]), abs(POS[a][1] - POS[b][1])) in ((2, 0), (1, 1))] for a in POS}
 
 
 def steps(a, b):

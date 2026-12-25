@@ -48,7 +48,7 @@ docs/roadmaps/known-problems.md.
 | Gateway OTA | 2026-12-15 | `OTA result=wifi_timeout`, no reboot | unknown | USB flash on COM14 | no (its own OTA worked 12-18) |
 | Overload on the strand | 2026-12-15, jingle drum solo | R8 stopped answering; R7 R8 R9 reported playing past the end | suspected: every light and amp at once, 7-8 A estimated on a 6 A supply | reboot; unison hits staggered, melody at VOL 70 | flash cap while playing; no measurement |
 | Radio dropouts, evening | 2026-12-15 19:42-21:30, 23:58 | dropouts, no node rebooted | suspected: outside traffic | none | yes |
-| Far nodes lose broadcasts | 2026-12-17 08:56-16:10 | R12, R11, then five nodes stop answering, come back by themselves | broadcasts (3 repeats, no MAC retry) did not reach them; gateway at R1, 8-11.5 m away | gateway moved near R8, later the room centre | one confirming run only |
+| Far nodes lose broadcasts | 2026-12-17 08:56-16:10 | R12, R11, then five nodes stop answering, come back by themselves | broadcasts (3 repeats, no MAC retry) did not reach them; gateway at R1, 5-7 m away | gateway moved near R8, later the room centre | one confirming run only |
 | Gateway radio hang | 2026-12-17 23:12-23:27 | R11, then nearly every node silent; gateway counters sane | suspected: the gateway's radio state (channel or WiFi driver) | reset (RTS); `6f4775c`: radio state from code, self-restart on a stall | has the self-restart fired? |
 | Static DRAM overflow | 2026-12-19 | lr2 image overflowed dram0 by 544 B | known: firefly params, registry 112 entries | profile-switch values on the heap (`161f15e`) | no |
 | R2 drops PARAM SET bursts | 2026-12-19 21:41 | setup failed twice and alone; R2 played its stored state ~10 min | unknown; one per second worked | values set by hand | yes |
@@ -129,7 +129,7 @@ was not checked for dropped audio. R7's flash reads 0x68/0x4016, not Puya; the o
   `outbox_full` 0, `tx_failed` 4-39 on 28-58 k frames; log frames about half of every node's sends.
 - 2026-12-17 afternoon diagnosis (`day_2026-12-17-radiodiag-A`): gateway counters clean; absent nodes kept receiving
   frames but ran fewer commands: the gateway's command broadcasts (three repeats a few ms apart, no MAC retry) missed
-  them, the unicast replies with retries got through. Gateway moved from R1 (8-11.5 m to R10-R12) to beside R8: the
+  them, the unicast replies with retries got through. Gateway moved from R1 (5-7 m to R10-R12) to beside R8: the
   same stretch with 0 failures (one run). Unexplained: R8 sent ~15 k log frames 11:35-15:45 while idle, `radio_log` 0
   when asked.
 - 2026-12-17 23:12-23:27 gateway hang (`room_2026-12-17b`): R11 first, then nearly every node stopped answering;

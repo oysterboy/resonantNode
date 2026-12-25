@@ -32,7 +32,7 @@ Claude's reading: the corridor suits near-neighbour behavior better, the hall is
 can be judged from the tryout's numbers, so a probe decides: four nodes and the gateway in both rooms for a few hours,
 before the boards are ordered if possible. It measures the reverberation, level against distance along 2, 4, 8 and 16
 m, the radio and WiFi reach, and who hears whom with the stored thresholds. In the tryout room far nodes already lost
-radio commands 8-11.5 m from the gateway; in the corridor the ends are 20 m from the middle.
+radio commands 5-7 m from the gateway; in the corridor the ends are 20 m from the middle.
 
 ```text
 January     32 and 33; the probe in both rooms; the room chosen; the batch of four decided, parts ordered

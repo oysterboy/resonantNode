@@ -58,6 +58,9 @@ does not prove the flash chip. All but R1 kept their saved params in QIO.
 | L2 | The light can stay dipped under firefly | dim until the clock sleeps | step 33 (drift review X1) |
 | T3 | Firefly beats are logged as answers | the timeline reads one endless chain | step 33 (drift review O1) |
 | T4 | `otaserve.py --dir` serves any image and prints a `NET *` line | a wrong image could go to every board, and the firmware itself does not check the board either | step 33 (drift review B2) |
+| T7 | `otaserve.py` counts every request for a `.bin` as a finished download, a missing file (404) too | `otaeach.py` starts the next node early, so two may join the WiFi at once; its last check of the builds still shows a node that was not updated | no step yet |
+| T8 | A film run can leave nodes sounding or deaf: `filmdemo.py` prints CUT without checking that the mute was confirmed; the bench's `remoteplay.py` and `remotesounds.py` (sessions/2026-12-20-film) skip their clean-up on Ctrl+C | nodes left unmuted, or with onsets that hear nothing, until `PARAM LOAD` | until then: after a stopped run, `PARAM LOAD` and mute each node by hand |
+| T9 | The bench's `nightrun.py` writes a fixed firmware line ("f62a763b on all (R1 DIO)") into every run's README | a run on a newer image would be filed under the old one | before its next use: read the build from `NET PING` |
 | P3 | One param slot left (111 of 112); a full registry only says so at boot | the next params may not fit, and go missing | step 33 (drift review A1) |
 | D4 | A call's planned length leaves out the trill's end length and jitter (`trainMs()` in `src/output/SoundOutput.cpp`, `hopTrainMs()` in `src/detection/HopGapContract.h`) | the long call counts as 425 ms and plays 375, the short one 185 and 165: the rest, the firefly refractory and the hop-gap check are off by that | no step yet |
 

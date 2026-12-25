@@ -84,6 +84,9 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    - P1, R2 loses values when many are set quickly by radio (known-problems.md): find the cause, then fix it.
    - P2, one DIO image for every node: prepared 2026-12-24; its desk check comes before any round
      (decisions/2026-12-24-one-dio-build-for-every-node.md).
+   - On main since 2026-12-25, host-tested only, for the same desk check: the gateway (flashed by USB) keeps up to 20
+     nodes' replies whole (W5): `NET * RB STATUS` to more than five nodes, whole lines, no `missing=`. The Node prints
+     `OTA confirmed` after an update; `OTA confirm_failed` names a flash that dropped the write (U2, P2).
    - Step 23's rest: the Analyzer's refused OTA mid-run, the whisper replay's synthetic set on the host.
    - Gate: host tests for each; one update round on the desk boards; the field unchanged with the stored state; for W1
      and P1, a full set of values sent to every node by radio reads back complete, or names what is missing.

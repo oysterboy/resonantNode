@@ -314,17 +314,17 @@ The boards pull a new image over WiFi (decisions/2026-10-28-ota-firmware-pull-ov
    built with. Routers: 2.4 GHz, WPA2, no client isolation; no internet needed; a fixed WiFi channel away from the
    nodes' radio (channel 1), e.g. 6 or 11.
 2. Build, then serve the images from the lab PC: `python tools/bench/otaserve.py` (prints the full command lines,
-   token included, and binds to the LAN address it prints). The PC's firewall must allow inbound TCP 8070 on the
-   private network (rule "resonantNode OTA (8070)"). The images hold the WiFi password in plain text: stop the
+   token included, and binds to the LAN address it prints). It reads the board's name in each image and refuses one
+   that is neither an lr2 nor a gateway image, from `--dir` as well (since 2026-12-26; `--check <image>` only tells).
+   The PC's firewall must allow inbound TCP 8070 on the private network (rule "resonantNode OTA (8070)"). The images hold the WiFi password in plain text: stop the
    server (Ctrl+C) once the boards have updated.
-3. On a USB Node: `NET * OTA url=http://<pc>:8070/node.bin token=<t>` (all other Nodes by radio), then
-   `OTA url=http://<pc>:8070/node.bin token=<t>` (itself). On the Analyzer `.../analyzer.bin token=<t>`, on the
-   Emitter's USB `.../emitter.bin token=<t>`. The Node closes a sounding emission first, the Emitter stops its tone.
-   Over the travelling router (RUT955) update the Nodes one at a time: `NET *` makes them all join at the same moment,
-   and in the tryout room 11 of 12 then failed with `OTA wifi not_joined` / `result=wifi_timeout`; one at a time all 12
-   updated, about 38 s each (2026-12-12). `python tools/bench/otaeach.py <port> --nodes R1,R2,... --url
-   http://<pc>:8070/node.bin` does that (token from the secrets file): since 2026-12-17 it starts the next Node as soon
-   as otaserve has sent the previous one its image whole (`GET /done`), so the joins stay one at a time and the
+3. The Nodes by radio, one at a time: `python tools/bench/otaeach.py <port> --nodes R1,R2,... --url
+   http://<pc>:8070/node.bin` (below); then the USB Node itself: `OTA url=http://<pc>:8070/node.bin token=<t>`.
+   On the Analyzer `.../analyzer.bin token=<t>`, on the Emitter's USB `.../emitter.bin token=<t>`. The Node closes a sounding emission first, the Emitter stops its tone.
+   Not `NET * OTA`: it makes them all join the WiFi at the same moment, a wrong image would reach every board at once,
+   and over the travelling router (RUT955) in the tryout room 11 of 12 then failed with `OTA wifi not_joined` /
+   `result=wifi_timeout`; one at a time all 12 updated, about 38 s each (2026-12-12). `otaeach.py` takes the token from
+   the secrets file; since 2026-12-17 it starts the next Node as soon as otaserve has sent the previous one its image whole (`GET /done`), so the joins stay one at a time and the
    reboots overlap, and checks every Node's new build in `NET PING` at the end; `--no-overlap` waits for each.
 4. A board tries first the network that delivered its last image (from the image after 2026-12-17; NVS `ota`/`net`),
    and a download that breaks after the server answered up to three times there (`OTA download retry=<n>`).
@@ -782,10 +782,8 @@ the lab PC, outside the repo (it holds the WiFi password); that commit still bui
 DIO (decisions/2026-12-24-one-dio-build-for-every-node.md). In one terminal
 `python tools/bench/otaserve.py --dir <that folder>`; in another
 `python tools/bench/otaeach.py COMx --nodes <all> --url http://<pc>:8070/fallback.bin --build <the tag's hash>`, one
-node at a time (`NET * OTA` failed on 11 of 12 at the room's router, 2026-12-12; otaserve's printed `NET * OTA` line
-is not the way), and `OTA ...` on the gateway's USB node if it is one; then `NET * PARAM LOAD`. With `--dir`, otaserve
-serves whatever is in that folder without its lr2 check: put only the lr2 fallback image there. Stop otaserve
-afterwards.
+node at a time (`NET * OTA` failed on 11 of 12 at the room's router, 2026-12-12), and `OTA ...` on the gateway's USB
+node if it is one; then `NET * PARAM LOAD`. Stop otaserve afterwards.
 
 A node that reboots while a preset runs live comes back on the stored state (the short call, `PARAM LOAD`'s values),
 not on the preset: its calls and the others' may no longer match; send the preset again with `--targets <that node>`,

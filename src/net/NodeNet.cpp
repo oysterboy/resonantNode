@@ -196,8 +196,9 @@ uint16_t NodeNet::sendCommand(const char* target, const char* text) {
         return frame.seq;
     }
     int queued = 0;
-    for (int i = 0; i < kCommandRepeats; ++i) {
-        queued += enqueue(kBroadcast, frame) ? 1 : 0;
+    const unsigned long now = timebase::nowMs();
+    for (int i = 0; i < net::CommandCopies::kCount; ++i) {
+        queued += enqueue(kBroadcast, frame, _copies.nextAt(now, i == 0)) ? 1 : 0;
     }
     return queued > 0 ? frame.seq : 0;  // 0: the outbox was full, nothing went (review 12.0 L19)
 }
@@ -250,7 +251,7 @@ bool NodeNet::poll(Received& out) {
             ++_stats.rxRejected;
             continue;
         }
-        // Commands repeat (kCommandRepeats); replies are unicast and do not.
+        // Commands repeat (net::CommandCopies); replies are unicast and do not.
         if (frame.type == net::FrameType::Command && !_filter.accept(raw.mac, frame.seq)) {
             ++_stats.rxRejected;
             continue;

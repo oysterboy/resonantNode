@@ -124,6 +124,7 @@ void GatewayApp::pollNet() {
         return;
     }
     _net.service(timebase::nowMs());
+    _gateway.service(timebase::nowMs());
     NodeNet::Received received;
     // Many frames per pass: nothing here waits for audio. The UART ring is the only limit.
     for (int handled = 0; handled < 8 && Serial.availableForWrite() > 2048 && _net.poll(received); ++handled) {
@@ -190,6 +191,7 @@ void GatewayApp::handleNetCommand(const char* line) {
         serialOut().println("NET ERR outbox_full (nothing sent)");
         return;
     }
+    _gateway.commandSent(target, seq, timebase::nowMs());
     serialOut().print("NET sent seq=");
     serialOut().print(seq);
     serialOut().print(" target=");

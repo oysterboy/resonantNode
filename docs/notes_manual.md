@@ -349,6 +349,11 @@ what it would print on serial, shown as `NET reply from=E3 seq=N part=P <line>` 
 of it), and the done line adds `missing=M`. The bare gateway keeps up to 20 nodes' replies apart, a Node on USB 5: ask
 a larger field through the gateway, or one node at a time. `NET STATUS` shows the gateway's own radio counters. The
 radio is on by default; `PARAM SET node.radio_enabled 0`, `PARAM SAVE`, reboot turns it off.
+Three seconds after a command to all the gateway says who answered it (since 2026-12-26):
+`NET all seq=N answered=11 known=12 missing=R7`. `known` counts the nodes it has heard since its own boot, so compare the
+first count after a boot with the nodes in the room; send the command again to the ones named (it does not do so itself:
+a second `RB CALL` would sound). Each command goes out three times, 40 ms apart, one command after the other: about
+twelve commands a second, and more than 16 at once fill the outbox.
 The gateway prints `NET sent seq=N target=T text=<command>`, or `NET ERR outbox_full (nothing sent)` when the
 radio's outbox is full; in `NET sent` and in the receiver's `NET cmd from=` an OTA `token=` value prints as
 `<hidden>` (2026-10-29, review 12.0).

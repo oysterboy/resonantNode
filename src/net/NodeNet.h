@@ -9,7 +9,7 @@
 /*
 NodeNet (PAR-013): the ESP-NOW transport of the Node's remote
 command path. No router: every node listens on one fixed channel. Commands are
-broadcast (sent kCommandRepeats times; receivers drop repeats by seq), replies
+broadcast (sent CommandCopies::kCount times; receivers drop repeats by seq), replies
 go back unicast to the sender, which gets MAC-level retries.
 
 Nothing here blocks the loop: frames to send wait in an outbox and service()
@@ -29,7 +29,6 @@ Does not: run commands (the Node's command path does, through poll()).
 
 class NodeNet {
 public:
-    static constexpr int kCommandRepeats = 3;
     static constexpr size_t kOutbox = 48;
     static constexpr unsigned long kTxSpacingMs = 4;
     // Parts after the first of one reply go this far apart: four nodes answering
@@ -62,8 +61,8 @@ public:
     // The radio's channel now (0 when it cannot be read): NET_CHANNEL unless an OTA join left it elsewhere.
     uint8_t radioChannel() const;
 
-    // Queues a command line to `target` ("*" or a node name), kCommandRepeats
-    // broadcasts. Returns its seq, or 0 when the outbox took none of them (seq is never 0).
+    // Queues a command line to `target` ("*" or a node name), net::CommandCopies::kCount
+    // broadcasts spread in time. Returns its seq, or 0 when the outbox took none of them (seq is never 0).
     uint16_t sendCommand(const char* target, const char* text);
     // Queues one console line as a Log frame, broadcast once (lossy: no repeats, no filter). False: outbox full.
     bool sendLog(const char* myName, const char* text, size_t len);
@@ -90,6 +89,7 @@ private:
     bool _started = false;
     uint16_t _nextSeq = 1;
     net::SeqFilter _filter;
+    net::CommandCopies _copies;
     Stats _stats;
     // kOutbox entries (~13 KB), on the heap at begin(): static RAM is full.
     RingQueue<Outgoing, kOutbox>* _outbox = nullptr;

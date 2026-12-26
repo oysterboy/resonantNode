@@ -177,6 +177,31 @@ private:
     size_t _len = 0;
 };
 
+// When each copy of a command goes out. Broadcasts have no acknowledgement and no retry, and copies a few ms apart were
+// lost together in one burst of interference (far nodes, 2026-12-17), so they are kGapMs apart. One command's copies are
+// all sent before the next command's first: a late copy after a newer command would run the two in the wrong order, and
+// SeqFilter, which remembers one seq per sender, would let it. Never returns 0 (NodeNet reads that as "at once").
+class CommandCopies {
+public:
+    static constexpr int kCount = 3;
+    static constexpr uint32_t kGapMs = 40;
+
+    // The time of the copy after the last one asked for; first: of a new command.
+    uint32_t nextAt(uint32_t nowMs, bool first) {
+        uint32_t at = first ? _lastMs : _lastMs + kGapMs;
+        if (!_any || static_cast<int32_t>(at - nowMs) < 0) {
+            at = nowMs;
+        }
+        _any = true;
+        _lastMs = at == 0 ? 1 : at;
+        return _lastMs;
+    }
+
+private:
+    uint32_t _lastMs = 0;
+    bool _any = false;
+};
+
 // Drops a repeated (sender, seq): a command is broadcast several times for
 // reliability and must run once. Remembers the last seq of kSenders senders.
 class SeqFilter {

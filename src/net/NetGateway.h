@@ -6,6 +6,7 @@
 #include "NetFrame.h"
 #include "NodeNet.h"
 #include "ReplyJoiner.h"
+#include "ReplyTally.h"
 
 /*
 NetGateway (docs/refactors/archive/node-split.md; in src/net/ so the echo modes link it too)
@@ -59,6 +60,11 @@ public:
     // "NET reply from=..." lines, then "... done parts=N" on its last frame.
     void handleReplyFrame(const net::Frame& frame);
 
+    // Gateway side: a command went out; one to all ("*") is counted. service() prints what came of it once the wait is
+    // over: "NET all seq=N answered=A known=K missing=R7,R12" (no missing= when every known node answered).
+    void commandSent(const char* target, uint16_t seq, unsigned long nowMs);
+    void service(unsigned long nowMs);
+
     // The log mirror (node.radio_log, decisions/2026-11-05-radio-log-mirror.md): every console line this node
     // prints, outside a remote command's reply, also goes out as a Log frame, at most linesPerSec; 0 is off.
     void setLogMirror(const char* myName, uint32_t linesPerSec);
@@ -99,4 +105,5 @@ private:
     const char* _mirrorName = nullptr;
     uint32_t _mirrorOutboxFull = 0;
     net::ReplyJoiner _joiner;  // the gateway's reassembly of other nodes' replies
+    net::ReplyTally _tally;  // who answered a command to all
 };

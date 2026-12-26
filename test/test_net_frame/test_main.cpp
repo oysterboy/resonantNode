@@ -15,6 +15,7 @@ per boot". Runs in native-test-behavior.
 #include "../../src/net/NetFrame.h"
 #include "../../src/net/RemoteCommandPolicy.h"
 #include "../../src/net/ReplyJoiner.h"
+#include "../../src/net/ReplyTally.h"
 
 void setUp() {}
 void tearDown() {}
@@ -121,13 +122,112 @@ void test_seq_filter_drops_repeats_per_sender() {
     TEST_ASSERT_FALSE(filter.accept(a, 11));
 }
 
+// One command's copies go a gap apart, and a second command typed at the same moment waits for them: its copies never
+// mix with the first's, so a node that lost the first copies still runs the two in order, each once.
+void test_command_copies_are_spread_and_never_mix() {
+    const uint8_t gw[6] = {1, 2, 3, 4, 5, 6};
+    const uint32_t gap = net::CommandCopies::kGapMs;
+    net::CommandCopies copies;
+    struct Copy {
+        uint32_t at;
+        uint16_t seq;
+    };
+    std::vector<Copy> air;
+    for (uint16_t seq = 1; seq <= 2; ++seq) {
+        for (int i = 0; i < net::CommandCopies::kCount; ++i) {
+            air.push_back({copies.nextAt(1000, i == 0), seq});
+        }
+    }
+    TEST_ASSERT_EQUAL_UINT32(1000, air[0].at);
+    TEST_ASSERT_EQUAL_UINT32(1000 + gap, air[1].at);
+    TEST_ASSERT_EQUAL_UINT32(1000 + 2 * gap, air[2].at);
+    for (size_t i = 1; i < air.size(); ++i) {
+        TEST_ASSERT_TRUE(air[i].at >= air[i - 1].at && air[i].seq >= air[i - 1].seq);
+    }
+    // A burst of interference as long as the first two copies: the third still arrives.
+    net::SeqFilter filter;
+    std::vector<uint16_t> ran;
+    for (const Copy& c : air) {
+        if (c.at >= 1000 + 2 * gap && filter.accept(gw, c.seq)) {
+            ran.push_back(c.seq);
+        }
+    }
+    TEST_ASSERT_EQUAL(2, ran.size());
+    TEST_ASSERT_EQUAL_UINT16(1, ran[0]);
+    TEST_ASSERT_EQUAL_UINT16(2, ran[1]);
+    // Later, and across the clock's wrap: at once again; never 0.
+    TEST_ASSERT_EQUAL_UINT32(5000, copies.nextAt(5000, true));
+    net::CommandCopies wrap;
+    TEST_ASSERT_EQUAL_UINT32(0xFFFFFFFFUL - 39, wrap.nextAt(0xFFFFFFFFUL - 39, true));
+    TEST_ASSERT_EQUAL_UINT32(1, wrap.nextAt(0xFFFFFFFFUL - 39, false));
+}
+
+namespace {
+// The lines NetGateway prints, one per finished tally.
+std::vector<std::string> tallied(net::ReplyTally& t, uint32_t nowMs) {
+    std::vector<std::string> out;
+    t.service(
+        nowMs,
+        [&](uint16_t seq, unsigned answered, unsigned known) {
+            out.push_back(std::to_string(seq) + ": " + std::to_string(answered) + "/" + std::to_string(known));
+        },
+        [&](const char* name) { out.back() += std::string(" ") + name; }, [] {});
+    return out;
+}
+}  // namespace
+
+// A command to all that a node missed is named once the wait is over: the nodes heard before that did not answer it.
+void test_reply_tally_names_who_did_not_answer() {
+    const uint32_t wait = net::ReplyTally::kWaitMs;
+    net::ReplyTally t;
+    t.sent(7, 1000);
+    t.reply("R1", 7);
+    t.reply("R1", 7);  // a long reply's second frame
+    t.reply("R2", 7);
+    t.heard("R12");  // only a log line of it came
+    TEST_ASSERT_EQUAL(0, tallied(t, 1000 + wait - 1).size());
+    std::vector<std::string> said = tallied(t, 1000 + wait);
+    TEST_ASSERT_EQUAL(1, said.size());
+    TEST_ASSERT_EQUAL_STRING("7: 2/3 R12", said[0].c_str());
+    TEST_ASSERT_EQUAL(0, tallied(t, 1000 + 2 * wait).size());  // said once
+
+    // Two commands under way: each answer counts for its own seq, and a reply to one node's command for none.
+    t.sent(8, 20000);
+    t.sent(9, 20500);
+    t.reply("R1", 8);
+    t.reply("R2", 9);
+    t.reply("R12", 9);
+    t.reply("R1", 9);
+    t.reply("R2", 10);
+    said = tallied(t, 20500 + wait);
+    TEST_ASSERT_EQUAL(2, said.size());
+    TEST_ASSERT_EQUAL_STRING("8: 1/3 R2 R12", said[0].c_str());
+    TEST_ASSERT_EQUAL_STRING("9: 3/3", said[1].c_str());
+}
+
+// More nodes than places, or more commands than tallies: nothing is written outside, the newest are kept.
+void test_reply_tally_is_bounded() {
+    net::ReplyTally t;
+    t.sent(1, 0);
+    for (unsigned i = 0; i < net::ReplyTally::kNodes + 5; ++i) {
+        t.reply(("N" + std::to_string(i)).c_str(), 1);
+    }
+    TEST_ASSERT_EQUAL_STRING("1: 20/20", tallied(t, net::ReplyTally::kWaitMs)[0].c_str());
+    for (uint16_t seq = 1; seq <= net::ReplyTally::kOpen + 2; ++seq) {
+        t.sent(seq, 10000);
+    }
+    const std::vector<std::string> said = tallied(t, 20000);
+    TEST_ASSERT_EQUAL(net::ReplyTally::kOpen, said.size());
+    TEST_ASSERT_EQUAL('3', said[0][0]);
+}
+
 // A sender reboots and counts from 1 again (NodeNet before D1.3): its first command
 // is dropped when the old life ended on seq 1, then the count runs on. Only the last
 // seq is remembered, so a reboot after more than one command loses nothing.
 void test_seq_filter_across_a_sender_restart_at_seq_1() {
     net::SeqFilter filter;
     const uint8_t gw[6] = {0x24, 0x6F, 0x28, 1, 2, 3};
-    // Old life: one command, broadcast kCommandRepeats (3) times.
+    // Old life: one command, broadcast three times (CommandCopies).
     TEST_ASSERT_TRUE(filter.accept(gw, 1));
     TEST_ASSERT_FALSE(filter.accept(gw, 1));
     TEST_ASSERT_FALSE(filter.accept(gw, 1));
@@ -407,6 +507,9 @@ int main(int, char**) {
     RUN_TEST(test_decode_rejects_foreign_or_broken_frames);
     RUN_TEST(test_targets_and_allowlist);
     RUN_TEST(test_seq_filter_drops_repeats_per_sender);
+    RUN_TEST(test_command_copies_are_spread_and_never_mix);
+    RUN_TEST(test_reply_tally_names_who_did_not_answer);
+    RUN_TEST(test_reply_tally_is_bounded);
     RUN_TEST(test_seq_filter_across_a_sender_restart_at_seq_1);
     RUN_TEST(test_seq_filter_random_start_runs_the_first_command);
     RUN_TEST(test_seq_filter_forgets_a_sender_after_ksenders_others);

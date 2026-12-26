@@ -84,6 +84,7 @@ void Node::handleNetCommand(const char* line) {
         serialOut().println("NET ERR outbox_full (nothing sent)");
         return;
     }
+    _netGateway.commandSent(target, seq, timebase::nowMs());
     serialOut().print("NET sent seq=");
     serialOut().print(seq);
     serialOut().print(" target=");
@@ -104,6 +105,7 @@ void Node::pollNet() {
         _netGateway.closeOpenReply();
     }
     _net.service(timebase::nowMs());
+    _netGateway.service(timebase::nowMs());
     NodeNet::Received received;
     // One frame per loop pass, and only with 4 KB free in the UART ring: a
     // gateway printing a whole NET * PARAM DUMP (~160 lines) at once waited on

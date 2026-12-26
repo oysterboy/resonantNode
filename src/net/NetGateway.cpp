@@ -68,7 +68,35 @@ void NetGateway::mirrorTee(void* ctx, const uint8_t* data, size_t len) {
     });
 }
 
+void NetGateway::commandSent(const char* target, uint16_t seq, unsigned long nowMs) {
+    if (strcmp(target, "*") == 0) {
+        _tally.sent(seq, nowMs);
+    }
+}
+
+void NetGateway::service(unsigned long nowMs) {
+    bool first = true;
+    _tally.service(
+        nowMs,
+        [&](uint16_t seq, unsigned answered, unsigned known) {
+            serialOut().print("NET all seq=");
+            serialOut().print(seq);
+            serialOut().print(" answered=");
+            serialOut().print(answered);
+            serialOut().print(" known=");
+            serialOut().print(known);
+            first = true;
+        },
+        [&](const char* name) {
+            serialOut().print(first ? " missing=" : ",");
+            serialOut().print(name);
+            first = false;
+        },
+        [&]() { serialOut().println(); });
+}
+
 void NetGateway::handleLogFrame(const net::Frame& f) {
+    _tally.heard(f.target);
     serialOut().print("NET log from=");
     serialOut().print(f.target);
     serialOut().print(' ');
@@ -98,6 +126,7 @@ NetGateway::ReplyScope::~ReplyScope() {
 }
 
 void NetGateway::handleReplyFrame(const net::Frame& f) {
+    _tally.reply(f.target, f.seq);
     const auto head = [](const char* name, uint16_t seq) {
         serialOut().print("NET reply from=");
         serialOut().print(name);

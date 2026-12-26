@@ -35,9 +35,10 @@ m, the radio and WiFi reach, and who hears whom with the stored thresholds. In t
 radio commands 5-7 m from the gateway; in the corridor the ends are 20 m from the middle.
 
 ```text
-January     32 and 33; the probe in both rooms; the room chosen; the batch of four decided, parts ordered
-February    34, the calibration tool; 36 in the simulation, 37 as an option there; power and radio for the
-            chosen room (39)
+January     no bench, hardware or room until 2027-02-09: 32, and 33's code with its host tests
+February    from the 9th: 33's desk check and update round; the probe in both rooms; the room chosen; the batch of
+            four decided, parts ordered; power and radio for the chosen room (39)
+            on the PC: 34, the calibration tool; 36 in the simulation, 37 as an option there
 March       the four boards built and checked; 35, the guide, tried in a dry run
 April       the setup: baseline, calibration, then the behavior
 ```
@@ -73,7 +74,7 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    - A lighter rule for bench sessions (O3): notes with a firmware line, one topic per session, no backfill.
    - Gate: no step in the steps file has a date in the past; the lab notes accepted by the owner.
 
-33. [TODO] Firmware fixes from the tryout (PC, then one update round).
+33. [TODO] Firmware fixes from the tryout (PC, then one update round, from 2027-02-09).
    All known faults, with or without a step: known-problems.md.
    Item: the drift review's list (docs/research/drift-review-2026-12-20.md), and step 23's board parts (issue #89).
    - X2, the double pitch move (owner 2026-12-20: a bug). X1, the light that can stay dipped under firefly.

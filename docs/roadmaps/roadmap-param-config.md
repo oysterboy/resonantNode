@@ -140,7 +140,7 @@ As of 2026-12-26 (more in `implementation-status.md`, "Params / commands / confi
 [LANDED] Bound Field ParamRegistry in lib/ParamRegistry/ (in-repo library; includes nothing from src/, CI checks it).
 [LANDED] The Node registers detection.*, behavior.*, output.*, light.* and node.*; each config describes its own params,
          NodeParams owns the registry and the order (src/modes/resonant/ResonantNodeParams.cpp, src/app/ParamBindings.h).
-         The registry is nearly full: 111 of 112 (roadmap-0-steps.md step 33).
+         The registry holds 128 (2026-12-26); the Node registers 111.
 [LANDED] PARAM LIST / GET / SET / DUMP with range checks, SAVE / LOAD / RESET to NVS (src/app/NvsParamStore.h); a live SET
          applies its module in place. One command handler for the modes: src/app/ParamCommands.
 [LANDED] The Analyzer's detection.scalar_* knobs on a ParamRegistry with the Node's grammar, no store.
@@ -246,7 +246,7 @@ of it.
 
 ```text
 Order: roadmap-0-steps.md.
-Now (2026-12-26): the full registry (step 33). PAR-008, PAR-009, PAR-014 and PAR-017 wait: roadmap-0-steps.md "After the
+Now (2026-12-26): nothing; the full registry is fixed (128 places). PAR-008, PAR-009, PAR-014 and PAR-017 wait: roadmap-0-steps.md "After the
 April setup". PAR-012 has no step.
 ```
 

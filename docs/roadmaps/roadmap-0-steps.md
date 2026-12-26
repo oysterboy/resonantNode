@@ -35,7 +35,7 @@ m, the radio and WiFi reach, and who hears whom with the stored thresholds. In t
 radio commands 5-7 m from the gateway; in the corridor the ends are 20 m from the middle.
 
 ```text
-January     no bench, hardware or room until 2027-02-09: 33.1, then 40
+January     no bench, hardware or room until 2027-02-09: 33.1 (done 2026-12-26), then 40
 February    from the 9th: 33.2; the probe in both rooms; the room chosen; the batch of
             four decided, parts ordered; power and radio for the chosen room (39)
             on the PC: 34, the calibration tool; 36 in the simulation, 37 as an option there
@@ -73,17 +73,14 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    the Jingle branch stays until its tag is there).
    Full text: roadmap archive/roadmap-0-steps-3.md, step 32.
 
-33. [NEXT] Firmware fixes from the tryout (33.1 on the PC now, 33.2 on the desk from 2027-02-09).
+33. [NEXT] Firmware fixes from the tryout (33.1 done on the PC, 33.2 on the desk from 2027-02-09).
    All known faults, with or without a step: known-problems.md.
    Item: the drift review's list (docs/research/drift-review-2026-12-20.md), and step 23's board parts (issue #89, closed).
-   - 33.1 The code, with host tests (PC). Not started.
-     - X2, the double pitch move (owner 2026-12-20: a bug). X1, the light that can stay dipped under firefly.
-     - O1: firefly beats logged as their own kind, so the timeline reads them right.
-     - A1: one param slot left, and a full registry must be loud.
-     - B2: `otaserve.py` must not offer an unchecked image to every board.
-     - W1, far nodes miss commands sent to all (known-problems.md): make a missed one show, or send it again.
-     - Step 23's rest that needs no board: the whisper replay's synthetic set on the host.
-     - Gate: a host test for each; CI green.
+   - 33.1 The code, with host tests (PC). [DONE 2026-12-26]
+     - Gate met: a host test for each, CI green. Nothing of it has run on a board. Each fix is a line in
+       known-problems.md, "Fixed" (D2, D3, L2, T3, P3, T4, T7).
+     - W1 is half done: the repeats are spread and a missed command shows. Whether far nodes miss fewer needs a room.
+     - The whisper replay's synthetic set moved to the whisper corpus (step 26, deferred).
    - 33.2 The desk check, then one update round (from 2027-02-09). Not started.
      - P1, R2 loses values when many are set quickly by radio (known-problems.md): find the cause, then fix it.
      - P2, one DIO image for every node: prepared 2026-12-24; its desk check comes before any round
@@ -91,6 +88,9 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
      - On main since 2026-12-25, host-tested only, for the same desk check: the gateway (flashed by USB) keeps up to 20
        nodes' replies whole (W5): `NET * RB STATUS` to more than five nodes, whole lines, no `missing=`. The Node prints
        `OTA confirmed` after an update; `OTA confirm_failed` names a flash that dropped the write (U2, P2).
+     - From 33.1, on the same boards: `NET * NET PING` with one node switched off names it in `NET all ... missing=`;
+       a preset set by radio as fast as before, now that a command takes 80 ms; under firefly the light does not stay
+       dipped and `RB EVENTS` shows `B`; `PARAM LIST` whole, no `refused_add`, free heap as before.
      - Step 23's rest on a board: the Analyzer's refused OTA mid-run. (Its two-answer check was run on 2026-11-05 and
        missed its gate: known-problems.md, D5.)
      - Gate: one update round on the desk boards; the field unchanged with the stored state; for W1 and P1, a full set of
@@ -188,7 +188,8 @@ Deferred, not in the plan to April:
 
 20. [DEFERRED 2026-12-07] Echo room and Whispernet. (issue #84, closed) The echo room ran at the tryout as preset D; not the
     owner's focus (2026-12-24). Text: roadmap archive/roadmap-0-steps-2.md, step 20.
-26. [DEFERRED 2026-12-07] Whisper corpus. (issue #92, closed) Text: same file, step 26.
+26. [DEFERRED 2026-12-07] Whisper corpus. (issue #92, closed) Text: same file, step 26. With it: the whisper replay's
+   synthetic set run again on the host (from step 23; its source recording is the owner's, not in the repo).
 27. [DEFERRED 2026-12-07] Whisper evaluation. (issue #93, closed) Text: same file, step 27.
 
 ## After the April setup, tentative (until 2026-12-24: "After the performance")

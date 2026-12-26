@@ -214,6 +214,9 @@ C structure                               Review 2026-11-05 leftovers: docs/rese
                                           FreqBandStream and ScalarTransientDetector outside namespace detection
                                           (with step 9); the 300000 "never fires" Strong threshold (no disabled
                                           class).
+                                          From the drift analysis of 2026-12-26, not scheduled (roadmap-node.md):
+                                          NODE-024 one board shell for the modes, NODE-025 src/app split into platform
+                                          and app, NODE-026 the bench tools sorted (may ride with 35).
 D2 detection after the sound layer        DET-014 the tonality inspector (roadmap-detection.md), BEH-007
                                           (roadmap-behavior.md), min_island_count (scalar-detector-extensions.md's
                                           parked idea; with OUT-006 or a lower band), polyphony

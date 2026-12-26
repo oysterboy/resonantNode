@@ -217,12 +217,40 @@ Status: TODO (owner 2026-12-24)
 What: one guide from packing to takedown, and the scripts it needs in tools/bench/ without one room's port and layout
 in them (drift review B3, B6, B7). It carries NODE-020's rebase in a quiet room.
 
+### NODE-024 - one board shell for the modes
+
+Status: DEFERRED (2026-12-26; not before the April setup)
+
+What: the radio, the OTA update, the serial lines and the command hand-off as one shell that a mode plugs into, with a
+hook to release its audio and buffers before an update and take them back when it fails. Why: each mode wires these up
+itself, so a fix in one can miss the others, and a new mode (Jingle, if it comes to main) copies them again.
+Trigger: the next new mode, or the platform change, which touches every copy.
+
+### NODE-025 - `src/app` split into the platform and the app
+
+Status: DEFERRED (2026-12-26; not before the April setup)
+
+What: the basic parts everything uses (time, ring queue, serial output, runtime defaults) apart from the startup code
+that includes every mode, with `include_direction.py` checking that the lower half includes nothing above it. Why:
+detection includes `src/app` while `src/app` includes the modes, so the direction cannot be checked today.
+Research: docs/research/architecture-and-code-review-2026-11-05.md, Part 3 item 4. Trigger: with NODE-024, or the
+platform change.
+
+### NODE-026 - the bench tools sorted
+
+Status: DEFERRED (2026-12-26; not scheduled)
+
+What: `tools/bench/` in folders for setup, analysis and old one-off scripts. About 70 files lie flat there, and nine
+scripts are named in no current doc or other script (counted 2026-12-26). The guide, the tests and CI name paths, so
+those move in the same commit. Trigger: NODE-023, which moves scripts there from the bench branch anyway.
+
 ## Current focus
 
 ```text
 Order: roadmap-0-steps.md.
 Now (2026-12-26): NODE-022 and NODE-023, for the setup in April; NODE-020 rides in the runbook.
-NODE-005, NODE-006's open part and NODE-019 wait: roadmap-0-steps.md "After the April setup". NODE-012 has no step.
+NODE-005, NODE-006's open part and NODE-019 and NODE-024 to NODE-026 wait: roadmap-0-steps.md
+"After the April setup". NODE-012 has no step.
 ```
 
 ## Spec candidates

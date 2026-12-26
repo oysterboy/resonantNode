@@ -110,7 +110,8 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    - The rule: the owner leans toward strict (2026-12-24), which 0.9 of the quietest neighbour is. It leaves 0.9 dB; a
      lower factor hears neighbours more safely and lets more far calls in. The logged peaks allow trying this on the PC
      first. For the travelling call the simulation says the opposite (2026-12-24): every neighbour, two steps allowed,
-     nothing further (docs/research/travelling-call.md). For the owner to decide.
+     nothing further (docs/research/travelling-call.md). For the owner to decide, after the probe (its hearing
+     numbers show what each rule would do in the room) and before the tool is built.
    - What replaces it, as research beside this step: a node that finds its own threshold. Tried on the tryout's data, a
      node told only its neighbour count heard 81-90 % of its neighbours (2-22 % of the far nodes). An untried idea: the
      node moves its threshold slowly until it hears calls about as often as it wants to, with no PC, layout or caller

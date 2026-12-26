@@ -150,6 +150,7 @@ void ResonantBehavior::resetState() {
     _firefly.reset();
     _fireflyCallMs = 0;
     _again = {};
+    _base.switchPending = false;
 }
 
 void ResonantBehavior::configure(const BehaviorGateConfig& profile) {
@@ -163,6 +164,9 @@ void ResonantBehavior::configure(const BehaviorGateConfig& profile) {
     _config = profile;
     if (_config.callAgain == 0 || _config.firefly) {
         endCallAgain();
+    }
+    if (!_config.switchOnIdle) {
+        _base.switchPending = false;  // held for an idle call that no longer takes it
     }
     if (idleChanged) {
         rescheduleIdleFromWaitStart();
@@ -475,8 +479,10 @@ void ResonantBehavior::update(unsigned long now) {
                 if (_base.switchPending && quietForSwitch(now)) {
                     _base.switchPending = false;
                     scatterBase();  // the rest's held move: this call is the first on the new pitch
+                    _base.heardSinceIdle = false;  // and its only move: a wander here would lose that pitch
+                } else {
+                    wanderBase(now);  // a band per node: alone since the last call, this one goes out from elsewhere
                 }
-                wanderBase(now);  // a band per node: alone since the last call, this one goes out from elsewhere
                 _request.requested = true;
                 _request.source = ChirpRequestSource::Idle;
                 _request.pattern = ChirpPattern::Idle;

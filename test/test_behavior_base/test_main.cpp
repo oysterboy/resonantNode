@@ -228,6 +228,61 @@ void test_rest_switch_waits_for_quiet() {
     TEST_ASSERT_EQUAL_UINT32(1, b.status(12000).baseScatters);
 }
 
+// The held switch is the only move on its idle call: with a band per node, a node alone since its last idle call would
+// wander on the same call too, and the pitch the switch chose would never sound (drift review 2026-12-20, X2).
+void test_held_switch_does_not_wander_on_the_same_call() {
+    BehaviorGateConfig cfg = switchOnIdle(10000);
+    cfg.bandPerNode = true;
+    ResonantBehavior b = make(cfg, 0);
+    b.setBaseGrid(2200, 250, 8, 5);
+    script({3, 3, 3, 3, 3, 3, 3, 3});  // declined; the rest's move is held
+    b.handleOccurrenceVerdict(train(1000, 3700), 1000);
+    b.handleOccurrenceVerdict(train(1300, 3700), 1300);
+    b.update(5000);
+    b.update(7000);
+    TEST_ASSERT_TRUE(b.shouldStartChirp());  // too soon after a train: the old pitch, and nothing heard from here on
+    TEST_ASSERT_EQUAL_UINT32(0, b.baseBin());
+    b.notifyChirpStarted(7000, 165);
+    b.notifyChirpFinished(7165);
+    b.update(9000);
+    script({3, 5, 5, 5});  // the switch draws 3; a wander on the same call would draw 5
+    b.update(12000);
+    TEST_ASSERT_TRUE(b.shouldStartChirp());
+    TEST_ASSERT_EQUAL_UINT32(3, b.baseBin());
+    TEST_ASSERT_EQUAL_UINT32(1, b.status(12000).baseScatters);
+    TEST_ASSERT_EQUAL_UINT32(0, b.status(12000).baseWanders);
+    b.notifyChirpStarted(12000, 165);
+    b.notifyChirpFinished(12165);
+    b.update(14000);
+    script({5, 5});
+    b.update(16000);  // still alone: the next idle call wanders as before
+    TEST_ASSERT_TRUE(b.shouldStartChirp());
+    TEST_ASSERT_EQUAL_UINT32(5, b.baseBin());
+    TEST_ASSERT_EQUAL_UINT32(1, b.status(16000).baseWanders);
+}
+
+// A held switch ends with the setting that held it, and with a reset: it must not move the pitch much later.
+void test_held_switch_dropped_when_off_or_reset() {
+    for (int how = 0; how < 2; ++how) {
+        ResonantBehavior b = make(switchOnIdle(0), 0);
+        script({3, 3, 3, 3, 3, 3, 3, 3});
+        b.handleOccurrenceVerdict(train(1000, 3700), 1000);
+        TEST_ASSERT_EQUAL(Decision::RestLevel, b.handleOccurrenceVerdict(train(1300, 3700), 1300));
+        if (how == 0) {
+            BehaviorGateConfig off = switchOnIdle(0);
+            off.switchOnIdle = false;
+            b.configure(off);
+        } else {
+            b.resetState();
+        }
+        b.update(5000);
+        b.update(7000);
+        TEST_ASSERT_TRUE(b.shouldStartChirp());
+        TEST_ASSERT_EQUAL_UINT32(0, b.baseBin());
+        TEST_ASSERT_EQUAL_UINT32(0, b.status(7000).baseScatters);
+    }
+}
+
 // Hearing while the outputs are off still notes the base heard; resetState keeps the base.
 void test_outputs_off_hears_and_reset_keeps_the_base() {
     ResonantBehavior b = make(answerEvery(), 2);
@@ -596,6 +651,8 @@ int main(int, char**) {
     RUN_TEST(test_rest_switch_chance);
     RUN_TEST(test_rest_switch_held_for_the_idle_call);
     RUN_TEST(test_rest_switch_waits_for_quiet);
+    RUN_TEST(test_held_switch_does_not_wander_on_the_same_call);
+    RUN_TEST(test_held_switch_dropped_when_off_or_reset);
     RUN_TEST(test_outputs_off_hears_and_reset_keeps_the_base);
     return UNITY_END();
 }

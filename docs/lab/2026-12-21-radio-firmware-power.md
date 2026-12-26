@@ -5,7 +5,7 @@ Date: 2026-12-07 .. 2026-12-21 (written 2026-12-20). Sources: `bench` sessions `
 `2026-12-19-as-left` (bench commits up to `528d5a7`), `2026-12-20-as-left` (added 2026-12-26); on `main`: steps 30.1 and 31 in
 `docs/roadmaps/roadmap archive/roadmap-0-steps-2.md`, `docs/lab/2026-12-07-rc2-batch-boards.md`,
 `docs/lab/2026-12-10-second-batch-r8-r12.md`, `docs/decisions/2026-12-08-nodes-on-12-v.md`, the commits named below.
-Status: draft 2026-12-20 for the owner's review (Claude, from the sources above; readings marked "suspected" or
+Status: accepted by the owner 2026-12-26, the points under "Open" stay open (written by Claude from the sources above; readings marked "suspected" or
 "Claude's reading" are not the owner's).
 
 What ran in the room, the presets and the field results are in the separate note `docs/lab/2026-12-21-tryout.md`. This
@@ -191,7 +191,8 @@ software restart; the gateway's serial log of that hour would tell. The check of
 
 1. **The dead buck** (the owner does not remember, 2026-12-20). No source in the period names one (searched the bench sessions, the lab notes and step 30).
    Which board, when, and what replaced it, for the owner to add. (R11's amp is the one dead power-side part on
-   record; if that is what was meant, say so.)
+   record; if that is what was meant, say so.) Added 2026-12-26: issue #102's update of 2026-12-07 evening does name
+   one, "one dead mic and one dead buck replaced" on batch 1 (R2-R7) that day; which board is still not recorded.
 2. **One dead mic or two** on 2026-12-07 (R4's, and R5's removed one); the owner does not know (2026-12-20).
 3. **R1:** the crash behind the rollbacks was never read. Since 2026-12-24 the Node's image is DIO for every node
    (decisions/2026-12-24-one-dio-build-for-every-node.md), its desk check pending. Do the other boards carry Puya flash?

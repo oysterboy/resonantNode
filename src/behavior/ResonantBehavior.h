@@ -96,6 +96,9 @@ public:
     long baseHeard() const { return _base.heard; }
     unsigned long idleScheduledFromMs() const { return _idle.scheduledFromMs; }
     unsigned long idleNextAtMs() const { return _idle.nextAtMs; }
+    // Whether an idle call can come at the wait's end: on, outputs on, not resting, and with behavior.firefly only while
+    // the clock sleeps (update() holds the idle call while it is awake or dark).
+    bool idleCallCanCome(unsigned long now) const;
 
     void resetState();
     void configure(const BehaviorGateConfig& profile);

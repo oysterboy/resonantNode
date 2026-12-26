@@ -45,7 +45,7 @@ public:
         unsigned long nowMs = 0;
         Phase phase = Phase::Idle;
         unsigned long answerAtMs = 0;  // Heard: when the answer starts (Behavior's waitUntilMs)
-        bool idleCallCanCome = false;  // the idle call is on and nothing holds it (outputs on, not resting)
+        bool idleCallCanCome = false;  // ResonantBehavior::idleCallCanCome(): on, and nothing holds it
         unsigned long idleFromMs = 0;  // the idle wait running: from, and when the call is due
         unsigned long idleAtMs = 0;
         uint32_t baseCount = 0;  // the base bins (BEH-009); 0 or 1: the hue at hue_low

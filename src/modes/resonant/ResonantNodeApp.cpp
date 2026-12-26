@@ -829,7 +829,7 @@ void Node::updateLight(unsigned long now) {
             break;
     }
     in.answerAtMs = _behavior.waitUntilMs();
-    in.idleCallCanCome = _behavior.config().idleEnabled && _behavior.outputsEnabled() && !_behavior.resting(now);
+    in.idleCallCanCome = _behavior.idleCallCanCome(now);
     in.idleFromMs = _behavior.idleScheduledFromMs();
     in.idleAtMs = _behavior.idleNextAtMs();
     in.baseCount = _behavior.baseCount();

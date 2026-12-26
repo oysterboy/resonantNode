@@ -381,6 +381,40 @@ void test_firefly_lapse_then_idle_restarts() {
     TEST_ASSERT_EQUAL_STRING("awake", b.status(12000).fireflyMode);
 }
 
+// What the light announces: the idle call comes only from a sleeping clock, so awake or dark there is none to announce
+// (the ring stayed dipped through a whole awake stretch, drift review 2026-12-20, X1).
+void test_idle_call_can_come_only_from_a_sleeping_clock() {
+    BehaviorGateConfig cfg = fireflyConfig();
+    cfg.fireflyDarkMs = 5000;
+    ResonantBehavior b = makeBehavior(cfg);
+    b.update(0);
+    TEST_ASSERT_TRUE(b.idleCallCanCome(0));  // asleep
+    b.update(1000);  // the idle call, the clock awake to 7000
+    play(b, 1000);
+    b.update(2000);
+    TEST_ASSERT_FALSE(b.idleCallCanCome(2000));
+    for (unsigned long t = 2001; t < 7000; ++t) {
+        b.update(t);
+        if (b.shouldStartChirp()) {
+            play(b, t);
+            t += 365;
+        }
+    }
+    b.update(7000);
+    TEST_ASSERT_EQUAL_STRING("dark", b.status(7000).fireflyMode);
+    TEST_ASSERT_FALSE(b.idleCallCanCome(7000));
+    TEST_ASSERT_TRUE(b.idleCallCanCome(12001));  // asleep again
+
+    // The other holds, and the clock's state means nothing with firefly off.
+    b.setOutputsEnabled(false);
+    TEST_ASSERT_FALSE(b.idleCallCanCome(12001));
+    BehaviorGateConfig plain;
+    plain.idleEnabled = true;
+    TEST_ASSERT_TRUE(makeBehavior(plain).idleCallCanCome(0));
+    plain.idleEnabled = false;
+    TEST_ASSERT_FALSE(makeBehavior(plain).idleCallCanCome(0));
+}
+
 // Switching the rule set drops an answer waiting under the automaton.
 void test_switch_on_drops_a_waiting_answer() {
     BehaviorGateConfig cfg;
@@ -412,6 +446,7 @@ int main(int, char**) {
     RUN_TEST(test_firefly_on_calls_from_the_clock);
     RUN_TEST(test_firefly_heard_train_wakes_and_is_not_answered);
     RUN_TEST(test_firefly_lapse_then_idle_restarts);
+    RUN_TEST(test_idle_call_can_come_only_from_a_sleeping_clock);
     RUN_TEST(test_switch_on_drops_a_waiting_answer);
     return UNITY_END();
 }

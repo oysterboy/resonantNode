@@ -684,6 +684,10 @@ bool ResonantBehavior::resting(unsigned long now) const {
     return _rest.armed && timing::beforeDeadline(now, _rest.untilMs);
 }
 
+bool ResonantBehavior::idleCallCanCome(unsigned long now) const {
+    return _config.idleEnabled && _outputsEnabled && !resting(now) && (!_config.firefly || _firefly.asleep(now));
+}
+
 unsigned long ResonantBehavior::restUntilMs() const {
     return _rest.untilMs;
 }

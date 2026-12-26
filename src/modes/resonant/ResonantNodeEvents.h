@@ -101,9 +101,9 @@ private:
 // How a call the node plays is logged, from why Behavior asked for it. Only an answer has a train it answers (ref): a
 // beat or a kick logged as an answer made the timeline read one endless chain (drift review 2026-12-20, O1).
 struct CallEvent {
-    Kind kind = Kind::Answer;
-    char how = '-';
-    bool answersTrain = false;
+    Kind kind;
+    char how;
+    bool answersTrain;
 };
 template <typename Source>
 CallEvent callEvent(Source s) {

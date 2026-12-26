@@ -30,16 +30,13 @@ Landed items from this area now live in `docs/roadmaps/roadmap archive/roadmap-c
 
 ## Current code state
 
-As of 2026-10-29 (step 12.3; was 2026-10-26):
+As of 2026-12-26 (more in `implementation-status.md`):
 
 ```text
-[LANDED] OutputRequest vocabulary (src/output/OutputRequest.h: ChirpPattern, OutputRequest,
-          OutputLimits, OutputStatus), composed by the Node, executed by SoundOutput on
-          ChirpOutput (OUT-003, step 10f).
-[LANDED] OutputStatus in RB STATUS output.* (OUT-002, step 10f).
-[LANDED] Behavior's outputBusy is read from its Chirping state, no separate mirror
-          (review D2.9, step 11g batch D, done 2026-10-28; SoundOutput's phase is output.phase).
-[LANDED] Hop train and in-chirp sweep (OUT-005); the Node sounds the hop train.
+[LANDED] OutputRequest vocabulary (src/output/OutputRequest.h: ChirpPattern, OutputRequest, OutputLimits, OutputStatus),
+          composed by the Node, executed by SoundOutput on ChirpOutput.
+[LANDED] OutputStatus in RB STATUS output.*; Behavior's outputBusy is read from its Chirping state, no separate mirror.
+[LANDED] Hop train and in-chirp sweep; the Node sounds the hop train.
 [TODO] OutputProfile / ChirpProfile is not landed (OUT-004, deferred).
 [TODO] OutputDispatcher is not landed.
 ```
@@ -110,6 +107,4 @@ Advanced synthesizer architecture.
 Multi-channel audio engine.
 Generic scheduler.
 Behavior-owned waveform generation.
-Output refactor before the 5-node field trial (NODE-008), unless status
-visibility needs it.
 ```

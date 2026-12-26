@@ -31,21 +31,16 @@ Landed items from this area now live in `docs/roadmaps/roadmap archive/roadmap-c
 
 ## Current code state
 
-As of 2026-10-29 (step 12.3; was 2026-10-26):
+As of 2026-12-26 (more in `implementation-status.md`, "Behavior / output path"):
 
 ```text
-[LANDED] Behavior decides; the Node composes an OutputRequest and SoundOutput executes
-          it on ChirpOutput (step 10f, OUT-002/003).
-[LANDED] The 13 behavior.* params on ParamRegistry, persistent with PARAM SAVE (steps
-          10 / 10d); RB BEHAV removed. Contract and session-header rule:
-          decisions/2026-10-17-behavior-contract-and-reproducible-sessions.md.
-[LANDED] OutputStatus: the Node forwards the output's span and finish time; Behavior's
-          busy flag is read from its Chirping state (review D2.9, step 11g batch D, done
-          2026-10-28). Behavior's status is one BehaviorStatus snapshot (step 11i N6).
-[TODO] BehaviorHost is not landed.
-[TODO] BehaviorInput is not landed.
-[TODO] BehaviorRuntime is not landed.
-[TODO] BehaviorProgram is not landed.
+[LANDED] Behavior decides; the Node composes an OutputRequest and SoundOutput executes it.
+[LANDED] behavior.* params on ParamRegistry, persistent with PARAM SAVE (PARAM DUMP lists them). Contract and
+          session-header rule: decisions/2026-10-17-behavior-contract-and-reproducible-sessions.md.
+[LANDED] One BehaviorStatus snapshot for the status printer. The getters it replaced are still public (BEH-017).
+[LANDED] Two rule sets, picked by behavior.firefly: the answer automaton, and a clock per node (FireflyClock).
+[LANDED] Call again when nobody passes the call on (BEH-014), off by default, host-tested only.
+[TODO] BehaviorHost, BehaviorInput, BehaviorRuntime and BehaviorProgram are not landed (BEH-003, BEH-004).
 ```
 
 ## Implementation order
@@ -59,7 +54,7 @@ Keep current behavior logic unchanged.
 Make current behavior mode, state, and decision visible in STATUS/logs.
 Make hardcoded defaults visible.
 Keep BehaviorGateConfig as owner of timing and gating defaults.
-Keep RB BEHAV as runtime tuning only.
+Keep the behavior.* params as runtime tuning only.
 ```
 
 ### BEH-002 - minimal test variants
@@ -115,7 +110,7 @@ layer across reactions (myspec 6.2). Detection layer stays in the band.
 
 ### BEH-007 - respond to signal shape
 
-Status: DEFERRED (after DET-015, done 2026-10-26); after the performance (roadmap-0-steps.md, "After the performance", D2)
+Status: DEFERRED (after DET-015, done 2026-10-26); sequenced in roadmap-0-steps.md, "After the April setup", D2
 
 ```text
 Behavior reads shape facts (steady / sweep / hop) from the verdict and
@@ -289,11 +284,21 @@ What: the firefly field drifts in and out of sync with a shape of its own: sync 
 the drift is chance and the clock spread sets how much is in unison (docs/lab/2026-12-21-tryout.md, the firefly table;
 BEH-013).
 
+### BEH-017 - split ResonantBehavior before more rules join it
+
+Status: TODO (2026-12-26). Sequenced in roadmap-0-steps.md.
+
+What: the pitch movement (the glide, the wander, the scatter, the held switch) and the call-again rule become parts that
+own their state, as `FireflyClock` does; `ResonantBehavior` keeps the state machine and asks them. The 28 getters no
+firmware code outside the class calls go; the host tests that use them read `BehaviorStatus`. Why: the class is about
+1,550 lines with four rule sets in it (counted 2026-12-26), and BEH-015 and BEH-016 would each add another; the parts
+can be tested alone. Not in it: a new rule, a changed default, the frameworks under "Non-goals now", BEH-003 and BEH-004.
+
 ## Current focus
 
 ```text
 Order: roadmap-0-steps.md.
-Now (2026-12-24): BEH-014 first, in the simulation; then BEH-015 and BEH-016. The defaults of BEH-009 to BEH-012 are
+Now (2026-12-26): BEH-014 first, in the simulation; BEH-017 before BEH-015 and BEH-016. The defaults of BEH-009 to BEH-012 are
 decided with BEH-015. BEH-003, BEH-004, BEH-006 and BEH-007 wait: roadmap-0-steps.md "After the April setup".
 ```
 

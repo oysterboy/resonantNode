@@ -35,8 +35,8 @@ m, the radio and WiFi reach, and who hears whom with the stored thresholds. In t
 radio commands 5-7 m from the gateway; in the corridor the ends are 20 m from the middle.
 
 ```text
-January     no bench, hardware or room until 2027-02-09: 32, and 33's code with its host tests
-February    from the 9th: 33's desk check and update round; the probe in both rooms; the room chosen; the batch of
+January     no bench, hardware or room until 2027-02-09: 33.1, then 40
+February    from the 9th: 33.2; the probe in both rooms; the room chosen; the batch of
             four decided, parts ordered; power and radio for the chosen room (39)
             on the PC: 34, the calibration tool; 36 in the simulation, 37 as an option there
 March       the four boards built and checked; 35, the guide, tried in a dry run
@@ -61,7 +61,8 @@ If time runs short, 38 is dropped first, then 37; 34, 35 and 36 stay.
 ## Numbering and access
 
 Whole numbers per step in run order; dot substeps for parts and for debugging found on the way, inserted without
-renumbering; the parent's gate waits for its substeps. The bench is the owner's; steps marked "a room" or "the
+renumbering; the parent's gate waits for its substeps. A step added later takes the next free number and stands where it
+runs (40 before 37). The bench is the owner's; steps marked "a room" or "the
 basement" wait for days on site. An issue is opened when a step starts (docs/README.md).
 
 ## Order
@@ -71,23 +72,27 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    accepted by the owner. Open: the three tags were not on GitHub on 2026-12-26 (#102).
    Full text: roadmap archive/roadmap-0-steps-3.md, step 32.
 
-33. [NEXT] Firmware fixes from the tryout (PC, then one update round, from 2027-02-09).
+33. [NEXT] Firmware fixes from the tryout (33.1 on the PC now, 33.2 on the desk from 2027-02-09).
    All known faults, with or without a step: known-problems.md.
    Item: the drift review's list (docs/research/drift-review-2026-12-20.md), and step 23's board parts (issue #89).
-   - X2, the double pitch move (owner 2026-12-20: a bug). X1, the light that can stay dipped under firefly.
-   - O1: firefly beats logged as their own kind, so the timeline reads them right.
-   - A1: one param slot left, and a full registry must be loud.
-   - B2: `otaserve.py` must not offer an unchecked image to every board.
-   - W1, far nodes miss commands sent to all (known-problems.md): make a missed one show, or send it again.
-   - P1, R2 loses values when many are set quickly by radio (known-problems.md): find the cause, then fix it.
-   - P2, one DIO image for every node: prepared 2026-12-24; its desk check comes before any round
-     (decisions/2026-12-24-one-dio-build-for-every-node.md).
-   - On main since 2026-12-25, host-tested only, for the same desk check: the gateway (flashed by USB) keeps up to 20
-     nodes' replies whole (W5): `NET * RB STATUS` to more than five nodes, whole lines, no `missing=`. The Node prints
-     `OTA confirmed` after an update; `OTA confirm_failed` names a flash that dropped the write (U2, P2).
-   - Step 23's rest: the Analyzer's refused OTA mid-run, the whisper replay's synthetic set on the host.
-   - Gate: host tests for each; one update round on the desk boards; the field unchanged with the stored state; for W1
-     and P1, a full set of values sent to every node by radio reads back complete, or names what is missing.
+   - 33.1 The code, with host tests (PC). Not started.
+     - X2, the double pitch move (owner 2026-12-20: a bug). X1, the light that can stay dipped under firefly.
+     - O1: firefly beats logged as their own kind, so the timeline reads them right.
+     - A1: one param slot left, and a full registry must be loud.
+     - B2: `otaserve.py` must not offer an unchecked image to every board.
+     - W1, far nodes miss commands sent to all (known-problems.md): make a missed one show, or send it again.
+     - Step 23's rest that needs no board: the whisper replay's synthetic set on the host.
+     - Gate: a host test for each; CI green.
+   - 33.2 The desk check, then one update round (from 2027-02-09). Not started.
+     - P1, R2 loses values when many are set quickly by radio (known-problems.md): find the cause, then fix it.
+     - P2, one DIO image for every node: prepared 2026-12-24; its desk check comes before any round
+       (decisions/2026-12-24-one-dio-build-for-every-node.md).
+     - On main since 2026-12-25, host-tested only, for the same desk check: the gateway (flashed by USB) keeps up to 20
+       nodes' replies whole (W5): `NET * RB STATUS` to more than five nodes, whole lines, no `missing=`. The Node prints
+       `OTA confirmed` after an update; `OTA confirm_failed` names a flash that dropped the write (U2, P2).
+     - Step 23's rest on a board: the Analyzer's refused OTA mid-run.
+     - Gate: one update round on the desk boards; the field unchanged with the stored state; for W1 and P1, a full set of
+       values sent to every node by radio reads back complete, or names what is missing.
 
 34. [TODO] Calibration per node, as a tool (PC, then the desk, then a room).
    Item: NODE-022.
@@ -142,6 +147,16 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
    - 36.2 On the desk: the four params on a few nodes in a line, `behavior.call_again` 0 and 1. Not started.
    - Gate: in most chains started at one end the call reaches the other end in order, with one or two nodes sounding at a
      time, and a person who does not know the piece can point to where it is going.
+   - If it does not travel in the room: the April setup needs something to show instead, chosen beforehand. Open, for the
+     owner to decide after the probe: a firefly preset or a tryout preset (both ran in the tryout room), or groups (37)
+     if they are ready by then.
+
+40. [TODO] The behavior code split, nothing audible changed (PC, after 33.1, before 37 and 38).
+   Item: BEH-017.
+   - 37 and 38 both add rules to `ResonantBehavior`, which already holds four rule sets. After 33.1, so the pitch fix (X2)
+     lands before its code moves.
+   - Gate: no param, default or log line changed; the behavior suites pass with the same expectations; the field
+     simulation prints the same before and after for the same seeds; CI green.
 
 37. [TODO] Groups side by side (PC, then a room or the desk).
    Item: BEH-015, BEH-009 to BEH-012.
@@ -191,8 +206,8 @@ C structure                               Review 2026-11-05 leftovers: docs/rese
                                           line in myspec.md 7.3 until then). The lockstep and the canceller (M2, L5,
                                           L6, L7): when whisper.aec goes on by default. The structural cuts (Part 3
                                           items 1, 3, 5: the echo shell split into owners, the renderers out of
-                                          I2sToneOutput, one pending-inspection helper, one own-emit suppression,
-                                          Behavior's getters behind BehaviorStatus): after the tryout, as their own
+                                          I2sToneOutput, one pending-inspection helper, one own-emit suppression;
+                                          Behavior's getters went to step 40): after the tryout, as their own
                                           step. M4 (AmpExperimental's contrast scale): into 20.5. L1-L4, L8-L12,
                                           L14, L16: with whichever batch touches their file.
                                           Older review leftovers: the replay binds the medium limits itself (A10);
@@ -253,3 +268,5 @@ parallel.
 Status update 2026-12-24: phase opened by the owner on the draft of the same day; the tryout phase archived (nine steps
 closed, 20, 26 and 27 deferred, 23's rest in 33). Next: 32; 36.1, the travelling call, runs in the simulation beside it.
 Status update 2026-12-26: 32 done, the tags left to #102. Next: 33.
+Status update 2026-12-26, later: 33 split into 33.1 (PC) and 33.2 (desk); 40, the behavior split, added before 37; what to
+show if the call does not travel put to the owner in 36.

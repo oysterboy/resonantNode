@@ -32,20 +32,15 @@ Landed items from this area now live in `docs/roadmaps/roadmap archive/roadmap-c
 ## Current code state
 
 ```text
-As of 2026-10-29 (step 12.3; was 2026-10-26):
-[LANDED] Node split (step 11i, NODE-004): parts that own their state (NodeCounters,
-          NodeBaseline, NetGateway, NodeSelfTest, NodeSignalComposer, NodeParams) and one
-          command table; a CommandRouter that serial, NET and VEKTOR feed is NODE-005.
-[LANDED] OTA firmware (step 11d): OTA url= token=, NET * OTA, rollback until a new image
-         confirms at 20 s, reboot deadline at 60 s (12.0.1).
-[LANDED] ParamRegistry (lib/ParamRegistry/) with PARAM LIST / GET / SET / DUMP and
-         SAVE / LOAD / RESET to NVS; RB PARAM / RB BEHAV removed (step 10).
-[LANDED] NET <target|*> <command> over ESP-NOW (PAR-013, step 11a, src/net/).
-[LANDED] Host test envs and replay harness (NODE-006): native-replay(-diag),
-         native-test, native-test-behavior, native-test-diag (platformio.ini).
-[LANDED] CI (NODE-007): every env, the host suites and the Null-vs-diag replay
-         diff on every push; include direction strict; clang-format check (step 11j).
-[LANDED] OutputStatus / OutputRequest (OUT-002/003, step 10f).
+As of 2026-12-26 (more in implementation-status.md):
+[LANDED] Node split (NODE-004): parts that own their state (NodeCounters, NodeBaseline, NetGateway, NodeSelfTest,
+          NodeSignalComposer, NodeParams) and one command table; a CommandRouter that serial, NET and VEKTOR feed is
+          NODE-005.
+[LANDED] OTA firmware: OTA url= token= by USB or radio, rollback to the old image until the new one confirms.
+[LANDED] ParamRegistry (lib/ParamRegistry/) with PARAM LIST / GET / SET / DUMP and SAVE / LOAD / RESET to NVS.
+[LANDED] NET <target|*> <command> over ESP-NOW (src/net/), and the gateway board that relays it.
+[LANDED] Host test envs and replay harness (platformio.ini; NODE-006's open part is below).
+[LANDED] CI: every env, the host suites, the Null-vs-diag replay diff, include direction, clang-format, roadmap IDs.
 [TODO] ConfigStore is not landed.
 [TODO] CommandRouter is not landed.
 [TODO] BehaviorHost is not landed.
@@ -99,8 +94,9 @@ a drop-in rather than silently returning no audio.
 
 ### NODE-012 - acoustic test suite: spaces x speaker types x distance
 
-Status: TODO (noted 2026-10-09, owner request); sequenced 2026-10-17 through step 5h of roadmap-0-steps.md (#47, closed; step 15 carries NODE-012 now): the step 6 room is the first cell, then the installation site at the trial spacing, a dry cell and a height-offset cell, each with RAW captures into the corpus. 2026-10-29: 5h was not run as a step; its open cells and this item's next
-cell are step 15 (the tryout room, 5 x 6 m, 1 m spacing; issue #77).
+Status: TODO (noted 2026-10-09, owner request); no step in this phase. The tryout room
+was measured in its place (docs/lab/2026-12-21-tryout.md); the planned cells still open are a dry room and a height
+offset, each with RAW captures into the corpus.
 
 ```text
 Research: docs/research/acoustic-test-suite.md (test design, matrix).
@@ -224,17 +220,9 @@ in them (drift review B3, B6, B7). It carries NODE-020's rebase in a quiet room.
 ## Current focus
 
 ```text
-Order: roadmap-0-steps.md. NODE-009, NODE-010, NODE-011 are steps 2-4
-(D-AMP), NODE-013 is step 3a (soak, parallel to step 3), NODE-016 is step 4a (status LED); NODE-018 is step 3d (code-review fixes); NODE-001 then NODE-008 are step 6 (field trial, on D-AMP);
-NODE-006 and NODE-007 are step 7; NODE-004 is part of step 10.
-NODE-019 is a known issue (sample-clock backsteps), not stepped; it rides step 10 or the
-next loop-timing pass.
-Steps 2-10 are done. Order (2026-10-27, owner): 11c unattended bench runs (running),
-then 11h the frequency sweep, then 11g batch D (the Node: boot baseline, RB debug
-dropped, with A7's next NODE-004 cut), then 11d OTA firmware.
-Now (2026-12-24): NODE-022 and NODE-023, for the setup in April; NODE-020 rides in the runbook.
-Then (2026-10-29, 12.3): steps 11a-11j are done (NODE-004 by 11i; OTA firmware 11d); the order is
-roadmap-0-steps.md from step 12; NODE-012's next cell is step 15; NODE-005 and NODE-019 are carried over.
+Order: roadmap-0-steps.md.
+Now (2026-12-26): NODE-022 and NODE-023, for the setup in April; NODE-020 rides in the runbook.
+NODE-005, NODE-006's open part and NODE-019 wait: roadmap-0-steps.md "After the April setup". NODE-012 has no step.
 ```
 
 ## Spec candidates

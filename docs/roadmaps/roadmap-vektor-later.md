@@ -37,7 +37,7 @@ VEKTOR must not drive premature local architecture.
 ```text
 [TODO] No VEKTOR implementation is landed in current code.
 [LANDED] ParamRegistry (lib/ParamRegistry, stable ParamId, persistence). CommandRouter and a state registry are not.
-[PARTIAL] A radio transport exists: NET (step 11a), an ESP-NOW remote console through the serial command path.
+[PARTIAL] A radio transport exists: NET, an ESP-NOW remote console through the serial command path.
           Interim: VEKTOR replaces it (decisions/2026-10-25-vektor-replaces-net.md); its transport layer
           (src/net/NodeNet) carries over. Lessons for the spec: docs/research/vektor-lessons-from-11a.md.
 [TODO] No OSC, DESCRIBE, or hub protocol is landed. Hub: not decided (owner 2026-10-25). Appendices B-F: not
@@ -102,7 +102,7 @@ Transport bindings.
 ## Current focus
 
 ```text
-Order: roadmap-0-steps.md. Deferred (step 11). Until then, only keep this
+Order: roadmap-0-steps.md, "After the April setup", H. Until then, only keep this
 roadmap aligned with local architecture changes.
 ```
 
@@ -140,5 +140,5 @@ OSC host API.
 Snapshot loop.
 Transport bindings.
 Raw internal exposure.
-Any implementation before roadmap-0-steps.md step 11.
+Any implementation before block H of roadmap-0-steps.md, "After the April setup".
 ```

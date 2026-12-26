@@ -31,26 +31,19 @@ Landed items from this area now live in `docs/roadmaps/roadmap archive/roadmap-c
 
 ## Current code state
 
-As of 2026-10-29 (step 12.3; was 2026-10-26):
+As of 2026-12-26 (more in `implementation-status.md`):
 
 ```text
-[REMOVED] The old analyzer legacy compatibility (the 2026-05 DetectionDiagnostics) left src.
-[LANDED] DetectionDiagnostics, new shape (step 11e item 7, eda1397): the Analyzer's side
-          channel out of DetectionRuntime, Null variant on the Node, Null-vs-diag replay
-          diff in CI (myspec 5.5).
-[LANDED] Inspection: OccurrenceInspector with two module kinds (MagnitudeFeatureStrength,
-          BinShape); the shipped TonalPulseScalar plan runs three modules (contrast, amp,
-          shape; shape required since a33f293, step 11b / DET-015).
-[LANDED] Band bank in FreqBandStream, 2950-3950 Hz (DET-013, step 5b; the band stays after
-          the 11h sweep) and BinTrack for the shape inspector (DET-015, step 11b); the
-          shape knobs are detection.shape_* params (step 11g B2).
-[LANDED] One detector family, ScalarTransientDetector (step 7d); family-as-build-flag is
-          step 9, not built.
-[LANDED] OccurrenceEvaluator folded into inspection 2026-10-22 (step 8, cleanup-0-plan.md
-          Phase 7c): makeVerdict() renders the single-occurrence verdict;
-          OccurrenceVerdict stays the Behavior-facing type. The Evaluator
-          wording further down (ANA-002, the pattern-stage notes) predates it.
-[REMOVED] Frequency reason handling (string-backed): FrequencyMatch removed 2026-10-22 (step 7d).
+[LANDED] One detector family, ScalarTransientDetector. A second one joins on the terms in myspec 5.3; the family as a
+          build flag waits for it.
+[LANDED] Inspection: OccurrenceInspector with two module kinds (MagnitudeFeatureStrength, BinShape); the shipped
+          TonalPulseScalar plan runs three modules (contrast, amp, shape; shape required). makeVerdict() renders the
+          verdict; OccurrenceVerdict is the Behavior-facing type. The Evaluator wording further down (ANA-002, the
+          pattern-stage notes) predates it.
+[LANDED] Band bank in FreqBandStream and BinTrack for the shape inspector; the shape knobs are detection.shape_* params.
+          The band in use: implementation-status.md, "Signal variation".
+[LANDED] DetectionDiagnostics: the Analyzer's side channel out of DetectionRuntime, a Null variant on the Node, a
+          Null-vs-diag replay diff in CI (myspec 5.5).
 ```
 
 ## Implementation order
@@ -69,7 +62,7 @@ but not in Analyzer core report assembly.
 
 ### DET-014 - tonality inspector
 
-Status: TODO, after the performance (roadmap-0-steps.md, "After the performance", D2; 2026-11-06); not needed in 5b: OBS did not get worse
+Status: TODO, sequenced in roadmap-0-steps.md, "After the April setup", D2; not needed in 5b: OBS did not get worse
 
 Peak-bin power vs total window energy over the occurrence. Pays for the noise a wider band admits; the first candidate before the band is lowered or widened further (when to reopen: decisions/2026-10-28-band-stays-after-the-sweep.md). Data path: per-occurrence accumulation in the detector first, a `FeatureHistory` slot only if needed (3 slots, ~5 KB each).
 
@@ -94,8 +87,8 @@ Pick up with DET-016 (the verdict boundary rule touches the same names).
 
 ### DET-019 - the amp class is the first gate to fail as the level drops
 
-Status: PLANNED (2026-10-30, from lab E005; a tuning pass, not a side change); after the performance (roadmap-0-steps.md,
-"After the performance", A); in the room only params
+Status: PLANNED (2026-10-30, from lab E005; a tuning pass, not a side change); sequenced in roadmap-0-steps.md,
+"After the April setup", the tuning pass; in the room only params
 
 ```text
 E005 (level ladder at 79 cm): 20 / 20 down to -3 dB, 11 / 20 at -6 dB, and every reject at -6 dB is the amp
@@ -120,7 +113,7 @@ trial strength, the replay lines, the behavior suites). Open before it starts:
 what `confidence` means, the `EventClass` vocabulary (it may grow with
 DET-015's shape facts), and whether it waits for a second detector family. The
 mismatch it was written against (one slot holding Freq and Scalar quantities)
-is gone since step 7d. Sequenced in roadmap-0-steps.md step 11; since 2026-10-29 in its "After the performance" list.
+is gone since 2026-10-22. Sequenced in roadmap-0-steps.md, "After the April setup", E.
 
 ### DET-003 - inspection target / payload split
 
@@ -182,7 +175,7 @@ Keep the analyzer display layer on canonical report fields.
 
 ### ANA-010 - SEQ report settle against the longest occurrence
 
-Status: PLANNED (2026-10-30, review 14.1; low); after the performance (roadmap-0-steps.md, "After the performance", A)
+Status: PLANNED (2026-10-30, review 14.1; low); sequenced in roadmap-0-steps.md, "After the April setup", the tuning pass
 
 ```text
 With max duration 450 an occurrence that starts at the trial window's end gives its verdict at end + 460 ms,
@@ -206,13 +199,10 @@ Expose only compact explanation facts through OccurrenceEvaluatorReport.
 ## Current focus
 
 ```text
-Order: roadmap-0-steps.md. DET-008 (the cleanup pass) is steps 1, 8, 9;
-DET-007 is step 5 (decided on D-AMP); ANA-003 is step 10. The rest is
-unsequenced.
-Now (2026-10-26): DET-015 done (11b); step 11g batches B (detection: Occurrence.band,
-RawSampleHistory, the shape knobs as params) and C (Analyzer, with A8's TrialState split).
-Now (2026-10-29, 12.3): 11g done (2026-10-28), the band stays after the 11h sweep; detection work next is
-measurement (steps 13-15); DET-014, DET-016, DET-018 7a, DET-003..006 are in roadmap-0-steps.md "After the performance".
+Order: roadmap-0-steps.md.
+Now (2026-12-26): no detection step before April; the calibration (NODE-022) sets thresholds per node by params.
+DET-003 to DET-006, DET-014, DET-016, DET-018 7a, DET-019, ANA-001, ANA-002 and ANA-010 wait: roadmap-0-steps.md
+"After the April setup".
 ```
 
 ## Spec candidates

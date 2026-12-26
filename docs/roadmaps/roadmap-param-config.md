@@ -134,25 +134,17 @@ PARAM DUMP
 
 ## Current code state
 
-As of 2026-10-29 (step 12.3; was 2026-10-26, step 11e):
+As of 2026-12-26 (more in `implementation-status.md`, "Params / commands / config"):
 
 ```text
-[LANDED] Bound Field ParamRegistry in lib/ParamRegistry/ (in-repo library, PAR-016;
-         includes nothing from src/, CI checks it).
-[LANDED] The Node registers detection.* (scalar thresholds, band, inspector medium
-         limits, the shape_* knobs since step 11g B2), behavior.*, output.*,
-         node.radio_enabled; each config describes its own params, NodeParams owns the
-         registry and the order (step 11i N7; src/modes/resonant/ResonantNodeParams.cpp,
-         src/app/ParamBindings.h); PARAM DUMP lists them.
-[LANDED] Serial PARAM LIST / GET / SET / DUMP with range checks; live SET applies its
-         module in place (Node::applyParamModule). One command handler for both
-         boards: src/app/ParamCommands.
-[LANDED] PARAM SAVE / LOAD / RESET to ESP32 NVS (PAR-010/011, step 10d,
-         src/app/NvsParamStore.h); stored values win at boot, PARAM stale warns.
-[LANDED] The Analyzer's detection.scalar_* knobs on a ParamRegistry with the Node's
-         grammar, no store (PAR-003, step 11e).
-[LANDED] Param transport over ESP-NOW: NET <target|*> PARAM ... (PAR-013, step 11a).
-[REMOVED] RB PARAM, RB BEHAV (step 10); AnalyzerTuning is no longer in src/.
+[LANDED] Bound Field ParamRegistry in lib/ParamRegistry/ (in-repo library; includes nothing from src/, CI checks it).
+[LANDED] The Node registers detection.*, behavior.*, output.*, light.* and node.*; each config describes its own params,
+         NodeParams owns the registry and the order (src/modes/resonant/ResonantNodeParams.cpp, src/app/ParamBindings.h).
+         The registry is nearly full: 111 of 112 (roadmap-0-steps.md step 33).
+[LANDED] PARAM LIST / GET / SET / DUMP with range checks, SAVE / LOAD / RESET to NVS (src/app/NvsParamStore.h); a live SET
+         applies its module in place. One command handler for the modes: src/app/ParamCommands.
+[LANDED] The Analyzer's detection.scalar_* knobs on a ParamRegistry with the Node's grammar, no store.
+[LANDED] Param transport over ESP-NOW: NET <target|*> PARAM ...
 [DEFERRED] VEKTOR param transport, ConfigStore / installation config.
 ```
 
@@ -178,7 +170,7 @@ output.duration_ms
 
 ### PAR-009 - Behavior drift params
 
-Status: DEFERRED, except the params BEH-006 needs in the sound layer (roadmap-0-steps.md step 24, 2026-11-06)
+Status: DEFERRED, except the params BEH-006 needs in the sound layer (the phase archive roadmap-0-steps-2.md, step 24)
 
 ```text
 Add BehaviorDriftTuning as a typed struct and register flat params under
@@ -253,15 +245,10 @@ of it.
 ## Current focus
 
 ```text
-Order: roadmap-0-steps.md. Done: PAR-015 (step 10), PAR-010 / PAR-011 (10d),
-PAR-013 (11a), PAR-003 (11e). Next on the steps file: the nine shape knobs as
-registered params (review D2.7, step 11g batch B2). The rest waits in step 11.
-Now (2026-10-29, 12.3): D2.7 done (8 detection.shape_* params, 11g B2); PAR-008, PAR-009, PAR-014, PAR-017
-are in roadmap-0-steps.md "After the performance".
+Order: roadmap-0-steps.md.
+Now (2026-12-26): the full registry (step 33). PAR-008, PAR-009, PAR-014 and PAR-017 wait: roadmap-0-steps.md "After the
+April setup". PAR-012 has no step.
 ```
-
-(2026-10-26: SAVE / LOAD / RESET and the ESP-NOW transport below "Non-goals now"
-have landed since that list was written; it still holds for the others.)
 
 ## Spec candidates
 
@@ -283,10 +270,8 @@ RESET and verification exist.
 ```text
 Generic reflection framework.
 ParamStore value-copy architecture.
-Persistence.
-PARAM SAVE / LOAD / RESET.
 Bulk / fleet update.
-WiFi / ESP-NOW / VEKTOR transport.
+VEKTOR transport.
 Complex nested schemas.
 JSON object params.
 Dynamic ParamId assignment.

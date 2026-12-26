@@ -205,7 +205,18 @@ public:
     bool networkCallPending() const;
 
     // ACTION request (SOUND resource)
+    // Why the chirp was asked for.
+    enum class ChirpRequestSource {
+        None,
+        HeardPattern,
+        Idle,
+        SelfTest,
+        Call,
+        Firefly,  // BEH-013: the firefly clock completed
+        Again  // BEH-014: nobody was heard after the own call
+    };
     bool shouldStartChirp();
+    ChirpRequestSource chirpRequestSource() const { return _request.source; }
     const char* chirpRequestSourceName() const;
     ChirpPattern chirpPattern() const;
     // What the requested emission is for (BEH-005): the network signal (a
@@ -308,15 +319,6 @@ private:
     IdleSchedule _idle = {};
 
     // --- action latch: the chirp asked for, until the Node takes it ---
-    enum class ChirpRequestSource {
-        None,
-        HeardPattern,
-        Idle,
-        SelfTest,
-        Call,
-        Firefly,  // BEH-013: the firefly clock completed
-        Again  // BEH-014: nobody was heard after the own call
-    };
     struct ChirpRequest {
         bool requested = false;
         bool testPending = false;

@@ -16,9 +16,11 @@ reboot are gone with the node's log).
 Writes events.csv (t = PC seconds, node, seq, node_ms, kind, how, hz, ref), report.txt (chains and answers per call)
 and timeline.html (one row per node, a dot per call coloured by its note, heard trains as ticks, rests and moves
 marked). Needs a Node image with RB EVENTS (2026-12-08). Kinds: A answer (ref = the note it answered; how = a: its own
-call again, nobody was heard after it), I idle call,
-H heard (how = Behavior's decision: c answered, o out of reach, y yielded, d declined, r rest, b busy, f refractory,
+call again, nobody was heard after it), I idle call, B a beat of the firefly clock, C a call on an operator's word (how
+= c: RB CALL, t: self-test), H heard (how = Behavior's decision: c answered, o out of reach, y yielded, d declined, r rest, b busy, f refractory,
 w an answer already waiting, s self-suppressed), R rest, M move (how = g glide, w wander, s scatter, e seed).
+Chains and answers are read from the calls A, I and C; beats are counted on their own, since a field on one clock would
+be one endless chain (fireflysync.py reads them). Images before 2026-12-26 log beats and operator calls as A.
 """
 import argparse
 import colorsys
@@ -28,6 +30,9 @@ import os
 import re
 import sys
 import time
+
+CALLS = "AIC"  # calls that open or continue a chain
+PLAYED = "AICB"  # everything a node plays
 
 FIELDS = ["t", "node", "seq", "node_ms", "kind", "how", "hz", "ref"]
 
@@ -151,7 +156,7 @@ def report(d, gap=3.0):
     if not rows:
         print("no events")
         return
-    calls = [r for r in rows if r["kind"] in "AI"]
+    calls = [r for r in rows if r["kind"] in CALLS]
     ch = chains(calls, gap)
     nodes = sorted({r["node"] for r in rows})
     lines = []
@@ -159,6 +164,9 @@ def report(d, gap=3.0):
     lines.append("%d events, %d calls (%d idle, %d answers) over %.1f min, %d nodes" % (
         len(rows), len(calls), sum(1 for c in calls if c["kind"] == "I"), sum(1 for c in calls if c["kind"] == "A"),
         span, len(nodes)))
+    beats = sum(1 for r in rows if r["kind"] == "B")
+    if beats:
+        lines.append("%d firefly beats, not in the chains below (tools/bench/fireflysync.py reads them)" % beats)
     if ch:
         sizes = sorted(len(c) for c in ch)
         voices = sorted(len({x["node"] for x in c}) for c in ch)
@@ -188,8 +196,10 @@ def report(d, gap=3.0):
         for r in mine:
             if r["kind"] == "M":
                 moves[r["how"]] = moves.get(r["how"], 0) + 1
-        lines.append("%s: idle %d, answers %d, heard %d (%s), rests %d, moves %s" % (
-            n, k("I"), k("A"), k("H"), " ".join("%s%d" % kv for kv in sorted(dec.items())), k("R"),
+        played = "idle %d, answers %d" % (k("I"), k("A"))
+        played += "".join(", %s %d" % (name, k(kind)) for kind, name in (("B", "beats"), ("C", "operator")) if k(kind))
+        lines.append("%s: %s, heard %d (%s), rests %d, moves %s" % (
+            n, played, k("H"), " ".join("%s%d" % kv for kv in sorted(dec.items())), k("R"),
             " ".join("%s%d" % kv for kv in sorted(moves.items())) or "0"))
     text = "\n".join(lines)
     open(os.path.join(d, "report.txt"), "w", encoding="utf-8").write(text + "\n")
@@ -205,10 +215,11 @@ def metrics(rows, gap, layout):
     t0, t1 = rows[0]["t"], rows[-1]["t"]
     mins = max((t1 - t0) / 60.0, 1e-6)
     nodes = sorted({r["node"] for r in rows})
-    calls = [r for r in rows if r["kind"] in "AI"]
+    calls = [r for r in rows if r["kind"] in CALLS]
     m["minutes"] = mins
     m["calls/min"] = len(calls) / mins
     m["idle/min"] = sum(1 for c in calls if c["kind"] == "I") / mins
+    m["beats/min"] = sum(1 for r in rows if r["kind"] == "B") / mins
     ch = chains(calls, gap)
     med = lambda v: sorted(v)[len(v) // 2] if v else 0
     p90 = lambda v: sorted(v)[int(len(v) * 0.9)] if v else 0
@@ -239,7 +250,7 @@ def metrics(rows, gap, layout):
     while t <= t1:
         while i < len(rows) and rows[i]["t"] <= t:
             r = rows[i]
-            if r["kind"] in "AIM" and r["hz"]:
+            if r["kind"] in PLAYED + "M" and r["hz"]:
                 note[r["node"]] = r["hz"]
             i += 1
         xs = sorted(note.values())
@@ -309,7 +320,7 @@ def colour(hz, lo, hi):
 
 def page(d, rows, nodes, ch):
     t0, t1 = rows[0]["t"], rows[-1]["t"]
-    hzs = [r["hz"] for r in rows if r["kind"] in "AIM" and r["hz"]]
+    hzs = [r["hz"] for r in rows if r["kind"] in PLAYED + "M" and r["hz"]]
     lo, hi = (min(hzs), max(hzs)) if hzs else (0, 1)
     px_s = 12  # pixels per second
     width = int((t1 - t0) * px_s) + 120
@@ -327,9 +338,9 @@ def page(d, rows, nodes, ch):
         yy = y[r["node"]]
         tip = html.escape("%s %s %s %d Hz%s t=%.1f s" % (r["node"], r["kind"], r["how"], r["hz"],
                                                        (" answers %d" % r["ref"]) if r["ref"] else "", r["t"] - t0))
-        if r["kind"] in "AI":
-            shape = ('<circle cx="%.1f" cy="%d" r="6" fill="%s"%s><title>%s</title></circle>' % (
-                x, yy, colour(r["hz"], lo, hi), ' class="idle"' if r["kind"] == "I" else "", tip))
+        if r["kind"] in PLAYED:
+            shape = ('<circle cx="%.1f" cy="%d" r="%d" fill="%s"%s><title>%s</title></circle>' % (
+                x, yy, 4 if r["kind"] == "B" else 6, colour(r["hz"], lo, hi), ' class="idle"' if r["kind"] == "I" else "", tip))
         elif r["kind"] == "H":
             shape = '<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" class="heard h-%s"><title>%s</title></line>' % (
                 x, x, yy + 8, yy + 13, html.escape(r["how"]), tip)
@@ -361,7 +372,7 @@ pre { white-space: pre-wrap; font: 12px ui-monospace, Consolas, monospace; color
 </style>
 <h1 style="font-size:1.3rem;margin:0 0 6px">Field timeline</h1>
 <p style="margin:0 0 10px;color:var(--muted)">One row per node. Dots: calls, coloured by note (blue low, red high),
-ringed = idle call. Ticks below: trains heard (dark = answered, dashed = out of reach). Red bar: a rest. Letters: the
+ringed = idle call, small = a beat of the firefly clock. Ticks below: trains heard (dark = answered, dashed = out of reach). Red bar: a rest. Letters: the
 note moved (g glide, w wander, s scatter, e seed). Shaded: a chain. Hover for details.</p>
 <pre>%s</pre>
 <div class="wrap"><svg width="%d" height="%d">%s%s%s</svg></div>

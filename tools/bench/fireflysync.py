@@ -5,9 +5,9 @@ and resyncs, and how long it falls silent.
                                     [--out sync.txt]
 
 <dir> holds events.csv from `fieldtimeline.py record` (t = PC seconds, one clock for all nodes). Every played call
-(kinds A and I) is taken as a beat of a node's clock: the Node logs clock beats as kind A (drift review 2026-12-20,
-O1), so in a firefly run A means "beat" here, and fieldtimeline's own report, which reads them as answers, does not
-apply. The node clocks are put on the PC's clock by fieldtimeline within a few tens of ms (its docstring), so spreads
+(kinds B and I, and A) is taken as a beat of a node's clock. Images before 2026-12-26 logged clock beats as kind A, so
+in a run of theirs A means "beat" here, and fieldtimeline's own report, which reads them as answers, does not apply; a
+firefly field answers nobody, so a newer run has no A. An operator's call (C) is not a beat. The node clocks are put on the PC's clock by fieldtimeline within a few tens of ms (its docstring), so spreads
 below ~50 ms are not resolved.
 
 What it computes:
@@ -35,7 +35,7 @@ import sys
 def load_calls(d, hz=None):
     rows = list(csv.DictReader(open(os.path.join(d, "events.csv"), encoding="utf-8")))
     calls = [(float(r["t"]), r["node"]) for r in rows
-             if r["kind"] in ("A", "I") and (hz is None or abs(int(r["hz"]) - hz) <= 125)]
+             if r["kind"] in ("A", "B", "I") and (hz is None or abs(int(r["hz"]) - hz) <= 125)]
     calls.sort()
     return calls
 

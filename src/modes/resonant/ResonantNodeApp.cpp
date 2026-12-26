@@ -912,12 +912,8 @@ void Node::startEmission(unsigned long now) {
         serialOut().println(chirpPatternName(chirpPattern));
     }
     _led.flash(now, 2);
-    if (chirpPattern == ChirpPattern::Idle) {
-        _events.add(node_events::Kind::Idle, now, _behavior.baseHz());
-    } else {
-        const bool again = strcmp(sourceName, "again") == 0;  // the own call repeated (BEH-014): it answers no train
-        _events.add(node_events::Kind::Answer, now, _behavior.baseHz(), again ? 0 : _eventHeardHz, again ? 'a' : '-');
-    }
+    const node_events::CallEvent played = node_events::callEvent(_behavior.chirpRequestSource());
+    _events.add(played.kind, now, _behavior.baseHz(), played.answersTrain ? _eventHeardHz : 0, played.how);
     // The request from Behavior's ask, the band grid and output.* (NodeSignalComposer): a heard
     // pattern is answered with the hop train, the idle call is announcement, gap, then the call. SoundOutput plays
     // it; own-emit suppression covers its span.

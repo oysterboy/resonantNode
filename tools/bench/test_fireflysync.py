@@ -18,7 +18,7 @@ def check(name, ok, detail=""):
         FAILS.append(name)
 
 
-def field(d):
+def field(d, beat):
     rnd = random.Random(7)
     nodes = ["R%d" % i for i in range(1, 7)]
     rows = []
@@ -37,12 +37,15 @@ def field(d):
         w = csv.writer(f)
         w.writerow(["t", "node", "seq", "node_ms", "kind", "how", "hz", "ref"])
         for i, (t, n) in enumerate(sorted(rows)):
-            w.writerow(["%.3f" % t, n, i, int(t * 1000), "A" if i else "I", "-", 2750, 0])
+            w.writerow(["%.3f" % t, n, i, int(t * 1000), beat if i else "I", "-", 2750, 0])
 
 
 def main():
     d = tempfile.mkdtemp()
-    field(d)
+    field(d, "A")
+    before = fireflysync.load_calls(d)  # as images before 2026-12-26 logged the beats
+    field(d, "B")
+    check("beats read from old and new logs alike", before == fireflysync.load_calls(d) and len(before) == 270)
     lines, s = fireflysync.analyse(d, None, 256.0, 10.0)
     text = "\n".join(lines)
     check("period from the data", abs(s["period_s"] - 2.0) < 0.05, "%.3f" % s["period_s"])

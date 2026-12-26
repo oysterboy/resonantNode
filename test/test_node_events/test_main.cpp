@@ -5,6 +5,7 @@ ring keeps the newest. Runs in native-test-behavior.
 */
 #include <unity.h>
 
+#include "../../src/behavior/ResonantBehavior.h"
 #include "../../src/modes/resonant/ResonantNodeEvents.h"
 
 using node_events::Event;
@@ -59,10 +60,32 @@ void test_read_is_capped_and_an_unstarted_log_is_empty() {
     TEST_ASSERT_EQUAL_UINT16(2600, out[2].hz);
 }
 
+// Only an answer to a heard train is logged as one that answers: a beat of the firefly clock, an idle call and a call
+// on an operator's word carry their own letter and no note answered.
+void test_each_call_is_logged_by_why_it_was_played() {
+    using Source = ResonantBehavior::ChirpRequestSource;
+    struct {
+        Source source;
+        char kind;
+        char how;
+        bool answers;
+    } const cases[] = {
+        {Source::HeardPattern, 'A', '-', true}, {Source::Again, 'A', 'a', false}, {Source::Idle, 'I', '-', false},
+        {Source::Firefly, 'B', '-', false},     {Source::Call, 'C', 'c', false},  {Source::SelfTest, 'C', 't', false},
+    };
+    for (const auto& c : cases) {
+        const node_events::CallEvent e = node_events::callEvent(c.source);
+        TEST_ASSERT_EQUAL(c.kind, static_cast<char>(e.kind));
+        TEST_ASSERT_EQUAL(c.how, e.how);
+        TEST_ASSERT_EQUAL(c.answers, e.answersTrain);
+    }
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_events_are_numbered_and_read_from_a_seq);
     RUN_TEST(test_a_full_ring_keeps_the_newest);
     RUN_TEST(test_read_is_capped_and_an_unstarted_log_is_empty);
+    RUN_TEST(test_each_call_is_logged_by_why_it_was_played);
     return UNITY_END();
 }

@@ -309,6 +309,7 @@ void test_firefly_on_calls_from_the_clock() {
     b.update(3000);
     TEST_ASSERT_TRUE(b.shouldStartChirp());
     TEST_ASSERT_EQUAL_STRING("firefly", b.chirpRequestSourceName());
+    TEST_ASSERT_TRUE(b.chirpRequestSource() == ResonantBehavior::ChirpRequestSource::Firefly);
     TEST_ASSERT_TRUE(ResonantBehavior::SignalShape::NetworkSignal == b.signalShape());
     play(b, 3000);
     TEST_ASSERT_EQUAL_UINT32(0, b.level(3500));

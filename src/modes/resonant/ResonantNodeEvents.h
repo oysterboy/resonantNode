@@ -27,6 +27,8 @@ enum class Kind : char {
     Answer = 'A',  // played an answer: hz = its note, ref = the note of the train it answered (0 unknown);
                    // how = a: its own call again, nobody passed it on (BEH-014)
     Idle = 'I',    // played an idle call: hz = its note
+    Beat = 'B',    // played a beat of its firefly clock (BEH-013): hz = its note; it answers nobody
+    Call = 'C',    // played on an operator's word: hz = its note, how = c: RB CALL, t: the self-test
     Heard = 'H',   // heard a valid train: hz = its lowest bin, how = Behavior's decision (decisionLetter)
     Rest = 'R',    // entered a rest
     Move = 'M',    // its note moved: hz = the new note, how = g(lide) w(ander) s(catter) e(lse: a seed or a reseed)
@@ -95,6 +97,31 @@ private:
     size_t _capacity = 0;
     uint32_t _next = 1;
 };
+
+// How a call the node plays is logged, from why Behavior asked for it. Only an answer has a train it answers (ref): a
+// beat or a kick logged as an answer made the timeline read one endless chain (drift review 2026-12-20, O1).
+struct CallEvent {
+    Kind kind = Kind::Answer;
+    char how = '-';
+    bool answersTrain = false;
+};
+template <typename Source>
+CallEvent callEvent(Source s) {
+    switch (s) {
+        case Source::Idle:
+            return {Kind::Idle, '-', false};
+        case Source::Firefly:
+            return {Kind::Beat, '-', false};
+        case Source::Call:
+            return {Kind::Call, 'c', false};
+        case Source::SelfTest:
+            return {Kind::Call, 't', false};
+        case Source::Again:
+            return {Kind::Answer, 'a', false};
+        default:
+            return {Kind::Answer, '-', true};
+    }
+}
 
 // Behavior's decision on a heard train as one letter: c answer scheduled, o out of reach, y yielded, d declined by
 // the level, r resting or the rest it started, b output busy, f refractory, w an answer already waiting, s

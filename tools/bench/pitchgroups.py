@@ -10,6 +10,9 @@ import argparse, csv, os
 from collections import Counter
 
 
+PLAYED = "AICB"  # answer, idle call, operator's call, firefly beat (fieldtimeline.py)
+
+
 def load(d):
     rows = list(csv.DictReader(open(os.path.join(d, "events.csv"), encoding="utf-8")))
     for r in rows:
@@ -27,7 +30,7 @@ def main():
         rows = load(d)
         note = {}
         for r in rows:
-            if r["kind"] in "AI":
+            if r["kind"] in PLAYED:
                 note.setdefault(r["node"], r["hz"])
         secs, calls, idle, rests, other = Counter(), Counter(), Counter(), Counter(), Counter()
         own, out, heard, quiet, prev = Counter(), Counter(), {}, [], rows[0]["t"]
@@ -37,9 +40,9 @@ def main():
             prev, n = r["t"], r["node"]
             if r["kind"] == "I" and n in heard:
                 quiet.append(r["t"] - heard[n])
-            if r["kind"] in "AIM":
+            if r["kind"] in PLAYED + "M":
                 note[n] = r["hz"]
-            if r["kind"] in "AI":
+            if r["kind"] in PLAYED:
                 calls[r["hz"]] += 1
                 idle[r["hz"]] += r["kind"] == "I"
                 own[n] += 1

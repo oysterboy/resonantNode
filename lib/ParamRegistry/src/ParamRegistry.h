@@ -101,9 +101,8 @@ struct ParamSaveReport {
 
 class ParamRegistry {
 public:
-    // The Node registers 106 (2026-12-19, with the firefly clock's seven), Whispernet 36; test_param_commands checks
-    // that the Node's fit. An add past the cap, or on a
-    // duplicate path or id, is refused and counted (refusedAdds), and every mode prints the count at boot: a param
+    // The Node registers the most, close to the cap; test_param_commands checks that they fit. An add past the cap,
+    // or on a duplicate path or id, is refused and counted (refusedAdds), and every mode prints the count at boot: a param
     // dropped silently from PARAM LIST is what review 2026-11-05 L15 found could happen.
     static constexpr size_t kMaxParams = 112;
     using GroupNamer = const char* (*)(uint8_t group);

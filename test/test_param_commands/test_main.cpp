@@ -75,12 +75,8 @@ void tearDown() {}
 
 void test_bindings_register_every_field_once() {
     param::ParamRegistry r = makeRegistry();
-    TEST_ASSERT_EQUAL_UINT32(
-        19 + 37,
-        r.count());  // detection 19 (scalar_onset_2000..3500, seven points, added 2026-12-18) + behavior 25 (the old rest triggers and scalar_min_strength retired 2026-11-06;
-    // base_step_hz, listen_widen_bins, drift_step_hz added 2026-12-08, BEH-010; answer_reach_hz BEH-011, hold_off_pct BEH-012;
-    // the firefly clock's seven, BEH-013; switch_chance_pct, switch_on_idle, switch_after_quiet_ms 2026-12-19;
-    // call_again, call_again_after_ms BEH-014)
+    TEST_ASSERT_EQUAL_UINT32(19 + 37,
+                             r.count());  // detection.scalar_* (the seven onset points included) + behavior.*
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_onset_threshold"));
     TEST_ASSERT_NOT_NULL(r.find("detection.scalar_max_gap_ms"));
     TEST_ASSERT_NOT_NULL(r.find("behavior.rest_ms"));

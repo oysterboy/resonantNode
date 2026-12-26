@@ -63,7 +63,7 @@ what replaced it.
 | 2026-10-13 | [The Node does not ignore verdicts on occurrences with dropped audio](2026-10-13-node-reacts-despite-dropped-audio.md) |
 | 2026-10-13 | [One reject event per new selected (best) reject](2026-10-13-one-reject-event-per-new-best-reject.md) |
 | 2026-10-13 | [SEQ sample dump: default step 4 ms, 256-row buffer kept](2026-10-13-sample-dump-step-4ms.md) |
-| 2026-10-13 | [The light gets at most 0.5 A of the board's 5 V, held by a hard firmware cap; brighter light goes offboard](2026-10-13-light-half-amp-on-board-5v.md) (filed 2026-11-11, OUT-007, not yet implemented) |
+| 2026-10-13 | [The light gets at most 0.5 A of the board's 5 V, held by a hard firmware cap; brighter light goes offboard](2026-10-13-light-half-amp-on-board-5v.md) (OUT-007, built 2026-11-13) |
 | 2026-10-14 | [The Node ships TonalPulseScalar; TonalPulseFreq stays a demo detector](2026-10-14-node-ships-tonalpulsescalar.md) (demo half superseded 2026-10-22: Freq removed) |
 | 2026-10-14 | [Replace First Difference with a DC blocker inside step 5a, before the new-geometry baseline](2026-10-14-dc-blocker-before-5a-baseline.md) |
 | 2026-10-15 | [Signals vary per node and over time inside a shared band; the detector is shape-agnostic](2026-10-15-signal-variation-inside-a-shared-band.md) |
@@ -92,8 +92,8 @@ what replaced it.
 | 2026-10-26 | [Milestone "installation-ready node": gate = 11c soak, 11g batches, 11d OTA firmware; then the step sequence restarts at 12 in a fresh file](2026-10-26-milestone-installation-ready-node.md) (cut-over waits for the gate) |
 | 2026-10-28 | [The network band stays at 2950-3950 Hz after the 500-5000 Hz sweep (E004, step 11h)](2026-10-28-band-stays-after-the-sweep.md) |
 | 2026-10-28 | [OTA firmware: every board pulls the image over HTTP from WiFi on command (NET * OTA for the Nodes), rollback until confirmed (step 11d)](2026-10-28-ota-firmware-pull-over-http.md) |
-| 2026-10-29 | [Answers follow the field: the level automaton (one integer level, p = (level + 1) / L for answering and for not yielding, rest at L); FieldState no longer the rest gate](2026-10-29-answers-follow-the-field-level-automaton.md) (BEH-008, not implemented) |
-| 2026-10-29 | [The network band widens to 8 bins (2950-4700 Hz) for a base bin per node; band shifting and a musical tone are tested after](2026-10-29-wider-band-base-bin-per-node.md) (BEH-009, not implemented; amends the 2026-10-28 band decision) |
+| 2026-10-29 | [Answers follow the field: the level automaton (one integer level, p = (level + 1) / L for answering and for not yielding, rest at L); FieldState no longer the rest gate](2026-10-29-answers-follow-the-field-level-automaton.md) (BEH-008, built 2026-10-31) |
+| 2026-10-29 | [The network band widens to 8 bins (2950-4700 Hz) for a base bin per node; band shifting and a musical tone are tested after](2026-10-29-wider-band-base-bin-per-node.md) (BEH-009, built 2026-10-31; amends the 2026-10-28 band decision) |
 | 2026-10-29 | [Max duration 450 ms (history 576, bin track 1024), so answers 120-220 ms apart are not lost as one too-long sound](2026-10-29-max-duration-450-for-chords.md) (step 14) |
 | 2026-10-30 | [Platform: off Arduino, onto ESP-IDF; not scheduled, new code stays off Arduino meanwhile](2026-10-30-platform-off-arduino.md) |
 | 2026-10-31 | [Under the level automaton, "every chain ends within 30 s" is the settling mark; time to quiet is no longer one](2026-10-31-chains-end-replaces-time-to-quiet.md) (step 16) |
@@ -106,18 +106,20 @@ what replaced it.
 | 2026-11-05 | [The answer's start chance and the chain's length are two params (behavior.start_chance_pct)](2026-11-05-start-chance-and-chain-length.md) (BEH-008) |
 | 2026-11-05 | [The echo room runs at 24 kHz; its answer is damped and faded before it plays](2026-11-05-echo-room-24k-damping.md) (ECHO-004) |
 | 2026-11-05 | [A bare ESP32 is the bench's radio gateway (esp32dev-gateway, E0)](2026-11-05-radio-gateway-board.md) |
-| 2026-11-05 | [A bare ESP32 is the bench's radio gateway (esp32dev-gateway, E0)](2026-11-05-radio-gateway-board.md) |
 | 2026-11-06 | [Finished roadmap items move to the archive; IDs stay citable (tools/ci/roadmap_ids.py)](2026-11-06-finished-items-leave-the-roadmaps.md) |
 | 2026-11-06 | [A finished step folds to a Result line; its full text moves to the phase archive](2026-11-06-finished-steps-fold-to-a-line.md) |
 | 2026-11-06 | [Before the performance the signal changes only as a sound layer; then the code is frozen](2026-11-06-sound-layer-before-the-performance.md) |
 | 2026-11-06 | [The two old rest triggers and detection.scalar_min_strength are retired](2026-11-06-retire-the-old-rest-triggers.md) |
 | 2026-11-06 | [Param review: renames in Behavior first, one vocabulary in the echo modes, two hidden knobs become params](2026-11-06-param-review-owner-answers.md) |
+| 2026-11-06 | [Ten nodes on stripboard for the performance; checked breadboard nodes are the fallback, decided on 2026-11-30](2026-11-06-ten-stripboard-nodes-breadboard-fallback.md) (count superseded 2026-11-12 by five) |
 | 2026-11-09 | [The Node ships the settings of the 2026-11-05 overnight field](2026-11-09-node-ships-the-overnight-field.md) |
 | 2026-11-09 | [PARAM SAVE stores only what differs from the firmware default (PAR-018)](2026-11-09-save-only-what-differs.md) |
-| 2026-11-06 | [Ten nodes on stripboard for the performance; checked breadboard nodes are the fallback, decided on 2026-11-30](2026-11-06-ten-stripboard-nodes-breadboard-fallback.md) (count superseded 2026-11-12 by five) |
 | 2026-11-11 | [The stripboard node is its own board variant (BOARD_LOCHRASTER_V1), its pins checked at compile time](2026-11-11-stripboard-board-variant.md) |
 | 2026-11-12 | [Five stripboard nodes for the performance, five breadboard nodes beside them](2026-11-12-five-stripboard-nodes.md) (HW-002) |
 | 2026-11-12 | [Board revisions: a generation, layout RCs inside it, frozen when a batch is cut](2026-11-12-board-revisions.md) |
+| 2026-11-13 | [The light's level is one scalar 0..1 on a perceived scale; the cap and the curve sit in the driver](2026-11-13-light-level-scalar-cap-in-hal.md) (OUT-007) |
+| 2026-11-13 | [The light's colour model is HSB; what it shows per mode and state](2026-11-13-light-colour-model-and-states.md) (the Node's half replaced 2026-11-15) |
+| 2026-11-15 | [The Node's light: one colour, a floor, the emission as the biggest gesture](2026-11-15-node-light-one-colour-and-floor.md) |
 | 2026-11-17 | [The trill is part of the performance's sound; its values are settled before the freeze](2026-11-17-trill-is-part-of-the-performance.md) |
 | 2026-11-17 | [The sound layer may set detection params it needs (the trill's release debounce); glide stays the complete reference setup](2026-11-17-sound-layer-may-set-detection-params.md) |
 | 2026-11-19 | [Trill-only drops the shape check by params; trill + glide stays the safe setup](2026-11-19-trill-only-drops-the-shape-check.md) |
@@ -128,11 +130,13 @@ what replaced it.
 | 2026-12-08 | [The idle call's lead-in is a falling sweep, not the 300 Hz beep](2026-12-08-idle-lead-in-falling-sweep.md) |
 | 2026-12-08 | [The idle call is announced by a light dip, not a sound](2026-12-08-idle-call-announced-by-light.md) |
 | 2026-12-08 | [The tryout's stored call is trill-taper-glide-grain15; trill-taper-rise is the safety fallback](2026-12-08-grain15-stored-rise-fallback.md) |
+| 2026-12-18 | [A listener's onset per pitch: seven points per node, calibrated in the room](2026-12-18-onset-per-pitch.md) |
 | 2026-12-19 | [Firefly sync is a Behavior rule set in the Node, chosen by a param, not a firmware mode](2026-12-19-firefly-a-behavior-in-the-node.md) |
 | 2026-12-24 | [The next phase: the field in any room in a day, and a call that travels](2026-12-24-next-phase-any-room-travelling-call.md) |
 | 2026-12-24 | [The calibration per node and room is a stopgap, strict, and nothing may depend on it](2026-12-24-calibration-per-node-is-a-stopgap.md) |
 | 2026-12-24 | [A node calls again when nobody passes its call on: a param in the firmware, off by default](2026-12-24-call-again-when-nobody-passes-it-on.md) |
 | 2026-12-24 | [The Node on the stripboards is one build, in DIO flash mode](2026-12-24-one-dio-build-for-every-node.md) |
+| 2026-12-26 | [A room or field session needs notes with a firmware line and one topic; no session.json, no backfill](2026-12-26-room-sessions-need-notes-not-json.md) |
 
 ## Open
 

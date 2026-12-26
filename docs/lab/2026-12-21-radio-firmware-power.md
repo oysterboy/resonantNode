@@ -2,8 +2,8 @@
 
 Date: 2026-12-07 .. 2026-12-21 (written 2026-12-20). Sources: `bench` sessions `2026-12-08-nodecheck-one-r2` .. `-r7`,
 `2026-12-11-room-reach` (notes.md, the room's running log), `2026-12-18-short-call`, `2026-12-19-cr-new-detection`,
-`2026-12-19-as-left` (bench commits up to `528d5a7`); on `main`: step 30.1 in `docs/roadmaps/roadmap-0-steps.md`,
-step 31 in `docs/roadmaps/roadmap archive/roadmap-0-steps-2.md`, `docs/lab/2026-12-07-rc2-batch-boards.md`,
+`2026-12-19-as-left` (bench commits up to `528d5a7`), `2026-12-20-as-left` (added 2026-12-26); on `main`: steps 30.1 and 31 in
+`docs/roadmaps/roadmap archive/roadmap-0-steps-2.md`, `docs/lab/2026-12-07-rc2-batch-boards.md`,
 `docs/lab/2026-12-10-second-batch-r8-r12.md`, `docs/decisions/2026-12-08-nodes-on-12-v.md`, the commits named below.
 Status: draft 2026-12-20 for the owner's review (Claude, from the sources above; readings marked "suspected" or
 "Claude's reading" are not the owner's).
@@ -44,7 +44,7 @@ docs/roadmaps/known-problems.md.
 | Single nodes not fetching | 12-12 R5, R8; 12-15 R11; 12-17 R12 | no fetch in 200 s; R12 unreachable ~6 min | unknown (R5: command likely lost) | retried alone | no pattern found |
 | R7 OTA failures | 12-15, 12-19 (01d3e3f0, f62a763b x3) | `wifi not_joined`, `Verify Bin Header Failed`, `download_failed` | known: rssi -76/-77 at its spot (12 dB below R6) | USB flash 2026-12-19; after the owner's change at its spot rssi -65 | what changed at the spot |
 | R1 OTA rollbacks | 2026-12-15 (3x), 12-18 (2x) | downloads whole, reboots ~25 s in, back on jingle | suspected first power, then the Puya flash in QIO | DIO image by USB 2026-12-19 | the crash was never read |
-| R1 params not kept | 2026-12-15, 12-19 | saves `status=ok` but values not loaded; stored count fell 21 -> 15 | known: Puya flash drops the firmware's writes in QIO | DIO image (`board_build.flash_mode = dio`) | not in a decision; DIO image outside git |
+| R1 params not kept | 2026-12-15, 12-19 | saves `status=ok` but values not loaded; stored count fell 21 -> 15 | known: Puya flash drops the firmware's writes in QIO | DIO image (`board_build.flash_mode = dio`) | decided 2026-12-24: one DIO build for every node, its desk check pending |
 | Gateway OTA | 2026-12-15 | `OTA result=wifi_timeout`, no reboot | unknown | USB flash on COM14 | no (its own OTA worked 12-18) |
 | Overload on the strand | 2026-12-15, jingle drum solo | R8 stopped answering; R7 R8 R9 reported playing past the end | suspected: every light and amp at once, 7-8 A estimated on a 6 A supply | reboot; unison hits staggered, melody at VOL 70 | flash cap while playing; no measurement |
 | Radio dropouts, evening | 2026-12-15 19:42-21:30, 23:58 | dropouts, no node rebooted | suspected: outside traffic | none | yes |
@@ -151,7 +151,8 @@ was not checked for dropped audio. R7's flash reads 0x68/0x4016, not Puya; the o
 Claude's reading, not in the sources: an uptime of 2164 s at 23:22 puts the gateway's last start at about 22:46 on
 2026-12-19, and `reset=sw` is what the stall restart prints (`GatewayApp.cpp`, "a radio-stall restart reads sw"). The
 session notes record no restart then. It may have been the self-restart's first firing in the room, or another
-software restart; the gateway's serial log of that hour would tell.
+software restart; the gateway's serial log of that hour would tell. The check of 2026-12-20 11:58 read 47,520 s and
+`reset=sw`: the same start, so the gateway ran through the night's logging without another restart (added 2026-12-26).
 
 ## Power
 
@@ -183,6 +184,8 @@ software restart; the gateway's serial log of that hour would tell.
 - 2026-12-11 in the room: all twelve PASS 5/0/1, `nonzero_pct` 100, `bit8_pct` 48.8-50.6, SNR 40.4-51.9 dB (R10
   passed; in its case or not is not recorded).
 - 2026-12-19 as left: board, mic, amp PASS on all twelve, amp SNR 41.0-50.3 dB.
+- 2026-12-20 midday: the same but R3's amp, FAIL at 29.8 dB on a floor about six times the night's; its tone was
+  unchanged, so the room and not the part (`2026-12-20-as-left/asleft.md`, added 2026-12-26).
 
 ## Open
 
@@ -190,8 +193,8 @@ software restart; the gateway's serial log of that hour would tell.
    Which board, when, and what replaced it, for the owner to add. (R11's amp is the one dead power-side part on
    record; if that is what was meant, say so.)
 2. **One dead mic or two** on 2026-12-07 (R4's, and R5's removed one); the owner does not know (2026-12-20).
-3. **R1:** the crash behind the rollbacks was never read; the DIO env and image live outside git; a decision file
-   or a guide line for "R1 only DIO" (drift review O5) is not written. Do the other boards carry Puya flash?
+3. **R1:** the crash behind the rollbacks was never read. Since 2026-12-24 the Node's image is DIO for every node
+   (decisions/2026-12-24-one-dio-build-for-every-node.md), its desk check pending. Do the other boards carry Puya flash?
 4. **R7:** answered (owner 2026-12-20): moved or turned when it went back after the USB flash; placement, not a part.
 5. **The gateway's self-restart:** has it fired? (The as-left `reset=sw` at ~22:46, above.) A stall with only absent
    nodes does not trip it by design.

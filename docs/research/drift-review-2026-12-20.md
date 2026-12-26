@@ -2,7 +2,7 @@
 
 ```text
 Status:  exploring (2026-12-20). Done the same day (PR #105 and after): P1, P5, B2's guide half; step 31
-         closed on the room runs (O4). Owner answers 2026-12-20 under B2, O4 and X2. The tryout's wrap-up
+         closed on the room runs (O4). 2026-12-26: A1's counts, A2-A7, P2, P3, P6, O3's rule, O4. Owner answers 2026-12-20 under B2, O4 and X2. The tryout's wrap-up
          (issue #104) runs first and is not touched by anything here
 Lab:     four read-only reviews at main 267c1d9 and bench 5850a36, one area each (architecture: spec, decisions,
          roadmaps and status vs src/; bench scripts: tools/ and the session scripts on the bench branch vs the guide

@@ -1,8 +1,7 @@
 # ResonantNode Firmware Architecture Spec v0.3.0
 
-Status: current architecture spec / replacement candidate  
+Status: current architecture spec  
 Scope: whole firmware architecture, with updated Detection & Analyzer boundaries  
-Date context: after Detection/Analyzer clean reporting refactor and S2 verification
 
 ---
 
@@ -1279,34 +1278,6 @@ speaker, exciter (future)
 
 Nothing above `ChirpOutput` may know which one is active.
 
-### 7.3 Streamed Output in Lockstep (the echo modes)
-
-Whispernet's output is a stream, not a request: the mic delayed by D and gated, sample for sample. In its build the
-full-duplex port has one I/O owner below the mode (`DuplexStream`, `src/hal/`): for every mic block it reads it
-writes exactly as many output frames, so the speaker runs a fixed number of frames behind the mic, and it keeps
-what it wrote by the mic's index. That fixed offset is what the echo canceller (5.2) needs.
-
-```text
-DuplexStream     owns the port's reading and writing in that build, the lockstep, the played record and the offset
-Whispernet       computes each block's output (the delay line under the gate); it does not touch the port
-Behavior         decides whether a phrase is answered, as for every mode
-```
-
-The rule "the detection loop never writes the output" (`I2sToneOutput`: a stalled loop cannot cut a chirp) holds for
-the request-driven modes; the lockstep build trades it for the fixed offset, and a stalled loop there underruns the
-stream (decisions/2026-11-04-whispernet-duplex-lockstep.md).
-
----
-
-Interim (2026-11-05): the echo modes are experimental and this section and 5.2 are the only parts of the spec that
-describe them. Their contract until a chapter lands is `docs/roadmaps/roadmap-echo.md` and the decisions of
-2026-11 (the provisional verdict on an open candidate, the echo inspection targets and streams, the Clip request,
-the room-following thresholds, the mode's own deafness during playback); where those differ from 5.1, 5.4, 5.6 or
-7.2, the difference is decided, not drift. The chapter is deferred past the tryout (the review leftovers,
-docs/research/architecture-and-code-review-2026-11-05.md).
-
----
-
 ### 7.2 OutputRequest / OutputStatus
 
 The boundary between deciding, composing and performing is three types:
@@ -1347,6 +1318,55 @@ does not wait in Chirping.
 The self-test's amp check is the one explicit bypass: it plays fixed test
 tones on the ToneOutput directly, as a hardware check, outside this chain.
 ```
+
+### 7.3 Streamed Output in Lockstep (the echo modes)
+
+Whispernet's output is a stream, not a request: the mic delayed by D and gated, sample for sample. In its build the
+full-duplex port has one I/O owner below the mode (`DuplexStream`, `src/hal/`): for every mic block it reads it
+writes exactly as many output frames, so the speaker runs a fixed number of frames behind the mic, and it keeps
+what it wrote by the mic's index. That fixed offset is what the echo canceller (5.2) needs.
+
+```text
+DuplexStream     owns the port's reading and writing in that build, the lockstep, the played record and the offset
+Whispernet       computes each block's output (the delay line under the gate); it does not touch the port
+Behavior         decides whether a phrase is answered, as for every mode
+```
+
+The rule "the detection loop never writes the output" (`I2sToneOutput`: a stalled loop cannot cut a chirp) holds for
+the request-driven modes; the lockstep build trades it for the fixed offset, and a stalled loop there underruns the
+stream (decisions/2026-11-04-whispernet-duplex-lockstep.md).
+
+---
+
+Interim (2026-11-05): the echo modes are experimental and this section and 5.2 are the only parts of the spec that
+describe them. Their contract until a chapter lands is `docs/roadmaps/roadmap-echo.md` and the decisions of
+2026-11 (the provisional verdict on an open candidate, the echo inspection targets and streams, the Clip request,
+the room-following thresholds, the mode's own deafness during playback); where those differ from 5.1, 5.4, 5.6 or
+7.2, the difference is decided, not drift. The chapter is deferred past the tryout (the review leftovers,
+docs/research/architecture-and-code-review-2026-11-05.md).
+
+### 7.4 The Light
+
+The light is an actuator beside `SoundOutput`, not part of it. It shows what Behavior is doing; it decides nothing.
+
+```text
+ResonantBehavior      decides; exposes its state and timing, knows nothing of the light
+Node (mode glue)      hands that state to the light's composer once per update
+NodeLight             composes one colour and one level 0..1 (perceived) from it; pure, host-tested
+the driver (src/hal)  turns the level into bytes; owns the curve, the pixel count and the current cap
+```
+
+Rules:
+
+```text
+The current cap is held in the driver, at build time; nothing above it can exceed it, no param raises it.
+Nothing above the driver knows milliamps, pixels or bytes; 1.0 means the brightest the cap allows.
+The light reads no detector internals, and detection and Behavior never read the light.
+The light may announce a sound (a gesture before an idle call); the sound's timing stays Behavior's.
+```
+
+Why: decisions/2026-11-13-light-level-scalar-cap-in-hal.md, decisions/2026-11-15-node-light-one-colour-and-floor.md,
+decisions/2026-12-08-idle-call-announced-by-light.md.
 
 ---
 

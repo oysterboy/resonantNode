@@ -1,6 +1,7 @@
 # Commit cited hardware runs under bench/, with setup and firmware hash
 
-Status: decided.
+Status: decided; for room and field sessions amended by
+2026-12-26-room-sessions-need-notes-not-json.md.
 Date: 2026-10-08.
 
 ## Decision

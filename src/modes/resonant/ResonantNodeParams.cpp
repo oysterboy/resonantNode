@@ -19,13 +19,13 @@
 // The PARAM LIST / DUMP order stays as listed: a new param goes at the end of its owner's describeParams or here.
 void NodeParams::describe(const Fields& f) {
     _registry.setGroupNamer(param::moduleNameForGroup);
-    param::describeParams(_registry, f.scalar);      // detection.scalar_* (13)
+    param::describeParams(_registry, f.scalar);      // detection.scalar_*
     param::describeParams(_registry, f.band);        // detection.band_low_hz / band_high_hz
     param::describeParams(_registry, f.output);      // output.hop_* / trill_* / broadband_* / idle_announce_*
     param::describeParams(_registry, f.node);        // output.silent, node.radio_enabled
-    param::describeParams(_registry, f.behavior);    // behavior.* (13)
-    param::describeParams(_registry, f.inspection);  // detection.contrast_medium / amp_medium, detection.shape_* (8)
-    param::describeParams(_registry, f.light);       // light.* (15)
+    param::describeParams(_registry, f.behavior);    // behavior.*
+    param::describeParams(_registry, f.inspection);  // detection.contrast_medium / amp_medium, detection.shape_*
+    param::describeParams(_registry, f.light);       // light.*
 }
 
 param::ParamLoadReport NodeParams::loadStored(Print& out) {

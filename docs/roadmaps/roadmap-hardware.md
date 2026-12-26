@@ -33,4 +33,5 @@ Status: TODO (owner 2026-12-24)
 
 What: current and voltage at the far end of the strand at full white, and the 5 V rail with the light at its cap in the
 closed case, neither measured so far; the supply for the chosen room (up to 40 m); spares; which boards carry R1's
-flash type; speaker or mic behind the 3500-4500 Hz hump. A batch of four more boards is open until the room probe, after 2027-02-09.
+flash type; speaker or mic behind the 3500-4500 Hz hump. A batch of four more boards is open until the room probe,
+after 2027-02-09.

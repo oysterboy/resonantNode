@@ -16,9 +16,23 @@ excited clock (join wake, K 3, dark 15 s) did not end the chains as the desk mod
 really fast, then loses sync and drifts ... also doesn't stop"; wish: build to sync, then stop, or drift and resync.
 Details and presets: the archived step 31 (roadmap archive/roadmap-0-steps-2.md).
 
+The nights 2026-12-19/20 and 12-20/21, 40 min per run (added 2026-12-26; `tools/bench/fireflysync.py`,
+docs/lab/2026-12-21-tryout.md, "Preset logs"):
+
+- The share of beats in which every awake node falls within 256 ms follows the clock spread and the coupling:
+  `tryout-firefly-rc3` (spread 1 %, coupling 40 %) 53-59 % in three runs, `-rc2` (2 %, 30 %) 22 %, `-r-rc1` (2 %, 30 %,
+  random wake) 8-10 % in three runs. No run fell silent for longer than one period in 40 min.
+- The model was right about the coupling threshold and about spread as what pulls unison apart; it was wrong that the
+  excited clock ends every chain.
+- The short call in the room (Part 1 and 2 of the plan below, run 2026-12-19; bench
+  `sessions/2026-12-18-short-call/notes.md`): S4flat reaches 73 / 22 / 7 % of the nodes one, two and three or more
+  steps away, 83 / 25 / 9 % with the minimums at 30 ms; with the swell 15 / 0 / 0 %. The onset falls 54 ms (median)
+  after the call's arrival one step away, 158 ms for the long call.
+- What follows is BEH-016: a drift in and out of sync with a shape of its own.
+
 Research only (owner 2026-12-18, reading Strogatz's *Sync*: "given we have more discerning detection now, model a sync
 behavior; use its main findings re fireflies; no code, just the applicable concept"). The code as it stands is
-6f4775c. Nothing here is a step, a roadmap item or a decision. The desk model below is a model; nothing is measured.
+6f4775c. At the time of writing nothing here was a step, a roadmap item or a decision, and nothing was measured.
 
 ## What the fireflies teach (Strogatz, *Sync*, chapters 1-2)
 
@@ -407,7 +421,7 @@ The excited clock is new in this note, but it has two relatives in field-activit
   decay in silence, a rest after the peak. The excited clock borrows its decay (K periods without a heard train)
   and its rest (the dark D), and drops the answer probability.
 
-## Bench check plan: the short call in the tryout room (2026-12-18, not run)
+## Bench check plan: the short call in the tryout room (2026-12-18; parts 1 and 2 run 2026-12-19, part 3 not)
 
 Owner 2026-12-18: "plan the bench check for the short call; bench check in the tryout room, OTA only". The model
 rests on a call of about 165 ms; two things about it are unmeasured in the room. Nothing below has run. Every step
@@ -512,7 +526,7 @@ played.
 
 For the room run: S4flat is the short call to watch; S4 shows the swell's cost. Both are in `shortreach.sh`.
 
-## Where it would live (open until after the room run)
+## Where it would live (decided 2026-12-19: decisions/2026-12-19-firefly-a-behavior-in-the-node.md)
 
 Owner 2026-12-18: the choice below is made after the room run; kept here until then.
 

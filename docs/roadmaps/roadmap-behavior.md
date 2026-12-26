@@ -148,6 +148,13 @@ Gate for 1: the decision's gate (Analyzer hop10 per base bin, chirp rejected, no
 battery, T2h re-recorded). Gate for 2: on the bench the spread of heard base bins falls within a chain and
 jumps at the rest (nodegroup.py reads the base from the emit line's frequencies).
 
+When a node changes pitch (built 2026-12-19 for the room's group presets, commit f62a763; no decision file, the
+defaults keep every rest a move): `behavior.switch_chance_pct`, `behavior.switch_on_idle` and
+`behavior.switch_after_quiet_ms` hold a move back until the node's own idle call after a quiet stretch, so it reads as
+"exhausted, now I switch". In the night logs it hardly ever happened: 30 s of quiet never comes while idle calls run
+every 8 s (docs/lab/2026-12-21-tryout.md, "Pitch groups"), and with `band_per_node` one idle call makes two moves (a
+fault, roadmap-0-steps.md, the firmware fixes). Open: a quiet it can reach, tried with BEH-015; a decision file if it stays.
+
 ### BEH-010 - positions on a 50 Hz grid, the listening window on the node's own base note
 
 Status: PARTIAL. Planned and built 2026-12-08 as an option (the defaults are BEH-009's behavior; host tests in
@@ -285,16 +292,9 @@ BEH-013).
 ## Current focus
 
 ```text
-Order: roadmap-0-steps.md. BEH-001 / BEH-002 fold into NODE-001 (step 6);
-BEH-003 / BEH-004 are deferred (step 11). BEH-005 is step 5b, BEH-006 step 8a, BEH-007 after DET-015.
-Now (2026-10-26): DET-015 is done (11b), so BEH-007 is unblocked but not sequenced; the
-busy mirror (D2.9) goes with step 11g batch D.
-2026-10-29: BEH-008 (the level automaton) is decided and is the first candidate for step 12 at the
-cut-over; BEH-009 (the base frequency per node: the band widens to 8 bins, a base bin per node, then the
-range experiments) is decided after it. Both move the field baseline and get their own field sessions.
-Now (2026-12-24): BEH-014 first, in the simulation; then BEH-015 and BEH-016.
-Then (2026-10-29, 12.3): D2.9 done (11g D); BEH-008 is step 16, BEH-009 parts 1-2 step 17, part 3 step 19;
-BEH-003 / BEH-004 / BEH-007 are in roadmap-0-steps.md "After the performance".
+Order: roadmap-0-steps.md.
+Now (2026-12-24): BEH-014 first, in the simulation; then BEH-015 and BEH-016. The defaults of BEH-009 to BEH-012 are
+decided with BEH-015. BEH-003, BEH-004, BEH-006 and BEH-007 wait: roadmap-0-steps.md "After the April setup".
 ```
 
 ## Spec candidates

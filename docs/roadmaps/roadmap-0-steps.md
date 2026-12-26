@@ -66,13 +66,29 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
 
 ## Order
 
-32. [NEXT] Close the tryout (PC, docs).
+32. [RUNNING 2026-12-26] Close the tryout (PC, docs).
    Issue #104 (its open boxes), #102 for the tag.
-   - The old steps are closed or moved (2026-12-24, the phase archive). Open: statuses brought up to date (A1-A7, O4).
+   - The old steps are closed or moved (2026-12-24, the phase archive). Statuses brought up to date (A1-A7, O4).
    - One place that names the current presets and the stored state (P2, P3).
    - The final state tagged (issue #104): node firmware, bench data, Jingle.
    - A lighter rule for bench sessions (O3): notes with a firmware line, one topic per session, no backfill.
-   - Gate: no step in the steps file has a date in the past; the lab notes accepted by the owner.
+   - 2026-12-26, prepared: the status table (a light row, the lr2 board), OUT-008 to the archive, the decisions index, the
+     spec's light section (7.4), the switch rule's line under BEH-009, firefly-sync.md with the room's results. The current
+     presets and the stored state in notes_manual.md, "In play" and "Where a value comes from"; the stored state as a
+     preset, `tryout-stored-2026-12-19` (equal to what all twelve listed at PARAM LOAD on 2026-12-19; not sent to a board);
+     `pretryout_glide` complete again (equal to the firmware's defaults, compared on the host). The session rule:
+     decisions/2026-12-26-room-sessions-need-notes-not-json.md. The lab notes: the second as-left check added.
+   - Open, the owner's: read and accept both lab notes (docs/lab/2026-12-21-tryout.md, its last section holds the
+     questions; docs/lab/2026-12-21-radio-firmware-power.md, "Open"); the three tags, prepared, not pushed:
+
+     ```text
+     git tag -a tryout-as-left f62a763b -m "The Node image R1 to R12 ended the tryout on (bench sessions/2026-12-19-as-left)"
+     git tag -a tryout-bench-data b64a23ff -m "Bench data at the end of the tryout, distances corrected"
+     git tag -a tryout-jingle 859a3a06 -m "Jingle node image of 2026-12-15 (its gateway ran a7a18e54)"
+     git push origin tryout-as-left tryout-bench-data tryout-jingle
+     ```
+
+   - Gate: no step in the steps file has a date in the past (2026-12-26: none has); the lab notes accepted by the owner.
 
 33. [TODO] Firmware fixes from the tryout (PC, then one update round, from 2027-02-09).
    All known faults, with or without a step: known-problems.md.
@@ -255,3 +271,4 @@ parallel.
 
 Status update 2026-12-24: phase opened by the owner on the draft of the same day; the tryout phase archived (nine steps
 closed, 20, 26 and 27 deferred, 23's rest in 33). Next: 32; 36.1, the travelling call, runs in the simulation beside it.
+Status update 2026-12-26: 32 prepared, waiting for the owner's reading of the two lab notes and the tags.

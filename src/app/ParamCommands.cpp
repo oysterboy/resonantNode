@@ -17,13 +17,14 @@ void printUsage(Print& out, bool hasStore) {
                          : "PARAM usage=PARAM LIST|GET <path>|SET <path> <value>|DUMP|RESET");
 }
 
-void printUnknownPath(Print& out, const char* verb, const char* path) {
+void printUnknownPath(Print& out, const ParamRegistry& registry, const char* verb, const char* path) {
     out.print("PARAM ");
     out.print(verb);
     out.print(" path=");
     out.print(path != nullptr ? path : "");
     out.print(" status=");
     out.println(paramSetStatusName(ParamSetStatus::UnknownParam));
+    printRefusedAdds(registry, out);  // the path may be known and refused
 }
 
 }  // namespace
@@ -67,11 +68,13 @@ ParamCommandResult handleParamCommand(const char* line, const ParamRegistry& reg
 
     if (text_parse::equalsIgnoreCase(token, "LIST")) {
         registry.list(out);
+        printRefusedAdds(registry, out);
         return result;
     }
 
     if (text_parse::equalsIgnoreCase(token, "DUMP")) {
         registry.dump(out);
+        printRefusedAdds(registry, out);
         return result;
     }
 
@@ -94,6 +97,7 @@ ParamCommandResult handleParamCommand(const char* line, const ParamRegistry& reg
         out.print(static_cast<unsigned long>(report.failed));
         out.print(" status=");
         out.println(report.failed == 0 ? "ok" : "error");
+        printRefusedAdds(registry, out);
         return result;
     }
 
@@ -106,6 +110,7 @@ ParamCommandResult handleParamCommand(const char* line, const ParamRegistry& reg
         // so a live change of a param with no entry is undone too.
         registry.restoreDefaults();
         loadStoredParams(registry, *store, out);
+        printRefusedAdds(registry, out);
         result.effect = ParamCommandEffect::AllGroups;
         return result;
     }
@@ -124,7 +129,7 @@ ParamCommandResult handleParamCommand(const char* line, const ParamRegistry& reg
         const char* path = strtok_r(nullptr, " ", &savePtr);
         const ParamBinding* binding = path != nullptr ? registry.find(path) : nullptr;
         if (binding == nullptr) {
-            printUnknownPath(out, "GET", path);
+            printUnknownPath(out, registry, "GET", path);
             return result;
         }
         out.print("PARAM GET path=");
@@ -147,7 +152,7 @@ ParamCommandResult handleParamCommand(const char* line, const ParamRegistry& reg
         }
         const ParamBinding* binding = path != nullptr ? registry.find(path) : nullptr;
         if (binding == nullptr) {
-            printUnknownPath(out, "SET", path);
+            printUnknownPath(out, registry, "SET", path);
             return result;
         }
 

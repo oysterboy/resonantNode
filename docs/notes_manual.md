@@ -110,7 +110,8 @@ A line the Node does not know gets `RB ERR unknown_command` (since 2026-10-28; b
 
 Every tunable knob on the Node is a registered param in `lib/ParamRegistry/` (an in-repo library
 that includes nothing from `src/`). `PARAM LIST` prints the paths with their ranges, `PARAM DUMP`
-the current values. Each config describes its own params (`param::describeParams`, next to the struct; the
+the current values. `PARAM ERR refused_add count= last=<path>` in a `PARAM` reply or at boot: that many params did not
+fit the registry (128; the Node has 111) or doubled a path or id, and are missing. Each config describes its own params (`param::describeParams`, next to the struct; the
 list of sites is in `src/app/ParamBindings.h`); `NodeParams::describe()` in
 `src/modes/resonant/ResonantNodeParams.cpp` registers them in the PARAM LIST order. The groups:
 

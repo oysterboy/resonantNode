@@ -43,7 +43,8 @@ ParamCommandResult handleParamCommand(const char* line, const ParamRegistry& reg
 ParamLoadReport loadStoredParams(const ParamRegistry& registry, ParamStore& store, Print& out);
 
 // `PARAM ERR refused_add count=N last=<path>` when the registry refused an add (a duplicate path or id, or the
-// table full): a knob missing from PARAM LIST is a boot-time message, never silent (review 2026-11-05 L15).
+// table full), nothing otherwise. At boot, and after LIST, DUMP, SAVE, LOAD and an unknown path: a boot line is long gone
+// when someone looks for the missing knob (reviews 2026-11-05 L15, 2026-12-20 A1).
 void printRefusedAdds(const ParamRegistry& registry, Print& out);
 
 }  // namespace param

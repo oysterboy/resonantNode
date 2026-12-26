@@ -22,6 +22,8 @@ branch), never from millis()/micros(), the same rule as on the board.
 #include <stdlib.h>
 #include <string.h>
 
+#include <string>
+
 #ifndef PI
 #define PI 3.1415926535897932384626433832795
 #endif
@@ -61,34 +63,52 @@ inline T constrain(T value, T low, T high) {
 // Print& for LIST/DUMP.
 class Print {
 public:
-    size_t print(const char* text) { return text != nullptr ? static_cast<size_t>(fputs(text, stdout)) : 0; }
+    size_t print(const char* text) { return emit(text != nullptr ? text : ""); }
     size_t print(char c) {
-        fputc(c, stdout);
-        return 1;
+        const char text[2] = {c, '\0'};
+        return emit(text);
     }
-    size_t print(int v) { return static_cast<size_t>(printf("%d", v)); }
-    size_t print(unsigned int v) { return static_cast<size_t>(printf("%u", v)); }
-    size_t print(long v) { return static_cast<size_t>(printf("%ld", v)); }
-    size_t print(unsigned long v) { return static_cast<size_t>(printf("%lu", v)); }
-    size_t print(long long v) { return static_cast<size_t>(printf("%lld", v)); }
-    size_t print(unsigned long long v) { return static_cast<size_t>(printf("%llu", v)); }
-    size_t print(double v, int digits = 2) { return static_cast<size_t>(printf("%.*f", digits, v)); }
+    size_t print(int v) { return format("%d", v); }
+    size_t print(unsigned int v) { return format("%u", v); }
+    size_t print(long v) { return format("%ld", v); }
+    size_t print(unsigned long v) { return format("%lu", v); }
+    size_t print(long long v) { return format("%lld", v); }
+    size_t print(unsigned long long v) { return format("%llu", v); }
+    size_t print(double v, int digits = 2) { return format("%.*f", digits, v); }
     size_t print(float v, int digits = 2) { return print(static_cast<double>(v), digits); }
     template <typename T>
     size_t println(T v) {
         const size_t n = print(v);
-        fputc('\n', stdout);
-        return n + 1;
+        return n + emit("\n");
     }
     template <typename T>
     size_t println(T v, int digits) {
         const size_t n = print(v, digits);
-        fputc('\n', stdout);
-        return n + 1;
+        return n + emit("\n");
     }
-    size_t println() {
-        fputc('\n', stdout);
-        return 1;
+    size_t println() { return emit("\n"); }
+
+    // A test that reads what was printed points this at a string; until it is nullptr again all printing goes there
+    // instead of to stdout.
+    static std::string*& capture() {
+        static std::string* into = nullptr;
+        return into;
+    }
+
+private:
+    static size_t emit(const char* text) {
+        if (capture() != nullptr) {
+            capture()->append(text);
+        } else {
+            fputs(text, stdout);
+        }
+        return strlen(text);
+    }
+    template <typename... Args>
+    static size_t format(const char* form, Args... args) {
+        char text[400];  // room for %f of the largest double
+        snprintf(text, sizeof(text), form, args...);
+        return emit(text);
     }
 };
 

@@ -7,6 +7,8 @@
 #include <string.h>
 #include <strings.h>
 
+#include <new>
+
 namespace param {
 
 const char* paramSetStatusName(ParamSetStatus status) {
@@ -88,7 +90,10 @@ ParamSetStatus parseUnsigned(const char* valueText, uint32_t& out) {
 }  // namespace
 
 bool ParamRegistry::addBinding(const ParamBinding& binding) {
-    if (!bindingAddable(binding)) {
+    if (!_bindings) {
+        _bindings.reset(new (std::nothrow) ParamBinding[kMaxParams]());
+    }
+    if (!_bindings || !bindingAddable(binding)) {
         ++_refused;
         _lastRefusedPath = binding.path != nullptr ? binding.path : "";
         return false;

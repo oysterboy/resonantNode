@@ -201,6 +201,37 @@ void test_save_and_load_need_a_store() {
                             scalar.minTransientPeakStrength);
 }
 
+// A full table is said wherever somebody would look for the missing param, not only at boot.
+std::string said(const param::ParamRegistry& r, const char* line, param::ParamStore* store) {
+    std::string text;
+    Print::capture() = &text;
+    run(r, line, store);
+    Print::capture() = nullptr;
+    return text;
+}
+
+void test_a_refused_add_is_said_in_the_replies() {
+    const char* kSays = "PARAM ERR refused_add count=2 last=x.last";
+    const char* lines[] = {"PARAM LIST", "PARAM DUMP",       "PARAM SAVE",
+                           "PARAM LOAD", "PARAM GET x.last", "PARAM SET x.last 1"};
+    static uint16_t field[param::ParamRegistry::kMaxParams + 2];
+    static char paths[param::ParamRegistry::kMaxParams + 2][8];
+    param::ParamRegistry full;
+    for (size_t i = 0; i < param::ParamRegistry::kMaxParams; ++i) {
+        snprintf(paths[i], sizeof(paths[i]), "x.%u", static_cast<unsigned>(i));
+        TEST_ASSERT_TRUE(full.addUInt16Raw(static_cast<uint16_t>(i), 0, paths[i], &field[i], 0, 1));
+    }
+    TEST_ASSERT_FALSE(full.addUInt16Raw(9000, 0, "x.more", &field[0], 0, 1));
+    TEST_ASSERT_FALSE(full.addUInt16Raw(9001, 0, "x.last", &field[0], 0, 1));
+    full.captureDefaults();
+    param::ParamRegistry fits = makeRegistry();
+    MemoryStore store;
+    for (const char* line : lines) {
+        TEST_ASSERT_TRUE_MESSAGE(said(full, line, &store).find(kSays) != std::string::npos, line);
+        TEST_ASSERT_TRUE_MESSAGE(said(fits, line, &store).find("PARAM ERR") == std::string::npos, line);
+    }
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_bindings_register_every_field_once);
@@ -210,5 +241,6 @@ int main(int, char**) {
     RUN_TEST(test_refused_set_changes_nothing);
     RUN_TEST(test_reset_without_a_store_restores_the_defaults);
     RUN_TEST(test_save_and_load_need_a_store);
+    RUN_TEST(test_a_refused_add_is_said_in_the_replies);
     return UNITY_END();
 }

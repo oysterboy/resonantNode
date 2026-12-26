@@ -3,6 +3,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <memory>
+
 class Print;
 
 /*
@@ -101,10 +103,11 @@ struct ParamSaveReport {
 
 class ParamRegistry {
 public:
-    // The Node registers the most, close to the cap; test_param_commands checks that they fit. An add past the cap,
-    // or on a duplicate path or id, is refused and counted (refusedAdds), and every mode prints the count at boot: a param
-    // dropped silently from PARAM LIST is what review 2026-11-05 L15 found could happen.
-    static constexpr size_t kMaxParams = 112;
+    // The Node registers the most; test_param_commands checks that they fit. An add past the cap, on a duplicate path
+    // or id, or without memory for the table is refused and counted (refusedAdds), and every mode prints the count at
+    // boot and with its PARAM replies: a param dropped silently from PARAM LIST is what review 2026-11-05 L15 found could
+    // happen.
+    static constexpr size_t kMaxParams = 128;
     using GroupNamer = const char* (*)(uint8_t group);
 
     // Raw registration. Rejects a null path or field, a duplicate path, a
@@ -187,7 +190,9 @@ private:
     void writeBits(const ParamBinding& binding, uint32_t bits) const;
     void printBits(Print& out, const ParamBinding& binding, uint32_t bits) const;
 
-    ParamBinding _bindings[kMaxParams] = {};
+    // kMaxParams entries (32 bytes each on the board), on the heap from the first add on: static DRAM is full on the
+    // lr2 image. One block that is never freed or grown, so it leaves no holes.
+    std::unique_ptr<ParamBinding[]> _bindings;
     size_t _count = 0;
     size_t _refused = 0;
     const char* _lastRefusedPath = "";

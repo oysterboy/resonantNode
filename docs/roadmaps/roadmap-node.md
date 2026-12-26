@@ -202,6 +202,17 @@ Gate: the spread of audio.baseline over the nodes, measured and dated; the rebas
 (bench workflow) with its result; no threshold changed (CLAUDE.md, "Tuning").
 ```
 
+### NODE-021 - the clock's last checks: the 49.7-day wrap
+
+Status: DEFERRED (found 2026-11-20 in a review of the time code, PR #101; checked again 2026-12-26)
+
+What is left: a run across the 49.7-day wrap of the milliseconds (`-D TIMEBASE_OFFSET_US=4294787296000ULL` puts it 3 min
+after boot), `test_timebase` on a board, and a look for waits longer than 24.8 days, where the wrap-safe compares stop
+holding. Why: matters only for a field that runs for weeks without a restart. Trigger: such an installation.
+Settled from the same review: the Node past 72 min of uptime (9.6 h on 2026-10-23, longer since); times from different
+nodes are not compared in the firmware (a radio frame carries none, `src/net/NetFrame.h`); `FirmwareOta.cpp` reads the
+raw uptime on purpose, so a wrap test does not move the update's deadlines.
+
 ### NODE-022 - the calibration per node as one tool
 
 Status: TODO (owner 2026-12-24: a stopgap, needed for the next setup)
@@ -249,7 +260,7 @@ those move in the same commit. Trigger: NODE-023, which moves scripts there from
 ```text
 Order: roadmap-0-steps.md.
 Now (2026-12-26): NODE-022 and NODE-023, for the setup in April; NODE-020 rides in the runbook.
-NODE-005, NODE-006's open part and NODE-019 and NODE-024 to NODE-026 wait: roadmap-0-steps.md
+NODE-005, NODE-006's open part and NODE-019, NODE-021 and NODE-024 to NODE-026 wait: roadmap-0-steps.md
 "After the April setup". NODE-012 has no step.
 ```
 

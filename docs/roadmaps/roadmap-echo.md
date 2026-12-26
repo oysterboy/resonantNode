@@ -2,7 +2,7 @@
 
 Status: active roadmap (opened 2026-10-30, owner: both pieces "deserve a slot in the tryout").
 Scope: two more modes on the Node hardware that replay what they hear, the echo room and Whispernet, and the
-switch between the Node image and them on location. Sequenced in `roadmap-0-steps.md` (step 20, issue #84).
+switch between the Node image and them on location. Sequenced in `roadmap-0-steps.md` (step 20, deferred; issue #84, closed).
 Research: `docs/research/echo-room.md`, `docs/research/whispernet.md`.
 
 ---

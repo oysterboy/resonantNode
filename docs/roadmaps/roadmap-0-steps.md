@@ -67,14 +67,15 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
 
 ## Order
 
-32. [DONE 2026-12-26] Close the tryout. (issue #104 closed; #102 open for the tags)
+32. [DONE 2026-12-26] Close the tryout. (issues #102, #104, closed)
    Result: statuses, presets and the stored state brought up to date; a lighter rule for room sessions; both lab notes
-   accepted by the owner. Open: the three tags were not on GitHub on 2026-12-26 (#102).
+   accepted by the owner. Open: the three tags, not on GitHub on 2026-12-26 (commands in the full text;
+   the Jingle branch stays until its tag is there).
    Full text: roadmap archive/roadmap-0-steps-3.md, step 32.
 
 33. [NEXT] Firmware fixes from the tryout (33.1 on the PC now, 33.2 on the desk from 2027-02-09).
    All known faults, with or without a step: known-problems.md.
-   Item: the drift review's list (docs/research/drift-review-2026-12-20.md), and step 23's board parts (issue #89).
+   Item: the drift review's list (docs/research/drift-review-2026-12-20.md), and step 23's board parts (issue #89, closed).
    - 33.1 The code, with host tests (PC). Not started.
      - X2, the double pitch move (owner 2026-12-20: a bug). X1, the light that can stay dipped under firefly.
      - O1: firefly beats logged as their own kind, so the timeline reads them right.
@@ -90,7 +91,8 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
      - On main since 2026-12-25, host-tested only, for the same desk check: the gateway (flashed by USB) keeps up to 20
        nodes' replies whole (W5): `NET * RB STATUS` to more than five nodes, whole lines, no `missing=`. The Node prints
        `OTA confirmed` after an update; `OTA confirm_failed` names a flash that dropped the write (U2, P2).
-     - Step 23's rest on a board: the Analyzer's refused OTA mid-run.
+     - Step 23's rest on a board: the Analyzer's refused OTA mid-run. (Its two-answer check was run on 2026-11-05 and
+       missed its gate: known-problems.md, D5.)
      - Gate: one update round on the desk boards; the field unchanged with the stored state; for W1 and P1, a full set of
        values sent to every node by radio reads back complete, or names what is missing.
 
@@ -184,10 +186,10 @@ basement" wait for days on site. An issue is opened when a step starts (docs/REA
 
 Deferred, not in the plan to April:
 
-20. [DEFERRED 2026-12-07] Echo room and Whispernet. (issue #84) The echo room ran at the tryout as preset D; not the
+20. [DEFERRED 2026-12-07] Echo room and Whispernet. (issue #84, closed) The echo room ran at the tryout as preset D; not the
     owner's focus (2026-12-24). Text: roadmap archive/roadmap-0-steps-2.md, step 20.
-26. [DEFERRED 2026-12-07] Whisper corpus. (issue #92) Text: same file, step 26.
-27. [DEFERRED 2026-12-07] Whisper evaluation. (issue #93) Text: same file, step 27.
+26. [DEFERRED 2026-12-07] Whisper corpus. (issue #92, closed) Text: same file, step 26.
+27. [DEFERRED 2026-12-07] Whisper evaluation. (issue #93, closed) Text: same file, step 27.
 
 ## After the April setup, tentative (until 2026-12-24: "After the performance")
 
@@ -271,6 +273,7 @@ parallel.
 
 Status update 2026-12-24: phase opened by the owner on the draft of the same day; the tryout phase archived (nine steps
 closed, 20, 26 and 27 deferred, 23's rest in 33). Next: 32; 36.1, the travelling call, runs in the simulation beside it.
-Status update 2026-12-26: 32 done, the tags left to #102. Next: 33.
+Status update 2026-12-26: 32 done, the tags still open. Next: 33.
 Status update 2026-12-26, later: 33 split into 33.1 (PC) and 33.2 (desk); 40, the behavior split, added before 37; what to
-show if the call does not travel put to the owner in 36.
+show if the call does not travel put to the owner in 36. Issues of closed and deferred steps closed; a deferred step that
+starts again reopens its issue.

@@ -63,6 +63,7 @@ does not prove the flash chip. All but R1 kept their saved params in QIO.
 | T9 | The bench's `nightrun.py` writes a fixed firmware line ("f62a763b on all (R1 DIO)") into every run's README | a run on a newer image would be filed under the old one | before its next use: read the build from `NET PING` |
 | P3 | One param slot left (111 of 112); a full registry only says so at boot | the next params may not fit, and go missing | step 33 (drift review A1) |
 | D4 | A call's planned length leaves out the trill's end length and jitter (`trainMs()` in `src/output/SoundOutput.cpp`, `hopTrainMs()` in `src/detection/HopGapContract.h`) | the long call counts as 425 ms and plays 375, the short one 185 and 165: the rest, the firefly refractory and the hop-gap check are off by that | no step yet |
+| D5 | Two answers about 100 ms apart are heard as one, and mostly count as one. The check on boards (2026-11-05, two nodes with the 75 ms glide): the pair reads 186-187 ms, the unit is 125 ms (train plus 50 ms margin), two need 188; counted as 2 in 4 of 12 pairs. A single glide reads 81-82 ms, so the margin is too big for it | the level rises slower than the field answers; the tryout's calls were not measured this way | no step yet; a change of the unit is a tuning pass (bench/sessions/2026-11-05-step23-boards) |
 
 The tools' smaller faults (dead syntax, fixed ports, labels) stay in the drift review, Part 3.
 
@@ -86,4 +87,4 @@ The tools' smaller faults (dead syntax, fixed ports, labels) stay in the drift r
 | T6 | The room baseline's `wide` levels read about 25 dB too high | 2026-12-25, in the tables | floor from the same trace before the call; the three `table.md` written again |
 
 `quiet_boot` FAIL on 9 of 12 (2026-12-19) is no fault: the check reports the last boot, an update with the room playing.
-A dead buck converter was mentioned once; no note names one.
+A dead buck converter was replaced on batch 1 (R2-R7) on 2026-12-07 (issue #102); which board is not recorded.

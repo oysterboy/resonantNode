@@ -17,7 +17,7 @@ docs/lab/2026-12-21-tryout.md; radio, firmware and power: docs/lab/2026-12-21-ra
 
 ### Verification
 
-The rule by host tests and the field simulation; not run on a board. The rest is docs. Not done: the final state's git tag (issue #102).
+The rule by host tests and the field simulation; not run on a board. The rest is docs. Not done: the final state's git tag (roadmap-0-steps.md, step 32).
 
 # 2026-11-06 - Steps 16, 17, 19 and 22 closed (level automaton, base bin, bands per node, band update 16); docs pass: comments, roadmap archive, rules
 

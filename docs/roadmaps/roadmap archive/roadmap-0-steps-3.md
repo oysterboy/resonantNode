@@ -32,4 +32,4 @@ finished step.
    - Gate: no step in the steps file has a date in the past (2026-12-26: none has); the lab notes accepted by the owner.
      2026-12-26: both lab notes accepted by the owner. Gate met.
    - Left open, not part of the gate: the three tags. The owner reported them pushed on 2026-12-26; GitHub listed none of
-     them the same day (`git ls-remote`, the tags API). They stay with issue #102.
+     them the same day (`git ls-remote`, the tags API). They stay open in the steps file's stub (issue #102 closed the same day).

@@ -1,8 +1,9 @@
 # the shipped field as R1 ran it on 2026-11-16: the 75 ms glide, one window 2500-3500 Hz, start chance 85, level 200
-# THE REFERENCE SETUP (decisions/2026-11-17-sound-layer-may-set-detection-params.md): complete, every detection, behavior and output value; apply it to put a board back after another preset. Change it with the code defaults, in the same commit.
+# THE REFERENCE SETUP (decisions/2026-11-17-sound-layer-may-set-detection-params.md): complete, every detection, behavior, output and light value; apply it to put a board back after another preset. Change it with the code defaults, in the same commit.
 # captured 2026-11-16 17:20 from R1 by radio through E0, 50 params (detection, behavior, output; not rotation or silent)
 # 2026-11-16: trill off added by hand (the capture predates output.hop_trill_*), so applying glide undoes cricket.
-# 2026-12-08: the idle lead-in off with its sweep values, output.fine_*, and BEH-010's behavior.base_step_hz / listen_widen_bins / drift_step_hz BEH-011's answer_reach_hz and BEH-012's hold_off_pct at their code defaults, by hand. Not in it: light.* (the captures since 2026-12-10 carry it; PARAM LOAD brings the stored light back), behavior.firefly* and behavior.switch_* (2026-12-19; a live value stays when glide is applied).
+# 2026-12-08: the idle lead-in off with its sweep values, output.fine_*, BEH-010's behavior.base_step_hz / listen_widen_bins / drift_step_hz, BEH-011's answer_reach_hz and BEH-012's hold_off_pct at their code defaults, by hand.
+# 2026-12-26: behavior.firefly*, behavior.switch_*, behavior.call_again* and light.* added at their code defaults, so applying glide also ends a live firefly run, a switch rule or another light. Every value compared with the firmware's registry on the host that day. Not in it: output.silent, output.hop_rotation, light.max_ma and the onset table (detection.scalar_onset_2000 .. 3500), which belong to the node or the room. An image older than 2026-12-24 (the tryout's f62a763b) refuses the two behavior.call_again* lines and nodepreset.py names them; the rest applies.
 PARAM SET detection.scalar_onset_threshold 2000
 PARAM SET detection.scalar_release_threshold 1500
 PARAM SET detection.scalar_cooldown_ms 50
@@ -73,3 +74,32 @@ PARAM SET output.trill_swell_pulses 0
 PARAM SET output.trill_pulse_end_ms 0
 PARAM SET output.trill_pulse_jitter_ms 0
 PARAM SET output.trill_shape_scope 0
+PARAM SET behavior.switch_chance_pct 100
+PARAM SET behavior.switch_on_idle 0
+PARAM SET behavior.switch_after_quiet_ms 0
+PARAM SET behavior.call_again 0
+PARAM SET behavior.call_again_after_ms 1200
+PARAM SET behavior.firefly 0
+PARAM SET behavior.firefly_period_ms 2000
+PARAM SET behavior.firefly_spread_pct 2
+PARAM SET behavior.firefly_coupling_pct 15
+PARAM SET behavior.firefly_awake_periods 3
+PARAM SET behavior.firefly_dark_ms 15000
+PARAM SET behavior.firefly_wake 0
+PARAM SET light.enabled 1
+PARAM SET light.idle_mode 0
+PARAM SET light.floor_pct 35
+PARAM SET light.idle_top_pct 40
+PARAM SET light.heard_lift_pct 55
+PARAM SET light.heard_lift_ms 200
+PARAM SET light.heard_top_pct 65
+PARAM SET light.emit_ramp_ms 80
+PARAM SET light.glow_ms 2000
+PARAM SET light.yield_ms 1500
+PARAM SET light.breathe_ms 6000
+PARAM SET light.hue_low 20
+PARAM SET light.hue_high 220
+PARAM SET light.sat_pct 80
+PARAM SET light.idle_dip_ms 500
+PARAM SET light.idle_dip_pct 10
+PARAM SET light.idle_dip_hold_ms 500

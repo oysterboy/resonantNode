@@ -151,7 +151,7 @@ for n, _ in inplay:
             if shipped.get(p, {"output.silent": "0"}.get(p)) != v:
                 changed_by.setdefault(p, []).append(n)
 layer_sec = section(guide, LAYERS)
-start = next((i for i, x in enumerate(layer_sec) if x.startswith("On the seven tryout nodes")), len(layer_sec))
+start = next((i for i, x in enumerate(layer_sec) if x.startswith("On the room's nodes since")), len(layer_sec))
 tryout_par = " ".join(next(iter([layer_sec[start:][:k] for k, x in enumerate(layer_sec[start:] + [""]) if not x.strip()])))
 at = next(i for i, x in enumerate(guide) if x.startswith("- Key switches:"))
 key_line = guide[at]
@@ -205,8 +205,6 @@ def card(n):
     rows = []
     for path, value in sets:
         if full:
-            mark = ""
-        elif path.startswith("light."):  # glide holds no light values to compare with
             mark = ""
         elif path not in shipped:
             mark = '<span class="tag new">new param</span>'
@@ -347,5 +345,5 @@ page = (page.replace("@@LEDE@@", layers_lede).replace("@@LAYERS@@", layers_html)
         .replace("@@DEFAULTS@@", "\n".join(default_blocks)).replace("@@CARDS@@", "\n".join(cards))
         .replace("@@NPRESETS@@", str(len(names))).replace("@@COMMIT@@", commit))
 open(OUT, "w", encoding="utf-8").write(page)
-missing = [p for p, _ in glide_sets if p not in what and not p.startswith("detection.")]
+missing = [p for p, _ in glide_sets if p not in what and not p.startswith(("detection.", "light."))]  # both have no table in the guide
 print(OUT, "presets", len(names), "defaults", len(glide_sets), "without a description:", " ".join(missing) or "none")

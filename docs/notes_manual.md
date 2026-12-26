@@ -567,9 +567,8 @@ Rules that follow:
 
 - A preset holds `detection.*`, `behavior.*`, `output.*` and, when captured since 2026-12-10, `light.*`; never
   `output.hop_rotation`. A capture also leaves out `output.silent` (per node), which only the 2026-11-16 presets set
-  (`quiet` to 1), and `light.max_ma` (the limit for the board's supply). `pretryout_glide.preset` is layer 1 written out, without
-  the light: apply it to undo any other preset (keep it complete: "Presets" below); the light goes back with
-  `PARAM LOAD`.
+  (`quiet` to 1), and `light.max_ma` (the limit for the board's supply). `pretryout_glide.preset` is layer 1 written out,
+  the light included: apply it to undo any other preset (keep it complete: "Presets" below).
 - A stored value hides a later code default: after a default changes, a board that stored the old value keeps it
   until `PARAM RESET` or a new `PARAM SAVE` at the new value. Read `PARAM load stored=` at boot.
 - Per-node exceptions live in layer 3 or 5: a node's own start position, a silent board (`output.silent 1`). A
@@ -585,8 +584,8 @@ idle light at floor 15, top 25, dip 5), then on top of it the short call (`outpu
 `detection.amp_medium 1200`), the node's own onset table (seven `detection.scalar_onset_<hz>` points,
 `tools/bench/presets/onset-tables-2026-12-19.json`; decisions/2026-12-18-onset-per-pitch.md) and its random
 `output.hop_rotation`; `behavior.firefly` 0. Owner 2026-12-19, why B goes with the table: bench
-`sessions/2026-12-18-short-call/notes.md`, "What gets stored". No preset holds this state whole: `tryout-0-rc1`
-is its base, the rest is in that file and the notes. `PARAM LOAD` goes back to it; every tryout preset of 2026-12-19
+`sessions/2026-12-18-short-call/notes.md`, "What gets stored". The preset `tryout-stored-2026-12-19` is this state
+whole, less each node's own values (the onset table, the rotation). `PARAM LOAD` goes back to it; every tryout preset of 2026-12-19
 (`tryout-b-rc5`, `-g-rc6`, `-f-rc6`, `-0-rc6`, `tryout-firefly-*`) is sent live on top of it and stores nothing.
 
 Earlier stored states, for reading older sessions: grain15 with its 50 Hz positions from 2026-12-08
@@ -674,8 +673,8 @@ python tools/bench/nodepreset.py tryout-0-rc1 --only call,range --gateway E0=COM
 A preset without a value in a segment asked for is refused and nothing is sent (the call presets hold only `call`, the
 ones from before 2026-12-10 no `light`). Per-node values (`output.silent`) go only with a whole preset.
 
-`pretryout_glide` is the reference: the complete setup of the shipped field (70 params, 24 of them detection, the trill and the
-idle lead-in off, BEH-010 at the bin grid; brought up to the code by hand 2026-12-08), so
+`pretryout_glide` is the reference: the complete setup of the shipped field (every param a preset may hold, light, firefly
+and switch rule included; compared with the firmware's own defaults 2026-12-26), so
 `nodepreset.py pretryout_glide ...` restores any board after another preset. Keep it complete: when a default changes in the
 code, change `pretryout_glide.preset` in the same commit, and a preset that differs from it on a detection param says so in its
 own comments.
@@ -683,37 +682,34 @@ own comments.
 In play: the presets that matter now, pinned at the top of the cheatsheet's Presets tab in this order (the rest follow,
 last changed first). Edit this line when the room's choice changes.
 
-- Since 2026-12-14 every preset from before the tryout presets is named `pretryout_<name>` (`glide` is
-  `pretryout_glide`); older docs, decisions and bench sessions use the old names.
-- Since 2026-12-14 the newest of A, B, F and G (`tryout-a-rc4`, `tryout-b-rc4`, `tryout-f-rc4`, `tryout-g-rc3`) are
-  the versions before them with the idle light set by eye in the room: floor 30, top 33.
-- In play: `pretryout_trill-taper-glide-grain15` (stored on the tryout nodes 2026-12-08 .. 12-11), `tryout-0-rc1` (the base of the room's stored state since 2026-12-11, "Where a value comes from"; the base of a, b, c; tryout_chirp_rc2 until 2026-12-12)
-  2026-12-11: `pretryout_tryout_chirp_rc1` with the range 1850-3150 Hz and a darker idle light: floor 15, idle top 25,
-  dip 5), `tryout-a-rc1` (2026-12-12, tryout-0-rc1 with the field split: listening 750 Hz each side, answers only within the
-  own 250 Hz slot, the idle call only after 30 s without a heard train; `tryout-0-rc1` and `tryout-b-rc1` set
-  `answer_reach_hz` 0 since 2026-12-14, so they undo it; other older presets do not: go back with `PARAM LOAD`; `tryout-a-rc2` the same tuned in the room: idle call 20 +- 5 s after 20 s of quiet,
-  chain length 250; `tryout-a-rc3` (2026-12-14) with F's light: idle floor 25 top 35, saturation 100),
-  `tryout-b-rc1` (2026-12-12, tryout-0-rc1 with every node on 3000 Hz and chain length 150; `tryout-b-rc2` the
-  same tuned in the room: chain 30, 20 s of quiet between chains, start chance 25 % reaching 100 % after 5 trains,
-  answers within 0.5 s; `tryout-b-rc3` (2026-12-14) with F's idle light, floor 25 top 35),
-  `tryout-h-rc1` (2026-12-14, H: `tryout-b-rc4` with no idle call; then `tryout-h-r12-rc1` to R12 alone, the one node
-  that starts the chains, 20 s after its last call once the field has been quiet 20 s),
-  `tryout-c-rc1` (2026-12-12, `tryout-a-rc1` with the fallback's sound, `pretryout_trill-taper-rise`, and its detection rules),
-  `tryout-e-rc1` (2026-12-12, `tryout-a-rc1` with no idle call; then `tryout-e-r12-rc1` to R12 alone: the one caller,
-  8 s after its last call once the field has been quiet 8 s),
-  `tryout-f-rc1` (2026-12-14, F: `tryout-a-rc2` on two pitches only, 2500 and 2750 Hz, for a clearer picture of
-  the groups; `tryout-f3-rc1` the same on three, 2500-3000; `tryout-f-rc2` F3 tuned in the room: idle light floor
-  25 top 35, the groups red, lime and cyan at full saturation; `tryout-f-rc3` the same with chain 50; `tryout-g-rc1` the same with two groups, 2500 and
-  2750 Hz, red and cyan; `tryout-g-rc2` with chain 50, so
-  nodes rest and change pitch more often),
-  `tryout-d-rc3` (2026-12-12, D as tuned during the show: `tryout-d-rc2` with gain 96, filter 15, chain 50,
-  answer after 1200 ms plus up to 500 ms; stored on R1-R12 since 2026-12-14),
-  `tryout-d-rc2` (2026-12-12, D: the echo room tuned with all twelve on the echo image: filter 20, clip 120 ms
-  before to 400 ms after the clap, end fade 10 ms, answer after 700 ms; for the echo image only, sent whole;
-  `tryout-d-rc1` the same tuned on R4 alone),
-  `pretryout_tryout_chirp_rc1` (grain15, 50 Hz positions, range
-  2500-3500, chain length 100 since 2026-12-10, 50 before), `pretryout_trill-taper-rise` (safety fallback),
-  `pretryout_trill-taper-glide-risefall` (second call to try), `pretryout_glide` (the shipped values written out)
+- In play: `tryout-b-rc5` (one pitch, room setup one; the most regular in the night logs),
+  `tryout-g-rc6` (two pitch groups, room setup two), `tryout-f-rc6` (three pitch groups, room setup three),
+  `tryout-0-rc6` (the fine pitch shift, room setup shift), `tryout-firefly-rc2` (firefly, room setup firefly),
+  `tryout-firefly-rc3` (firefly, the closest to the wanted drift in and out of sync; by --preset),
+  `tryout-firefly-r-rc1` (firefly with the random wake, room setup firefly-r),
+  `tryout-firefly-fast-rc1` (firefly at 600 ms, for fun; by --preset),
+  `tryout-stored-2026-12-19` (what R1 to R12 hold stored, less each node's own values),
+  `tryout-d-rc3` (the echo room; only for the echo image, sent whole),
+  `pretryout_trill-taper-rise` (the safety fallback), `pretryout_glide` (the shipped values written out)
+
+This list is the one place that names the current presets. `roomsetup.py` runs the ones marked "room setup"
+(`SETUPS` in the script): change both together. The stored state is described in "Where a value comes from". Every
+other file in `tools/bench/presets/` is superseded and kept so older sessions can be read and repeated:
+
+| Files | Superseded by |
+|---|---|
+| `tryout-0-rc1` | `tryout-stored-2026-12-19`, which is it plus the short call, the minimums and B's detection |
+| `tryout-b-rc1` .. `-rc4`, `tryout-h-*` (one caller on B) | `tryout-b-rc5` |
+| `tryout-f-rc1` .. `-rc4`, `tryout-f3-rc1` | `tryout-f-rc6` |
+| `tryout-g-rc1` .. `-rc5` | `tryout-g-rc6` |
+| `tryout-a-*`, `tryout-c-rc1`, `tryout-e-*` (the field split of 2026-12-12) | nothing took their place; since 2026-12-14 run only in the night logs of 2026-12-19/20 (`-a-rc4`, `-c-rc1`) |
+| `tryout-d-rc1`, `-rc2` | `tryout-d-rc3` |
+| `tryout-firefly-rc1` | `tryout-firefly-rc2` |
+| `pretryout_*` but the two above | the tryout presets (`pretryout_<name>` was `<name>` until 2026-12-14; older docs, decisions and bench sessions use the old names) |
+
+What each tryout preset changed and why: docs/lab/2026-12-21-tryout.md, "The preset line". An older preset does not
+name the params added after it, so a value set live before it stays (the firefly clock, the switch rule): start from
+`PARAM LOAD`, as `roomsetup.py` does.
 
 The cheatsheet's Defaults tab orders each group by use: the key switches below first, in this order (each turns a
 whole part of the behavior or the sound on or off, so it matters even when no preset changes it), then a param that
@@ -732,23 +728,22 @@ other calls tried live by radio. The stored call was `pretryout_trill-taper-glid
 below go through the gateway (E0) on USB; `<all>` is every node's roster name, comma-separated (named, so a node that
 does not answer shows; a board not in `src/app/NodeRoster.h` has no name and is reached only by `*`).
 
-Storing the state, once per board, outside a session (`PARAM SAVE` costs each node a few audio buffers). As it was
-done 2026-12-19, on top of the stored `tryout-0-rc1`; from a reset, the same with the preset first:
+Storing the state, once per board, outside a session (`PARAM SAVE` costs each node a few audio buffers). The whole
+state from a reset (the nodes still hold it, so this is for a new or cleared board; the preset was written from the
+record on 2026-12-26 and not sent to a board yet):
 
 ```text
-NET * PARAM RESET                                         only from scratch: clears every store, no stray output.silent
-python tools/bench/nodepreset.py tryout-0-rc1 --gateway E0=COMx --targets <all>       the base (from scratch only)
-NET <name> PARAM SET output.hop_rotation <0-1023>         per node, a random start position (from scratch only)
+NET <name> PARAM RESET                                    clears that node's store, no stray output.silent
+python tools/bench/nodepreset.py tryout-stored-2026-12-19 --gateway E0=COMx --targets <names>
+NET <name> PARAM SET output.hop_rotation <0-1023>         per node, a random start position
 python bench/sessions/2026-12-18-short-call/scripts/storeall.py COMx tools/bench/presets/onset-tables-2026-12-19.json
-    --nodes <all> --common output.hop_trill_pulses=4,output.trill_swell_pulses=0,detection.scalar_min_duration_ms=30,
-    detection.scalar_min_release_coverage_ms=30,detection.scalar_max_duration_ms=550,detection.amp_medium=1200,
-    behavior.firefly=0                                    each node's table and the common values, read back, then
-                                                          PARAM SAVE per node; a node not confirmed is not saved
+    --nodes <names>                                       each node's onset table, read back, then PARAM SAVE per node;
+                                                          a node not confirmed is not saved
 NET * PARAM LOAD                                          every reply PARAM load stored=N applied=N stale=0 invalid=0
 ```
 
-storeall.py lives on the bench branch (one line, `--common` without the breaks); a node missing from the table is
-skipped (R7 on 2026-12-19: stored in a second run with its own calibration). The check per board is the last line: `stored=` 33
+storeall.py lives on the bench branch (one line); a node missing from the table is skipped. The tables belong to the
+tryout room and each node's spot in it: in another room leave them out and send `NET <name> PARAM SAVE` by hand. The check per board is the last line: `stored=` 33
 on every node (32 on R1), `stale=0 invalid=0`. `NET *` replies can collide; a missing one is asked again by name. A
 board that boots prints the same line. `PARAM RESET` afterwards brings back the code's defaults, not this state: store
 it again.
@@ -779,8 +774,10 @@ nodes. Rise calls keep the shape check (3 bins, 2 rising, 20 ms stretch); trill-
 Two numbers = two nights. The glide costs 10-15 points at 2 m; the rise keeps loud noise out. In the room: listen to a
 call for a few minutes with the room's noise, count false calls (chains nobody started), then `NET * PARAM LOAD`.
 
-Back to the safe fallback (new code in the room, owner 2026-12-07): the tag `fallback-tryout` marks the checked image,
-its build is kept as fallback.bin on the lab PC, outside the repo (it holds the WiFi password). In one terminal
+Back to a known image (new code in the room, owner 2026-12-07): the tryout's last checked image is commit f62a763b
+(2026-12-19; the tag `fallback-tryout` planned on 2026-12-07 was never made). Keep a build of it as fallback.bin on
+the lab PC, outside the repo (it holds the WiFi password); that commit still builds in QIO, so R1 needs it built in
+DIO (decisions/2026-12-24-one-dio-build-for-every-node.md). In one terminal
 `python tools/bench/otaserve.py --dir <that folder>`; in another
 `python tools/bench/otaeach.py COMx --nodes <all> --url http://<pc>:8070/fallback.bin --build <the tag's hash>`, one
 node at a time (`NET * OTA` failed on 11 of 12 at the room's router, 2026-12-12; otaserve's printed `NET * OTA` line
@@ -975,6 +972,8 @@ Run SEQ tests with `tools/bench/seqrun.py`, compare runs with `tools/bench/seqcm
 replay corpora from RAW captures with `tools/bench/rawcorpus.py`. Hardware evidence is committed
 on the `bench` branch, checked out as a worktree at `bench/` (its `README.md` has the session
 layout). A gate result cites a `bench/sessions/...` path, never a run that only exists in `logs/`.
+A session in a room needs a `notes.md` with the firmware each board reported at the top, what was stored and which
+preset ran, and one topic per folder; no `session.json` (decisions/2026-12-26-room-sessions-need-notes-not-json.md).
 
 Trying the trill (a cricket-like start of the call, `output.hop_trill_*`, "Param reference (Node)"; sound-layer work
 in `docs/roadmaps/roadmap-0-steps.md`, step 24): apply the `pretryout_cricket` preset (`nodepreset.py pretryout_cricket ...`, "Presets") to
